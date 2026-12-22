@@ -29,8 +29,8 @@ func _tuning(db: ContentDB, errors: Array[String]) -> void:
 
 
 func _items(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
-	if db.items.size() != 90:
-		errors.append("expected 90 items")
+	if db.items.size() != 105:
+		errors.append("expected 105 items")
 	for item_id: String in db.items.keys():
 		var item: Dictionary = db.items[item_id]
 		var name_key: String = str(item.get("name_key", ""))

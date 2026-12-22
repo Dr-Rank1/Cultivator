@@ -571,6 +571,124 @@
       "name_key": "item.ruin_moss",
       "kind": "herb",
       "stack": 99
+    },
+    {
+      "id": "copper_ore",
+      "name_key": "item.copper_ore",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "cloud_ore",
+      "name_key": "item.cloud_ore",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "jade_ore",
+      "name_key": "item.jade_ore",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "rime_ore",
+      "name_key": "item.rime_ore",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "peak_core",
+      "name_key": "item.peak_core",
+      "kind": "core",
+      "stack": 99
+    },
+    {
+      "id": "canyon_core",
+      "name_key": "item.canyon_core",
+      "kind": "core",
+      "stack": 99
+    },
+    {
+      "id": "jade_core",
+      "name_key": "item.jade_core",
+      "kind": "core",
+      "stack": 99
+    },
+    {
+      "id": "rime_core",
+      "name_key": "item.rime_core",
+      "kind": "core",
+      "stack": 99
+    },
+    {
+      "id": "qi_pill_2",
+      "name_key": "item.qi_pill_2",
+      "kind": "pill",
+      "stack": 20,
+      "use": "qi",
+      "power": 0.3,
+      "grade": 1.1,
+      "quality": "common"
+    },
+    {
+      "id": "heal_pill_2",
+      "name_key": "item.heal_pill_2",
+      "kind": "pill",
+      "stack": 20,
+      "use": "heal",
+      "power": 0.4,
+      "grade": 1.1,
+      "quality": "common"
+    },
+    {
+      "id": "calm_pill_2",
+      "name_key": "item.calm_pill_2",
+      "kind": "pill",
+      "stack": 20,
+      "use": "heart",
+      "power": 5.0,
+      "grade": 1.1,
+      "quality": "common"
+    },
+    {
+      "id": "ember_pill",
+      "name_key": "item.ember_pill",
+      "kind": "pill",
+      "stack": 20,
+      "use": "atk",
+      "power": 0.1,
+      "grade": 1.1,
+      "quality": "common"
+    },
+    {
+      "id": "frost_pill",
+      "name_key": "item.frost_pill",
+      "kind": "pill",
+      "stack": 20,
+      "use": "qi",
+      "power": 0.28,
+      "grade": 1.1,
+      "quality": "common"
+    },
+    {
+      "id": "jade_pill",
+      "name_key": "item.jade_pill",
+      "kind": "pill",
+      "stack": 20,
+      "use": "heart",
+      "power": 6.0,
+      "grade": 1.1,
+      "quality": "common"
+    },
+    {
+      "id": "peak_pill",
+      "name_key": "item.peak_pill",
+      "kind": "pill",
+      "stack": 20,
+      "use": "atk",
+      "power": 0.12,
+      "grade": 1.1,
+      "quality": "common"
     }
   ]
 }
