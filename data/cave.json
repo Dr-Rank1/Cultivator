@@ -1,0 +1,164 @@
+{
+  "buildings": [
+    {
+      "id": "spirit_array",
+      "name_key": "building.spirit_array",
+      "blurb_key": "building.spirit_array_blurb",
+      "max_rank": 10,
+      "ranks": [
+        {
+          "rank": 1,
+          "stones": 12.0,
+          "seconds": 22.0
+        },
+        {
+          "rank": 2,
+          "stones": 24.0,
+          "seconds": 80.0
+        },
+        {
+          "rank": 3,
+          "stones": 36.0,
+          "seconds": 120.0
+        },
+        {
+          "rank": 4,
+          "stones": 48.0,
+          "seconds": 160.0
+        },
+        {
+          "rank": 5,
+          "stones": 60.0,
+          "seconds": 200.0
+        },
+        {
+          "rank": 6,
+          "stones": 72.0,
+          "seconds": 240.0
+        },
+        {
+          "rank": 7,
+          "stones": 84.0,
+          "seconds": 280.0
+        },
+        {
+          "rank": 8,
+          "stones": 96.0,
+          "seconds": 320.0
+        },
+        {
+          "rank": 9,
+          "stones": 108.0,
+          "seconds": 360.0
+        },
+        {
+          "rank": 10,
+          "stones": 120.0,
+          "seconds": 400.0
+        }
+      ]
+    },
+    {
+      "id": "herb_garden",
+      "name_key": "building.herb_garden",
+      "blurb_key": "building.herb_garden_blurb",
+      "max_rank": 3,
+      "ranks": [
+        {
+          "rank": 1,
+          "stones": 10.0,
+          "seconds": 22.0
+        },
+        {
+          "rank": 2,
+          "stones": 20.0,
+          "seconds": 100.0
+        },
+        {
+          "rank": 3,
+          "stones": 30.0,
+          "seconds": 150.0
+        }
+      ]
+    },
+    {
+      "id": "alchemy_furnace",
+      "name_key": "building.alchemy_furnace",
+      "blurb_key": "building.alchemy_furnace_blurb",
+      "max_rank": 3,
+      "ranks": [
+        {
+          "rank": 1,
+          "stones": 14.0,
+          "seconds": 22.0
+        },
+        {
+          "rank": 2,
+          "stones": 28.0,
+          "seconds": 110.0
+        },
+        {
+          "rank": 3,
+          "stones": 42.0,
+          "seconds": 165.0
+        }
+      ]
+    },
+    {
+      "id": "forge",
+      "name_key": "building.forge",
+      "blurb_key": "building.forge_blurb",
+      "max_rank": 3,
+      "ranks": [
+        {
+          "rank": 1,
+          "stones": 16.0,
+          "seconds": 22.0
+        },
+        {
+          "rank": 2,
+          "stones": 32.0,
+          "seconds": 120.0
+        },
+        {
+          "rank": 3,
+          "stones": 48.0,
+          "seconds": 180.0
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "name_key": "building.library",
+      "blurb_key": "building.library_blurb",
+      "max_rank": 5,
+      "ranks": [
+        {
+          "rank": 1,
+          "stones": 15.0,
+          "seconds": 22.0
+        },
+        {
+          "rank": 2,
+          "stones": 30.0,
+          "seconds": 140.0
+        },
+        {
+          "rank": 3,
+          "stones": 45.0,
+          "seconds": 210.0
+        },
+        {
+          "rank": 4,
+          "stones": 60.0,
+          "seconds": 280.0
+        },
+        {
+          "rank": 5,
+          "stones": 75.0,
+          "seconds": 350.0
+        }
+      ]
+    }
+  ]
+}

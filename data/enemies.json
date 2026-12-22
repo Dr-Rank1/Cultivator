@@ -13,8 +13,30 @@
       "qi": 20.0,
       "loot_id": "tier1",
       "intents": [
-        {"id": "nip", "priority": 1, "telegraph_ticks": 10, "targeting": "single", "power": 8.0, "element": "wood", "effects": []},
-        {"id": "bind", "priority": 2, "hp_below": 0.45, "telegraph_ticks": 12, "targeting": "single", "power": 6.0, "element": "wood", "effects": [{"kind": "status", "status": "entangle"}]}
+        {
+          "id": "nip",
+          "priority": 1,
+          "telegraph_ticks": 10,
+          "targeting": "single",
+          "power": 8.0,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "bind",
+          "priority": 2,
+          "hp_below": 0.45,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 6.0,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -31,8 +53,30 @@
       "qi": 22.0,
       "loot_id": "tier1",
       "intents": [
-        {"id": "feint", "priority": 1, "telegraph_ticks": 8, "targeting": "single", "power": 7.0, "element": "water", "effects": []},
-        {"id": "chill_bite", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "single", "power": 9.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]}
+        {
+          "id": "feint",
+          "priority": 1,
+          "telegraph_ticks": 8,
+          "targeting": "single",
+          "power": 7.0,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill_bite",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 9.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -49,8 +93,30 @@
       "qi": 18.0,
       "loot_id": "tier1",
       "intents": [
-        {"id": "slam", "priority": 1, "telegraph_ticks": 14, "targeting": "single", "power": 10.0, "element": "earth", "effects": []},
-        {"id": "leap", "priority": 2, "every_n": 3, "telegraph_ticks": 16, "targeting": "area", "power": 11.0, "element": "earth", "effects": [{"kind": "status", "status": "stagger"}]}
+        {
+          "id": "slam",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 10.0,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "leap",
+          "priority": 2,
+          "every_n": 3,
+          "telegraph_ticks": 16,
+          "targeting": "area",
+          "power": 11.0,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -67,8 +133,30 @@
       "qi": 18.0,
       "loot_id": "tier1",
       "intents": [
-        {"id": "dive", "priority": 1, "telegraph_ticks": 9, "targeting": "single", "power": 10.0, "element": "metal", "effects": []},
-        {"id": "talons", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "single", "power": 8.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]}
+        {
+          "id": "dive",
+          "priority": 1,
+          "telegraph_ticks": 9,
+          "targeting": "single",
+          "power": 10.0,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "talons",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 8.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -85,8 +173,29 @@
       "qi": 28.0,
       "loot_id": "tier2",
       "intents": [
-        {"id": "sunder", "priority": 2, "telegraph_ticks": 12, "targeting": "single", "power": 10.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]},
-        {"id": "lunge", "priority": 1, "telegraph_ticks": 10, "targeting": "single", "power": 14.0, "element": "metal", "effects": []}
+        {
+          "id": "sunder",
+          "priority": 2,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 10.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        },
+        {
+          "id": "lunge",
+          "priority": 1,
+          "telegraph_ticks": 10,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "metal",
+          "effects": []
+        }
       ],
       "phases": []
     },
@@ -103,7 +212,15 @@
       "qi": 24.0,
       "loot_id": "tier2",
       "intents": [
-        {"id": "charge", "priority": 1, "telegraph_ticks": 14, "targeting": "area", "power": 15.0, "element": "earth", "effects": []}
+        {
+          "id": "charge",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "area",
+          "power": 15.0,
+          "element": "earth",
+          "effects": []
+        }
       ],
       "phases": []
     },
@@ -120,8 +237,30 @@
       "qi": 30.0,
       "loot_id": "tier2",
       "intents": [
-        {"id": "peck", "priority": 1, "telegraph_ticks": 8, "targeting": "single", "power": 12.0, "element": "water", "effects": []},
-        {"id": "gust", "priority": 2, "every_n": 3, "telegraph_ticks": 12, "targeting": "area", "power": 11.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]}
+        {
+          "id": "peck",
+          "priority": 1,
+          "telegraph_ticks": 8,
+          "targeting": "single",
+          "power": 12.0,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "gust",
+          "priority": 2,
+          "every_n": 3,
+          "telegraph_ticks": 12,
+          "targeting": "area",
+          "power": 11.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -138,8 +277,30 @@
       "qi": 22.0,
       "loot_id": "tier2",
       "intents": [
-        {"id": "swarm", "priority": 1, "telegraph_ticks": 7, "targeting": "single", "power": 8.0, "element": "metal", "effects": []},
-        {"id": "razor", "priority": 2, "every_n": 2, "telegraph_ticks": 11, "targeting": "single", "power": 13.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]}
+        {
+          "id": "swarm",
+          "priority": 1,
+          "telegraph_ticks": 7,
+          "targeting": "single",
+          "power": 8.0,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "razor",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 13.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -156,8 +317,30 @@
       "qi": 36.0,
       "loot_id": "tier3",
       "intents": [
-        {"id": "harass", "priority": 1, "telegraph_ticks": 9, "targeting": "single", "power": 14.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]},
-        {"id": "lunge", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "single", "power": 18.0, "element": "metal", "effects": []}
+        {
+          "id": "harass",
+          "priority": 1,
+          "telegraph_ticks": 9,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        },
+        {
+          "id": "lunge",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 18.0,
+          "element": "metal",
+          "effects": []
+        }
       ],
       "phases": []
     },
@@ -174,7 +357,20 @@
       "qi": 32.0,
       "loot_id": "tier3",
       "intents": [
-        {"id": "sting", "priority": 1, "telegraph_ticks": 13, "targeting": "single", "power": 16.0, "element": "earth", "effects": [{"kind": "status", "status": "stagger"}]}
+        {
+          "id": "sting",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -191,8 +387,30 @@
       "qi": 34.0,
       "loot_id": "tier3",
       "intents": [
-        {"id": "strafe", "priority": 1, "telegraph_ticks": 8, "targeting": "single", "power": 13.0, "element": "fire", "effects": []},
-        {"id": "burn_dive", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "area", "power": 15.0, "element": "fire", "effects": [{"kind": "status", "status": "burn"}]}
+        {
+          "id": "strafe",
+          "priority": 1,
+          "telegraph_ticks": 8,
+          "targeting": "single",
+          "power": 13.0,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn_dive",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 12,
+          "targeting": "area",
+          "power": 15.0,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -209,7 +427,20 @@
       "qi": 30.0,
       "loot_id": "tier3",
       "intents": [
-        {"id": "spit", "priority": 1, "telegraph_ticks": 11, "targeting": "single", "power": 14.0, "element": "fire", "effects": [{"kind": "status", "status": "burn"}]}
+        {
+          "id": "spit",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
       ],
       "phases": []
     },
@@ -226,13 +457,55 @@
       "qi": 40.0,
       "loot_id": "boss1",
       "intents": [
-        {"id": "lash", "priority": 2, "telegraph_ticks": 12, "targeting": "single", "power": 5.0, "element": "water", "effects": []},
-        {"id": "chill_wave", "priority": 3, "every_n": 2, "telegraph_ticks": 14, "targeting": "area", "power": 7.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]},
-        {"id": "drown", "priority": 4, "phase": 2, "telegraph_ticks": 10, "targeting": "area", "power": 9.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]}
+        {
+          "id": "lash",
+          "priority": 2,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 5.0,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill_wave",
+          "priority": 3,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "area",
+          "power": 7.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        },
+        {
+          "id": "drown",
+          "priority": 4,
+          "phase": 2,
+          "telegraph_ticks": 10,
+          "targeting": "area",
+          "power": 9.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
       ],
       "phases": [
-        {"id": 1, "hp_below": 1.0},
-        {"id": 2, "hp_below": 0.5}
+        {
+          "id": 1,
+          "hp_below": 1.0
+        },
+        {
+          "id": 2,
+          "hp_below": 0.5
+        }
       ]
     },
     {
@@ -248,14 +521,179 @@
       "qi": 55.0,
       "loot_id": "boss2",
       "intents": [
-        {"id": "cleave", "priority": 1, "telegraph_ticks": 12, "targeting": "single", "power": 18.0, "element": "metal", "effects": []},
-        {"id": "sunder_roar", "priority": 2, "every_n": 2, "telegraph_ticks": 14, "targeting": "area", "power": 14.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]},
-        {"id": "execute", "priority": 3, "phase": 2, "telegraph_ticks": 10, "targeting": "single", "power": 24.0, "element": "metal", "effects": [{"kind": "status", "status": "stagger"}]}
+        {
+          "id": "cleave",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 18.0,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder_roar",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "area",
+          "power": 14.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        },
+        {
+          "id": "execute",
+          "priority": 3,
+          "phase": 2,
+          "telegraph_ticks": 10,
+          "targeting": "single",
+          "power": 24.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
       ],
       "phases": [
-        {"id": 1, "hp_below": 1.0},
-        {"id": 2, "hp_below": 0.45}
+        {
+          "id": 1,
+          "hp_below": 1.0
+        },
+        {
+          "id": 2,
+          "hp_below": 0.45
+        }
       ]
+    },
+    {
+      "id": "azure_rival",
+      "name_key": "enemy.azure_rival",
+      "element": "metal",
+      "tier": 2,
+      "boss": true,
+      "rival": true,
+      "realm_id": "foundation",
+      "hp": 280.0,
+      "atk": 20.0,
+      "def": 12.0,
+      "qi": 40.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "cleave",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "area",
+          "power": 12.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "jade_rival",
+      "name_key": "enemy.jade_rival",
+      "element": "fire",
+      "tier": 2,
+      "boss": true,
+      "rival": true,
+      "realm_id": "foundation",
+      "hp": 280.0,
+      "atk": 20.0,
+      "def": 12.0,
+      "qi": 40.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "gust",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "area",
+          "power": 12.0,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "iron_rival",
+      "name_key": "enemy.iron_rival",
+      "element": "earth",
+      "tier": 2,
+      "boss": true,
+      "rival": true,
+      "realm_id": "foundation",
+      "hp": 280.0,
+      "atk": 20.0,
+      "def": 12.0,
+      "qi": 40.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "charge",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "area",
+          "power": 12.0,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
     }
   ]
 }

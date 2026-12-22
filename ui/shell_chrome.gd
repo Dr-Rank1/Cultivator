@@ -45,8 +45,46 @@ static func attach_item_screens(host: Control) -> Dictionary:
 	return {"bag": bag, "alchemy": alchemy, "artifacts": artifacts}
 
 
+static func refresh_tab(screen: ScrollContainer) -> void:
+	if screen != null and screen.visible and screen.has_method("refresh"):
+		screen.call("refresh")
+
+
+static func show_tab(screen: ScrollContainer, shown: bool) -> void:
+	if screen != null:
+		screen.visible = shown
+
+
+static func add_tabs(column: VBoxContainer, handler: Callable) -> HBoxContainer:
+	var panel: PanelContainer = PanelContainer.new()
+	panel.z_index = 2
+	column.add_child(panel)
+	var tabs: HBoxContainer = HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 8)
+	panel.add_child(tabs)
+	for tab_id: String in ["cultivate", "adventure", "cave", "sect", "dao"]:
+		var button: Button = InkTheme.button(TranslationServer.translate("ui.%s" % tab_id))
+		button.pressed.connect(handler.bind(tab_id))
+		tabs.add_child(button)
+	return tabs
+
+
+static func attach_home_screens(column: VBoxContainer) -> Dictionary:
+	var cave: ScrollContainer = ScrollContainer.new()
+	cave.set_script(load("res://ui/cave_screen.gd"))
+	cave.clip_contents = true
+	cave.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(cave)
+	var sect: ScrollContainer = ScrollContainer.new()
+	sect.set_script(load("res://ui/sect_screen.gd"))
+	sect.clip_contents = true
+	sect.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(sect)
+	return {"cave": cave, "sect": sect}
+
+
 static func offline_text() -> String:
-	return (
+	var text: String = (
 		"%s %s\n%s %s\n%s %s"
 		% [
 			TranslationServer.translate("ui.offline_away"),
@@ -63,6 +101,17 @@ static func offline_text() -> String:
 			NumberFormat.format(Game.offline_years),
 		]
 	)
+	if Game.sim != null and Game.sim.state.cave_notice != "":
+		var building: Dictionary = Game.content.cave_buildings.get(Game.sim.state.cave_notice, {})
+		var name_key: String = str(building.get("name_key", "ui.cave_finished"))
+		text += (
+			"\n%s: %s"
+			% [
+				TranslationServer.translate("ui.cave_finished"),
+				TranslationServer.translate(name_key),
+			]
+		)
+	return text
 
 
 static func apply_safe_area(host: Control, margin: MarginContainer) -> void:

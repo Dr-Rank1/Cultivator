@@ -27,6 +27,7 @@ var _swipe_from: Vector2 = Vector2.ZERO
 var _guard_msec: int = 0
 var _tech_buttons: Array[Button] = []
 var _tech_sweeps: Array[ProgressBar] = []
+var _tech_ids: Array[String] = []
 var _heal: Button
 
 
@@ -80,12 +81,13 @@ func _ready() -> void:
 	_techs.add_theme_constant_override("h_separation", 10)
 	_techs.add_theme_constant_override("v_separation", 10)
 	column.add_child(_techs)
-	for technique_id: String in Game.DEFAULT_LOADOUT:
+	for _i: int in 4:
 		var button: Button = InkTheme.night_button("")
-		button.pressed.connect(_on_cast.bind(technique_id))
+		button.pressed.connect(_on_cast_slot.bind(_tech_buttons.size()))
 		_techs.add_child(button)
 		_tech_buttons.append(button)
 		_tech_sweeps.append(InkTheme.cooldown_sweep(button))
+		_tech_ids.append("")
 	_heal = InkTheme.night_button(tr("item.heal_pill"))
 	_heal.pressed.connect(_on_heal)
 	column.add_child(_heal)
@@ -189,8 +191,10 @@ func refresh() -> void:
 
 
 func _refresh_techs(state: CombatState) -> void:
+	var shown: Array[String] = _shown_loadout()
 	var i: int = 0
-	for technique_id: String in Game.DEFAULT_LOADOUT:
+	for technique_id: String in shown:
+		_tech_ids[i] = technique_id
 		var tech: Dictionary = Game.content.techniques.get(technique_id, {})
 		var cd: int = int(state.player.cooldowns.get(technique_id, 0))
 		_tech_buttons[i].text = (
@@ -211,8 +215,17 @@ func _refresh_techs(state: CombatState) -> void:
 		i += 1
 
 
-func _on_cast(technique_id: String) -> void:
-	Game.send_combat("cast", {"technique_id": technique_id})
+func _shown_loadout() -> Array[String]:
+	var all: Array[String] = Game.combat_loadout()
+	if all.size() <= 4:
+		return all
+	return [all[0], all[1], all[2], all[all.size() - 1]]
+
+
+func _on_cast_slot(index: int) -> void:
+	if index < 0 or index >= _tech_ids.size() or _tech_ids[index] == "":
+		return
+	Game.send_combat("cast", {"technique_id": _tech_ids[index]})
 
 
 func _on_guard_down() -> void:

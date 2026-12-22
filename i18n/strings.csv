@@ -458,3 +458,155 @@ rarity.mortal,Mortal
 rarity.spirit,Spirit
 rarity.earth,Earth
 rarity.heaven,Heaven
+ui.cave_locked,The cave opens at Foundation Establishment.
+ui.sect_locked,Sects open at Foundation Establishment.
+ui.cave_queue,Build queue
+ui.cave_build,Build
+ui.cave_upgrade,Upgrade
+ui.cave_rank,Rank
+ui.cave_idle,Idle
+ui.cave_building,Building
+ui.cave_ready,Ready
+ui.cave_plant,Plant herbs
+ui.cave_harvest,Harvest
+ui.cave_plot,Plot
+ui.cave_finished,Construction finished
+ui.queue_full,The build queue is full
+ui.sect_join,Join
+ui.sect_leave,Leave sect
+ui.sect_rank,Rank
+ui.sect_contrib,Contribution
+ui.sect_board,Mission board
+ui.sect_shop,Sect shop
+ui.sect_master,Master
+ui.sect_learn,Learn
+ui.sect_rival,Rival duel
+ui.sect_preview,Choose a hall
+ui.mission_start,Start
+ui.mission_claim,Claim
+ui.shop_buy,Buy
+ui.sect_left,You left the hall and paid the leaving cost.
+building.spirit_array,Spirit Array
+building.spirit_array_blurb,Raises qi gain with each rank.
+building.herb_garden,Herb Garden
+building.herb_garden_blurb,Plots grow herbs while you are away.
+building.alchemy_furnace,Alchemy Furnace
+building.alchemy_furnace_blurb,Adds a second brew slot.
+building.forge,Forge
+building.forge_blurb,Makes artifact refining cheaper.
+building.library,Library
+building.library_blurb,Raises technique mastery over time.
+sect.azure_sword,Azure Sword Pavilion
+sect.azure_master,Lin Qingyan
+sect.azure_blurb,Sword forms honor duels and metal wood cuts.
+sect.azure_perk,Attack rises while you remain a disciple.
+sect.azure_cost,Leaving spends a fifth of your stones.
+sect.jade_furnace,Jade Furnace Hall
+sect.jade_master,Elder Su Wan
+sect.jade_blurb,Furnace rites pill combat and fire wood seals.
+sect.jade_perk,Qi gain rises while you remain a disciple.
+sect.jade_cost,Leaving spends a fifth of your stones.
+sect.iron_mountain,Iron Mountain Body Hall
+sect.iron_master,Hallmaster Tie Heng
+sect.iron_blurb,Body arts guard drills and earth metal crashes.
+sect.iron_perk,Health rises while you remain a disciple.
+sect.iron_cost,Leaving spends a fifth of your stones.
+sect.rank_0,Outer Disciple
+sect.rank_1,Inner Disciple
+sect.rank_2,Core Disciple
+sect.rank_3,Hall Elder
+enemy.azure_rival,Azure Peak Rival
+enemy.jade_rival,Jade Shore Rival
+enemy.iron_rival,Blackwind Rival
+error.cave_locked,The cave is still sealed.
+error.sect_locked,The sect halls are still sealed.
+error.unknown_building,Unknown building.
+error.unknown_sect,Unknown sect.
+error.unknown_mission,Unknown mission.
+error.sect_rank,Your rank is too low.
+error.already_joined,You already belong to a sect.
+error.not_joined,Join a sect first.
+error.mission_busy,A mission is already underway.
+error.need_item,Need the requested item.
+error.need_contribution,Need more contribution.
+error.already_learned,You already know that technique.
+error.garden_locked,Build the herb garden first.
+error.plot_busy,That plot is not ready.
+mission.azure_hunt_1,Hunt a Dewhorn Hare
+mission.azure_hunt_2,Hunt a Mistveil Fox
+mission.azure_hunt_3,Hunt a Terrace Wolf
+mission.azure_hunt_4,Hunt a Galehorn Goat
+mission.azure_deliver_1,Deliver two bundles of herbs
+mission.azure_deliver_2,Deliver one iron ore
+mission.azure_deliver_3,Deliver one cloudmoss
+mission.azure_deliver_4,Deliver one mist silk
+mission.azure_escort_1,Escort a disciple to the lower gate
+mission.azure_escort_2,Walk the Azure Peaks patrol
+mission.azure_escort_3,Carry a sealed letter to the hall
+mission.azure_escort_4,Guard the sword store until dusk
+shop.azure_shop_1,Herbs bundle
+shop.azure_shop_2,Qi Pill
+shop.azure_shop_3,Heal Pill
+shop.azure_shop_4,Refine Stone
+shop.azure_shop_5,Iron Ore
+shop.azure_shop_6,Spirit Dust
+shop.azure_shop_7,Calm Pill
+shop.azure_shop_8,Talisman
+technique.azure_cut,Azure Cut
+technique.azure_guard_edge,Azure Guard Edge
+technique.willow_draw,Willow Draw
+technique.peak_riposte,Peak Riposte
+technique.qingyan_form,Qingyan Form
+technique.heaven_sheath,Heaven Sheath
+mission.jade_hunt_1,Hunt a Mossback Toad
+mission.jade_hunt_2,Hunt a Thornquill Hawk
+mission.jade_hunt_3,Hunt a Cloudstep Crane
+mission.jade_hunt_4,Hunt a Terrace Swordmoth
+mission.jade_deliver_1,Deliver two bundles of herbs
+mission.jade_deliver_2,Deliver one bitterleaf
+mission.jade_deliver_3,Deliver one dew root
+mission.jade_deliver_4,Deliver one Qi Pill
+mission.jade_escort_1,Escort a furnace cart to the shore
+mission.jade_escort_2,Walk the Jade City night watch
+mission.jade_escort_3,Carry ash samples to Elder Su Wan
+mission.jade_escort_4,Guard the pill store until dusk
+shop.jade_shop_1,Herbs bundle
+shop.jade_shop_2,Qi Pill
+shop.jade_shop_3,Heal Pill
+shop.jade_shop_4,Refine Stone
+shop.jade_shop_5,Iron Ore
+shop.jade_shop_6,Spirit Dust
+shop.jade_shop_7,Calm Pill
+shop.jade_shop_8,Talisman
+technique.jade_spark,Jade Spark
+technique.moss_seal,Moss Seal
+technique.furnace_bloom,Furnace Bloom
+technique.leaf_censer,Leaf Censer
+technique.su_wan_rite,Su Wan Rite
+technique.nine_lid,Nine Lid
+mission.iron_hunt_1,Hunt a Blackwind Jackal
+mission.iron_hunt_2,Hunt a Canyon Scorpion
+mission.iron_hunt_3,Hunt an Ashwing Kite
+mission.iron_hunt_4,Hunt a Cinderback Lizard
+mission.iron_deliver_1,Deliver two iron ore
+mission.iron_deliver_2,Deliver one wolf hide
+mission.iron_deliver_3,Deliver one beast core
+mission.iron_deliver_4,Deliver one refine stone
+mission.iron_escort_1,Escort a body hall novice
+mission.iron_escort_2,Walk the Blackwind canyon patrol
+mission.iron_escort_3,Carry ore tallies to Tie Heng
+mission.iron_escort_4,Guard the canyon gate until dusk
+shop.iron_shop_1,Herbs bundle
+shop.iron_shop_2,Qi Pill
+shop.iron_shop_3,Heal Pill
+shop.iron_shop_4,Refine Stone
+shop.iron_shop_5,Iron Ore
+shop.iron_shop_6,Spirit Dust
+shop.iron_shop_7,Calm Pill
+shop.iron_shop_8,Talisman
+technique.iron_stance,Iron Stance
+technique.canyon_palm,Canyon Palm
+technique.heng_guard,Heng Guard
+technique.stone_breath,Stone Breath
+technique.mountain_root,Mountain Root
+technique.blackwind_crash,Blackwind Crash

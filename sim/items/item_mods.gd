@@ -16,6 +16,8 @@ static func from_state(state: GameState, content: ContentDB) -> ModifierStack:
 	stack.add_mod("injury", "hp", "mult", CultivationMath.injury_mult(state, content))
 	stack.add_mod("injury", "atk", "mult", CultivationMath.injury_mult(state, content))
 	_add_artifacts(stack, state, content)
+	_add_sect(stack, state, content)
+	_add_mastery(stack, state, content)
 	return stack
 
 
@@ -29,6 +31,31 @@ static func apply_combat(combat: CombatSim, state: GameState, content: ContentDB
 	combat.state.player.hp = hp
 	combat.state.player.atk = atk
 	combat.state.player.cooldown_mult = stack.total("cooldown", 1.0)
+
+
+static func _add_sect(stack: ModifierStack, state: GameState, content: ContentDB) -> void:
+	if state.sect_id == "":
+		return
+	var sect: Dictionary = content.sects.get(state.sect_id, {})
+	if sect.is_empty():
+		return
+	stack.add_mod(
+		"sect.%s" % state.sect_id,
+		str(sect.get("perk_stat", "atk")),
+		"mult",
+		float(sect.get("perk_mult", 1.0))
+	)
+
+
+static func _add_mastery(stack: ModifierStack, state: GameState, content: ContentDB) -> void:
+	var total: float = 0.0
+	for technique_id: String in state.technique_mastery.keys():
+		total += float(state.technique_mastery[technique_id])
+	if total <= 0.0:
+		return
+	var per: float = float(content.cave_tuning.get("mastery_atk_per_point", 0.01))
+	var cap: float = float(content.cave_tuning.get("mastery_atk_cap", 0.2))
+	stack.add_mod("library", "atk", "mult", 1.0 + minf(total * per, cap))
 
 
 static func _add_artifacts(stack: ModifierStack, state: GameState, content: ContentDB) -> void:

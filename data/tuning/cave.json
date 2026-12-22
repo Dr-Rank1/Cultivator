@@ -1,0 +1,10 @@
+{
+  "unlock_realm": "foundation",
+  "queue_cap": 2,
+  "spirit_array_qi_per_rank": 0.05,
+  "herb_grow_minutes": 30,
+  "mastery_per_hour": 1,
+  "garden_plots_max": 3,
+  "mastery_atk_per_point": 0.01,
+  "mastery_atk_cap": 0.2
+}

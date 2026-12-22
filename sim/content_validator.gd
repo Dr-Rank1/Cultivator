@@ -16,6 +16,7 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 	_validate_tribulation(db, i18n_keys, errors)
 	errors.append_array(WorldValidator.new().validate(db, i18n_keys))
 	errors.append_array(ItemValidator.new().validate(db, i18n_keys))
+	errors.append_array(CaveSectValidator.new().validate(db, i18n_keys))
 	return errors
 
 
@@ -68,9 +69,10 @@ func _validate_realms(db: ContentDB, i18n_keys: Dictionary, errors: Array[String
 
 
 func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
-	if db.techniques.size() != 10:
-		errors.append("expected 10 techniques")
+	if db.techniques.size() != 28:
+		errors.append("expected 28 techniques")
 	var elements: Dictionary = {}
+	var starters: int = 0
 	for tech_id: String in db.techniques.keys():
 		var tech: Dictionary = db.techniques[tech_id]
 		var name_key: String = str(tech.get("name_key", ""))
@@ -79,10 +81,15 @@ func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[St
 		var realm_id: String = str(tech.get("realm_id", ""))
 		if not db.has_realm(realm_id):
 			errors.append("technique %s references missing realm %s" % [tech_id, realm_id])
-		var element: String = str(tech.get("element", ""))
-		elements[element] = int(elements.get(element, 0)) + 1
 		if not tech.has("qi_cost") or not tech.has("cooldown_ticks") or not tech.has("power"):
 			errors.append("technique %s missing combat fields" % tech_id)
+		if str(tech.get("sect_id", "")) != "":
+			continue
+		starters += 1
+		var element: String = str(tech.get("element", ""))
+		elements[element] = int(elements.get(element, 0)) + 1
+	if starters != 10:
+		errors.append("expected 10 starter techniques")
 	for element: String in ["wood", "fire", "earth", "metal", "water"]:
 		if int(elements.get(element, 0)) != 2:
 			errors.append("expected 2 %s techniques" % element)
@@ -111,13 +118,16 @@ func _validate_origins(db: ContentDB, i18n_keys: Dictionary, errors: Array[Strin
 func _validate_enemies(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
 	var regular: int = 0
 	var bosses: int = 0
+	var rivals: int = 0
 	var tiers: Dictionary = {}
 	for enemy_id: String in db.enemies.keys():
 		var enemy: Dictionary = db.enemies[enemy_id]
 		var name_key: String = str(enemy.get("name_key", ""))
 		if name_key.is_empty() or not i18n_keys.has(name_key):
 			errors.append("enemy %s missing i18n %s" % [enemy_id, name_key])
-		if bool(enemy.get("boss", false)):
+		if bool(enemy.get("rival", false)):
+			rivals += 1
+		elif bool(enemy.get("boss", false)):
 			bosses += 1
 		else:
 			regular += 1
@@ -133,6 +143,8 @@ func _validate_enemies(db: ContentDB, i18n_keys: Dictionary, errors: Array[Strin
 		errors.append("expected 12 regular enemies")
 	if bosses != 2:
 		errors.append("expected 2 bosses")
+	if rivals != 3:
+		errors.append("expected 3 sect rivals")
 	for tier: int in [1, 2, 3]:
 		if int(tiers.get(tier, 0)) != 4:
 			errors.append("expected 4 tier %d enemies" % tier)

@@ -7,17 +7,25 @@ extends RefCounted
 static func start_brew(state: GameState, content: ContentDB, recipe_id: String) -> SimResult:
 	if not AlchemyMath.unlocked(state, content):
 		return SimResult.fail("ui.alchemy_locked")
-	if state.furnace_recipe != "":
-		return SimResult.fail("ui.furnace_busy")
 	var recipe: Dictionary = content.recipes.get(recipe_id, {})
 	if recipe.is_empty():
 		return SimResult.fail("error.unknown_item")
+	var slot_b: bool = state.furnace_recipe != ""
+	if slot_b and (CaveFlow.furnace_slots(state, content) < 2 or state.furnace_recipe_b != ""):
+		return SimResult.fail("ui.furnace_busy")
 	if not _pay(state, recipe):
 		return SimResult.fail("ui.need_herbs")
-	state.furnace_recipe = recipe_id
-	state.furnace_left_s = float(recipe.get("seconds", 12.0))
-	state.furnace_quality = AlchemyMath.quality_id(state, recipe)
-	return SimResult.success_data({"recipe": recipe_id, "seconds": state.furnace_left_s})
+	var quality: String = AlchemyMath.quality_id(state, recipe)
+	var seconds: float = float(recipe.get("seconds", 12.0))
+	if slot_b:
+		state.furnace_recipe_b = recipe_id
+		state.furnace_left_b = seconds
+		state.furnace_quality_b = quality
+	else:
+		state.furnace_recipe = recipe_id
+		state.furnace_left_s = seconds
+		state.furnace_quality = quality
+	return SimResult.success_data({"recipe": recipe_id, "seconds": seconds})
 
 
 static func tick(state: GameState, content: ContentDB, seconds: float) -> void:
@@ -26,12 +34,8 @@ static func tick(state: GameState, content: ContentDB, seconds: float) -> void:
 		state.pill_qi_left_s = maxf(state.pill_qi_left_s - seconds, 0.0)
 		if state.pill_qi_left_s <= 0.0:
 			state.pill_qi_mult = 1.0
-	if state.furnace_recipe == "":
-		return
-	state.furnace_left_s = maxf(state.furnace_left_s - seconds, 0.0)
-	if state.furnace_left_s > 0.0:
-		return
-	_finish(state, content)
+	_tick_slot(state, content, seconds, false)
+	_tick_slot(state, content, seconds, true)
 
 
 static func preview_use(state: GameState, content: ContentDB, item_id: String) -> Dictionary:
@@ -104,13 +108,34 @@ static func _pay(state: GameState, recipe: Dictionary) -> bool:
 	return true
 
 
-static func _finish(state: GameState, content: ContentDB) -> void:
-	var recipe: Dictionary = content.recipes.get(state.furnace_recipe, {})
+static func _tick_slot(state: GameState, content: ContentDB, seconds: float, slot_b: bool) -> void:
+	var recipe_id: String = state.furnace_recipe_b if slot_b else state.furnace_recipe
+	if recipe_id == "":
+		return
+	if slot_b:
+		state.furnace_left_b = maxf(state.furnace_left_b - seconds, 0.0)
+		if state.furnace_left_b > 0.0:
+			return
+	else:
+		state.furnace_left_s = maxf(state.furnace_left_s - seconds, 0.0)
+		if state.furnace_left_s > 0.0:
+			return
+	_finish(state, content, slot_b)
+
+
+static func _finish(state: GameState, content: ContentDB, slot_b: bool = false) -> void:
+	var recipe_id: String = state.furnace_recipe_b if slot_b else state.furnace_recipe
+	var recipe: Dictionary = content.recipes.get(recipe_id, {})
 	var output: String = str(recipe.get("output", ""))
 	ItemBag.add(state, content, output, 1.0)
-	state.furnace_recipe = ""
-	state.furnace_left_s = 0.0
-	state.furnace_quality = ""
+	if slot_b:
+		state.furnace_recipe_b = ""
+		state.furnace_left_b = 0.0
+		state.furnace_quality_b = ""
+	else:
+		state.furnace_recipe = ""
+		state.furnace_left_s = 0.0
+		state.furnace_quality = ""
 	state.alchemy_skill = minf(state.alchemy_skill + 0.1, 3.0)
 
 

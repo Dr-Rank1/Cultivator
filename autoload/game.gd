@@ -57,12 +57,7 @@ func _ready() -> void:
 		if sim.state.life_started:
 			_restore_tribulation()
 			if tribulation == null:
-				var qi_before: float = sim.state.qi
-				var age_before: float = sim.state.age_years
-				offline_seconds = sim.apply_offline()
-				offline_qi = sim.state.qi - qi_before
-				offline_years = sim.state.age_years - age_before
-				show_offline = offline_seconds >= 1.0
+				_catch_up_offline()
 	else:
 		sim.prepare_new_life()
 	_drain_events()
@@ -83,11 +78,15 @@ func _process(delta: float) -> void:
 
 func dismiss_offline() -> void:
 	show_offline = false
+	if sim != null:
+		sim.state.cave_notice = ""
 
 
 func send(command: SimCommand) -> SimResult:
 	var result: SimResult = sim.apply_command(command)
 	_drain_events()
+	if result.ok and (CaveFlow.owns(command.kind) or SectFlow.owns(command.kind)):
+		Save.write_state(snapshot())
 	return result
 
 
@@ -97,16 +96,23 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 	var realm_id: String = "body_tempering"
 	if sim != null and sim.state.life_started:
 		realm_id = sim.state.realm_id
-	var loadout: Array[String] = DEFAULT_LOADOUT
-	if sim != null and not sim.state.known_techniques.is_empty():
-		loadout = sim.state.known_techniques
-	combat.start(enemy_id, loadout, realm_id, Settings.timing_assist)
+	combat.start(enemy_id, combat_loadout(), realm_id, Settings.timing_assist)
 	if sim != null:
 		ItemMods.apply_combat(combat, sim.state, content)
 	combat_paused = false
 	combat_auto = false
 	hit_stop_frames = 0
 	_combat_pipeline = TickPipeline.new()
+
+
+func combat_loadout() -> Array[String]:
+	var loadout: Array[String] = DEFAULT_LOADOUT.duplicate()
+	if sim == null:
+		return loadout
+	for technique_id: String in sim.state.known_techniques:
+		if not loadout.has(technique_id):
+			loadout.append(technique_id)
+	return loadout
 
 
 func send_combat(kind: String, payload: Dictionary = {}) -> SimResult:
@@ -214,7 +220,7 @@ func _tick_tribulation(delta: float) -> void:
 
 
 func end_duel() -> void:
-	if sim != null and sim.state.pending_node != "":
+	if sim != null and sim.state.pending_fight != "":
 		var victory: bool = combat != null and combat.state.outcome == "victory"
 		send(SimCommand.new("finish_fight", {"victory": victory}))
 	elif combat != null and combat.state.outcome == "victory" and sim != null:
@@ -256,7 +262,21 @@ func _drain_events() -> void:
 		EventBus.sim_event.emit(event)
 
 
+func _catch_up_offline() -> void:
+	if sim == null or not sim.state.life_started:
+		return
+	var qi_before: float = sim.state.qi
+	var age_before: float = sim.state.age_years
+	offline_seconds = sim.apply_offline()
+	offline_qi = sim.state.qi - qi_before
+	offline_years = sim.state.age_years - age_before
+	show_offline = offline_seconds >= 1.0 or sim.state.cave_notice != ""
+
+
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		if tribulation == null and combat == null:
+			_catch_up_offline()
 	if what == NOTIFICATION_EXIT_TREE:
 		_save_now()
 

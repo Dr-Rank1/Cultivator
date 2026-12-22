@@ -73,7 +73,7 @@ func test_fixture_v1_migrates() -> void:
 	var encoded: String = codec.encode(_state())
 	var decoded: Variant = codec.decode(encoded)
 	assert_not_null(decoded)
-	assert_eq(decoded.save_version, 2)
+	assert_eq(decoded.save_version, 3)
 	var fixture: FileAccess = FileAccess.open("res://tests/fixtures/save_v1.json", FileAccess.READ)
 	assert_not_null(fixture)
 	var fixture_state: Variant = codec.decode(fixture.get_as_text())
@@ -85,5 +85,13 @@ func test_fixture_v1_migrates() -> void:
 	assert_not_null(fixture_v2)
 	var v2_state: Variant = codec.decode(fixture_v2.get_as_text())
 	assert_not_null(v2_state)
-	assert_eq(v2_state.save_version, 2)
+	assert_eq(v2_state.save_version, 3)
 	assert_eq(ItemBag.count(v2_state, "qi_pill"), 1.0)
+	var fixture_v3: FileAccess = FileAccess.open(
+		"res://tests/fixtures/save_v3.json", FileAccess.READ
+	)
+	assert_not_null(fixture_v3)
+	var v3_state: Variant = codec.decode(fixture_v3.get_as_text())
+	assert_not_null(v3_state)
+	assert_eq(v3_state.save_version, 3)
+	assert_eq(v3_state.sect_id, "azure_sword")

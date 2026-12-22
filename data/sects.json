@@ -1,0 +1,596 @@
+{
+  "sects": [
+    {
+      "id": "azure_sword",
+      "name_key": "sect.azure_sword",
+      "master_key": "sect.azure_master",
+      "blurb_key": "sect.azure_blurb",
+      "perk_key": "sect.azure_perk",
+      "cost_key": "sect.azure_cost",
+      "element": "metal",
+      "rival_id": "azure_rival",
+      "perk_stat": "atk",
+      "perk_mult": 1.08
+    },
+    {
+      "id": "jade_furnace",
+      "name_key": "sect.jade_furnace",
+      "master_key": "sect.jade_master",
+      "blurb_key": "sect.jade_blurb",
+      "perk_key": "sect.jade_perk",
+      "cost_key": "sect.jade_cost",
+      "element": "fire",
+      "rival_id": "jade_rival",
+      "perk_stat": "qi_gain",
+      "perk_mult": 1.08
+    },
+    {
+      "id": "iron_mountain",
+      "name_key": "sect.iron_mountain",
+      "master_key": "sect.iron_master",
+      "blurb_key": "sect.iron_blurb",
+      "perk_key": "sect.iron_perk",
+      "cost_key": "sect.iron_cost",
+      "element": "earth",
+      "rival_id": "iron_rival",
+      "perk_stat": "hp",
+      "perk_mult": 1.08
+    }
+  ],
+  "missions": [
+    {
+      "id": "azure_hunt_1",
+      "sect_id": "azure_sword",
+      "kind": "hunt",
+      "name_key": "mission.azure_hunt_1",
+      "rank": 0,
+      "enemy_id": "dew_hare",
+      "contribution": 12
+    },
+    {
+      "id": "azure_hunt_2",
+      "sect_id": "azure_sword",
+      "kind": "hunt",
+      "name_key": "mission.azure_hunt_2",
+      "rank": 0,
+      "enemy_id": "mist_fox",
+      "contribution": 14
+    },
+    {
+      "id": "azure_hunt_3",
+      "sect_id": "azure_sword",
+      "kind": "hunt",
+      "name_key": "mission.azure_hunt_3",
+      "rank": 1,
+      "enemy_id": "terrace_wolf",
+      "contribution": 16
+    },
+    {
+      "id": "azure_hunt_4",
+      "sect_id": "azure_sword",
+      "kind": "hunt",
+      "name_key": "mission.azure_hunt_4",
+      "rank": 1,
+      "enemy_id": "peak_goat",
+      "contribution": 18
+    },
+    {
+      "id": "azure_deliver_1",
+      "sect_id": "azure_sword",
+      "kind": "deliver",
+      "name_key": "mission.azure_deliver_1",
+      "rank": 0,
+      "item_id": "herbs",
+      "amount": 2,
+      "contribution": 10
+    },
+    {
+      "id": "azure_deliver_2",
+      "sect_id": "azure_sword",
+      "kind": "deliver",
+      "name_key": "mission.azure_deliver_2",
+      "rank": 0,
+      "item_id": "iron_ore",
+      "amount": 1,
+      "contribution": 12
+    },
+    {
+      "id": "azure_deliver_3",
+      "sect_id": "azure_sword",
+      "kind": "deliver",
+      "name_key": "mission.azure_deliver_3",
+      "rank": 1,
+      "item_id": "cloudmoss",
+      "amount": 1,
+      "contribution": 14
+    },
+    {
+      "id": "azure_deliver_4",
+      "sect_id": "azure_sword",
+      "kind": "deliver",
+      "name_key": "mission.azure_deliver_4",
+      "rank": 1,
+      "item_id": "mist_silk",
+      "amount": 1,
+      "contribution": 16
+    },
+    {
+      "id": "azure_escort_1",
+      "sect_id": "azure_sword",
+      "kind": "escort",
+      "name_key": "mission.azure_escort_1",
+      "rank": 0,
+      "seconds": 12.0,
+      "contribution": 14
+    },
+    {
+      "id": "azure_escort_2",
+      "sect_id": "azure_sword",
+      "kind": "escort",
+      "name_key": "mission.azure_escort_2",
+      "rank": 0,
+      "seconds": 14.0,
+      "contribution": 16
+    },
+    {
+      "id": "azure_escort_3",
+      "sect_id": "azure_sword",
+      "kind": "escort",
+      "name_key": "mission.azure_escort_3",
+      "rank": 1,
+      "seconds": 16.0,
+      "contribution": 18
+    },
+    {
+      "id": "azure_escort_4",
+      "sect_id": "azure_sword",
+      "kind": "escort",
+      "name_key": "mission.azure_escort_4",
+      "rank": 1,
+      "seconds": 18.0,
+      "contribution": 20
+    },
+    {
+      "id": "jade_hunt_1",
+      "sect_id": "jade_furnace",
+      "kind": "hunt",
+      "name_key": "mission.jade_hunt_1",
+      "rank": 0,
+      "enemy_id": "moss_toad",
+      "contribution": 12
+    },
+    {
+      "id": "jade_hunt_2",
+      "sect_id": "jade_furnace",
+      "kind": "hunt",
+      "name_key": "mission.jade_hunt_2",
+      "rank": 0,
+      "enemy_id": "thorn_hawk",
+      "contribution": 14
+    },
+    {
+      "id": "jade_hunt_3",
+      "sect_id": "jade_furnace",
+      "kind": "hunt",
+      "name_key": "mission.jade_hunt_3",
+      "rank": 1,
+      "enemy_id": "cloud_crane",
+      "contribution": 16
+    },
+    {
+      "id": "jade_hunt_4",
+      "sect_id": "jade_furnace",
+      "kind": "hunt",
+      "name_key": "mission.jade_hunt_4",
+      "rank": 1,
+      "enemy_id": "sword_moth",
+      "contribution": 18
+    },
+    {
+      "id": "jade_deliver_1",
+      "sect_id": "jade_furnace",
+      "kind": "deliver",
+      "name_key": "mission.jade_deliver_1",
+      "rank": 0,
+      "item_id": "herbs",
+      "amount": 2,
+      "contribution": 10
+    },
+    {
+      "id": "jade_deliver_2",
+      "sect_id": "jade_furnace",
+      "kind": "deliver",
+      "name_key": "mission.jade_deliver_2",
+      "rank": 0,
+      "item_id": "bitterleaf",
+      "amount": 1,
+      "contribution": 12
+    },
+    {
+      "id": "jade_deliver_3",
+      "sect_id": "jade_furnace",
+      "kind": "deliver",
+      "name_key": "mission.jade_deliver_3",
+      "rank": 1,
+      "item_id": "dew_root",
+      "amount": 1,
+      "contribution": 14
+    },
+    {
+      "id": "jade_deliver_4",
+      "sect_id": "jade_furnace",
+      "kind": "deliver",
+      "name_key": "mission.jade_deliver_4",
+      "rank": 1,
+      "item_id": "qi_pill",
+      "amount": 1,
+      "contribution": 16
+    },
+    {
+      "id": "jade_escort_1",
+      "sect_id": "jade_furnace",
+      "kind": "escort",
+      "name_key": "mission.jade_escort_1",
+      "rank": 0,
+      "seconds": 12.0,
+      "contribution": 14
+    },
+    {
+      "id": "jade_escort_2",
+      "sect_id": "jade_furnace",
+      "kind": "escort",
+      "name_key": "mission.jade_escort_2",
+      "rank": 0,
+      "seconds": 14.0,
+      "contribution": 16
+    },
+    {
+      "id": "jade_escort_3",
+      "sect_id": "jade_furnace",
+      "kind": "escort",
+      "name_key": "mission.jade_escort_3",
+      "rank": 1,
+      "seconds": 16.0,
+      "contribution": 18
+    },
+    {
+      "id": "jade_escort_4",
+      "sect_id": "jade_furnace",
+      "kind": "escort",
+      "name_key": "mission.jade_escort_4",
+      "rank": 1,
+      "seconds": 18.0,
+      "contribution": 20
+    },
+    {
+      "id": "iron_hunt_1",
+      "sect_id": "iron_mountain",
+      "kind": "hunt",
+      "name_key": "mission.iron_hunt_1",
+      "rank": 0,
+      "enemy_id": "dust_jackal",
+      "contribution": 12
+    },
+    {
+      "id": "iron_hunt_2",
+      "sect_id": "iron_mountain",
+      "kind": "hunt",
+      "name_key": "mission.iron_hunt_2",
+      "rank": 0,
+      "enemy_id": "canyon_scorpion",
+      "contribution": 14
+    },
+    {
+      "id": "iron_hunt_3",
+      "sect_id": "iron_mountain",
+      "kind": "hunt",
+      "name_key": "mission.iron_hunt_3",
+      "rank": 1,
+      "enemy_id": "ash_kite",
+      "contribution": 16
+    },
+    {
+      "id": "iron_hunt_4",
+      "sect_id": "iron_mountain",
+      "kind": "hunt",
+      "name_key": "mission.iron_hunt_4",
+      "rank": 1,
+      "enemy_id": "cinder_lizard",
+      "contribution": 18
+    },
+    {
+      "id": "iron_deliver_1",
+      "sect_id": "iron_mountain",
+      "kind": "deliver",
+      "name_key": "mission.iron_deliver_1",
+      "rank": 0,
+      "item_id": "iron_ore",
+      "amount": 2,
+      "contribution": 10
+    },
+    {
+      "id": "iron_deliver_2",
+      "sect_id": "iron_mountain",
+      "kind": "deliver",
+      "name_key": "mission.iron_deliver_2",
+      "rank": 0,
+      "item_id": "wolf_hide",
+      "amount": 1,
+      "contribution": 12
+    },
+    {
+      "id": "iron_deliver_3",
+      "sect_id": "iron_mountain",
+      "kind": "deliver",
+      "name_key": "mission.iron_deliver_3",
+      "rank": 1,
+      "item_id": "beast_core",
+      "amount": 1,
+      "contribution": 14
+    },
+    {
+      "id": "iron_deliver_4",
+      "sect_id": "iron_mountain",
+      "kind": "deliver",
+      "name_key": "mission.iron_deliver_4",
+      "rank": 1,
+      "item_id": "refine_stone",
+      "amount": 1,
+      "contribution": 16
+    },
+    {
+      "id": "iron_escort_1",
+      "sect_id": "iron_mountain",
+      "kind": "escort",
+      "name_key": "mission.iron_escort_1",
+      "rank": 0,
+      "seconds": 12.0,
+      "contribution": 14
+    },
+    {
+      "id": "iron_escort_2",
+      "sect_id": "iron_mountain",
+      "kind": "escort",
+      "name_key": "mission.iron_escort_2",
+      "rank": 0,
+      "seconds": 14.0,
+      "contribution": 16
+    },
+    {
+      "id": "iron_escort_3",
+      "sect_id": "iron_mountain",
+      "kind": "escort",
+      "name_key": "mission.iron_escort_3",
+      "rank": 1,
+      "seconds": 16.0,
+      "contribution": 18
+    },
+    {
+      "id": "iron_escort_4",
+      "sect_id": "iron_mountain",
+      "kind": "escort",
+      "name_key": "mission.iron_escort_4",
+      "rank": 1,
+      "seconds": 18.0,
+      "contribution": 20
+    }
+  ],
+  "shop": [
+    {
+      "id": "azure_shop_1",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_1",
+      "item_id": "herbs",
+      "amount": 2,
+      "cost": 8,
+      "rank": 0
+    },
+    {
+      "id": "azure_shop_2",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_2",
+      "item_id": "qi_pill",
+      "amount": 1,
+      "cost": 18,
+      "rank": 0
+    },
+    {
+      "id": "azure_shop_3",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_3",
+      "item_id": "heal_pill",
+      "amount": 1,
+      "cost": 16,
+      "rank": 0
+    },
+    {
+      "id": "azure_shop_4",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_4",
+      "item_id": "refine_stone",
+      "amount": 1,
+      "cost": 22,
+      "rank": 1
+    },
+    {
+      "id": "azure_shop_5",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_5",
+      "item_id": "iron_ore",
+      "amount": 2,
+      "cost": 14,
+      "rank": 0
+    },
+    {
+      "id": "azure_shop_6",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_6",
+      "item_id": "spirit_dust",
+      "amount": 1,
+      "cost": 20,
+      "rank": 1
+    },
+    {
+      "id": "azure_shop_7",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_7",
+      "item_id": "calm_pill",
+      "amount": 1,
+      "cost": 24,
+      "rank": 1
+    },
+    {
+      "id": "azure_shop_8",
+      "sect_id": "azure_sword",
+      "name_key": "shop.azure_shop_8",
+      "item_id": "talisman",
+      "amount": 1,
+      "cost": 28,
+      "rank": 2
+    },
+    {
+      "id": "jade_shop_1",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_1",
+      "item_id": "herbs",
+      "amount": 2,
+      "cost": 8,
+      "rank": 0
+    },
+    {
+      "id": "jade_shop_2",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_2",
+      "item_id": "qi_pill",
+      "amount": 1,
+      "cost": 18,
+      "rank": 0
+    },
+    {
+      "id": "jade_shop_3",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_3",
+      "item_id": "heal_pill",
+      "amount": 1,
+      "cost": 16,
+      "rank": 0
+    },
+    {
+      "id": "jade_shop_4",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_4",
+      "item_id": "refine_stone",
+      "amount": 1,
+      "cost": 22,
+      "rank": 1
+    },
+    {
+      "id": "jade_shop_5",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_5",
+      "item_id": "iron_ore",
+      "amount": 2,
+      "cost": 14,
+      "rank": 0
+    },
+    {
+      "id": "jade_shop_6",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_6",
+      "item_id": "spirit_dust",
+      "amount": 1,
+      "cost": 20,
+      "rank": 1
+    },
+    {
+      "id": "jade_shop_7",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_7",
+      "item_id": "calm_pill",
+      "amount": 1,
+      "cost": 24,
+      "rank": 1
+    },
+    {
+      "id": "jade_shop_8",
+      "sect_id": "jade_furnace",
+      "name_key": "shop.jade_shop_8",
+      "item_id": "talisman",
+      "amount": 1,
+      "cost": 28,
+      "rank": 2
+    },
+    {
+      "id": "iron_shop_1",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_1",
+      "item_id": "herbs",
+      "amount": 2,
+      "cost": 8,
+      "rank": 0
+    },
+    {
+      "id": "iron_shop_2",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_2",
+      "item_id": "qi_pill",
+      "amount": 1,
+      "cost": 18,
+      "rank": 0
+    },
+    {
+      "id": "iron_shop_3",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_3",
+      "item_id": "heal_pill",
+      "amount": 1,
+      "cost": 16,
+      "rank": 0
+    },
+    {
+      "id": "iron_shop_4",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_4",
+      "item_id": "refine_stone",
+      "amount": 1,
+      "cost": 22,
+      "rank": 1
+    },
+    {
+      "id": "iron_shop_5",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_5",
+      "item_id": "iron_ore",
+      "amount": 2,
+      "cost": 14,
+      "rank": 0
+    },
+    {
+      "id": "iron_shop_6",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_6",
+      "item_id": "spirit_dust",
+      "amount": 1,
+      "cost": 20,
+      "rank": 1
+    },
+    {
+      "id": "iron_shop_7",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_7",
+      "item_id": "calm_pill",
+      "amount": 1,
+      "cost": 24,
+      "rank": 1
+    },
+    {
+      "id": "iron_shop_8",
+      "sect_id": "iron_mountain",
+      "name_key": "shop.iron_shop_8",
+      "item_id": "talisman",
+      "amount": 1,
+      "cost": 28,
+      "rank": 2
+    }
+  ]
+}

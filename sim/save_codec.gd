@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Versioned JSON envelope with an integrity hash. Not anti-cheat.
 
-const CURRENT_VERSION: int = 2
+const CURRENT_VERSION: int = 3
 
 
 func encode(state: GameState) -> String:
@@ -69,6 +69,16 @@ func _migrate_step(payload: Dictionary, from_version: int) -> Dictionary:
 		if not upgraded.has("inventory"):
 			upgraded["inventory"] = {}
 		return upgraded
+	if from_version == 2:
+		var cave: Dictionary = payload.duplicate(true)
+		cave["save_version"] = 3
+		if not cave.has("cave_ranks"):
+			cave["cave_ranks"] = {}
+		if not cave.has("cave_queue"):
+			cave["cave_queue"] = []
+		if not cave.has("sect_id"):
+			cave["sect_id"] = ""
+		return cave
 	return {}
 
 

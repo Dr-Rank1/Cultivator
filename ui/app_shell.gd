@@ -24,6 +24,8 @@ var _event_id: String = ""
 var _bag: PanelContainer
 var _alchemy: PanelContainer
 var _artifacts: PanelContainer
+var _cave: ScrollContainer
+var _sect: ScrollContainer
 
 
 func _ready() -> void:
@@ -57,13 +59,10 @@ func _ready() -> void:
 	_adventure = ScrollContainer.new()
 	_adventure.set_script(load("res://ui/adventure_screen.gd"))
 	column.add_child(_adventure)
-	_tabs = HBoxContainer.new()
-	_tabs.add_theme_constant_override("separation", 8)
-	column.add_child(_tabs)
-	for tab_id: String in ["cultivate", "adventure", "cave", "sect", "dao"]:
-		var button: Button = InkTheme.button(tr("ui.%s" % tab_id))
-		button.pressed.connect(_on_tab.bind(tab_id))
-		_tabs.add_child(button)
+	var home: Dictionary = ShellChrome.attach_home_screens(column)
+	_cave = home["cave"]
+	_sect = home["sect"]
+	_tabs = ShellChrome.add_tabs(column, _on_tab)
 	_death = ShellChrome.overlay(
 		self, tr("ui.death_title"), tr("ui.death_body"), tr("ui.karmic_return"), _on_return
 	)
@@ -118,6 +117,7 @@ func _ready() -> void:
 	_alchemy.connect("closed", _bag.refresh)
 	_artifacts.connect("closed", _bag.refresh)
 	_adventure.connect("fight_requested", _start_fight)
+	_sect.connect("fight_requested", _start_fight)
 	_adventure.connect("event_requested", _open_event)
 	_adventure.connect("toast_requested", _show_toast)
 	_balloon.connect("finished", _on_event_finished)
@@ -131,14 +131,17 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _cultivate.visible and _cultivate.has_method("refresh"):
 		_cultivate.call("refresh")
-	if _adventure != null and _adventure.visible and _adventure.has_method("refresh"):
-		_adventure.call("refresh")
+	ShellChrome.refresh_tab(_adventure)
+	ShellChrome.refresh_tab(_cave)
+	ShellChrome.refresh_tab(_sect)
 	if _alchemy != null and _alchemy.visible and _alchemy.has_method("refresh"):
 		_alchemy.call("refresh")
 	if Game.tribulation != null and not _tribulation.visible:
 		_start_tribulation()
 	if Game.sim != null and Game.sim.state.dead and not _combat.visible:
 		_death.visible = true
+	if Game.show_offline and _offline != null and not _offline.visible:
+		_show_offline()
 
 
 func _notification(what: int) -> void:
@@ -166,18 +169,11 @@ func _refresh_visibility() -> void:
 	_cultivate.visible = (
 		started and _tab == "cultivate" and not fighting and not training and not trial
 	)
-	if _adventure != null:
-		_adventure.visible = (
-			started and _tab == "adventure" and not fighting and not training and not trial
-		)
-	_sealed.visible = (
-		started
-		and _tab != "cultivate"
-		and _tab != "adventure"
-		and not fighting
-		and not training
-		and not trial
-	)
+	var idle: bool = started and not fighting and not training and not trial
+	ShellChrome.show_tab(_adventure, idle and _tab == "adventure")
+	ShellChrome.show_tab(_cave, idle and _tab == "cave")
+	ShellChrome.show_tab(_sect, idle and _tab == "sect")
+	_sealed.visible = idle and _tab == "dao"
 	if _training != null:
 		_training.visible = started and training and not fighting and not trial
 	if _combat != null:

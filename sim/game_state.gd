@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Typed, serializable snapshot of a life.
 
-const SAVE_VERSION: int = 2
+const SAVE_VERSION: int = 3
 
 var save_version: int = SAVE_VERSION
 var seed: int = 1
@@ -72,10 +72,26 @@ var pill_qi_left_s: float = 0.0
 var owned_artifacts: Array[Dictionary] = []
 var equipped: Dictionary = {}
 var artifact_seq: int = 0
+var cave_ranks: Dictionary = {}
+var cave_queue: Array[Dictionary] = []
+var garden_plots: Array[Dictionary] = []
+var furnace_recipe_b: String = ""
+var furnace_left_b: float = 0.0
+var furnace_quality_b: String = ""
+var cave_notice: String = ""
+var technique_mastery: Dictionary = {}
+var sect_id: String = ""
+var sect_rank: int = 0
+var sect_board: Array[String] = []
+var sect_board_roll: int = 0
+var sect_mission: String = ""
+var sect_mission_left_s: float = 0.0
+var sect_rival_done: int = 0
+var pending_rival: bool = false
 
 
 func to_dict() -> Dictionary:
-	return {
+	var payload: Dictionary = {
 		"save_version": save_version,
 		"seed": seed,
 		"rng_state": rng_state,
@@ -143,6 +159,8 @@ func to_dict() -> Dictionary:
 		"equipped": equipped.duplicate(true),
 		"artifact_seq": artifact_seq,
 	}
+	payload.merge(CavePersist.write(self))
+	return payload
 
 
 static func from_dict(data: Dictionary) -> GameState:
@@ -215,6 +233,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.owned_artifacts = _read_artifacts(data.get("owned_artifacts", []))
 	state.equipped = _read_dict(data.get("equipped", {}))
 	state.artifact_seq = int(data.get("artifact_seq", 0))
+	CavePersist.read(state, data)
 	ItemBag.migrate_legacy(state)
 	return state
 

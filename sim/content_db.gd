@@ -22,6 +22,12 @@ var item_tuning: Dictionary = {}
 var items: Dictionary = {}
 var recipes: Dictionary = {}
 var artifacts: Dictionary = {}
+var cave_tuning: Dictionary = {}
+var cave_buildings: Dictionary = {}
+var sect_tuning: Dictionary = {}
+var sects: Dictionary = {}
+var sect_missions: Dictionary = {}
+var sect_shop: Dictionary = {}
 var load_errors: Array[String] = []
 
 
@@ -52,6 +58,15 @@ func load_from_dir(root: String = "res://data") -> void:
 	artifacts = _index_by_id(
 		_read_json(root.path_join("artifacts.json")).get("artifacts", []), "artifacts"
 	)
+	cave_tuning = _read_json(root.path_join("tuning/cave.json"))
+	cave_buildings = _index_by_id(
+		_read_json(root.path_join("cave.json")).get("buildings", []), "cave"
+	)
+	sect_tuning = _read_json(root.path_join("tuning/sects.json"))
+	var sect_file: Dictionary = _read_json(root.path_join("sects.json"))
+	sects = _index_by_id(sect_file.get("sects", []), "sects")
+	sect_missions = _index_by_id(sect_file.get("missions", []), "missions")
+	sect_shop = _index_by_id(sect_file.get("shop", []), "shop")
 
 
 func tuning_float(key: String, fallback: float) -> float:

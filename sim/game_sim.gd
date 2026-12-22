@@ -64,16 +64,18 @@ func apply_command(command: SimCommand) -> SimResult:
 			)
 		"set_wander":
 			result = WorldFlow.set_wander(state, bool(command.payload.get("enabled", false)))
-		"finish_fight":
-			result = WorldFlow.finish_fight(
-				state, _content, _rng, bool(command.payload.get("victory", false))
-			)
 		"finish_event":
 			WorldFlow.finish_event(state, _content, str(command.payload.get("event_id", "")))
 			result = SimResult.success()
+		"finish_fight":
+			result = _finish_fight(bool(command.payload.get("victory", false)))
 		_:
 			if ItemFlow.owns(command.kind):
 				result = ItemFlow.handle(state, _content, _rng, command)
+			elif CaveFlow.owns(command.kind):
+				result = CaveFlow.handle(state, _content, command)
+			elif SectFlow.owns(command.kind):
+				result = SectFlow.handle(state, _content, _rng, command)
 	return result
 
 
@@ -206,7 +208,17 @@ func _apply_seconds(seconds: float, mode: String) -> void:
 	if mode == "online":
 		WorldFlow.tick_wander(state, _content, _rng, seconds)
 	AlchemyFlow.tick(state, _content, seconds)
+	CaveFlow.tick(state, _content, seconds)
+	SectFlow.tick(state, _content, seconds)
 	state.last_unix = _clock.unix_seconds()
+
+
+func _finish_fight(victory: bool) -> SimResult:
+	var mission_id: String = state.sect_mission
+	var rival: bool = state.pending_rival
+	var result: SimResult = WorldFlow.finish_fight(state, _content, _rng, victory)
+	SectFlow.on_fight_end(state, _content, victory, mission_id, rival)
+	return result
 
 
 func _breath_tap() -> SimResult:

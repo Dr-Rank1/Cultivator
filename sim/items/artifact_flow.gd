@@ -70,7 +70,8 @@ static func refine(
 	var inlays: Array = inst.get("inlays", [])
 	if index < 0 or index >= inlays.size():
 		return SimResult.fail("error.refine_slot")
-	if not ItemBag.remove(state, "refine_stone", 1.0):
+	var cost: float = CaveFlow.refine_cost(state)
+	if cost > 0.0 and not ItemBag.remove(state, "refine_stone", cost):
 		return SimResult.fail("ui.need_refine_stone")
 	inlays[index] = element
 	inst["inlays"] = inlays

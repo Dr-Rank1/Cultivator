@@ -20,7 +20,12 @@
       "cooldown_ticks": 30,
       "power": 8.0,
       "targeting": "single",
-      "effects": [{"kind": "status", "status": "entangle"}]
+      "effects": [
+        {
+          "kind": "status",
+          "status": "entangle"
+        }
+      ]
     },
     {
       "id": "cinder_palm",
@@ -42,7 +47,12 @@
       "cooldown_ticks": 32,
       "power": 9.0,
       "targeting": "single",
-      "effects": [{"kind": "status", "status": "burn"}]
+      "effects": [
+        {
+          "kind": "status",
+          "status": "burn"
+        }
+      ]
     },
     {
       "id": "stone_fist",
@@ -64,7 +74,12 @@
       "cooldown_ticks": 36,
       "power": 10.0,
       "targeting": "area",
-      "effects": [{"kind": "status", "status": "stagger"}]
+      "effects": [
+        {
+          "kind": "status",
+          "status": "stagger"
+        }
+      ]
     },
     {
       "id": "iron_needle",
@@ -86,7 +101,12 @@
       "cooldown_ticks": 34,
       "power": 8.0,
       "targeting": "single",
-      "effects": [{"kind": "status", "status": "sunder"}]
+      "effects": [
+        {
+          "kind": "status",
+          "status": "sunder"
+        }
+      ]
     },
     {
       "id": "mist_needle",
@@ -108,7 +128,264 @@
       "cooldown_ticks": 30,
       "power": 8.0,
       "targeting": "single",
-      "effects": [{"kind": "status", "status": "chill"}]
+      "effects": [
+        {
+          "kind": "status",
+          "status": "chill"
+        }
+      ]
+    },
+    {
+      "id": "azure_cut",
+      "name_key": "technique.azure_cut",
+      "realm_id": "foundation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 22,
+      "power": 16.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "azure_sword",
+      "rank_needed": 0,
+      "learn_cost": 10
+    },
+    {
+      "id": "azure_guard_edge",
+      "name_key": "technique.azure_guard_edge",
+      "realm_id": "foundation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 28,
+      "power": 12.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "azure_sword",
+      "rank_needed": 0,
+      "learn_cost": 16
+    },
+    {
+      "id": "willow_draw",
+      "name_key": "technique.willow_draw",
+      "realm_id": "foundation",
+      "element": "wood",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 26,
+      "power": 14.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "azure_sword",
+      "rank_needed": 1,
+      "learn_cost": 24
+    },
+    {
+      "id": "peak_riposte",
+      "name_key": "technique.peak_riposte",
+      "realm_id": "foundation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 30,
+      "power": 18.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "azure_sword",
+      "rank_needed": 1,
+      "learn_cost": 32
+    },
+    {
+      "id": "qingyan_form",
+      "name_key": "technique.qingyan_form",
+      "realm_id": "foundation",
+      "element": "wood",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 34,
+      "power": 20.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "azure_sword",
+      "rank_needed": 2,
+      "learn_cost": 48
+    },
+    {
+      "id": "heaven_sheath",
+      "name_key": "technique.heaven_sheath",
+      "realm_id": "foundation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 38,
+      "power": 24.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "azure_sword",
+      "rank_needed": 3,
+      "learn_cost": 72
+    },
+    {
+      "id": "jade_spark",
+      "name_key": "technique.jade_spark",
+      "realm_id": "foundation",
+      "element": "fire",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 22,
+      "power": 15.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "jade_furnace",
+      "rank_needed": 0,
+      "learn_cost": 10
+    },
+    {
+      "id": "moss_seal",
+      "name_key": "technique.moss_seal",
+      "realm_id": "foundation",
+      "element": "wood",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 28,
+      "power": 11.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "jade_furnace",
+      "rank_needed": 0,
+      "learn_cost": 16
+    },
+    {
+      "id": "furnace_bloom",
+      "name_key": "technique.furnace_bloom",
+      "realm_id": "foundation",
+      "element": "fire",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 26,
+      "power": 17.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "jade_furnace",
+      "rank_needed": 1,
+      "learn_cost": 24
+    },
+    {
+      "id": "leaf_censer",
+      "name_key": "technique.leaf_censer",
+      "realm_id": "foundation",
+      "element": "wood",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 30,
+      "power": 13.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "jade_furnace",
+      "rank_needed": 1,
+      "learn_cost": 32
+    },
+    {
+      "id": "su_wan_rite",
+      "name_key": "technique.su_wan_rite",
+      "realm_id": "foundation",
+      "element": "fire",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 34,
+      "power": 21.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "jade_furnace",
+      "rank_needed": 2,
+      "learn_cost": 48
+    },
+    {
+      "id": "nine_lid",
+      "name_key": "technique.nine_lid",
+      "realm_id": "foundation",
+      "element": "wood",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 36,
+      "power": 19.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "jade_furnace",
+      "rank_needed": 3,
+      "learn_cost": 72
+    },
+    {
+      "id": "iron_stance",
+      "name_key": "technique.iron_stance",
+      "realm_id": "foundation",
+      "element": "earth",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 24,
+      "power": 13.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "iron_mountain",
+      "rank_needed": 0,
+      "learn_cost": 10
+    },
+    {
+      "id": "canyon_palm",
+      "name_key": "technique.canyon_palm",
+      "realm_id": "foundation",
+      "element": "earth",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 26,
+      "power": 16.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "iron_mountain",
+      "rank_needed": 0,
+      "learn_cost": 16
+    },
+    {
+      "id": "heng_guard",
+      "name_key": "technique.heng_guard",
+      "realm_id": "foundation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 30,
+      "power": 12.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "iron_mountain",
+      "rank_needed": 1,
+      "learn_cost": 24
+    },
+    {
+      "id": "stone_breath",
+      "name_key": "technique.stone_breath",
+      "realm_id": "foundation",
+      "element": "earth",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 32,
+      "power": 18.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "iron_mountain",
+      "rank_needed": 1,
+      "learn_cost": 32
+    },
+    {
+      "id": "mountain_root",
+      "name_key": "technique.mountain_root",
+      "realm_id": "foundation",
+      "element": "earth",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 34,
+      "power": 20.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "iron_mountain",
+      "rank_needed": 2,
+      "learn_cost": 48
+    },
+    {
+      "id": "blackwind_crash",
+      "name_key": "technique.blackwind_crash",
+      "realm_id": "foundation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 38,
+      "power": 23.0,
+      "targeting": "single",
+      "effects": [],
+      "sect_id": "iron_mountain",
+      "rank_needed": 3,
+      "learn_cost": 72
     }
   ]
 }

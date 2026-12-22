@@ -1,0 +1,12 @@
+{
+  "unlock_realm": "foundation",
+  "board_size": 3,
+  "leave_stone_frac": 0.2,
+  "rank_thresholds": [
+    0,
+    40,
+    120,
+    280
+  ],
+  "rival_contribution": 36
+}

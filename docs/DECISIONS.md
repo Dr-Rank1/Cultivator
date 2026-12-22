@@ -97,3 +97,15 @@
 - Well Cache grants Iron Saber once. Comparison deltas are attack, HP, qi, and cooldown, not qi alone, because many early artifacts do not change qi.
 - Toxicity warning fires when the next pill would push toxicity past 50. Injury risk stays on the GDD threshold of 70.
 
+## 2026-12-22: Prompt 11 Cave Dwelling and sects
+- Save version is 3. Version 2 lives migrate with empty cave ranks, an empty queue, and no sect.
+- Cave and sects unlock at Foundation Establishment. Time-gates speed optional paths only.
+- First-rank cave builds finish in 22 seconds so a phone close-and-reopen check is practical. Later ranks use the authored times in `data/tuning/cave.json`.
+- Construction, garden growth, furnace slots, forge refine, and library mastery all tick with applied game seconds, including offline catch-up.
+- Cave and sect commands persist immediately, because a 30-second autosave would lose a build started just before the app closed.
+- Resume and focus-in apply offline catch-up. If a build finished while away, the offline overlay includes the construction line.
+- All cave and sect bonuses go through ModifierStack. Spirit Array adds 0.05 qi per rank, max 10.
+- Leaving a sect spends 20% of stones, sets contribution to 0, and keeps learned techniques.
+- Combat shows four technique buttons. Extra known techniques replace the last slot with the newest extra.
+- Dao stays sealed until Prompt 13.
+
