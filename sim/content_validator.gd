@@ -71,8 +71,8 @@ func _validate_realms(db: ContentDB, i18n_keys: Dictionary, errors: Array[String
 
 
 func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
-	if db.techniques.size() != 28:
-		errors.append("expected 28 techniques")
+	if db.techniques.size() != 50:
+		errors.append("expected 50 techniques")
 	var elements: Dictionary = {}
 	var starters: int = 0
 	for tech_id: String in db.techniques.keys():
@@ -86,6 +86,8 @@ func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[St
 		if not tech.has("qi_cost") or not tech.has("cooldown_ticks") or not tech.has("power"):
 			errors.append("technique %s missing combat fields" % tech_id)
 		if str(tech.get("sect_id", "")) != "":
+			continue
+		if realm_id != "body_tempering":
 			continue
 		starters += 1
 		var element: String = str(tech.get("element", ""))

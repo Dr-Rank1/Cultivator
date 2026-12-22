@@ -10,7 +10,7 @@ func test_sample_content_validates() -> void:
 	assert_eq(errors.size(), 0, str(errors))
 	assert_true(db.has_realm("body_tempering"))
 	assert_true(db.techniques.has("basic_strike"))
-	assert_eq(db.techniques.size(), 28)
+	assert_eq(db.techniques.size(), 50)
 	assert_true(db.enemies.has("mist_sovereign"))
 
 

@@ -386,6 +386,248 @@
       "sect_id": "iron_mountain",
       "rank_needed": 3,
       "learn_cost": 72
+    },
+    {
+      "id": "cloud_slash",
+      "name_key": "technique.cloud_slash",
+      "realm_id": "qi_condensation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 22,
+      "power": 16.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "gale_needle",
+      "name_key": "technique.gale_needle",
+      "realm_id": "qi_condensation",
+      "element": "metal",
+      "qi_cost": 7.0,
+      "cooldown_ticks": 18,
+      "power": 14.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "peak_guard",
+      "name_key": "technique.peak_guard",
+      "realm_id": "qi_condensation",
+      "element": "earth",
+      "qi_cost": 9.0,
+      "cooldown_ticks": 28,
+      "power": 12.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "crane_step",
+      "name_key": "technique.crane_step",
+      "realm_id": "qi_condensation",
+      "element": "water",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 24,
+      "power": 15.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "well_bind",
+      "name_key": "technique.well_bind",
+      "realm_id": "qi_condensation",
+      "element": "water",
+      "qi_cost": 10.0,
+      "cooldown_ticks": 30,
+      "power": 11.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "mist_palm",
+      "name_key": "technique.mist_palm",
+      "realm_id": "qi_condensation",
+      "element": "water",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 20,
+      "power": 16.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "terrace_cut",
+      "name_key": "technique.terrace_cut",
+      "realm_id": "qi_condensation",
+      "element": "wood",
+      "qi_cost": 9.0,
+      "cooldown_ticks": 22,
+      "power": 17.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "goat_charge",
+      "name_key": "technique.goat_charge",
+      "realm_id": "qi_condensation",
+      "element": "earth",
+      "qi_cost": 11.0,
+      "cooldown_ticks": 32,
+      "power": 18.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "moth_dust",
+      "name_key": "technique.moth_dust",
+      "realm_id": "qi_condensation",
+      "element": "metal",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 26,
+      "power": 13.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "stone_wave",
+      "name_key": "technique.stone_wave",
+      "realm_id": "qi_condensation",
+      "element": "earth",
+      "qi_cost": 12.0,
+      "cooldown_ticks": 34,
+      "power": 19.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "jade_tide",
+      "name_key": "technique.jade_tide",
+      "realm_id": "core_formation",
+      "element": "water",
+      "qi_cost": 14.0,
+      "cooldown_ticks": 28,
+      "power": 24.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "abyss_lance",
+      "name_key": "technique.abyss_lance",
+      "realm_id": "core_formation",
+      "element": "metal",
+      "qi_cost": 15.0,
+      "cooldown_ticks": 30,
+      "power": 26.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "lotus_ward",
+      "name_key": "technique.lotus_ward",
+      "realm_id": "core_formation",
+      "element": "wood",
+      "qi_cost": 12.0,
+      "cooldown_ticks": 26,
+      "power": 18.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "drowned_chain",
+      "name_key": "technique.drowned_chain",
+      "realm_id": "core_formation",
+      "element": "water",
+      "qi_cost": 16.0,
+      "cooldown_ticks": 34,
+      "power": 22.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "lantern_burst",
+      "name_key": "technique.lantern_burst",
+      "realm_id": "core_formation",
+      "element": "fire",
+      "qi_cost": 15.0,
+      "cooldown_ticks": 28,
+      "power": 25.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "silt_grasp",
+      "name_key": "technique.silt_grasp",
+      "realm_id": "core_formation",
+      "element": "earth",
+      "qi_cost": 13.0,
+      "cooldown_ticks": 32,
+      "power": 20.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "rime_spear",
+      "name_key": "technique.rime_spear",
+      "realm_id": "nascent_soul",
+      "element": "water",
+      "qi_cost": 18.0,
+      "cooldown_ticks": 30,
+      "power": 30.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "ruin_bell",
+      "name_key": "technique.ruin_bell",
+      "realm_id": "nascent_soul",
+      "element": "earth",
+      "qi_cost": 17.0,
+      "cooldown_ticks": 34,
+      "power": 28.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "frost_veil",
+      "name_key": "technique.frost_veil",
+      "realm_id": "nascent_soul",
+      "element": "water",
+      "qi_cost": 16.0,
+      "cooldown_ticks": 28,
+      "power": 24.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "snow_arc",
+      "name_key": "technique.snow_arc",
+      "realm_id": "nascent_soul",
+      "element": "metal",
+      "qi_cost": 18.0,
+      "cooldown_ticks": 26,
+      "power": 29.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "sentinel_slam",
+      "name_key": "technique.sentinel_slam",
+      "realm_id": "nascent_soul",
+      "element": "earth",
+      "qi_cost": 20.0,
+      "cooldown_ticks": 36,
+      "power": 32.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "ice_needle",
+      "name_key": "technique.ice_needle",
+      "realm_id": "nascent_soul",
+      "element": "water",
+      "qi_cost": 15.0,
+      "cooldown_ticks": 22,
+      "power": 27.0,
+      "targeting": "single",
+      "effects": []
     }
   ]
 }
