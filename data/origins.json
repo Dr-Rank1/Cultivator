@@ -19,6 +19,16 @@
       "id": "fallen_noble",
       "name_key": "origin.fallen_noble",
       "blurb_key": "origin.fallen_noble_blurb"
+    },
+    {
+      "id": "wanderer",
+      "name_key": "origin.wanderer",
+      "blurb_key": "origin.wanderer_blurb"
+    },
+    {
+      "id": "hermit",
+      "name_key": "origin.hermit",
+      "blurb_key": "origin.hermit_blurb"
     }
   ]
 }

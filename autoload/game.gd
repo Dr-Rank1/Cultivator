@@ -60,6 +60,8 @@ func _ready() -> void:
 				_catch_up_offline()
 	else:
 		sim.prepare_new_life()
+	DaoTree.apply(sim.state, content)
+	GameSession.refresh_mandates()
 	_drain_events()
 
 
@@ -91,6 +93,8 @@ func send(command: SimCommand) -> SimResult:
 			CaveFlow.owns(command.kind)
 			or SectFlow.owns(command.kind)
 			or RealmFlow.owns(command.kind)
+			or MetaFlow.owns(command.kind)
+			or command.kind == "karmic_return"
 		)
 	):
 		Save.write_state(snapshot())
@@ -169,6 +173,8 @@ func finish_tribulation() -> void:
 	last_tribulation_outcome = tribulation.state.outcome
 	last_tribulation_score = tribulation.state.score
 	TribulationResolve.apply(sim.state, content, last_tribulation_outcome)
+	TutorialFlow.advance(sim.state, content, "rain")
+	Achievements.evaluate(sim.state, content)
 	tribulation = null
 	Save.write_state(snapshot())
 

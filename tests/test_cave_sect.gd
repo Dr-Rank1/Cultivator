@@ -68,6 +68,7 @@ func test_leave_sect_applies_stone_penalty() -> void:
 	var sim: GameSim = _sim()
 	sim.state.stones = 100.0
 	assert_true(sim.apply_command(SimCommand.new("join_sect", {"sect_id": "jade_furnace"})).ok)
+	sim.state.stones = 100.0
 	sim.state.contribution = 40.0
 	assert_true(sim.apply_command(SimCommand.new("leave_sect")).ok)
 	assert_eq(sim.state.sect_id, "")

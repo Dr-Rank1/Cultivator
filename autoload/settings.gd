@@ -6,6 +6,8 @@ const PATH: String = "user://settings.cfg"
 
 var chinese_units: bool = false
 var master_volume: float = 1.0
+var music_volume: float = 1.0
+var sfx_volume: float = 1.0
 var timing_assist: bool = false
 var auto_guard: bool = false
 var reduced_motion: bool = false
@@ -23,6 +25,8 @@ func load_from_disk() -> void:
 		return
 	chinese_units = bool(cfg.get_value("play", "chinese_units", false))
 	master_volume = float(cfg.get_value("play", "master_volume", 1.0))
+	music_volume = float(cfg.get_value("play", "music_volume", 1.0))
+	sfx_volume = float(cfg.get_value("play", "sfx_volume", 1.0))
 	timing_assist = bool(cfg.get_value("play", "timing_assist", false))
 	auto_guard = bool(cfg.get_value("play", "auto_guard", false))
 	reduced_motion = bool(cfg.get_value("play", "reduced_motion", false))
@@ -34,6 +38,8 @@ func save_to_disk() -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.set_value("play", "chinese_units", chinese_units)
 	cfg.set_value("play", "master_volume", master_volume)
+	cfg.set_value("play", "music_volume", music_volume)
+	cfg.set_value("play", "sfx_volume", sfx_volume)
 	cfg.set_value("play", "timing_assist", timing_assist)
 	cfg.set_value("play", "auto_guard", auto_guard)
 	cfg.set_value("play", "reduced_motion", reduced_motion)

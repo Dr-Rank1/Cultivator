@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {"id": "meditate", "text_key": "tut.meditate", "hint_key": "hint.meditate"},
+    {"id": "breath", "text_key": "tut.breath", "hint_key": "hint.breath"},
+    {"id": "breakthrough", "text_key": "tut.breakthrough", "hint_key": "hint.breakthrough"},
+    {"id": "fight", "text_key": "tut.fight", "hint_key": "hint.fight"},
+    {"id": "guard", "text_key": "tut.guard", "hint_key": "hint.guard"},
+    {"id": "loot_pill", "text_key": "tut.loot_pill", "hint_key": "hint.loot_pill"},
+    {"id": "rain", "text_key": "tut.rain", "hint_key": "hint.rain"}
+  ],
+  "hints": [
+    {"id": "wander", "text_key": "hint.wander"},
+    {"id": "cave", "text_key": "hint.cave"},
+    {"id": "sect", "text_key": "hint.sect"},
+    {"id": "secret", "text_key": "hint.secret"},
+    {"id": "dao", "text_key": "hint.dao"}
+  ]
+}

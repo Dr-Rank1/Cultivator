@@ -9,6 +9,7 @@ static func overlay(
 ) -> PanelContainer:
 	var panel: PanelContainer = PanelContainer.new()
 	panel.visible = false
+	panel.z_index = 7
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	host.add_child(panel)
 	var pad: MarginContainer = MarginContainer.new()
@@ -83,6 +84,44 @@ static func open_item(
 		alchemy.call("open")
 	else:
 		artifacts.call("open")
+
+
+static func attach_play(host: Control) -> Dictionary:
+	var prep: PanelContainer = PanelContainer.new()
+	prep.set_script(load("res://ui/tribulation_prep_screen.gd"))
+	host.add_child(prep)
+	var tribulation: Control = Control.new()
+	tribulation.set_script(load("res://ui/tribulation_screen.gd"))
+	tribulation.visible = false
+	host.add_child(tribulation)
+	var balloon: PanelContainer = PanelContainer.new()
+	balloon.set_script(load("res://ui/dialogue_balloon.gd"))
+	host.add_child(balloon)
+	var toast: PanelContainer = PanelContainer.new()
+	toast.set_script(load("res://ui/result_toast.gd"))
+	host.add_child(toast)
+	return {
+		"prep": prep,
+		"tribulation": tribulation,
+		"balloon": balloon,
+		"toast": toast,
+		"tutorial": attach_tutorial(host),
+	}
+
+
+static func attach_tutorial(host: Control) -> PanelContainer:
+	var tutorial: PanelContainer = PanelContainer.new()
+	tutorial.set_script(load("res://ui/tutorial_overlay.gd"))
+	host.add_child(tutorial)
+	return tutorial
+
+
+static func achievement_toast(event: SimEvent) -> String:
+	if event.kind != "achievement":
+		return ""
+	var ach_id: String = str(event.payload.get("id", ""))
+	var row: Dictionary = Game.content.achievements.get(ach_id, {})
+	return TranslationServer.translate(str(row.get("name_key", "ui.achievements")))
 
 
 static func attach_home_screens(column: VBoxContainer) -> Dictionary:

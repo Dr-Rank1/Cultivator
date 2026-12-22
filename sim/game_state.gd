@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Typed, serializable snapshot of a life.
 
-const SAVE_VERSION: int = 4
+const SAVE_VERSION: int = 5
 
 var save_version: int = SAVE_VERSION
 var seed: int = 1
@@ -91,6 +91,21 @@ var pending_rival: bool = false
 var dao_insight: float = 0.0
 var realm_tier_cleared: int = 0
 var realm_run: Dictionary = {}
+var dao_nodes: Array[String] = []
+var achievements: Dictionary = {}
+var last_life: Dictionary = {}
+var mandates: Dictionary = {}
+var tutorial_step: int = 0
+var tutorial_done: bool = false
+var hints_seen: Dictionary = {}
+var lives_lived: int = 0
+var codex: Dictionary = {}
+var dao_hp_bonus: float = 0.0
+var dao_atk_bonus: float = 0.0
+var mandate_tz: int = 0
+var breath_count: int = 0
+var break_count: int = 0
+var unlocked_origins: Array[String] = []
 
 
 func to_dict() -> Dictionary:
@@ -164,6 +179,7 @@ func to_dict() -> Dictionary:
 	}
 	payload.merge(CavePersist.write(self))
 	payload.merge(RealmPersist.write(self))
+	payload.merge(MetaPersist.write(self))
 	return payload
 
 
@@ -239,6 +255,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.artifact_seq = int(data.get("artifact_seq", 0))
 	CavePersist.read(state, data)
 	RealmPersist.read(state, data)
+	MetaPersist.read(state, data)
 	ItemBag.migrate_legacy(state)
 	return state
 

@@ -1,25 +1,27 @@
 # Status
 
 ## Phase
-Prompt 12: Secret Realms. A Core Formation life can start a seeded 8-12 floor run, pick relics, and resume after the app is killed.
+Prompt 13: reincarnation, Dao Tree, achievements, onboarding, and settings. Alpha 0.5. The long game is playable from a new life through reincarnation.
 
 ## What changed
-- Secret Realms unlock at Core Formation. Adventure opens a vertical floor map with combat, elite, rest, merchant, event, treasure, and boss floors.
-- Each cleared floor offers 1 of 3 relics. Forty relics cover the five elements plus neutral. Caps hold damage, HP, cooldown, damage taken, and rest heal.
-- Runs save on every realm command and on pause. Abandoning keeps half the marks and scaled partial rewards. The summary shows the seed.
-- Save version is 4, with version 1 to 3 fixtures migrating forward. Pause and focus-out now write the save; the previous pause path returned before writing.
-- `scripts/test` skips a second Godot import when the class cache is already newer than the watched scripts, so the suite stays inside the 20 s budget on this PC.
+- Chosen reincarnation unlocks at Core Formation. Karmic Return before that still keeps meta progress. Dao Insight uses the GDD formula. The new-life screen shows the last life, peak realm, age, insight, bestiary, and achievements.
+- The Dao Tree has 40 nodes. Tapping a node spends Dao Insight when the prerequisites and cost allow it. Respec refunds every spent point.
+- Sixty achievements, a bestiary, a codex, and three daily Heavenly Mandates. Mandate days use local time and do not reset when the clock moves backward.
+- A skippable tutorial teaches Breath, breakthrough, fight, Guard, loot, and the Awakening Rain, then one-shot hints take over.
+- Settings cover language, volume, haptics, reduced motion, text size, timing assist, auto-guard, clipboard save export and import, double-confirm delete, and credits.
+- Save version is 5, with earlier fixtures migrating forward.
 
 ## Next 3 tasks
-1. Prompt 13: reincarnation, Dao Tree, achievements, onboarding, and settings.
-2. Prompt 14: content scale-up and the balance bot.
-3. Prompt 15: generate the six-image style board and wait for approval before drawing at scale.
+1. Prompt 14: scale content to the v1 counts and make `scripts/sim_balance` enforce the balance contracts.
+2. Prompt 15: generate the six-image style board and wait for approval before drawing at scale.
+3. Prompt 16: mobile hardening, accessibility, and the QA checklist.
 
 ## Known issues
 - `scripts/sim_balance` is still a stub.
-- Dao stays sealed until Prompt 13.
+- The Dao Tree is a two-column list of nodes. A pannable ink constellation waits for the art pass.
 - Regions 3 to 5 have hunt nodes, but their authored bosses wait for later content.
 - Windowed boots on this Intel HD 630 PC print Godot's ANGLE fallback warning. Headless boot and the phone are clean.
 - Auto-battle is available from Training Grounds before Qi Condensation so duels can be checked.
 - Android BACK on the combat result screen can leave the app instead of closing the result. Relaunch restores the save.
 - A killed Secret Realm fight resumes the same floor and saved HP ratio. The duel itself restarts from the opening telegraph.
+- At 720x1280, Settings still needs a scroll to reach Copy save. Continue stays pinned at the bottom.

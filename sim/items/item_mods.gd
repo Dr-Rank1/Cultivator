@@ -13,6 +13,8 @@ static func from_state(state: GameState, content: ContentDB) -> ModifierStack:
 	stack.add_mod("injury", "qi_gain", "mult", CultivationMath.injury_mult(state, content))
 	stack.add_mod("origin", "hp", "mult", 1.0 + state.hp_bonus)
 	stack.add_mod("origin", "atk", "mult", 1.0 + state.atk_bonus)
+	stack.add_mod("dao_tree", "hp", "mult", 1.0 + state.dao_hp_bonus)
+	stack.add_mod("dao_tree", "atk", "mult", 1.0 + state.dao_atk_bonus)
 	stack.add_mod("injury", "hp", "mult", CultivationMath.injury_mult(state, content))
 	stack.add_mod("injury", "atk", "mult", CultivationMath.injury_mult(state, content))
 	_add_artifacts(stack, state, content)

@@ -33,6 +33,9 @@ static func assign_name(state: GameState, content: ContentDB, raw_name: String) 
 static func choose_origin(state: GameState, content: ContentDB, origin_id: String) -> SimResult:
 	if not content.origins.has(origin_id):
 		return SimResult.fail("error.need_origin")
+	if origin_id == "wanderer" or origin_id == "hermit":
+		if not state.unlocked_origins.has(origin_id):
+			return SimResult.fail("error.origin_locked")
 	state.pending_origin = origin_id
 	return SimResult.success()
 
@@ -60,6 +63,10 @@ static func begin(
 	var start_years: float = content.tuning_float("lifespan_start_years", 80.0)
 	state.lifespan_years = start_years + content.lifespan_add("body_tempering")
 	_apply_origin(state, content, state.origin_id)
+	Reincarnation.apply_start_gifts(state, content)
+	DaoTree.apply(state, content)
+	if state.lives_lived <= 0:
+		state.lives_lived = 1
 	state.last_unix = clock.unix_seconds()
 	events.push(SimEvent.new("life_begun", {"name": state.cultivator_name}))
 	return SimResult.success()
@@ -72,11 +79,13 @@ static func karmic_return(
 		sim_state.insight + content.tuning_float("karmic_return_insight", 12.0)
 	)
 	var next: GameState = GameState.new()
+	MetaPersist.copy_meta(sim_state, next)
 	next.seed = sim_state.seed
 	next.insight = kept_insight
 	next.rerolls_left = int(content.tuning_float("root_free_rerolls", 3.0))
 	next.last_unix = clock.unix_seconds()
 	roll_root(next, rng, content)
+	DaoTree.apply(next, content)
 	events.push(SimEvent.new("karmic_return", {"insight": kept_insight}))
 	return next
 
@@ -95,3 +104,5 @@ static func _apply_origin(state: GameState, content: ContentDB, origin_id: Strin
 			state.hp_bonus += content.tuning_float("origin_noble_hp_bonus", 0.10)
 			state.atk_bonus += content.tuning_float("origin_noble_atk_bonus", 0.10)
 			state.karma += content.tuning_float("origin_noble_karma", -4.0)
+		"hermit":
+			pass

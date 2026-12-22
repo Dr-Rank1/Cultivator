@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Versioned JSON envelope with an integrity hash. Not anti-cheat.
 
-const CURRENT_VERSION: int = 4
+const CURRENT_VERSION: int = 5
 
 
 func encode(state: GameState) -> String:
@@ -89,6 +89,16 @@ func _migrate_step(payload: Dictionary, from_version: int) -> Dictionary:
 		if not realm.has("realm_tier_cleared"):
 			realm["realm_tier_cleared"] = 0
 		return realm
+	if from_version == 4:
+		var meta: Dictionary = payload.duplicate(true)
+		meta["save_version"] = 5
+		if not meta.has("dao_nodes"):
+			meta["dao_nodes"] = []
+		if not meta.has("achievements"):
+			meta["achievements"] = {}
+		if not meta.has("lives_lived"):
+			meta["lives_lived"] = 1 if bool(meta.get("life_started", false)) else 0
+		return meta
 	return {}
 
 

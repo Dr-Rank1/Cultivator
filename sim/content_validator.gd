@@ -18,6 +18,7 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 	errors.append_array(ItemValidator.new().validate(db, i18n_keys))
 	errors.append_array(CaveSectValidator.new().validate(db, i18n_keys))
 	errors.append_array(RelicValidator.new().validate(db, i18n_keys))
+	errors.append_array(MetaValidator.new().validate(db, i18n_keys))
 	return errors
 
 
@@ -104,8 +105,8 @@ func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[St
 
 
 func _validate_origins(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
-	if db.origins.size() != 4:
-		errors.append("expected 4 origins")
+	if db.origins.size() != 6:
+		errors.append("expected 6 origins")
 	for origin_id: String in db.origins.keys():
 		var origin: Dictionary = db.origins[origin_id]
 		var name_key: String = str(origin.get("name_key", ""))

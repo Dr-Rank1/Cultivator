@@ -23,6 +23,20 @@ func write_state(state: GameState) -> bool:
 	return ok
 
 
+func export_text() -> String:
+	if Game == null or Game.sim == null:
+		return ""
+	return store.export_text(Game.snapshot())
+
+
+func import_text(text: String) -> Variant:
+	return store.import_text(text)
+
+
+func delete_save() -> void:
+	store.delete_all()
+
+
 func load_state() -> Variant:
 	var loaded: Variant = store.load_state()
 	if store.last_message_key != "":

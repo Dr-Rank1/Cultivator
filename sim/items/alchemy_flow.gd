@@ -25,6 +25,8 @@ static func start_brew(state: GameState, content: ContentDB, recipe_id: String) 
 		state.furnace_recipe = recipe_id
 		state.furnace_left_s = seconds
 		state.furnace_quality = quality
+	MetaFlow.track(state, content, "brew")
+	TutorialFlow.advance(state, content, "loot_pill")
 	return SimResult.success_data({"recipe": recipe_id, "seconds": seconds})
 
 

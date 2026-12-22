@@ -231,6 +231,8 @@ func _on_cast_slot(index: int) -> void:
 func _on_guard_down() -> void:
 	_guard_msec = Time.get_ticks_msec()
 	Game.send_combat("guard_on")
+	Game.send(SimCommand.new("mandate_note", {"kind": "guard"}))
+	Game.send(SimCommand.new("tutorial_advance", {"step_id": "guard"}))
 
 
 func _on_guard_up() -> void:

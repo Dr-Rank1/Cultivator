@@ -14,14 +14,12 @@ var last_breath_grade: String = ""
 var _rng: SimRng
 var _clock: SimClock
 var _content: ContentDB
-var _offline_cap_seconds: float = 28800.0
 
 
 func _init(rng: SimRng, clock: SimClock, content: ContentDB) -> void:
 	_rng = rng
 	_clock = clock
 	_content = content
-	_offline_cap_seconds = content.tuning_float("offline_cap_seconds", 28800.0)
 	state.seed = rng.seed_value()
 	state.rng_state = rng.get_state()
 	state.last_unix = clock.unix_seconds()
@@ -51,11 +49,15 @@ func apply_command(command: SimCommand) -> SimResult:
 		"begin_life":
 			result = LifeFlow.begin(state, _rng, _content, _clock, events)
 		"breath_tap":
-			result = _breath_tap()
+			result = CultivationCmds.breath_tap(state, _content, events)
+			if result.ok:
+				last_breath_grade = str(result.data.get("grade", ""))
 		"breakthrough":
-			result = _breakthrough()
+			result = CultivationCmds.breakthrough(state, _content, events)
 		"start_seclusion":
-			result = _start_seclusion(float(command.payload.get("seconds", 0.0)))
+			result = CultivationCmds.start_seclusion(
+				state, _content, events, float(command.payload.get("seconds", 0.0))
+			)
 		"karmic_return":
 			result = _karmic_return()
 		"explore_node":
@@ -63,7 +65,9 @@ func apply_command(command: SimCommand) -> SimResult:
 				state, _content, _rng, str(command.payload.get("node_id", ""))
 			)
 		"set_wander":
-			result = WorldFlow.set_wander(state, bool(command.payload.get("enabled", false)))
+			result = WorldFlow.set_wander(
+				state, _content, bool(command.payload.get("enabled", false))
+			)
 		"finish_event":
 			WorldFlow.finish_event(state, _content, str(command.payload.get("event_id", "")))
 			result = SimResult.success()
@@ -78,6 +82,14 @@ func apply_command(command: SimCommand) -> SimResult:
 				result = SectFlow.handle(state, _content, _rng, command)
 			elif RealmFlow.owns(command.kind):
 				result = RealmFlow.handle(state, _content, _rng, command)
+			elif MetaFlow.owns(command.kind) and command.kind != "reincarnate":
+				result = MetaFlow.handle(state, _content, _rng, _clock, events, command)
+			elif command.kind == "reincarnate":
+				result = _reincarnate()
+	if result.ok:
+		var unlocked: Array[String] = Achievements.evaluate(state, _content)
+		for ach_id: String in unlocked:
+			events.push(SimEvent.new("achievement", {"id": ach_id}))
 	return result
 
 
@@ -105,8 +117,9 @@ func apply_offline() -> float:
 	var elapsed: float = now - state.last_unix
 	if elapsed < 0.0:
 		elapsed = 0.0
-	if elapsed > _offline_cap_seconds:
-		elapsed = _offline_cap_seconds
+	var cap: float = DaoTree.offline_seconds(state, _content)
+	if elapsed > cap:
+		elapsed = cap
 	if elapsed <= 0.0:
 		state.last_unix = now
 		return 0.0
@@ -190,10 +203,14 @@ func _apply_seconds(seconds: float, mode: String) -> void:
 	var age_mode: String = "idle"
 	if state.seclusion_remaining > 0.0 or mode == "seclusion":
 		rate *= _content.tuning_float("seclusion_qi_mult", 1.35)
+		if state.origin_id == "hermit":
+			rate *= float(_content.meta_tuning.get("hermit_seclusion_mult", 1.15))
 		age_mode = "seclusion"
 	elif mode == "offline":
 		rate *= _content.tuning_float("offline_efficiency", 0.42)
-	state.qi += rate * seconds
+	var gained: float = rate * seconds
+	state.qi += gained
+	MetaFlow.track(state, _content, "qi", gained)
 	var months: float = CultivationMath.age_months_per_second(state, _content, age_mode) * seconds
 	state.age_years += months / 12.0
 	var period: float = _content.tuning_float("breath_period_s", 2.4)
@@ -223,52 +240,26 @@ func _finish_fight(victory: bool) -> SimResult:
 	SectFlow.on_fight_end(state, _content, victory, mission_id, rival)
 	if realm_fight:
 		RealmFlow.on_fight_end(state, _content, _rng, victory)
+	if victory:
+		MetaFlow.track(state, _content, "hunt")
+		TutorialFlow.advance(state, _content, "fight")
 	return result
-
-
-func _breath_tap() -> SimResult:
-	if not state.life_started or state.dead:
-		return SimResult.fail("ui.break_no_life")
-	var grade: String = CultivationMath.breath_grade(state.breath_phase, _content)
-	var bonus: float = CultivationMath.breath_bonus(grade, state.breath_combo, _content)
-	if grade == "miss":
-		state.breath_combo = 0
-	else:
-		var cap: int = int(_content.tuning_float("breath_combo_cap", 10.0))
-		state.breath_combo = mini(state.breath_combo + 1, cap)
-	state.qi += bonus
-	last_breath_grade = grade
-	events.push(SimEvent.new("breath_tap", {"grade": grade, "qi": bonus}))
-	return SimResult.success_data({"grade": grade, "qi": bonus, "combo": state.breath_combo})
-
-
-func _breakthrough() -> SimResult:
-	var block: String = breakthrough_block_key()
-	if block != "":
-		return SimResult.fail(block)
-	if CultivationMath.at_major_gate(state, _content):
-		return SimResult.fail("ui.tribulation_prep")
-	var cost: float = stage_cost()
-	state.qi -= cost
-	state.stage_index += 1
-	events.push(SimEvent.new("breakthrough", {"stage": state.stage_index}))
-	return SimResult.success_data({"stage": state.stage_index})
-
-
-func _start_seclusion(seconds: float) -> SimResult:
-	var block: String = seclusion_block_key()
-	if block != "":
-		return SimResult.fail(block)
-	if seconds <= 0.0:
-		return SimResult.fail("error.seclusion_duration")
-	var cap: float = CultivationMath.seclusion_cap_seconds(state, _content)
-	state.seclusion_remaining = minf(seconds, cap)
-	events.push(SimEvent.new("seclusion_started", {"seconds": state.seclusion_remaining}))
-	return SimResult.success_data({"seconds": state.seclusion_remaining})
 
 
 func _karmic_return() -> SimResult:
 	if not state.dead:
 		return SimResult.fail("error.not_dead")
-	state = LifeFlow.karmic_return(state, _rng, _content, _clock, events)
+	if Reincarnation.unlocked(state, _content):
+		return _reincarnate()
+	var kept: GameState = state
+	state = LifeFlow.karmic_return(kept, _rng, _content, _clock, events)
 	return SimResult.success()
+
+
+func _reincarnate() -> SimResult:
+	if not Reincarnation.unlocked(state, _content):
+		return SimResult.fail("error.reincarnate_locked")
+	if not state.life_started:
+		return SimResult.fail("ui.break_no_life")
+	state = Reincarnation.begin_next(state, _rng, _content, _clock, events)
+	return SimResult.success_data(state.last_life)

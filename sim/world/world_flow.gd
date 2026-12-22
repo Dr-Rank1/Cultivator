@@ -79,6 +79,8 @@ static func finish_fight(
 static func finish_event(state: GameState, content: ContentDB, event_id: String) -> void:
 	if event_id != "":
 		state.completed_events[event_id] = true
+		state.codex[event_id] = true
+		MetaFlow.track(state, content, "event")
 	var node_id: String = state.pending_node
 	state.pending_node = ""
 	if node_id != "":
@@ -87,10 +89,12 @@ static func finish_event(state: GameState, content: ContentDB, event_id: String)
 		_add_progress(state, str(node.get("region_id", "")))
 
 
-static func set_wander(state: GameState, enabled: bool) -> SimResult:
+static func set_wander(state: GameState, content: ContentDB, enabled: bool) -> SimResult:
 	if not state.life_started or state.dead:
 		return SimResult.fail("ui.break_no_life")
 	state.wander_on = enabled
+	if enabled:
+		MetaFlow.track(state, content, "wander")
 	return SimResult.success_data({"wander_on": state.wander_on})
 
 
@@ -162,6 +166,7 @@ static func _gather(
 	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))
 	state.pending_node = ""
+	MetaFlow.track(state, content, "gather")
 	return SimResult.success_data(
 		{"action": "loot", "item": "herbs", "amount": herbs, "stones": stones, "node_id": node_id}
 	)

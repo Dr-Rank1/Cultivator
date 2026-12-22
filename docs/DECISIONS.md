@@ -119,3 +119,14 @@
 - Pause, focus-out, close, and Back now write the save. The old pause helper returned before `write_state`.
 - `scripts/test` imports only when the class cache is missing or older than a watched script. Lint still always imports.
 
+## 2026-12-22: Prompt 13 reincarnation and the long game
+- Save version is 5. Version 4 lives migrate with empty Dao Tree, achievements, mandates, tutorial, and last-life fields.
+- Chosen reincarnation unlocks at Core Formation. Lifespan death before that still uses Karmic Return and keeps meta.
+- Dao Insight uses `realm_order + 1` because realm order is 0-based. Core Formation stage 1 has 23 stages cleared.
+- Respec refunds every spent Dao Insight point. Achievement stone rewards are extra grants, not reincarnation minting.
+- Mandate day keys use unix time plus the local timezone offset. A clock that moves backward does not open a new day.
+- Wandering Reed and Cliff Hermit stay sealed until their Dao Tree nodes. Hermit seclusion qi is 15% stronger.
+- ContentDB keeps new catalogs as public dictionaries so the class stays under the 20 public-method cap.
+- Tapping a Dao node spends insight immediately. The Inscribe button remains for the same action.
+- The new-life screen scrolls on short phones so Begin this life stays reachable. Settings pins Continue under the scroll.
+

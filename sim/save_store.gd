@@ -54,6 +54,21 @@ func write_state(state: GameState) -> bool:
 	return true
 
 
+func delete_all() -> void:
+	_fs.remove_file(save_path())
+	_fs.remove_file(temp_path())
+	for i: int in range(1, BACKUP_COUNT + 1):
+		_fs.remove_file(backup_path(i))
+
+
+func export_text(state: GameState) -> String:
+	return _codec.encode(state)
+
+
+func import_text(text: String) -> Variant:
+	return _codec.decode(text)
+
+
 func load_state() -> Variant:
 	last_message_key = ""
 	var primary: GameState = _try_load(save_path())

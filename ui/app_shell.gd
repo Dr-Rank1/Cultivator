@@ -2,9 +2,10 @@ extends Control
 
 ## Portrait shell: new life, cultivate, sealed tabs, death, and offline summary.
 
-var _new_life: VBoxContainer
+var _new_life: ScrollContainer
 var _cultivate: ScrollContainer
-var _sealed: VBoxContainer
+var _sealed: ScrollContainer
+var _tutorial: PanelContainer
 var _tabs: HBoxContainer
 var _death: PanelContainer
 var _offline: PanelContainer
@@ -47,15 +48,15 @@ func _ready() -> void:
 	_column.add_theme_constant_override("separation", 12)
 	_margin.add_child(_column)
 	var column: VBoxContainer = _column
-	_new_life = VBoxContainer.new()
+	_new_life = ScrollContainer.new()
 	_new_life.set_script(load("res://ui/new_life_screen.gd"))
 	_new_life.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(_new_life)
 	_cultivate = ScrollContainer.new()
 	_cultivate.set_script(load("res://ui/cultivate_screen.gd"))
 	column.add_child(_cultivate)
-	_sealed = VBoxContainer.new()
-	_sealed.set_script(load("res://ui/sealed_screen.gd"))
+	_sealed = ScrollContainer.new()
+	_sealed.set_script(load("res://ui/dao_screen.gd"))
 	column.add_child(_sealed)
 	_adventure = ScrollContainer.new()
 	_adventure.set_script(load("res://ui/adventure_screen.gd"))
@@ -89,13 +90,12 @@ func _ready() -> void:
 	_cultivate.connect("bag_requested", _open_item.bind("bag"))
 	_cultivate.connect("alchemy_requested", _open_item.bind("alchemy"))
 	_cultivate.connect("artifacts_requested", _open_item.bind("artifacts"))
-	_prep = PanelContainer.new()
-	_prep.set_script(load("res://ui/tribulation_prep_screen.gd"))
-	add_child(_prep)
-	_tribulation = Control.new()
-	_tribulation.set_script(load("res://ui/tribulation_screen.gd"))
-	_tribulation.visible = false
-	add_child(_tribulation)
+	var play: Dictionary = ShellChrome.attach_play(self)
+	_prep = play["prep"]
+	_tribulation = play["tribulation"]
+	_balloon = play["balloon"]
+	_toast = play["toast"]
+	_tutorial = play["tutorial"]
 	_prep.connect("closed", _close_prep)
 	_prep.connect("begun", _start_tribulation)
 	_tribulation.connect("closed", _close_tribulation)
@@ -103,12 +103,6 @@ func _ready() -> void:
 	_training.connect("fight_requested", _start_fight)
 	_training.connect("closed", _set_training.bind(false))
 	_combat.connect("closed", _close_combat)
-	_balloon = PanelContainer.new()
-	_balloon.set_script(load("res://ui/dialogue_balloon.gd"))
-	add_child(_balloon)
-	_toast = PanelContainer.new()
-	_toast.set_script(load("res://ui/result_toast.gd"))
-	add_child(_toast)
 	var items: Dictionary = ShellChrome.attach_item_screens(self)
 	_bag = items["bag"]
 	_alchemy = items["alchemy"]
@@ -132,6 +126,7 @@ func _ready() -> void:
 	_balloon.connect("finished", _on_event_finished)
 	_balloon.connect("fight_requested", _start_fight)
 	EventBus.save_message.connect(_on_save_message)
+	EventBus.sim_event.connect(_on_sim_event)
 	_refresh_visibility()
 	if Game.show_offline:
 		_show_offline()
@@ -140,6 +135,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _cultivate.visible and _cultivate.has_method("refresh"):
 		_cultivate.call("refresh")
+	if _tutorial != null:
+		_tutorial.call("refresh")
+	if Game.sim != null and not Game.sim.state.life_started and _tabs.get_parent().visible:
+		_refresh_visibility()
 	ShellChrome.refresh_tab(_adventure)
 	ShellChrome.refresh_tab(_cave)
 	ShellChrome.refresh_tab(_sect)
@@ -147,8 +146,7 @@ func _process(_delta: float) -> void:
 		_alchemy.call("refresh")
 	if Game.tribulation != null and not _tribulation.visible:
 		_start_tribulation()
-	if Game.sim != null and Game.sim.state.dead and not _combat.visible:
-		_death.visible = true
+	_death.visible = Game.sim != null and Game.sim.state.dead and not _combat.visible
 	if Game.show_offline and _offline != null and not _offline.visible:
 		_show_offline()
 
@@ -184,22 +182,21 @@ func _refresh_visibility() -> void:
 	ShellChrome.show_tab(_adventure, idle and _tab == "adventure")
 	ShellChrome.show_tab(_cave, idle and _tab == "cave")
 	ShellChrome.show_tab(_sect, idle and _tab == "sect")
-	_sealed.visible = idle and _tab == "dao"
+	ShellChrome.show_tab(_sealed, idle and _tab == "dao")
 	if _training != null:
 		_training.visible = started and training and not fighting and not trial
 	if _combat != null:
 		_combat.visible = fighting
 	_margin.visible = not fighting and not trial
-	if _sealed.visible and _sealed.has_method("show_tab"):
-		_sealed.call("show_tab", "ui.%s" % _tab)
+	if _sealed.visible and _sealed.has_method("refresh"):
+		_sealed.call("refresh")
 	if _new_life.has_method("refresh"):
 		_new_life.call("refresh")
 	_death.visible = Game.sim != null and Game.sim.state.dead and not fighting
 
 
 func _open_prep() -> void:
-	if _prep.has_method("open"):
-		_prep.call("open")
+	_prep.call("open")
 
 
 func _close_prep() -> void:
@@ -209,8 +206,7 @@ func _close_prep() -> void:
 func _start_tribulation() -> void:
 	_prep.visible = false
 	_tribulation.visible = true
-	if _tribulation.has_method("begin_trial"):
-		_tribulation.call("begin_trial")
+	_tribulation.call("begin_trial")
 	_refresh_visibility()
 
 
@@ -242,8 +238,7 @@ func _start_fight(enemy_id: String) -> void:
 	_training.visible = false
 	_realm.visible = false
 	_combat.visible = true
-	if _combat.has_method("begin_fight"):
-		_combat.call("begin_fight")
+	_combat.call("begin_fight")
 	_refresh_visibility()
 
 
@@ -259,8 +254,7 @@ func _close_combat() -> void:
 
 func _open_event(event_id: String, path: String) -> void:
 	_event_id = event_id
-	if _balloon.has_method("open_event"):
-		_balloon.call("open_event", event_id, path)
+	_balloon.call("open_event", event_id, path)
 
 
 func _on_event_finished(event_id: String) -> void:
@@ -290,6 +284,12 @@ func _on_offline_ok() -> void:
 func _show_offline() -> void:
 	_offline_body.text = ShellChrome.offline_text()
 	_offline.visible = true
+
+
+func _on_sim_event(event: SimEvent) -> void:
+	var text: String = ShellChrome.achievement_toast(event)
+	if text != "":
+		_show_toast(text)
 
 
 func _on_save_message(message_key: String) -> void:

@@ -686,3 +686,170 @@ relic.plain_ring,Plain Ring
 relic.still_lamp,Still Lamp
 relic.open_hand,Open Hand
 relic.closed_fist,Closed Fist
+dao.qi_1,Qi 1
+dao.qi_2,Qi 2
+dao.qi_3,Qi 3
+dao.qi_4,Qi 4
+dao.off_1,Off 1
+dao.off_2,Off 2
+dao.off_3,Off 3
+dao.seclusion_cap,Seclusion Cap
+dao.start_stones,Start Stones
+dao.start_herbs,Start Herbs
+dao.start_insight,Start Insight
+dao.reroll_1,Reroll 1
+dao.reroll_2,Reroll 2
+dao.origin_wanderer,Origin Wanderer
+dao.origin_hermit,Origin Hermit
+dao.harmony_1,Harmony 1
+dao.harmony_2,Harmony 2
+dao.harmony_key,Harmony Key
+dao.combat_hp_1,Combat Hp 1
+dao.combat_hp_2,Combat Hp 2
+dao.combat_atk_1,Combat Atk 1
+dao.combat_atk_2,Combat Atk 2
+dao.combat_qi,Combat Qi
+dao.guard_1,Guard 1
+dao.parry_1,Parry 1
+dao.dodge_1,Dodge 1
+dao.auto_1,Auto 1
+dao.trib_1,Trib 1
+dao.trib_2,Trib 2
+dao.alchemy_1,Alchemy 1
+dao.alchemy_2,Alchemy 2
+dao.garden_1,Garden 1
+dao.sect_1,Sect 1
+dao.wander_1,Wander 1
+dao.secret_1,Secret 1
+dao.lifespan_1,Lifespan 1
+dao.lifespan_2,Lifespan 2
+dao.breath_1,Breath 1
+dao.karma_1,Karma 1
+dao.insight_1,Insight 1
+ach.first_breath,First Breath
+ach.breath_twenty,Breath Twenty
+ach.first_break,First Break
+ach.five_breaks,Five Breaks
+ach.qi_realm,Qi Realm
+ach.foundation_realm,Foundation Realm
+ach.core_realm,Core Realm
+ach.nascent_realm,Nascent Realm
+ach.first_hunt,First Hunt
+ach.five_hunts,Five Hunts
+ach.ten_hunts,Ten Hunts
+ach.twenty_hunts,Twenty Hunts
+ach.first_event,First Event
+ach.five_events,Five Events
+ach.ten_events,Ten Events
+ach.first_pill,First Pill
+ach.five_pills,Five Pills
+ach.first_cave,First Cave
+ach.three_caves,Three Caves
+ach.five_caves,Five Caves
+ach.first_sect,First Sect
+ach.sect_rank,Sect Rank
+ach.first_realm_run,First Realm Run
+ach.realm_tier_two,Realm Tier Two
+ach.realm_tier_three,Realm Tier Three
+ach.first_rebirth,First Rebirth
+ach.third_life,Third Life
+ach.dao_spend,Dao Spend
+ach.dao_ten,Dao Ten
+ach.dao_twenty,Dao Twenty
+ach.mandate_day,Mandate Day
+ach.insight_fifty,Insight Fifty
+ach.stones_hundred,Stones Hundred
+ach.herbs_twenty,Herbs Twenty
+ach.karma_good,Karma Good
+ach.dao_heart_high,Dao Heart High
+ach.alchemy_unlock,Alchemy Unlock
+ach.artifact_own,Artifact Own
+ach.artifact_three,Artifact Three
+ach.technique_four,Technique Four
+ach.technique_eight,Technique Eight
+ach.age_thirty,Age Thirty
+ach.age_eighty,Age Eighty
+ach.garden_plot,Garden Plot
+ach.library_rank,Library Rank
+ach.furnace_rank,Furnace Rank
+ach.forge_rank,Forge Rank
+ach.array_rank,Array Rank
+ach.wander_on,Wander On
+ach.seclusion_done,Seclusion Done
+ach.injury_healed,Injury Healed
+ach.rival_win,Rival Win
+ach.boss_kill,Boss Kill
+ach.region_two,Region Two
+ach.codex_five,Codex Five
+ach.codex_fifteen,Codex Fifteen
+ach.tutorial_done,Tutorial Done
+ach.hint_seen,Hint Seen
+ach.origin_unlock,Origin Unlock
+ach.full_tree,Full Tree
+mandate.breathe_five,Breathe Five
+mandate.hunt_once,Hunt Once
+mandate.gather_once,Gather Once
+mandate.breakthrough_once,Breakthrough Once
+mandate.brew_once,Brew Once
+mandate.wander_once,Wander Once
+mandate.meditate_minute,Meditate Minute
+mandate.event_once,Event Once
+mandate.guard_once,Guard Once
+tut.meditate,Qi gathers while you sit. Watch the number rise.
+hint.meditate,Sit and gather qi.
+tut.breath,Tap Breathe when the ring is bright.
+hint.breath,Time the breath with the ring.
+tut.breakthrough,When qi is full, Break Through.
+hint.breakthrough,Spend full qi to break through.
+tut.fight,Open Training Grounds and win a duel.
+hint.fight,A duel teaches Guard and timing.
+tut.guard,Hold Guard when the foe winds up.
+hint.guard,Guard cuts the coming hit.
+tut.loot_pill,Take loot, then brew or use a pill.
+hint.loot_pill,Loot fills the bag. Pills change the path.
+tut.rain,Face the Awakening Rain when the gate opens.
+hint.rain,The first storm is a skill check.
+hint.wander,Wander walks the region while you cultivate.
+hint.cave,The cave builds while the app is closed.
+hint.sect,A sect offers missions and a master.
+hint.secret,Secret Realms open at Core Formation.
+hint.dao,Spend Dao Insight in the Dao Tree.
+origin.wanderer,Wandering Reed
+origin.wanderer_blurb,Starts with Wander and twenty stones.
+origin.hermit,Cliff Hermit
+origin.hermit_blurb,Seclusion is stronger. Starting karma is worse.
+ui.dao_tree,Dao Tree
+ui.dao_insight,Dao Insight
+ui.dao_buy,Inscribe
+ui.dao_respec,Return the inscriptions
+ui.reincarnate,Reincarnate
+ui.last_life,Your last life
+ui.origin_sealed,Sealed
+ui.achievements,Achievements
+ui.codex,Codex
+ui.mandates,Heavenly Mandates
+ui.mandate_claim,Claim
+ui.tutorial_skip,Skip the lesson
+ui.export_save,Copy save
+ui.import_save,Import save
+ui.delete_save,Delete save
+ui.delete_again,Tap again to delete
+ui.credits,Credits
+ui.language,Language
+ui.english,English
+ui.master_volume,Volume
+ui.music_volume,Music
+ui.sfx_volume,Effects
+ui.import_ok,Save imported
+ui.import_bad,That save could not be read
+ui.export_ok,Save copied
+error.dao_owned,Already inscribed
+error.dao_prereq,An earlier inscription is missing
+error.dao_insight,Not enough Dao Insight
+error.dao_empty,Nothing to return
+error.dao_pick,Choose an inscription first
+error.reincarnate_locked,Reincarnation opens at Core Formation
+error.origin_locked,That origin is still sealed
+error.mandate_none,No such mandate today
+error.mandate_claimed,Already claimed
+error.mandate_progress,The mandate is not finished

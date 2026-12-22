@@ -30,6 +30,12 @@ var sect_missions: Dictionary = {}
 var sect_shop: Dictionary = {}
 var secret_tuning: Dictionary = {}
 var relics: Dictionary = {}
+var meta_tuning: Dictionary = {}
+var dao_nodes: Dictionary = {}
+var achievements: Dictionary = {}
+var mandates: Dictionary = {}
+var tutorial_steps: Array = []
+var tutorial_hints: Array = []
 var load_errors: Array[String] = []
 
 
@@ -71,6 +77,17 @@ func load_from_dir(root: String = "res://data") -> void:
 	sect_shop = _index_by_id(sect_file.get("shop", []), "shop")
 	secret_tuning = _read_json(root.path_join("tuning/secret.json"))
 	relics = _index_by_id(_read_json(root.path_join("relics.json")).get("relics", []), "relics")
+	meta_tuning = _read_json(root.path_join("tuning/meta.json"))
+	dao_nodes = _index_by_id(_read_json(root.path_join("dao_tree.json")).get("nodes", []), "dao")
+	achievements = _index_by_id(
+		_read_json(root.path_join("achievements.json")).get("achievements", []), "achievements"
+	)
+	mandates = _index_by_id(
+		_read_json(root.path_join("mandates.json")).get("mandates", []), "mandates"
+	)
+	var tutorial: Dictionary = _read_json(root.path_join("tutorial.json"))
+	tutorial_steps = tutorial.get("steps", [])
+	tutorial_hints = tutorial.get("hints", [])
 
 
 func tuning_float(key: String, fallback: float) -> float:

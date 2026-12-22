@@ -1,0 +1,13 @@
+{
+  "mandates": [
+    {"id": "breathe_five", "name_key": "mandate.breathe_five", "kind": "breath", "need": 5, "stones": 6},
+    {"id": "hunt_once", "name_key": "mandate.hunt_once", "kind": "hunt", "need": 1, "stones": 8},
+    {"id": "gather_once", "name_key": "mandate.gather_once", "kind": "gather", "need": 1, "stones": 6},
+    {"id": "breakthrough_once", "name_key": "mandate.breakthrough_once", "kind": "breakthrough", "need": 1, "stones": 10},
+    {"id": "brew_once", "name_key": "mandate.brew_once", "kind": "brew", "need": 1, "stones": 8},
+    {"id": "wander_once", "name_key": "mandate.wander_once", "kind": "wander", "need": 1, "stones": 6},
+    {"id": "meditate_minute", "name_key": "mandate.meditate_minute", "kind": "qi", "need": 20, "stones": 6},
+    {"id": "event_once", "name_key": "mandate.event_once", "kind": "event", "need": 1, "stones": 8},
+    {"id": "guard_once", "name_key": "mandate.guard_once", "kind": "guard", "need": 1, "stones": 6}
+  ]
+}

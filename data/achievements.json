@@ -1,0 +1,424 @@
+{
+  "achievements": [
+    {
+      "id": "first_breath",
+      "name_key": "ach.first_breath",
+      "kind": "breath",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "breath_twenty",
+      "name_key": "ach.breath_twenty",
+      "kind": "breath",
+      "need": "20",
+      "stones": 4
+    },
+    {
+      "id": "first_break",
+      "name_key": "ach.first_break",
+      "kind": "breakthrough",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "five_breaks",
+      "name_key": "ach.five_breaks",
+      "kind": "breakthrough",
+      "need": "5",
+      "stones": 4
+    },
+    {
+      "id": "qi_realm",
+      "name_key": "ach.qi_realm",
+      "kind": "realm",
+      "need": "qi_condensation",
+      "stones": 4
+    },
+    {
+      "id": "foundation_realm",
+      "name_key": "ach.foundation_realm",
+      "kind": "realm",
+      "need": "foundation",
+      "stones": 4
+    },
+    {
+      "id": "core_realm",
+      "name_key": "ach.core_realm",
+      "kind": "realm",
+      "need": "core_formation",
+      "stones": 4
+    },
+    {
+      "id": "nascent_realm",
+      "name_key": "ach.nascent_realm",
+      "kind": "realm",
+      "need": "nascent_soul",
+      "stones": 4
+    },
+    {
+      "id": "first_hunt",
+      "name_key": "ach.first_hunt",
+      "kind": "bestiary",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "five_hunts",
+      "name_key": "ach.five_hunts",
+      "kind": "bestiary",
+      "need": "5",
+      "stones": 4
+    },
+    {
+      "id": "ten_hunts",
+      "name_key": "ach.ten_hunts",
+      "kind": "bestiary",
+      "need": "10",
+      "stones": 4
+    },
+    {
+      "id": "twenty_hunts",
+      "name_key": "ach.twenty_hunts",
+      "kind": "bestiary",
+      "need": "20",
+      "stones": 4
+    },
+    {
+      "id": "first_event",
+      "name_key": "ach.first_event",
+      "kind": "events",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "five_events",
+      "name_key": "ach.five_events",
+      "kind": "events",
+      "need": "5",
+      "stones": 4
+    },
+    {
+      "id": "ten_events",
+      "name_key": "ach.ten_events",
+      "kind": "events",
+      "need": "10",
+      "stones": 4
+    },
+    {
+      "id": "first_pill",
+      "name_key": "ach.first_pill",
+      "kind": "flag",
+      "need": "brewed",
+      "stones": 4
+    },
+    {
+      "id": "five_pills",
+      "name_key": "ach.five_pills",
+      "kind": "flag_count",
+      "need": "brewed:5",
+      "stones": 4
+    },
+    {
+      "id": "first_cave",
+      "name_key": "ach.first_cave",
+      "kind": "cave",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "three_caves",
+      "name_key": "ach.three_caves",
+      "kind": "cave",
+      "need": "3",
+      "stones": 4
+    },
+    {
+      "id": "five_caves",
+      "name_key": "ach.five_caves",
+      "kind": "cave",
+      "need": "5",
+      "stones": 4
+    },
+    {
+      "id": "first_sect",
+      "name_key": "ach.first_sect",
+      "kind": "sect",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "sect_rank",
+      "name_key": "ach.sect_rank",
+      "kind": "sect_rank",
+      "need": "2",
+      "stones": 4
+    },
+    {
+      "id": "first_realm_run",
+      "name_key": "ach.first_realm_run",
+      "kind": "realm_clear",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "realm_tier_two",
+      "name_key": "ach.realm_tier_two",
+      "kind": "realm_clear",
+      "need": "2",
+      "stones": 4
+    },
+    {
+      "id": "realm_tier_three",
+      "name_key": "ach.realm_tier_three",
+      "kind": "realm_clear",
+      "need": "3",
+      "stones": 4
+    },
+    {
+      "id": "first_rebirth",
+      "name_key": "ach.first_rebirth",
+      "kind": "lives",
+      "need": "2",
+      "stones": 4
+    },
+    {
+      "id": "third_life",
+      "name_key": "ach.third_life",
+      "kind": "lives",
+      "need": "3",
+      "stones": 4
+    },
+    {
+      "id": "dao_spend",
+      "name_key": "ach.dao_spend",
+      "kind": "dao",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "dao_ten",
+      "name_key": "ach.dao_ten",
+      "kind": "dao",
+      "need": "10",
+      "stones": 4
+    },
+    {
+      "id": "dao_twenty",
+      "name_key": "ach.dao_twenty",
+      "kind": "dao",
+      "need": "20",
+      "stones": 4
+    },
+    {
+      "id": "mandate_day",
+      "name_key": "ach.mandate_day",
+      "kind": "mandate",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "insight_fifty",
+      "name_key": "ach.insight_fifty",
+      "kind": "insight",
+      "need": "50",
+      "stones": 4
+    },
+    {
+      "id": "stones_hundred",
+      "name_key": "ach.stones_hundred",
+      "kind": "stones",
+      "need": "100",
+      "stones": 4
+    },
+    {
+      "id": "herbs_twenty",
+      "name_key": "ach.herbs_twenty",
+      "kind": "herbs",
+      "need": "20",
+      "stones": 4
+    },
+    {
+      "id": "karma_good",
+      "name_key": "ach.karma_good",
+      "kind": "karma",
+      "need": "10",
+      "stones": 4
+    },
+    {
+      "id": "dao_heart_high",
+      "name_key": "ach.dao_heart_high",
+      "kind": "dao_heart",
+      "need": "70",
+      "stones": 4
+    },
+    {
+      "id": "alchemy_unlock",
+      "name_key": "ach.alchemy_unlock",
+      "kind": "alchemy",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "artifact_own",
+      "name_key": "ach.artifact_own",
+      "kind": "artifacts",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "artifact_three",
+      "name_key": "ach.artifact_three",
+      "kind": "artifacts",
+      "need": "3",
+      "stones": 4
+    },
+    {
+      "id": "technique_four",
+      "name_key": "ach.technique_four",
+      "kind": "techniques",
+      "need": "4",
+      "stones": 4
+    },
+    {
+      "id": "technique_eight",
+      "name_key": "ach.technique_eight",
+      "kind": "techniques",
+      "need": "8",
+      "stones": 4
+    },
+    {
+      "id": "age_thirty",
+      "name_key": "ach.age_thirty",
+      "kind": "age",
+      "need": "30",
+      "stones": 4
+    },
+    {
+      "id": "age_eighty",
+      "name_key": "ach.age_eighty",
+      "kind": "age",
+      "need": "80",
+      "stones": 4
+    },
+    {
+      "id": "garden_plot",
+      "name_key": "ach.garden_plot",
+      "kind": "garden",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "library_rank",
+      "name_key": "ach.library_rank",
+      "kind": "cave_rank",
+      "need": "library",
+      "stones": 4
+    },
+    {
+      "id": "furnace_rank",
+      "name_key": "ach.furnace_rank",
+      "kind": "cave_rank",
+      "need": "alchemy_furnace",
+      "stones": 4
+    },
+    {
+      "id": "forge_rank",
+      "name_key": "ach.forge_rank",
+      "kind": "cave_rank",
+      "need": "forge",
+      "stones": 4
+    },
+    {
+      "id": "array_rank",
+      "name_key": "ach.array_rank",
+      "kind": "cave_rank",
+      "need": "spirit_array",
+      "stones": 4
+    },
+    {
+      "id": "wander_on",
+      "name_key": "ach.wander_on",
+      "kind": "wander",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "seclusion_done",
+      "name_key": "ach.seclusion_done",
+      "kind": "flag",
+      "need": "secluded",
+      "stones": 4
+    },
+    {
+      "id": "injury_healed",
+      "name_key": "ach.injury_healed",
+      "kind": "flag",
+      "need": "healed",
+      "stones": 4
+    },
+    {
+      "id": "rival_win",
+      "name_key": "ach.rival_win",
+      "kind": "flag",
+      "need": "rival",
+      "stones": 4
+    },
+    {
+      "id": "boss_kill",
+      "name_key": "ach.boss_kill",
+      "kind": "flag",
+      "need": "boss",
+      "stones": 4
+    },
+    {
+      "id": "region_two",
+      "name_key": "ach.region_two",
+      "kind": "region",
+      "need": "azure_peaks",
+      "stones": 4
+    },
+    {
+      "id": "codex_five",
+      "name_key": "ach.codex_five",
+      "kind": "codex",
+      "need": "5",
+      "stones": 4
+    },
+    {
+      "id": "codex_fifteen",
+      "name_key": "ach.codex_fifteen",
+      "kind": "codex",
+      "need": "15",
+      "stones": 4
+    },
+    {
+      "id": "tutorial_done",
+      "name_key": "ach.tutorial_done",
+      "kind": "tutorial",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "hint_seen",
+      "name_key": "ach.hint_seen",
+      "kind": "hints",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "origin_unlock",
+      "name_key": "ach.origin_unlock",
+      "kind": "origins",
+      "need": "1",
+      "stones": 4
+    },
+    {
+      "id": "full_tree",
+      "name_key": "ach.full_tree",
+      "kind": "dao",
+      "need": "40",
+      "stones": 4
+    }
+  ]
+}
