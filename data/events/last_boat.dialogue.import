@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://chjwo2xp805ri"
+path="res://.godot/imported/last_boat.dialogue-4bba67452b02fdbe4fb375b166309615.tres"
+
+[deps]
+
+source_file="res://data/events/last_boat.dialogue"
+dest_files=["res://.godot/imported/last_boat.dialogue-4bba67452b02fdbe4fb375b166309615.tres"]
+
+[params]
+
+defaults=true

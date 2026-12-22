@@ -1,0 +1,12 @@
+~ start
+narrator: A remnant asks you to keep a cruel vow. [ID:event.ruin_oath.1]
+- Keep the vow [ID:event.ruin_oath.choice_a]
+	$> add_karma(1)
+	$> set_flag("ruin_oath_done")
+	narrator: The choice settles. [ID:event.ruin_oath.2]
+	=> END
+- Break it [ID:event.ruin_oath.choice_b]
+	$> add_karma(-1)
+	$> set_flag("ruin_oath_done")
+	narrator: The road keeps the rest. [ID:event.ruin_oath.3]
+	=> END

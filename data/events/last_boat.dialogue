@@ -1,0 +1,12 @@
+~ start
+narrator: One boat, two drowning voices. [ID:event.last_boat.1]
+- Save the nearer [ID:event.last_boat.choice_a]
+	$> add_karma(1)
+	$> set_flag("last_boat_done")
+	narrator: The choice settles. [ID:event.last_boat.2]
+	=> END
+- Save the farther [ID:event.last_boat.choice_b]
+	$> add_karma(-1)
+	$> set_flag("last_boat_done")
+	narrator: The road keeps the rest. [ID:event.last_boat.3]
+	=> END

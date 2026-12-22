@@ -1,0 +1,12 @@
+~ start
+narrator: The noon bell is late. [ID:event.peak_bell.1]
+- Ring it yourself [ID:event.peak_bell.choice_a]
+	$> add_karma(1)
+	$> set_flag("peak_bell_done")
+	narrator: The choice settles. [ID:event.peak_bell.2]
+	=> END
+- Wait [ID:event.peak_bell.choice_b]
+	$> add_karma(-1)
+	$> set_flag("peak_bell_done")
+	narrator: The road keeps the rest. [ID:event.peak_bell.3]
+	=> END

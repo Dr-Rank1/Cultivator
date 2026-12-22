@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c3jlvt5x1ohit"
+path="res://.godot/imported/tax_or_mercy.dialogue-2913e2098b6f24382cc0354e346cc0ae.tres"
+
+[deps]
+
+source_file="res://data/events/tax_or_mercy.dialogue"
+dest_files=["res://.godot/imported/tax_or_mercy.dialogue-2913e2098b6f24382cc0354e346cc0ae.tres"]
+
+[params]
+
+defaults=true

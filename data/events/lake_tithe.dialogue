@@ -1,0 +1,12 @@
+~ start
+narrator: Fishers ask you to hide their catch. [ID:event.lake_tithe.1]
+- Help them hide it [ID:event.lake_tithe.choice_a]
+	$> add_karma(1)
+	$> set_flag("lake_tithe_done")
+	narrator: The choice settles. [ID:event.lake_tithe.2]
+	=> END
+- Call the wardens [ID:event.lake_tithe.choice_b]
+	$> add_karma(-1)
+	$> set_flag("lake_tithe_done")
+	narrator: The road keeps the rest. [ID:event.lake_tithe.3]
+	=> END

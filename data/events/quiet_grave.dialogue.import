@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://toywi7tvkfhl"
+path="res://.godot/imported/quiet_grave.dialogue-a1aee5d073b0f2a8a6df687107c8daf0.tres"
+
+[deps]
+
+source_file="res://data/events/quiet_grave.dialogue"
+dest_files=["res://.godot/imported/quiet_grave.dialogue-a1aee5d073b0f2a8a6df687107c8daf0.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cfpo6lphefbn7"
+path="res://.godot/imported/rain_race.dialogue-2d03e989ae3f0cfca28b5083c9eaf97d.tres"
+
+[deps]
+
+source_file="res://data/events/rain_race.dialogue"
+dest_files=["res://.godot/imported/rain_race.dialogue-2d03e989ae3f0cfca28b5083c9eaf97d.tres"]
+
+[params]
+
+defaults=true

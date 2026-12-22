@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dbakslojjk2ee"
+path="res://.godot/imported/sword_dust.dialogue-68a97afa03e5656ba8dad4d34e54daa5.tres"
+
+[deps]
+
+source_file="res://data/events/sword_dust.dialogue"
+dest_files=["res://.godot/imported/sword_dust.dialogue-68a97afa03e5656ba8dad4d34e54daa5.tres"]
+
+[params]
+
+defaults=true

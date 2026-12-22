@@ -365,6 +365,201 @@
         "black_lantern_done"
       ],
       "repeatable": false
+    },
+    {
+      "id": "quiet_grave",
+      "file": "res://data/events/quiet_grave.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "quiet_grave_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "tax_or_mercy",
+      "file": "res://data/events/tax_or_mercy.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "tax_or_mercy_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "stolen_manual",
+      "file": "res://data/events/stolen_manual.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "stolen_manual_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "rival_debt",
+      "file": "res://data/events/rival_debt.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "rival_debt_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "sect_bribe",
+      "file": "res://data/events/sect_bribe.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "sect_bribe_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "wounded_rival",
+      "file": "res://data/events/wounded_rival.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "wounded_rival_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "lake_tithe",
+      "file": "res://data/events/lake_tithe.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "lake_tithe_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "ruin_oath",
+      "file": "res://data/events/ruin_oath.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "ruin_oath_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "child_core",
+      "file": "res://data/events/child_core.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "child_core_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "last_boat",
+      "file": "res://data/events/last_boat.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "last_boat_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "herb_thief",
+      "file": "res://data/events/herb_thief.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "herb_thief_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "mist_market",
+      "file": "res://data/events/mist_market.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "mist_market_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "rain_race",
+      "file": "res://data/events/rain_race.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "rain_race_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "peak_bell",
+      "file": "res://data/events/peak_bell.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "peak_bell_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "sword_dust",
+      "file": "res://data/events/sword_dust.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "sword_dust_done"
+      ],
+      "repeatable": false
     }
   ]
 }

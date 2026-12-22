@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://f3pub7v5pyp5"
+path="res://.godot/imported/ruin_oath.dialogue-a76250152c1dff7179f1b665c00a065c.tres"
+
+[deps]
+
+source_file="res://data/events/ruin_oath.dialogue"
+dest_files=["res://.godot/imported/ruin_oath.dialogue-a76250152c1dff7179f1b665c00a065c.tres"]
+
+[params]
+
+defaults=true

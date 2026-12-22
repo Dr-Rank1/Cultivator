@@ -1237,3 +1237,93 @@ event.black_lantern.choice_b,Follow it
 event.black_lantern.2,The choice settles.
 event.black_lantern.3,The road keeps the rest.
 event.black_lantern,Black Lantern
+event.quiet_grave.1,A grave has your name, unfinished.
+event.quiet_grave.choice_a,Cover it
+event.quiet_grave.choice_b,Read the rest
+event.quiet_grave.2,The choice settles.
+event.quiet_grave.3,The road keeps the rest.
+event.quiet_grave,Quiet Grave
+event.tax_or_mercy.1,A collector wants Mei's herbs.
+event.tax_or_mercy.choice_a,Pay the tax
+event.tax_or_mercy.choice_b,Hide the basket
+event.tax_or_mercy.2,The choice settles.
+event.tax_or_mercy.3,The road keeps the rest.
+event.tax_or_mercy,Tax Or Mercy
+event.stolen_manual.1,A junior stole a page to feed a sibling.
+event.stolen_manual.choice_a,Report them
+event.stolen_manual.choice_b,Share a meal
+event.stolen_manual.2,The choice settles.
+event.stolen_manual.3,The road keeps the rest.
+event.stolen_manual,Stolen Manual
+event.rival_debt.1,Shen Wuya asks you to look away.
+event.rival_debt.choice_a,Keep the watch
+event.rival_debt.choice_b,Look away
+event.rival_debt.2,The choice settles.
+event.rival_debt.3,The road keeps the rest.
+event.rival_debt,Rival Debt
+event.sect_bribe.1,A clerk offers rank for silence.
+event.sect_bribe.choice_a,Refuse
+event.sect_bribe.choice_b,Take the stones
+event.sect_bribe.2,The choice settles.
+event.sect_bribe.3,The road keeps the rest.
+event.sect_bribe,Sect Bribe
+event.wounded_rival.1,A rival bleeds on the canyon road.
+event.wounded_rival.choice_a,Bind the wound
+event.wounded_rival.choice_b,Walk past
+event.wounded_rival.2,The choice settles.
+event.wounded_rival.3,The road keeps the rest.
+event.wounded_rival,Wounded Rival
+event.lake_tithe.1,Fishers ask you to hide their catch.
+event.lake_tithe.choice_a,Help them hide it
+event.lake_tithe.choice_b,Call the wardens
+event.lake_tithe.2,The choice settles.
+event.lake_tithe.3,The road keeps the rest.
+event.lake_tithe,Lake Tithe
+event.ruin_oath.1,A remnant asks you to keep a cruel vow.
+event.ruin_oath.choice_a,Keep the vow
+event.ruin_oath.choice_b,Break it
+event.ruin_oath.2,The choice settles.
+event.ruin_oath.3,The road keeps the rest.
+event.ruin_oath,Ruin Oath
+event.child_core.1,A child found a beast core.
+event.child_core.choice_a,Return it to the hall
+event.child_core.choice_b,Buy it cheap
+event.child_core.2,The choice settles.
+event.child_core.3,The road keeps the rest.
+event.child_core,Child Core
+event.last_boat.1,One boat, two drowning voices.
+event.last_boat.choice_a,Save the nearer
+event.last_boat.choice_b,Save the farther
+event.last_boat.2,The choice settles.
+event.last_boat.3,The road keeps the rest.
+event.last_boat,Last Boat
+event.herb_thief.1,Someone cut Mei's bitterleaf at night.
+event.herb_thief.choice_a,Confront them
+event.herb_thief.choice_b,Replant in silence
+event.herb_thief.2,The choice settles.
+event.herb_thief.3,The road keeps the rest.
+event.herb_thief,Herb Thief
+event.mist_market.1,A stall sells maps that redraw themselves.
+event.mist_market.choice_a,Buy a map
+event.mist_market.choice_b,Walk on
+event.mist_market.2,The choice settles.
+event.mist_market.3,The road keeps the rest.
+event.mist_market,Mist Market
+event.rain_race.1,Children race rain down the path.
+event.rain_race.choice_a,Join them
+event.rain_race.choice_b,Keep dry
+event.rain_race.2,The choice settles.
+event.rain_race.3,The road keeps the rest.
+event.rain_race,Rain Race
+event.peak_bell.1,The noon bell is late.
+event.peak_bell.choice_a,Ring it yourself
+event.peak_bell.choice_b,Wait
+event.peak_bell.2,The choice settles.
+event.peak_bell.3,The road keeps the rest.
+event.peak_bell,Peak Bell
+event.sword_dust.1,Practice dust hangs in a shaft of light.
+event.sword_dust.choice_a,Sweep it
+event.sword_dust.choice_b,Watch
+event.sword_dust.2,The choice settles.
+event.sword_dust.3,The road keeps the rest.
+event.sword_dust,Sword Dust

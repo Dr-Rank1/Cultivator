@@ -1,0 +1,12 @@
+~ start
+narrator: A grave has your name, unfinished. [ID:event.quiet_grave.1]
+- Cover it [ID:event.quiet_grave.choice_a]
+	$> add_karma(1)
+	$> set_flag("quiet_grave_done")
+	narrator: The choice settles. [ID:event.quiet_grave.2]
+	=> END
+- Read the rest [ID:event.quiet_grave.choice_b]
+	$> add_karma(-1)
+	$> set_flag("quiet_grave_done")
+	narrator: The road keeps the rest. [ID:event.quiet_grave.3]
+	=> END

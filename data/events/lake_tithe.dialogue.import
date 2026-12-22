@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://jerdqnn2ltlo"
+path="res://.godot/imported/lake_tithe.dialogue-4cac2e286a3a22e2c4b9b67967c00243.tres"
+
+[deps]
+
+source_file="res://data/events/lake_tithe.dialogue"
+dest_files=["res://.godot/imported/lake_tithe.dialogue-4cac2e286a3a22e2c4b9b67967c00243.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cfiw8p80ngt36"
+path="res://.godot/imported/peak_bell.dialogue-4e65ab7ebd8d47604da931e73e254170.tres"
+
+[deps]
+
+source_file="res://data/events/peak_bell.dialogue"
+dest_files=["res://.godot/imported/peak_bell.dialogue-4e65ab7ebd8d47604da931e73e254170.tres"]
+
+[params]
+
+defaults=true

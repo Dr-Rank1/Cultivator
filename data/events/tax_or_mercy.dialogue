@@ -1,0 +1,12 @@
+~ start
+narrator: A collector wants Mei's herbs. [ID:event.tax_or_mercy.1]
+- Pay the tax [ID:event.tax_or_mercy.choice_a]
+	$> add_karma(1)
+	$> set_flag("tax_or_mercy_done")
+	narrator: The choice settles. [ID:event.tax_or_mercy.2]
+	=> END
+- Hide the basket [ID:event.tax_or_mercy.choice_b]
+	$> add_karma(-1)
+	$> set_flag("tax_or_mercy_done")
+	narrator: The road keeps the rest. [ID:event.tax_or_mercy.3]
+	=> END

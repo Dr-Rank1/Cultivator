@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c1jw0k7b0ky7g"
+path="res://.godot/imported/stolen_manual.dialogue-e40c0556949f02687e74df0b0497c5f9.tres"
+
+[deps]
+
+source_file="res://data/events/stolen_manual.dialogue"
+dest_files=["res://.godot/imported/stolen_manual.dialogue-e40c0556949f02687e74df0b0497c5f9.tres"]
+
+[params]
+
+defaults=true

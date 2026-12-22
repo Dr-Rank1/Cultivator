@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dapuh27n3pmie"
+path="res://.godot/imported/rival_debt.dialogue-2317f5299b8357cb0117ea7f18aa98ce.tres"
+
+[deps]
+
+source_file="res://data/events/rival_debt.dialogue"
+dest_files=["res://.godot/imported/rival_debt.dialogue-2317f5299b8357cb0117ea7f18aa98ce.tres"]
+
+[params]
+
+defaults=true

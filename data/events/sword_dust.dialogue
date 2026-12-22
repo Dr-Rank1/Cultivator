@@ -1,0 +1,12 @@
+~ start
+narrator: Practice dust hangs in a shaft of light. [ID:event.sword_dust.1]
+- Sweep it [ID:event.sword_dust.choice_a]
+	$> add_karma(1)
+	$> set_flag("sword_dust_done")
+	narrator: The choice settles. [ID:event.sword_dust.2]
+	=> END
+- Watch [ID:event.sword_dust.choice_b]
+	$> add_karma(-1)
+	$> set_flag("sword_dust_done")
+	narrator: The road keeps the rest. [ID:event.sword_dust.3]
+	=> END

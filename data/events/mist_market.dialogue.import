@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://sq3jb0pm443i"
+path="res://.godot/imported/mist_market.dialogue-2f88ae52d07bf19d9eaf1c6f12b4b35e.tres"
+
+[deps]
+
+source_file="res://data/events/mist_market.dialogue"
+dest_files=["res://.godot/imported/mist_market.dialogue-2f88ae52d07bf19d9eaf1c6f12b4b35e.tres"]
+
+[params]
+
+defaults=true

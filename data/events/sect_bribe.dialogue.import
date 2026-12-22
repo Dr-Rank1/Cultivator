@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://4rd3wr8ybtln"
+path="res://.godot/imported/sect_bribe.dialogue-9dd1e9873ddd4a6734fe5e901fb29adf.tres"
+
+[deps]
+
+source_file="res://data/events/sect_bribe.dialogue"
+dest_files=["res://.godot/imported/sect_bribe.dialogue-9dd1e9873ddd4a6734fe5e901fb29adf.tres"]
+
+[params]
+
+defaults=true

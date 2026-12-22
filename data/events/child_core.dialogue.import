@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c578aawbt6trq"
+path="res://.godot/imported/child_core.dialogue-cfdfccd1d4a0b53d037a1dba21bbe971.tres"
+
+[deps]
+
+source_file="res://data/events/child_core.dialogue"
+dest_files=["res://.godot/imported/child_core.dialogue-cfdfccd1d4a0b53d037a1dba21bbe971.tres"]
+
+[params]
+
+defaults=true

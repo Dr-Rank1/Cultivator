@@ -1,0 +1,12 @@
+~ start
+narrator: A stall sells maps that redraw themselves. [ID:event.mist_market.1]
+- Buy a map [ID:event.mist_market.choice_a]
+	$> add_karma(1)
+	$> set_flag("mist_market_done")
+	narrator: The choice settles. [ID:event.mist_market.2]
+	=> END
+- Walk on [ID:event.mist_market.choice_b]
+	$> add_karma(-1)
+	$> set_flag("mist_market_done")
+	narrator: The road keeps the rest. [ID:event.mist_market.3]
+	=> END

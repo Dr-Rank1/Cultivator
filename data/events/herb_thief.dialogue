@@ -1,0 +1,12 @@
+~ start
+narrator: Someone cut Mei's bitterleaf at night. [ID:event.herb_thief.1]
+- Confront them [ID:event.herb_thief.choice_a]
+	$> add_karma(1)
+	$> set_flag("herb_thief_done")
+	narrator: The choice settles. [ID:event.herb_thief.2]
+	=> END
+- Replant in silence [ID:event.herb_thief.choice_b]
+	$> add_karma(-1)
+	$> set_flag("herb_thief_done")
+	narrator: The road keeps the rest. [ID:event.herb_thief.3]
+	=> END

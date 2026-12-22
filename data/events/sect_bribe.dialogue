@@ -1,0 +1,12 @@
+~ start
+narrator: A clerk offers rank for silence. [ID:event.sect_bribe.1]
+- Refuse [ID:event.sect_bribe.choice_a]
+	$> add_karma(1)
+	$> set_flag("sect_bribe_done")
+	narrator: The choice settles. [ID:event.sect_bribe.2]
+	=> END
+- Take the stones [ID:event.sect_bribe.choice_b]
+	$> add_karma(-1)
+	$> set_flag("sect_bribe_done")
+	narrator: The road keeps the rest. [ID:event.sect_bribe.3]
+	=> END

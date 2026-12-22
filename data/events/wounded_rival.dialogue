@@ -1,0 +1,12 @@
+~ start
+narrator: A rival bleeds on the canyon road. [ID:event.wounded_rival.1]
+- Bind the wound [ID:event.wounded_rival.choice_a]
+	$> add_karma(1)
+	$> set_flag("wounded_rival_done")
+	narrator: The choice settles. [ID:event.wounded_rival.2]
+	=> END
+- Walk past [ID:event.wounded_rival.choice_b]
+	$> add_karma(-1)
+	$> set_flag("wounded_rival_done")
+	narrator: The road keeps the rest. [ID:event.wounded_rival.3]
+	=> END

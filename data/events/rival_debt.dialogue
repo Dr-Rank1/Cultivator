@@ -1,0 +1,12 @@
+~ start
+narrator: Shen Wuya asks you to look away. [ID:event.rival_debt.1]
+- Keep the watch [ID:event.rival_debt.choice_a]
+	$> add_karma(1)
+	$> set_flag("rival_debt_done")
+	narrator: The choice settles. [ID:event.rival_debt.2]
+	=> END
+- Look away [ID:event.rival_debt.choice_b]
+	$> add_karma(-1)
+	$> set_flag("rival_debt_done")
+	narrator: The road keeps the rest. [ID:event.rival_debt.3]
+	=> END

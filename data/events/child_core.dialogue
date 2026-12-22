@@ -1,0 +1,12 @@
+~ start
+narrator: A child found a beast core. [ID:event.child_core.1]
+- Return it to the hall [ID:event.child_core.choice_a]
+	$> add_karma(1)
+	$> set_flag("child_core_done")
+	narrator: The choice settles. [ID:event.child_core.2]
+	=> END
+- Buy it cheap [ID:event.child_core.choice_b]
+	$> add_karma(-1)
+	$> set_flag("child_core_done")
+	narrator: The road keeps the rest. [ID:event.child_core.3]
+	=> END

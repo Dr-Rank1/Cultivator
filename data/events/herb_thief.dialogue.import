@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://vbernaqc1da5"
+path="res://.godot/imported/herb_thief.dialogue-2ea3931e7dabe522bede209f795d1b74.tres"
+
+[deps]
+
+source_file="res://data/events/herb_thief.dialogue"
+dest_files=["res://.godot/imported/herb_thief.dialogue-2ea3931e7dabe522bede209f795d1b74.tres"]
+
+[params]
+
+defaults=true

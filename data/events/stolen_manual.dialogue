@@ -1,0 +1,12 @@
+~ start
+narrator: A junior stole a page to feed a sibling. [ID:event.stolen_manual.1]
+- Report them [ID:event.stolen_manual.choice_a]
+	$> add_karma(1)
+	$> set_flag("stolen_manual_done")
+	narrator: The choice settles. [ID:event.stolen_manual.2]
+	=> END
+- Share a meal [ID:event.stolen_manual.choice_b]
+	$> add_karma(-1)
+	$> set_flag("stolen_manual_done")
+	narrator: The road keeps the rest. [ID:event.stolen_manual.3]
+	=> END
