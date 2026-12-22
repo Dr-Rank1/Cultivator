@@ -4,27 +4,45 @@ extends RefCounted
 ## Loads JSON content into typed dictionaries.
 
 var tuning: Dictionary = {}
+var combat_tuning: Dictionary = {}
 var realms: Dictionary = {}
 var techniques: Dictionary = {}
 var origins: Dictionary = {}
+var enemies: Dictionary = {}
+var loot_tables: Dictionary = {}
 var load_errors: Array[String] = []
 
 
 func load_from_dir(root: String = "res://data") -> void:
 	load_errors.clear()
 	tuning = _read_json(root.path_join("tuning/core.json"))
+	combat_tuning = _read_json(root.path_join("tuning/combat.json"))
 	var realm_file: Dictionary = _read_json(root.path_join("realms.json"))
 	realms = _index_by_id(realm_file.get("realms", []), "realms")
 	var tech_file: Dictionary = _read_json(root.path_join("techniques.json"))
 	techniques = _index_by_id(tech_file.get("techniques", []), "techniques")
 	var origin_file: Dictionary = _read_json(root.path_join("origins.json"))
 	origins = _index_by_id(origin_file.get("origins", []), "origins")
+	var enemy_file: Dictionary = _read_json(root.path_join("enemies.json"))
+	enemies = _index_by_id(enemy_file.get("enemies", []), "enemies")
+	var loot_file: Dictionary = _read_json(root.path_join("loot.json"))
+	loot_tables = _index_by_id(loot_file.get("tables", []), "loot")
 
 
 func tuning_float(key: String, fallback: float) -> float:
 	if tuning.has(key):
 		return float(tuning[key])
 	return fallback
+
+
+func combat_float(key: String, fallback: float) -> float:
+	if combat_tuning.has(key):
+		return float(combat_tuning[key])
+	return fallback
+
+
+func combat_int(key: String, fallback: int) -> int:
+	return int(combat_float(key, float(fallback)))
 
 
 func has_realm(realm_id: String) -> bool:

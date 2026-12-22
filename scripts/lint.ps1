@@ -13,6 +13,7 @@ $targets = @(
     (Join-Path $RepoRoot "ui"),
     (Join-Path $RepoRoot "autoload"),
     (Join-Path $RepoRoot "tests"),
+    (Join-Path $RepoRoot "tools"),
     (Join-Path $RepoRoot "Main.gd")
 )
 

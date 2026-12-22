@@ -62,7 +62,15 @@ Prompt 6 also requires, for the first boss:
 - `manual_optimal` wins 40-60%
 - `auto` wins 25-45%
 
-Those Prompt 6 bands are recorded here after that prompt tunes `data/tuning/combat.json`. Until then they are pending.
+Prompt 6 measured `mist_sovereign` over 2000 runs, seed 1, default loadout `basic_strike,cinder_palm,stone_fist,iron_needle` except the naive row, which uses `basic_strike`:
+
+```
+naive win_rate = 0.0000          (loss 100%, floor 70%)
+manual_optimal win_rate = 0.4400 (band 0.40-0.60)
+auto win_rate = 0.4360           (band 0.25-0.45)
+```
+
+The same seed-1 run printed median duration 41 / 67 / 61 ticks and median damage 70.20 / 69.60 / 69.36. Seeds 42 and 99 stayed inside the same bands. `player_hp` 65-68 is a plateau; 69 lifts auto above 0.45.
 
 ## Offline
 

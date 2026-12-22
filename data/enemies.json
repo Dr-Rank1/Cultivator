@@ -1,0 +1,261 @@
+{
+  "enemies": [
+    {
+      "id": "dew_hare",
+      "name_key": "enemy.dew_hare",
+      "element": "wood",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 42.0,
+      "atk": 9.0,
+      "def": 5.0,
+      "qi": 20.0,
+      "loot_id": "tier1",
+      "intents": [
+        {"id": "nip", "priority": 1, "telegraph_ticks": 10, "targeting": "single", "power": 8.0, "element": "wood", "effects": []},
+        {"id": "bind", "priority": 2, "hp_below": 0.45, "telegraph_ticks": 12, "targeting": "single", "power": 6.0, "element": "wood", "effects": [{"kind": "status", "status": "entangle"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "mist_fox",
+      "name_key": "enemy.mist_fox",
+      "element": "water",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 38.0,
+      "atk": 10.0,
+      "def": 4.0,
+      "qi": 22.0,
+      "loot_id": "tier1",
+      "intents": [
+        {"id": "feint", "priority": 1, "telegraph_ticks": 8, "targeting": "single", "power": 7.0, "element": "water", "effects": []},
+        {"id": "chill_bite", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "single", "power": 9.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "moss_toad",
+      "name_key": "enemy.moss_toad",
+      "element": "earth",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 70.0,
+      "atk": 8.0,
+      "def": 9.0,
+      "qi": 18.0,
+      "loot_id": "tier1",
+      "intents": [
+        {"id": "slam", "priority": 1, "telegraph_ticks": 14, "targeting": "single", "power": 10.0, "element": "earth", "effects": []},
+        {"id": "leap", "priority": 2, "every_n": 3, "telegraph_ticks": 16, "targeting": "area", "power": 11.0, "element": "earth", "effects": [{"kind": "status", "status": "stagger"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "thorn_hawk",
+      "name_key": "enemy.thorn_hawk",
+      "element": "metal",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 36.0,
+      "atk": 11.0,
+      "def": 4.0,
+      "qi": 18.0,
+      "loot_id": "tier1",
+      "intents": [
+        {"id": "dive", "priority": 1, "telegraph_ticks": 9, "targeting": "single", "power": 10.0, "element": "metal", "effects": []},
+        {"id": "talons", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "single", "power": 8.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "terrace_wolf",
+      "name_key": "enemy.terrace_wolf",
+      "element": "metal",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 90.0,
+      "atk": 16.0,
+      "def": 8.0,
+      "qi": 28.0,
+      "loot_id": "tier2",
+      "intents": [
+        {"id": "sunder", "priority": 2, "telegraph_ticks": 12, "targeting": "single", "power": 10.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]},
+        {"id": "lunge", "priority": 1, "telegraph_ticks": 10, "targeting": "single", "power": 14.0, "element": "metal", "effects": []}
+      ],
+      "phases": []
+    },
+    {
+      "id": "peak_goat",
+      "name_key": "enemy.peak_goat",
+      "element": "earth",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 100.0,
+      "atk": 15.0,
+      "def": 12.0,
+      "qi": 24.0,
+      "loot_id": "tier2",
+      "intents": [
+        {"id": "charge", "priority": 1, "telegraph_ticks": 14, "targeting": "area", "power": 15.0, "element": "earth", "effects": []}
+      ],
+      "phases": []
+    },
+    {
+      "id": "cloud_crane",
+      "name_key": "enemy.cloud_crane",
+      "element": "water",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 80.0,
+      "atk": 15.0,
+      "def": 7.0,
+      "qi": 30.0,
+      "loot_id": "tier2",
+      "intents": [
+        {"id": "peck", "priority": 1, "telegraph_ticks": 8, "targeting": "single", "power": 12.0, "element": "water", "effects": []},
+        {"id": "gust", "priority": 2, "every_n": 3, "telegraph_ticks": 12, "targeting": "area", "power": 11.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "sword_moth",
+      "name_key": "enemy.sword_moth",
+      "element": "metal",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 70.0,
+      "atk": 14.0,
+      "def": 6.0,
+      "qi": 22.0,
+      "loot_id": "tier2",
+      "intents": [
+        {"id": "swarm", "priority": 1, "telegraph_ticks": 7, "targeting": "single", "power": 8.0, "element": "metal", "effects": []},
+        {"id": "razor", "priority": 2, "every_n": 2, "telegraph_ticks": 11, "targeting": "single", "power": 13.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "dust_jackal",
+      "name_key": "enemy.dust_jackal",
+      "element": "metal",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 140.0,
+      "atk": 24.0,
+      "def": 12.0,
+      "qi": 36.0,
+      "loot_id": "tier3",
+      "intents": [
+        {"id": "harass", "priority": 1, "telegraph_ticks": 9, "targeting": "single", "power": 14.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]},
+        {"id": "lunge", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "single", "power": 18.0, "element": "metal", "effects": []}
+      ],
+      "phases": []
+    },
+    {
+      "id": "canyon_scorpion",
+      "name_key": "enemy.canyon_scorpion",
+      "element": "earth",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 150.0,
+      "atk": 22.0,
+      "def": 16.0,
+      "qi": 32.0,
+      "loot_id": "tier3",
+      "intents": [
+        {"id": "sting", "priority": 1, "telegraph_ticks": 13, "targeting": "single", "power": 16.0, "element": "earth", "effects": [{"kind": "status", "status": "stagger"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "ash_kite",
+      "name_key": "enemy.ash_kite",
+      "element": "fire",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 120.0,
+      "atk": 25.0,
+      "def": 10.0,
+      "qi": 34.0,
+      "loot_id": "tier3",
+      "intents": [
+        {"id": "strafe", "priority": 1, "telegraph_ticks": 8, "targeting": "single", "power": 13.0, "element": "fire", "effects": []},
+        {"id": "burn_dive", "priority": 2, "every_n": 2, "telegraph_ticks": 12, "targeting": "area", "power": 15.0, "element": "fire", "effects": [{"kind": "status", "status": "burn"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "cinder_lizard",
+      "name_key": "enemy.cinder_lizard",
+      "element": "fire",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 135.0,
+      "atk": 23.0,
+      "def": 11.0,
+      "qi": 30.0,
+      "loot_id": "tier3",
+      "intents": [
+        {"id": "spit", "priority": 1, "telegraph_ticks": 11, "targeting": "single", "power": 14.0, "element": "fire", "effects": [{"kind": "status", "status": "burn"}]}
+      ],
+      "phases": []
+    },
+    {
+      "id": "mist_sovereign",
+      "name_key": "enemy.mist_sovereign",
+      "element": "water",
+      "tier": 1,
+      "boss": true,
+      "realm_id": "body_tempering",
+      "hp": 200.0,
+      "atk": 15.0,
+      "def": 7.0,
+      "qi": 40.0,
+      "loot_id": "boss1",
+      "intents": [
+        {"id": "lash", "priority": 2, "telegraph_ticks": 12, "targeting": "single", "power": 5.0, "element": "water", "effects": []},
+        {"id": "chill_wave", "priority": 3, "every_n": 2, "telegraph_ticks": 14, "targeting": "area", "power": 7.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]},
+        {"id": "drown", "priority": 4, "phase": 2, "telegraph_ticks": 10, "targeting": "area", "power": 9.0, "element": "water", "effects": [{"kind": "status", "status": "chill"}]}
+      ],
+      "phases": [
+        {"id": 1, "hp_below": 1.0},
+        {"id": 2, "hp_below": 0.5}
+      ]
+    },
+    {
+      "id": "peak_tyrant",
+      "name_key": "enemy.peak_tyrant",
+      "element": "metal",
+      "tier": 2,
+      "boss": true,
+      "realm_id": "qi_condensation",
+      "hp": 420.0,
+      "atk": 26.0,
+      "def": 16.0,
+      "qi": 55.0,
+      "loot_id": "boss2",
+      "intents": [
+        {"id": "cleave", "priority": 1, "telegraph_ticks": 12, "targeting": "single", "power": 18.0, "element": "metal", "effects": []},
+        {"id": "sunder_roar", "priority": 2, "every_n": 2, "telegraph_ticks": 14, "targeting": "area", "power": 14.0, "element": "metal", "effects": [{"kind": "status", "status": "sunder"}]},
+        {"id": "execute", "priority": 3, "phase": 2, "telegraph_ticks": 10, "targeting": "single", "power": 24.0, "element": "metal", "effects": [{"kind": "status", "status": "stagger"}]}
+      ],
+      "phases": [
+        {"id": 1, "hp_below": 1.0},
+        {"id": 2, "hp_below": 0.45}
+      ]
+    }
+  ]
+}

@@ -4,7 +4,111 @@
       "id": "basic_strike",
       "name_key": "technique.basic_strike",
       "realm_id": "body_tempering",
-      "element": "wood"
+      "element": "wood",
+      "qi_cost": 6.0,
+      "cooldown_ticks": 20,
+      "power": 14.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "reed_bind",
+      "name_key": "technique.reed_bind",
+      "realm_id": "body_tempering",
+      "element": "wood",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 30,
+      "power": 8.0,
+      "targeting": "single",
+      "effects": [{"kind": "status", "status": "entangle"}]
+    },
+    {
+      "id": "cinder_palm",
+      "name_key": "technique.cinder_palm",
+      "realm_id": "body_tempering",
+      "element": "fire",
+      "qi_cost": 7.0,
+      "cooldown_ticks": 22,
+      "power": 15.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "ember_lash",
+      "name_key": "technique.ember_lash",
+      "realm_id": "body_tempering",
+      "element": "fire",
+      "qi_cost": 9.0,
+      "cooldown_ticks": 32,
+      "power": 9.0,
+      "targeting": "single",
+      "effects": [{"kind": "status", "status": "burn"}]
+    },
+    {
+      "id": "stone_fist",
+      "name_key": "technique.stone_fist",
+      "realm_id": "body_tempering",
+      "element": "earth",
+      "qi_cost": 7.0,
+      "cooldown_ticks": 24,
+      "power": 13.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "ridge_slam",
+      "name_key": "technique.ridge_slam",
+      "realm_id": "body_tempering",
+      "element": "earth",
+      "qi_cost": 10.0,
+      "cooldown_ticks": 36,
+      "power": 10.0,
+      "targeting": "area",
+      "effects": [{"kind": "status", "status": "stagger"}]
+    },
+    {
+      "id": "iron_needle",
+      "name_key": "technique.iron_needle",
+      "realm_id": "body_tempering",
+      "element": "metal",
+      "qi_cost": 6.0,
+      "cooldown_ticks": 18,
+      "power": 12.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "sunder_edge",
+      "name_key": "technique.sunder_edge",
+      "realm_id": "body_tempering",
+      "element": "metal",
+      "qi_cost": 9.0,
+      "cooldown_ticks": 34,
+      "power": 8.0,
+      "targeting": "single",
+      "effects": [{"kind": "status", "status": "sunder"}]
+    },
+    {
+      "id": "mist_needle",
+      "name_key": "technique.mist_needle",
+      "realm_id": "body_tempering",
+      "element": "water",
+      "qi_cost": 6.0,
+      "cooldown_ticks": 20,
+      "power": 12.0,
+      "targeting": "single",
+      "effects": []
+    },
+    {
+      "id": "rime_touch",
+      "name_key": "technique.rime_touch",
+      "realm_id": "body_tempering",
+      "element": "water",
+      "qi_cost": 8.0,
+      "cooldown_ticks": 30,
+      "power": 8.0,
+      "targeting": "single",
+      "effects": [{"kind": "status", "status": "chill"}]
     }
   ]
 }

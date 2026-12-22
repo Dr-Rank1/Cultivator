@@ -53,3 +53,10 @@
 - Seclusion stays locked until Qi Condensation. The button is disabled and the reason is shown.
 - Offline summary shows elapsed time in seconds through NumberFormat.
 
+## 2026-12-22: Prompt 6 combat sim
+- Enemy basics use `enemy_basic_power`. Sharing the player basic made first-boss tuning move both sides at once.
+- Parry only answers a telegraphed intent. Basics still land, so Guard and fight length stay relevant.
+- Intent choice is a priority-weighted pick through the injected Rng. A fixed highest-priority intent made every seed identical.
+- Auto-battle Guards only in the last `auto_guard_telegraph_ticks`, casts in generating order when it can, and never Parries or Dodges. Guarding the whole wind-up starved qi and stalled the kill.
+- First-boss bands use `player_hp` 67 and `enemy_basic_power` 20. HP 65-68 holds the Prompt 6 rates; 69 pushes auto over 45%.
+

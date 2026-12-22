@@ -10,6 +10,8 @@ func test_sample_content_validates() -> void:
 	assert_eq(errors.size(), 0, str(errors))
 	assert_true(db.has_realm("body_tempering"))
 	assert_true(db.techniques.has("basic_strike"))
+	assert_eq(db.techniques.size(), 10)
+	assert_true(db.enemies.has("mist_sovereign"))
 
 
 func test_missing_i18n_is_reported() -> void:

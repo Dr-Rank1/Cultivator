@@ -73,6 +73,29 @@ tier.true,True
 tier.mixed,Mixed
 tier.chaotic,Chaotic
 technique.basic_strike,Basic Strike
+technique.reed_bind,Reed Bind
+technique.cinder_palm,Cinder Palm
+technique.ember_lash,Ember Lash
+technique.stone_fist,Stone Fist
+technique.ridge_slam,Ridge Slam
+technique.iron_needle,Iron Needle
+technique.sunder_edge,Sunder Edge
+technique.mist_needle,Mist Needle
+technique.rime_touch,Rime Touch
+enemy.dew_hare,Dewhorn Hare
+enemy.mist_fox,Mistveil Fox
+enemy.moss_toad,Mossback Toad
+enemy.thorn_hawk,Thornquill Hawk
+enemy.terrace_wolf,Terrace Wolf
+enemy.peak_goat,Galehorn Goat
+enemy.cloud_crane,Cloudstep Crane
+enemy.sword_moth,Terrace Swordmoth
+enemy.dust_jackal,Blackwind Jackal
+enemy.canyon_scorpion,Canyon Scorpion
+enemy.ash_kite,Ashwing Kite
+enemy.cinder_lizard,Cinderback Lizard
+enemy.mist_sovereign,Mist Sovereign
+enemy.peak_tyrant,Peak Tyrant
 error.unknown_command,Unknown command
 error.save_write,Could not write the save
 error.save_rename,Could not finish the save
