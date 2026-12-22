@@ -85,7 +85,14 @@ func dismiss_offline() -> void:
 func send(command: SimCommand) -> SimResult:
 	var result: SimResult = sim.apply_command(command)
 	_drain_events()
-	if result.ok and (CaveFlow.owns(command.kind) or SectFlow.owns(command.kind)):
+	if (
+		result.ok
+		and (
+			CaveFlow.owns(command.kind)
+			or SectFlow.owns(command.kind)
+			or RealmFlow.owns(command.kind)
+		)
+	):
 		Save.write_state(snapshot())
 	return result
 
@@ -99,6 +106,7 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 	combat.start(enemy_id, combat_loadout(), realm_id, Settings.timing_assist)
 	if sim != null:
 		ItemMods.apply_combat(combat, sim.state, content)
+		RealmCombat.apply(combat, sim.state, content)
 	combat_paused = false
 	combat_auto = false
 	hit_stop_frames = 0
@@ -166,33 +174,15 @@ func finish_tribulation() -> void:
 
 
 func debug_jump_rain() -> void:
-	if not OS.is_debug_build() or sim == null or not sim.state.life_started:
-		return
-	sim.state.realm_id = "body_tempering"
-	sim.state.stage_index = content.stage_count("body_tempering")
-	sim.state.qi = content.gate_qi("body_tempering")
-	sim.state.injured = false
+	DebugJump.rain(sim, content)
 
 
 func debug_jump_foundation() -> void:
-	if not OS.is_debug_build() or sim == null or not sim.state.life_started:
-		return
-	sim.state.realm_id = "qi_condensation"
-	sim.state.stage_index = content.stage_count("qi_condensation")
-	sim.state.qi = content.gate_qi("qi_condensation")
-	ItemBag.add(sim.state, content, "foundation_pill", 1.0)
-	sim.state.insight = maxf(sim.state.insight, 40.0)
-	ItemBag.add(sim.state, content, "talisman", 1.0)
-	sim.state.alchemy_unlocked = true
-	sim.state.injured = false
-	sim.state.lifespan_years = maxf(
-		sim.state.lifespan_years,
-		(
-			content.tuning_float("lifespan_start_years", 80.0)
-			+ content.lifespan_add("body_tempering")
-			+ content.lifespan_add("qi_condensation")
-		)
-	)
+	DebugJump.foundation(sim, content)
+
+
+func debug_jump_core() -> void:
+	DebugJump.core(sim, content)
 
 
 func _restore_tribulation() -> void:
@@ -222,6 +212,8 @@ func _tick_tribulation(delta: float) -> void:
 func end_duel() -> void:
 	if sim != null and sim.state.pending_fight != "":
 		var victory: bool = combat != null and combat.state.outcome == "victory"
+		if combat != null and RealmFlow.in_fight(sim.state) and combat.state.player.max_hp > 0.0:
+			sim.state.realm_run["hp_ratio"] = combat.state.player.hp / combat.state.player.max_hp
 		send(SimCommand.new("finish_fight", {"victory": victory}))
 	elif combat != null and combat.state.outcome == "victory" and sim != null:
 		_grant_loot(combat.state.loot_item, combat.state.loot_amount)

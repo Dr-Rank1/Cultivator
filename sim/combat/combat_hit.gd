@@ -45,9 +45,9 @@ static func deal_fast(
 ) -> void:
 	var stacks: int = attacker.resonance if use_resonance else 0
 	var elem_mult: float = tune.elem_neutral
-	if str(CombatMath.OVERCOMES.get(element, "")) == defender.element:
+	if CombatMath.OVERCOMES.get(element, "") == defender.element:
 		elem_mult = tune.elem_over
-	elif str(CombatMath.OVERCOMES.get(defender.element, "")) == element:
+	elif CombatMath.OVERCOMES.get(defender.element, "") == element:
 		elem_mult = tune.elem_under
 	var raw: float = CombatMath.raw_damage(
 		power,
@@ -88,7 +88,7 @@ static func hurt(
 static func apply_effects(
 	sim_state: CombatState, content: ContentDB, target: CombatActor, effects: Variant
 ) -> void:
-	if typeof(effects) != TYPE_ARRAY:
+	if typeof(effects) != TYPE_ARRAY or (effects as Array).is_empty():
 		return
 	for row: Variant in effects:
 		if typeof(row) != TYPE_DICTIONARY:
@@ -128,13 +128,13 @@ static func status_ticks(content: ContentDB, status_id: String) -> int:
 
 static func pick_intent(
 	sim_state: CombatState, content: ContentDB, enemy_record: Dictionary, rng: SimRng
-) -> void:
+) -> Dictionary:
 	sim_state.intent_count += 1
 	var ready: Array[Dictionary] = []
 	var weights: Array[float] = []
 	var intents: Variant = enemy_record.get("intents", [])
 	if typeof(intents) != TYPE_ARRAY:
-		return
+		return {}
 	for row: Variant in intents:
 		if typeof(row) != TYPE_DICTIONARY:
 			continue
@@ -144,12 +144,13 @@ static func pick_intent(
 		ready.append(intent)
 		weights.append(float(maxi(int(intent.get("priority", 1)), 1)))
 	if ready.is_empty():
-		return
+		return {}
 	var chosen: Dictionary = ready[rng.weighted_pick(weights)]
 	sim_state.intent_id = str(chosen.get("id", ""))
 	sim_state.telegraph_left = int(
 		chosen.get("telegraph_ticks", content.combat_int("telegraph_ticks_default", 12))
 	)
+	return chosen
 
 
 static func intent_ready(sim_state: CombatState, intent: Dictionary) -> bool:

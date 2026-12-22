@@ -109,3 +109,13 @@
 - Combat shows four technique buttons. Extra known techniques replace the last slot with the newest extra.
 - Dao stays sealed until Prompt 13.
 
+## 2026-12-22: Prompt 12 Secret Realms
+- Save version is 4. Version 3 lives migrate with empty `realm_run`, `dao_insight` 0, and `realm_tier_cleared` 0.
+- Secret Realms unlock at Core Formation. Tiers 2 and 3 unlock by clearing the previous tier.
+- Relic bonuses multiply, then clamp to the caps in `data/tuning/secret.json`. Matching the primary spirit-root element adds 4% attack. Three relics sharing a tag add 8% attack.
+- Realm commands persist immediately, the same way cave and sect commands do.
+- Abandoning a run keeps 50% of marks and scales Insight, Dao Insight, and spirit ore by floors cleared over 12.
+- Bot duration counts fight ticks plus 22 seconds per floor and 12 seconds per relic choice, so a median run lands in the 5-8 minute band.
+- Pause, focus-out, close, and Back now write the save. The old pause helper returned before `write_state`.
+- `scripts/test` imports only when the class cache is missing or older than a watched script. Lint still always imports.
+

@@ -134,6 +134,18 @@ auto_battle_efficiency ~= 0.70
 
 Measured as auto win-rate or time-to-kill against the same regular enemies, within 0.05 of 0.70 relative to skilled manual play.
 
+## Secret Realms
+
+Median Core Formation bot, 200 runs, seed 1, auto combat, highest attack-plus-HP relic:
+
+```
+tier 1 win_rate = 0.8600    median_s = 350.3    target 0.85, 300-480 s
+tier 2 win_rate = 0.5850    median_s = 351.4    target 0.60, 300-480 s
+tier 3 win_rate = 0.3850    median_s = 346.3    target 0.35, 300-480 s
+```
+
+`scripts/sim_realm` fails if a win rate misses its target by more than 0.12, or if median duration leaves 300-480 seconds.
+
 ## Measurement notes
 - Qi and currencies are 64-bit floats.
 - The bot uses the same sim, Rng, and Clock as tests.

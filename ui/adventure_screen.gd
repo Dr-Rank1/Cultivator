@@ -5,6 +5,7 @@ extends ScrollContainer
 signal fight_requested(enemy_id: String)
 signal event_requested(event_id: String, path: String)
 signal toast_requested(text: String)
+signal realm_requested
 
 var _column: VBoxContainer
 var _sheet: PanelContainer
@@ -30,6 +31,9 @@ func _ready() -> void:
 	_wander = InkTheme.button(tr("ui.wander"))
 	_wander.pressed.connect(_on_wander)
 	_column.add_child(_wander)
+	var realm: Button = InkTheme.button(tr("ui.secret_realm"))
+	realm.pressed.connect(func() -> void: realm_requested.emit())
+	_column.add_child(realm)
 	_build_map()
 	_sheet = PanelContainer.new()
 	_sheet.visible = false

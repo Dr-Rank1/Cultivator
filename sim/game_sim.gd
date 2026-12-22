@@ -76,6 +76,8 @@ func apply_command(command: SimCommand) -> SimResult:
 				result = CaveFlow.handle(state, _content, command)
 			elif SectFlow.owns(command.kind):
 				result = SectFlow.handle(state, _content, _rng, command)
+			elif RealmFlow.owns(command.kind):
+				result = RealmFlow.handle(state, _content, _rng, command)
 	return result
 
 
@@ -216,8 +218,11 @@ func _apply_seconds(seconds: float, mode: String) -> void:
 func _finish_fight(victory: bool) -> SimResult:
 	var mission_id: String = state.sect_mission
 	var rival: bool = state.pending_rival
+	var realm_fight: bool = RealmFlow.in_fight(state)
 	var result: SimResult = WorldFlow.finish_fight(state, _content, _rng, victory)
 	SectFlow.on_fight_end(state, _content, victory, mission_id, rival)
+	if realm_fight:
+		RealmFlow.on_fight_end(state, _content, _rng, victory)
 	return result
 
 

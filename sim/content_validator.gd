@@ -17,6 +17,7 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 	errors.append_array(WorldValidator.new().validate(db, i18n_keys))
 	errors.append_array(ItemValidator.new().validate(db, i18n_keys))
 	errors.append_array(CaveSectValidator.new().validate(db, i18n_keys))
+	errors.append_array(RelicValidator.new().validate(db, i18n_keys))
 	return errors
 
 

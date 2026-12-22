@@ -97,6 +97,9 @@ func _ready() -> void:
 		var alchemy_debug: Button = InkTheme.button(tr("ui.debug_alchemy"))
 		alchemy_debug.pressed.connect(_on_debug_alchemy)
 		column.add_child(alchemy_debug)
+		var core_debug: Button = InkTheme.button(tr("ui.debug_core"))
+		core_debug.pressed.connect(_on_debug_core)
+		column.add_child(core_debug)
 	refresh()
 
 
@@ -186,6 +189,11 @@ func _on_debug_foundation() -> void:
 
 func _on_debug_alchemy() -> void:
 	Game.send(SimCommand.new("unlock_alchemy"))
+	refresh()
+
+
+func _on_debug_core() -> void:
+	Game.debug_jump_core()
 	refresh()
 
 

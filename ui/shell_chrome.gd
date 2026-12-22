@@ -69,6 +69,22 @@ static func add_tabs(column: VBoxContainer, handler: Callable) -> HBoxContainer:
 	return tabs
 
 
+static func show_tabs(tabs: HBoxContainer, shown: bool) -> void:
+	tabs.visible = shown
+	tabs.get_parent().visible = shown
+
+
+static func open_item(
+	which: String, bag: PanelContainer, alchemy: PanelContainer, artifacts: PanelContainer
+) -> void:
+	if which == "bag":
+		bag.call("open")
+	elif which == "alchemy":
+		alchemy.call("open")
+	else:
+		artifacts.call("open")
+
+
 static func attach_home_screens(column: VBoxContainer) -> Dictionary:
 	var cave: ScrollContainer = ScrollContainer.new()
 	cave.set_script(load("res://ui/cave_screen.gd"))

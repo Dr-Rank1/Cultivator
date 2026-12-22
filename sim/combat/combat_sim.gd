@@ -8,6 +8,10 @@ var _rng: SimRng
 var _content: ContentDB
 var _enemy_record: Dictionary = {}
 var _intent: Dictionary = {}
+var _intent_power: float = 0.0
+var _intent_element: String = "wood"
+var _intent_targeting: String = "single"
+var _intent_effects: Variant = []
 var _has_phases: bool = false
 var _qi_regen: float = 0.002
 var _guard_drain: float = 0.004
@@ -110,6 +114,7 @@ func restore(data: Dictionary) -> void:
 	_rng.set_state(state.rng_state)
 	_enemy_record = _content.enemies.get(state.enemy_id, {})
 	_intent = CombatHit.intent_by_id(_enemy_record, state.intent_id)
+	_cache_intent()
 	_has_phases = typeof(_enemy_record.get("phases", [])) == TYPE_ARRAY
 	_has_phases = _has_phases and not (_enemy_record.get("phases", []) as Array).is_empty()
 
@@ -206,7 +211,7 @@ func _tick_actor(actor: CombatActor) -> void:
 		actor.basic_cd -= 1
 	if not actor.cooldowns.is_empty():
 		for key: String in actor.cooldowns:
-			var left: int = int(actor.cooldowns[key])
+			var left: int = actor.cooldowns[key]
 			if left > 0:
 				actor.cooldowns[key] = left - 1
 	if actor.statuses.is_empty():
@@ -219,7 +224,7 @@ func _tick_actor(actor: CombatActor) -> void:
 		if str(row.get("id", "")) == "burn":
 			CombatHit.hurt(state, actor, actor.max_hp * _burn_frac, actor == state.player)
 		if ticks <= 0:
-			_clear_flag(actor, str(row.get("id", "")))
+			actor.clear_flag(str(row.get("id", "")))
 			actor.statuses.remove_at(i)
 		else:
 			i += 1
@@ -257,15 +262,15 @@ func _advance_intent() -> void:
 			state,
 			state.enemy,
 			state.player,
-			float(_intent.get("power", 0.0)),
-			str(_intent.get("element", state.enemy.element)),
-			str(_intent.get("targeting", "single")),
+			_intent_power,
+			_intent_element,
+			_intent_targeting,
 			true,
 			false,
 			_tune,
 			true
 		)
-		CombatHit.apply_effects(state, _content, state.player, _intent.get("effects", []))
+		CombatHit.apply_effects(state, _content, state.player, _intent_effects)
 	if state.enemy.hp > 0.0 and state.player.hp > 0.0:
 		_refresh_intent()
 
@@ -283,17 +288,12 @@ func _check_end() -> void:
 
 
 func _refresh_intent() -> void:
-	CombatHit.pick_intent(state, _content, _enemy_record, _rng)
-	_intent = CombatHit.intent_by_id(_enemy_record, state.intent_id)
+	_intent = CombatHit.pick_intent(state, _content, _enemy_record, _rng)
+	_cache_intent()
 
 
-func _clear_flag(actor: CombatActor, status_id: String) -> void:
-	match status_id:
-		"stagger":
-			actor.staggered = false
-		"entangle":
-			actor.entangled = false
-		"sunder":
-			actor.sundered = false
-		"chill":
-			actor.chilled = false
+func _cache_intent() -> void:
+	_intent_power = float(_intent.get("power", 0.0))
+	_intent_element = str(_intent.get("element", state.enemy.element))
+	_intent_targeting = str(_intent.get("targeting", "single"))
+	_intent_effects = _intent.get("effects", [])

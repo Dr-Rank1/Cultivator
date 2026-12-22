@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+powershell.exe -NoProfile -File "$ROOT/scripts/sim_realm.ps1" "$@"

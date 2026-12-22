@@ -50,4 +50,4 @@ func _notification(what: int) -> void:
 func _save_if_running() -> void:
 	if Game == null or Game.sim == null:
 		return
-		write_state(Game.snapshot())
+	write_state(Game.snapshot())

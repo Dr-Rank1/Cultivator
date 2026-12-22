@@ -610,3 +610,79 @@ technique.heng_guard,Heng Guard
 technique.stone_breath,Stone Breath
 technique.mountain_root,Mountain Root
 technique.blackwind_crash,Blackwind Crash
+ui.secret_realm,Secret Realm
+ui.secret_locked,Secret Realms open at Core Formation.
+ui.secret_start,Enter the realm
+ui.secret_resume,Resume the run
+ui.secret_abandon,Abandon run
+ui.secret_tier,Tier
+ui.secret_floor,Floor
+ui.secret_seed,Seed
+ui.secret_currency,Realm marks
+ui.secret_pick,Choose a relic
+ui.secret_enter,Enter floor
+ui.secret_rest,Rest and recover
+ui.secret_merchant,Buy a relic
+ui.secret_event_insight,Take the lesson
+ui.secret_event_risk,Take the risk
+ui.secret_treasure,Open the cache
+ui.secret_summary,Run summary
+ui.secret_cleared,Realm cleared
+ui.secret_failed,Run ended
+ui.debug_core,Debug: Core gate
+ui.realm_atk,Attack
+ui.realm_hp,Health
+ui.realm_cd,Cooldown
+node.combat,Combat
+node.elite,Elite
+node.rest,Rest
+node.merchant,Merchant
+node.event,Event
+node.treasure,Treasure
+node.boss,Boss
+error.realm_locked,Secret Realms are still sealed.
+error.realm_busy,A run is already underway.
+error.realm_none,No Secret Realm run is active.
+error.realm_tier,That tier is still sealed.
+error.realm_pick,Choose one of the offered relics.
+error.realm_marks,Not enough realm marks.
+relic.leaf_edge,Leaf Edge
+relic.root_guard,Root Guard
+relic.sap_flow,Sap Flow
+relic.vine_bind,Vine Bind
+relic.grove_heart,Grove Heart
+relic.spring_cut,Spring Cut
+relic.ember_fang,Ember Fang
+relic.cinder_mail,Cinder Mail
+relic.ash_step,Ash Step
+relic.flame_ring,Flame Ring
+relic.hearth_pulse,Hearth Pulse
+relic.blaze_mark,Blaze Mark
+relic.stone_palm,Stone Palm
+relic.clay_ward,Clay Ward
+relic.ridge_step,Ridge Step
+relic.loam_heart,Loam Heart
+relic.canyon_guard,Canyon Guard
+relic.dust_seal,Dust Seal
+relic.iron_edge,Iron Edge
+relic.steel_mail,Steel Mail
+relic.needle_step,Needle Step
+relic.ore_heart,Ore Heart
+relic.forge_mark,Forge Mark
+relic.silver_cut,Silver Cut
+relic.mist_edge,Mist Edge
+relic.tide_ward,Tide Ward
+relic.reed_step,Reed Step
+relic.well_heart,Well Heart
+relic.rain_seal,Rain Seal
+relic.current_cut,Current Cut
+relic.paper_charm,Paper Charm
+relic.ink_seal,Ink Seal
+relic.empty_cup,Empty Cup
+relic.quiet_bell,Quiet Bell
+relic.worn_token,Worn Token
+relic.spare_cord,Spare Cord
+relic.plain_ring,Plain Ring
+relic.still_lamp,Still Lamp
+relic.open_hand,Open Hand
+relic.closed_fist,Closed Fist

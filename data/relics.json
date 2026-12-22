@@ -1,0 +1,554 @@
+{
+  "relics": [
+    {
+      "id": "leaf_edge",
+      "name_key": "relic.leaf_edge",
+      "element": "wood",
+      "tags": [
+        "edge",
+        "wood"
+      ],
+      "atk_mult": 1.1,
+      "hp_mult": 1.0,
+      "cooldown_mult": 1.0,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "root_guard",
+      "name_key": "relic.root_guard",
+      "element": "wood",
+      "tags": [
+        "ward",
+        "wood"
+      ],
+      "atk_mult": 1.0,
+      "hp_mult": 1.1,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.94,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "sap_flow",
+      "name_key": "relic.sap_flow",
+      "element": "wood",
+      "tags": [
+        "heart",
+        "wood"
+      ],
+      "atk_mult": 1.04,
+      "hp_mult": 1.06,
+      "cooldown_mult": 0.96,
+      "taken_mult": 1.0,
+      "heal_frac": 0.04
+    },
+    {
+      "id": "vine_bind",
+      "name_key": "relic.vine_bind",
+      "element": "wood",
+      "tags": [
+        "step",
+        "wood"
+      ],
+      "atk_mult": 1.06,
+      "hp_mult": 1.02,
+      "cooldown_mult": 0.94,
+      "taken_mult": 0.98,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "grove_heart",
+      "name_key": "relic.grove_heart",
+      "element": "wood",
+      "tags": [
+        "heart",
+        "wood"
+      ],
+      "atk_mult": 1.02,
+      "hp_mult": 1.12,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.96,
+      "heal_frac": 0.06
+    },
+    {
+      "id": "spring_cut",
+      "name_key": "relic.spring_cut",
+      "element": "wood",
+      "tags": [
+        "edge",
+        "wood"
+      ],
+      "atk_mult": 1.12,
+      "hp_mult": 0.98,
+      "cooldown_mult": 0.98,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "ember_fang",
+      "name_key": "relic.ember_fang",
+      "element": "fire",
+      "tags": [
+        "edge",
+        "fire"
+      ],
+      "atk_mult": 1.12,
+      "hp_mult": 0.98,
+      "cooldown_mult": 0.98,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "cinder_mail",
+      "name_key": "relic.cinder_mail",
+      "element": "fire",
+      "tags": [
+        "ward",
+        "fire"
+      ],
+      "atk_mult": 1.0,
+      "hp_mult": 1.08,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.93,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "ash_step",
+      "name_key": "relic.ash_step",
+      "element": "fire",
+      "tags": [
+        "step",
+        "fire"
+      ],
+      "atk_mult": 1.05,
+      "hp_mult": 1.0,
+      "cooldown_mult": 0.92,
+      "taken_mult": 0.98,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "flame_ring",
+      "name_key": "relic.flame_ring",
+      "element": "fire",
+      "tags": [
+        "edge",
+        "fire"
+      ],
+      "atk_mult": 1.08,
+      "hp_mult": 1.02,
+      "cooldown_mult": 0.96,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "hearth_pulse",
+      "name_key": "relic.hearth_pulse",
+      "element": "fire",
+      "tags": [
+        "heart",
+        "fire"
+      ],
+      "atk_mult": 1.03,
+      "hp_mult": 1.08,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.97,
+      "heal_frac": 0.05
+    },
+    {
+      "id": "blaze_mark",
+      "name_key": "relic.blaze_mark",
+      "element": "fire",
+      "tags": [
+        "edge",
+        "fire"
+      ],
+      "atk_mult": 1.11,
+      "hp_mult": 1.0,
+      "cooldown_mult": 0.97,
+      "taken_mult": 1.02,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "stone_palm",
+      "name_key": "relic.stone_palm",
+      "element": "earth",
+      "tags": [
+        "edge",
+        "earth"
+      ],
+      "atk_mult": 1.08,
+      "hp_mult": 1.04,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.98,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "clay_ward",
+      "name_key": "relic.clay_ward",
+      "element": "earth",
+      "tags": [
+        "ward",
+        "earth"
+      ],
+      "atk_mult": 1.0,
+      "hp_mult": 1.12,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.92,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "ridge_step",
+      "name_key": "relic.ridge_step",
+      "element": "earth",
+      "tags": [
+        "step",
+        "earth"
+      ],
+      "atk_mult": 1.04,
+      "hp_mult": 1.06,
+      "cooldown_mult": 0.95,
+      "taken_mult": 0.97,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "loam_heart",
+      "name_key": "relic.loam_heart",
+      "element": "earth",
+      "tags": [
+        "heart",
+        "earth"
+      ],
+      "atk_mult": 1.02,
+      "hp_mult": 1.1,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.96,
+      "heal_frac": 0.05
+    },
+    {
+      "id": "canyon_guard",
+      "name_key": "relic.canyon_guard",
+      "element": "earth",
+      "tags": [
+        "ward",
+        "earth"
+      ],
+      "atk_mult": 1.02,
+      "hp_mult": 1.08,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.94,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "dust_seal",
+      "name_key": "relic.dust_seal",
+      "element": "earth",
+      "tags": [
+        "ward",
+        "earth"
+      ],
+      "atk_mult": 1.03,
+      "hp_mult": 1.06,
+      "cooldown_mult": 0.98,
+      "taken_mult": 0.95,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "iron_edge",
+      "name_key": "relic.iron_edge",
+      "element": "metal",
+      "tags": [
+        "edge",
+        "metal"
+      ],
+      "atk_mult": 1.12,
+      "hp_mult": 1.0,
+      "cooldown_mult": 0.98,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "steel_mail",
+      "name_key": "relic.steel_mail",
+      "element": "metal",
+      "tags": [
+        "ward",
+        "metal"
+      ],
+      "atk_mult": 1.0,
+      "hp_mult": 1.1,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.93,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "needle_step",
+      "name_key": "relic.needle_step",
+      "element": "metal",
+      "tags": [
+        "step",
+        "metal"
+      ],
+      "atk_mult": 1.06,
+      "hp_mult": 1.0,
+      "cooldown_mult": 0.93,
+      "taken_mult": 0.98,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "ore_heart",
+      "name_key": "relic.ore_heart",
+      "element": "metal",
+      "tags": [
+        "heart",
+        "metal"
+      ],
+      "atk_mult": 1.03,
+      "hp_mult": 1.09,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.97,
+      "heal_frac": 0.04
+    },
+    {
+      "id": "forge_mark",
+      "name_key": "relic.forge_mark",
+      "element": "metal",
+      "tags": [
+        "edge",
+        "metal"
+      ],
+      "atk_mult": 1.09,
+      "hp_mult": 1.03,
+      "cooldown_mult": 0.97,
+      "taken_mult": 0.99,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "silver_cut",
+      "name_key": "relic.silver_cut",
+      "element": "metal",
+      "tags": [
+        "edge",
+        "metal"
+      ],
+      "atk_mult": 1.11,
+      "hp_mult": 0.99,
+      "cooldown_mult": 0.96,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "mist_edge",
+      "name_key": "relic.mist_edge",
+      "element": "water",
+      "tags": [
+        "edge",
+        "water"
+      ],
+      "atk_mult": 1.09,
+      "hp_mult": 1.02,
+      "cooldown_mult": 0.97,
+      "taken_mult": 0.99,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "tide_ward",
+      "name_key": "relic.tide_ward",
+      "element": "water",
+      "tags": [
+        "ward",
+        "water"
+      ],
+      "atk_mult": 1.0,
+      "hp_mult": 1.11,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.93,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "reed_step",
+      "name_key": "relic.reed_step",
+      "element": "water",
+      "tags": [
+        "step",
+        "water"
+      ],
+      "atk_mult": 1.05,
+      "hp_mult": 1.03,
+      "cooldown_mult": 0.93,
+      "taken_mult": 0.98,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "well_heart",
+      "name_key": "relic.well_heart",
+      "element": "water",
+      "tags": [
+        "heart",
+        "water"
+      ],
+      "atk_mult": 1.02,
+      "hp_mult": 1.1,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.96,
+      "heal_frac": 0.06
+    },
+    {
+      "id": "rain_seal",
+      "name_key": "relic.rain_seal",
+      "element": "water",
+      "tags": [
+        "ward",
+        "water"
+      ],
+      "atk_mult": 1.03,
+      "hp_mult": 1.07,
+      "cooldown_mult": 0.98,
+      "taken_mult": 0.95,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "current_cut",
+      "name_key": "relic.current_cut",
+      "element": "water",
+      "tags": [
+        "edge",
+        "water"
+      ],
+      "atk_mult": 1.1,
+      "hp_mult": 1.0,
+      "cooldown_mult": 0.96,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "paper_charm",
+      "name_key": "relic.paper_charm",
+      "element": "neutral",
+      "tags": [
+        "heart"
+      ],
+      "atk_mult": 1.04,
+      "hp_mult": 1.04,
+      "cooldown_mult": 0.98,
+      "taken_mult": 0.98,
+      "heal_frac": 0.03
+    },
+    {
+      "id": "ink_seal",
+      "name_key": "relic.ink_seal",
+      "element": "neutral",
+      "tags": [
+        "ward"
+      ],
+      "atk_mult": 1.02,
+      "hp_mult": 1.06,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.95,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "empty_cup",
+      "name_key": "relic.empty_cup",
+      "element": "neutral",
+      "tags": [
+        "heart"
+      ],
+      "atk_mult": 1.0,
+      "hp_mult": 1.08,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.97,
+      "heal_frac": 0.07
+    },
+    {
+      "id": "quiet_bell",
+      "name_key": "relic.quiet_bell",
+      "element": "neutral",
+      "tags": [
+        "step"
+      ],
+      "atk_mult": 1.03,
+      "hp_mult": 1.02,
+      "cooldown_mult": 0.94,
+      "taken_mult": 0.98,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "worn_token",
+      "name_key": "relic.worn_token",
+      "element": "neutral",
+      "tags": [
+        "ward"
+      ],
+      "atk_mult": 1.04,
+      "hp_mult": 1.05,
+      "cooldown_mult": 0.99,
+      "taken_mult": 0.96,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "spare_cord",
+      "name_key": "relic.spare_cord",
+      "element": "neutral",
+      "tags": [
+        "step"
+      ],
+      "atk_mult": 1.05,
+      "hp_mult": 1.01,
+      "cooldown_mult": 0.95,
+      "taken_mult": 0.99,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "plain_ring",
+      "name_key": "relic.plain_ring",
+      "element": "neutral",
+      "tags": [
+        "edge"
+      ],
+      "atk_mult": 1.07,
+      "hp_mult": 1.02,
+      "cooldown_mult": 0.98,
+      "taken_mult": 1.0,
+      "heal_frac": 0.0
+    },
+    {
+      "id": "still_lamp",
+      "name_key": "relic.still_lamp",
+      "element": "neutral",
+      "tags": [
+        "heart"
+      ],
+      "atk_mult": 1.02,
+      "hp_mult": 1.07,
+      "cooldown_mult": 0.97,
+      "taken_mult": 0.97,
+      "heal_frac": 0.04
+    },
+    {
+      "id": "open_hand",
+      "name_key": "relic.open_hand",
+      "element": "neutral",
+      "tags": [
+        "heart"
+      ],
+      "atk_mult": 1.01,
+      "hp_mult": 1.09,
+      "cooldown_mult": 1.0,
+      "taken_mult": 0.96,
+      "heal_frac": 0.05
+    },
+    {
+      "id": "closed_fist",
+      "name_key": "relic.closed_fist",
+      "element": "neutral",
+      "tags": [
+        "edge"
+      ],
+      "atk_mult": 1.1,
+      "hp_mult": 1.0,
+      "cooldown_mult": 0.97,
+      "taken_mult": 1.01,
+      "heal_frac": 0.0
+    }
+  ]
+}

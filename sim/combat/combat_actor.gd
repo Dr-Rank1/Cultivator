@@ -30,6 +30,20 @@ var chilled: bool = false
 var cooldown_mult: float = 1.0
 
 
+func clear_flag(status_id: String) -> void:
+	match status_id:
+		"stagger":
+			staggered = false
+		"entangle":
+			entangled = false
+		"sunder":
+			sundered = false
+		"chill":
+			chilled = false
+		_:
+			pass
+
+
 func has_status(status_id: String) -> bool:
 	for row: Dictionary in statuses:
 		if str(row.get("id", "")) == status_id and int(row.get("ticks", 0)) > 0:

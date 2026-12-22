@@ -28,6 +28,8 @@ var sect_tuning: Dictionary = {}
 var sects: Dictionary = {}
 var sect_missions: Dictionary = {}
 var sect_shop: Dictionary = {}
+var secret_tuning: Dictionary = {}
+var relics: Dictionary = {}
 var load_errors: Array[String] = []
 
 
@@ -67,6 +69,8 @@ func load_from_dir(root: String = "res://data") -> void:
 	sects = _index_by_id(sect_file.get("sects", []), "sects")
 	sect_missions = _index_by_id(sect_file.get("missions", []), "missions")
 	sect_shop = _index_by_id(sect_file.get("shop", []), "shop")
+	secret_tuning = _read_json(root.path_join("tuning/secret.json"))
+	relics = _index_by_id(_read_json(root.path_join("relics.json")).get("relics", []), "relics")
 
 
 func tuning_float(key: String, fallback: float) -> float:

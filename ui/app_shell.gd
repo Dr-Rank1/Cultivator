@@ -26,6 +26,7 @@ var _alchemy: PanelContainer
 var _artifacts: PanelContainer
 var _cave: ScrollContainer
 var _sect: ScrollContainer
+var _realm: PanelContainer
 
 
 func _ready() -> void:
@@ -82,7 +83,7 @@ func _ready() -> void:
 	_settings.set_script(load("res://ui/settings_panel.gd"))
 	add_child(_settings)
 	_new_life.connect("began", _refresh_visibility)
-	_cultivate.connect("training_requested", _open_training)
+	_cultivate.connect("training_requested", _set_training.bind(true))
 	_cultivate.connect("settings_requested", _open_settings)
 	_cultivate.connect("tribulation_requested", _open_prep)
 	_cultivate.connect("bag_requested", _open_item.bind("bag"))
@@ -100,7 +101,7 @@ func _ready() -> void:
 	_tribulation.connect("closed", _close_tribulation)
 	_tribulation.connect("retry_prep", _open_prep)
 	_training.connect("fight_requested", _start_fight)
-	_training.connect("closed", _close_training)
+	_training.connect("closed", _set_training.bind(false))
 	_combat.connect("closed", _close_combat)
 	_balloon = PanelContainer.new()
 	_balloon.set_script(load("res://ui/dialogue_balloon.gd"))
@@ -117,7 +118,15 @@ func _ready() -> void:
 	_alchemy.connect("closed", _bag.refresh)
 	_artifacts.connect("closed", _bag.refresh)
 	_adventure.connect("fight_requested", _start_fight)
+	_adventure.connect("realm_requested", _open_realm)
 	_sect.connect("fight_requested", _start_fight)
+	_realm = PanelContainer.new()
+	_realm.set_script(load("res://ui/realm_screen.gd"))
+	add_child(_realm)
+	_realm.connect("fight_requested", _start_fight)
+	_realm.connect("closed", _refresh_visibility)
+	if Game.sim != null and RealmFlow.in_fight(Game.sim.state):
+		_open_realm()
 	_adventure.connect("event_requested", _open_event)
 	_adventure.connect("toast_requested", _show_toast)
 	_balloon.connect("finished", _on_event_finished)
@@ -165,7 +174,9 @@ func _refresh_visibility() -> void:
 	var training: bool = _training != null and _training.visible
 	var trial: bool = _tribulation != null and _tribulation.visible
 	_new_life.visible = not started
-	_tabs.visible = started and not fighting and not training and not trial
+	ShellChrome.show_tabs(
+		_tabs, started and not fighting and not training and not trial and not _realm.visible
+	)
 	_cultivate.visible = (
 		started and _tab == "cultivate" and not fighting and not training and not trial
 	)
@@ -192,8 +203,7 @@ func _open_prep() -> void:
 
 
 func _close_prep() -> void:
-	if _prep.has_method("refresh"):
-		_prep.visible = false
+	_prep.visible = false
 
 
 func _start_tribulation() -> void:
@@ -209,33 +219,28 @@ func _close_tribulation() -> void:
 	_refresh_visibility()
 
 
-func _open_training() -> void:
-	_training.visible = true
-	_refresh_visibility()
-
-
-func _close_training() -> void:
-	_training.visible = false
+func _set_training(shown: bool) -> void:
+	_training.visible = shown
 	_refresh_visibility()
 
 
 func _open_settings() -> void:
-	if _settings.has_method("open"):
-		_settings.call("open")
+	_settings.call("open")
+
+
+func _open_realm() -> void:
+	_realm.call("open")
+	_refresh_visibility()
 
 
 func _open_item(which: String) -> void:
-	if which == "bag":
-		_bag.call("open")
-	elif which == "alchemy":
-		_alchemy.call("open")
-	else:
-		_artifacts.call("open")
+	ShellChrome.open_item(which, _bag, _alchemy, _artifacts)
 
 
 func _start_fight(enemy_id: String) -> void:
 	Game.start_duel(enemy_id)
 	_training.visible = false
+	_realm.visible = false
 	_combat.visible = true
 	if _combat.has_method("begin_fight"):
 		_combat.call("begin_fight")
@@ -247,6 +252,8 @@ func _close_combat() -> void:
 	if _event_id != "":
 		Game.send(SimCommand.new("finish_event", {"event_id": _event_id}))
 		_event_id = ""
+	if Game.sim != null and RealmFlow.active(Game.sim.state):
+		_open_realm()
 	_refresh_visibility()
 
 
@@ -266,8 +273,7 @@ func _on_event_finished(event_id: String) -> void:
 
 
 func _show_toast(text: String) -> void:
-	if _toast.has_method("show_text"):
-		_toast.call("show_text", text)
+	_toast.call("show_text", text)
 
 
 func _on_return() -> void:
@@ -287,6 +293,7 @@ func _show_offline() -> void:
 
 
 func _on_save_message(message_key: String) -> void:
-	if message_key == "error.save_recovered":
-		_offline_body.text = tr(message_key)
-		_offline.visible = true
+	if message_key != "error.save_recovered":
+		return
+	_offline_body.text = tr(message_key)
+	_offline.visible = true
