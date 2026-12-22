@@ -391,6 +391,96 @@
       "name_key": "item.koi_scale",
       "kind": "mat",
       "stack": 99
+    },
+    {
+      "id": "guard_badge",
+      "name_key": "item.guard_badge",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "lantern_wick",
+      "name_key": "item.lantern_wick",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "eel_skin",
+      "name_key": "item.eel_skin",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "lotus_silk",
+      "name_key": "item.lotus_silk",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "heron_plume",
+      "name_key": "item.heron_plume",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "turtle_plate",
+      "name_key": "item.turtle_plate",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "jelly_film",
+      "name_key": "item.jelly_film",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "ape_fur",
+      "name_key": "item.ape_fur",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "sentinel_shard",
+      "name_key": "item.sentinel_shard",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "rime_crystal",
+      "name_key": "item.rime_crystal",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "snow_down",
+      "name_key": "item.snow_down",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "owl_tuft",
+      "name_key": "item.owl_tuft",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "ruin_dust",
+      "name_key": "item.ruin_dust",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "mist_leaf",
+      "name_key": "item.mist_leaf",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "rain_stem",
+      "name_key": "item.rain_stem",
+      "kind": "herb",
+      "stack": 99
     }
   ]
 }
