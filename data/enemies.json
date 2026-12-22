@@ -1014,6 +1014,326 @@
         }
       ],
       "phases": []
+    },
+    {
+      "id": "well_serpent",
+      "name_key": "enemy.well_serpent",
+      "element": "water",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "stair_fox",
+      "name_key": "enemy.stair_fox",
+      "element": "fire",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "cloud_yak",
+      "name_key": "enemy.cloud_yak",
+      "element": "earth",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "terrace_mantis",
+      "name_key": "enemy.terrace_mantis",
+      "element": "wood",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "peak_hare",
+      "name_key": "enemy.peak_hare",
+      "element": "wood",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "wind_kite",
+      "name_key": "enemy.wind_kite",
+      "element": "metal",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "stone_macaque",
+      "name_key": "enemy.stone_macaque",
+      "element": "earth",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "mist_ibis",
+      "name_key": "enemy.mist_ibis",
+      "element": "water",
+      "tier": 2,
+      "boss": false,
+      "realm_id": "qi_condensation",
+      "hp": 82.0,
+      "atk": 14.0,
+      "def": 8.0,
+      "qi": 32.0,
+      "loot_id": "tier2",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 12,
+          "targeting": "single",
+          "power": 11.200000000000001,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 9.799999999999999,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
     }
   ]
 }
