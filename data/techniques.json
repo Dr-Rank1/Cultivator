@@ -1,0 +1,10 @@
+{
+  "techniques": [
+    {
+      "id": "basic_strike",
+      "name_key": "technique.basic_strike",
+      "realm_id": "body_tempering",
+      "element": "wood"
+    }
+  ]
+}

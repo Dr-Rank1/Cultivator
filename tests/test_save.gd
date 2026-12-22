@@ -1,0 +1,81 @@
+extends GutTest
+
+
+func _state() -> GameState:
+	var state: GameState = GameState.new()
+	state.seed = 7
+	state.qi = 12.5
+	state.tick = 125
+	state.game_seconds = 12.5
+	state.last_unix = 1700000000.0
+	return state
+
+
+func test_round_trip() -> void:
+	var fs: MemorySaveFs = MemorySaveFs.new()
+	var store: SaveStore = SaveStore.new(fs, "user://test_saves_round")
+	assert_true(store.write_state(_state()))
+	var loaded: Variant = store.load_state()
+	assert_not_null(loaded)
+	assert_eq(loaded.qi, 12.5)
+	assert_eq(loaded.tick, 125)
+
+
+func test_failed_rename_keeps_previous_save() -> void:
+	var fs: MemorySaveFs = MemorySaveFs.new()
+	var store: SaveStore = SaveStore.new(fs, "user://test_saves_fail")
+	var first: GameState = _state()
+	assert_true(store.write_state(first))
+	var second: GameState = _state()
+	second.qi = 99.0
+	fs.fail_rename_to = store.save_path()
+	assert_false(store.write_state(second))
+	var loaded: Variant = store.load_state()
+	assert_not_null(loaded)
+	assert_eq(loaded.qi, 12.5)
+
+
+func test_corrupt_primary_loads_backup() -> void:
+	var fs: MemorySaveFs = MemorySaveFs.new()
+	var store: SaveStore = SaveStore.new(fs, "user://test_saves_corrupt")
+	assert_true(store.write_state(_state()))
+	var newer: GameState = _state()
+	newer.qi = 20.0
+	assert_true(store.write_state(newer))
+	fs.write_text(store.save_path(), "junk text")
+	var loaded: Variant = store.load_state()
+	assert_not_null(loaded)
+	assert_eq(loaded.qi, 12.5)
+	assert_eq(store.last_message_key, "error.save_recovered")
+
+
+func test_corrupt_primary_is_not_rotated_into_backup() -> void:
+	var fs: MemorySaveFs = MemorySaveFs.new()
+	var store: SaveStore = SaveStore.new(fs, "user://test_saves_corrupt_rotate")
+	assert_true(store.write_state(_state()))
+	var newer: GameState = _state()
+	newer.qi = 20.0
+	assert_true(store.write_state(newer))
+	fs.write_text(store.save_path(), "junk text")
+	var recovered: GameState = _state()
+	recovered.qi = 33.0
+	assert_true(store.write_state(recovered))
+	assert_eq(fs.read_text(store.backup_path(1)).contains("junk text"), false)
+	fs.write_text(store.save_path(), "junk again")
+	var loaded: Variant = store.load_state()
+	assert_not_null(loaded)
+	assert_eq(loaded.qi, 12.5)
+	assert_eq(store.last_message_key, "error.save_recovered")
+
+
+func test_fixture_v1_migrates() -> void:
+	var codec: SaveCodec = SaveCodec.new()
+	var encoded: String = codec.encode(_state())
+	var decoded: Variant = codec.decode(encoded)
+	assert_not_null(decoded)
+	assert_eq(decoded.save_version, 1)
+	var fixture: FileAccess = FileAccess.open("res://tests/fixtures/save_v1.json", FileAccess.READ)
+	assert_not_null(fixture)
+	var fixture_state: Variant = codec.decode(fixture.get_as_text())
+	assert_not_null(fixture_state)
+	assert_eq(fixture_state.seed, 7)

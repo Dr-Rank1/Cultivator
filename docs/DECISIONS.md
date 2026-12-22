@@ -36,3 +36,12 @@
 - Auto-battle casts from a priority list and may Guard. It never Parries or Dodges. Target efficiency 70%.
 - Dao Tree has 40 nodes covering qi, offline cap, starts, origins, Harmony, seclusion, rerolls and combat assists.
 - Art identity is ink-wash on warm paper, with color-plus-shape element coding and one style-lock paragraph.
+
+## 2026-12-22: Prompt 4 architecture and saves
+- GUT 9.7.1 is vendored under `addons/gut`. gdtoolkit 4.8.0 runs gdformat and gdlint. Dialogue Manager stays uninstalled.
+- Save files store `payload` as a canonical JSON string and hash that exact string with SHA-256. Hashing a re-parsed Dictionary failed because JSON turns ints into floats.
+- Offline elapsed time uses unix timestamps so a time-zone change is not treated as tampering. A clock that moves backwards grants 0. A jump past the cap is clamped.
+- `SceneTree.quit()` does not send `WM_CLOSE_REQUEST`, so Game saves on `NOTIFICATION_EXIT_TREE`. Pause, focus-out, window close, and Android back still save immediately.
+- A corrupt primary is deleted instead of rotated into backup 1, so the last good backups stay intact.
+- Android export excludes `addons/gut` and `tests`. `project.godot` registers `res://i18n/strings.en.translation`, and the APK also packs `*.csv` so the runtime catalog can load.
+

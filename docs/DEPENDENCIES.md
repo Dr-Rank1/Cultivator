@@ -7,6 +7,8 @@ Pinned third-party inputs. Nothing else enters the game unless a later prompt as
 | --- | --- | --- |
 | Godot | 4.7.2.stable | Standard build, Compatibility renderer |
 | godot-mcp-runtime | 4.0.1 | MCP server, MIT. No project addon. |
+| GUT | 9.7.1 | Vendored in `addons/gut`. MIT. Matches Godot 4.7.x. |
+| gdtoolkit | 4.8.0 | gdformat and gdlint. MIT. Installed with pip for this user. |
 
 ## Skills
 | Repo | Commit | Installed skills |
@@ -17,4 +19,4 @@ Pinned third-party inputs. Nothing else enters the game unless a later prompt as
 Both skill repos are MIT. Skills were read before install. No hooks or install scripts were copied. The ziva `tests/check_snippets.py` helper stayed in the clone and was not installed.
 
 ## Later prompts
-GUT, gdtoolkit, and Dialogue Manager are not installed yet. Record their pins here when those prompts land.
+Dialogue Manager is not installed yet. Record its pin here when that prompt lands.

@@ -1,0 +1,10 @@
+{
+  "realms": [
+    {
+      "id": "body_tempering",
+      "name_key": "realm.body_tempering",
+      "stages": 9,
+      "starter_technique": "basic_strike"
+    }
+  ]
+}

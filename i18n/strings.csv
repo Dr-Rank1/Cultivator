@@ -1,0 +1,16 @@
+keys,en
+ui.title,Ninefold Ascension
+ui.version,Version
+ui.clock,Clock
+ui.qi,Qi
+ui.tick,Tick
+ui.save_ok,Saved
+ui.save_loaded,Save loaded
+ui.save_new,New life
+realm.body_tempering,Body Tempering
+technique.basic_strike,Basic Strike
+error.unknown_command,Unknown command
+error.save_write,Could not write the save
+error.save_rename,Could not finish the save
+error.save_recovered,Save was damaged; restored the last good backup
+error.save_missing,No valid save found
