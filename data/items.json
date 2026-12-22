@@ -301,6 +301,96 @@
       "name_key": "item.crane_plume",
       "kind": "mat",
       "stack": 99
+    },
+    {
+      "id": "well_pearl",
+      "name_key": "item.well_pearl",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "yak_wool",
+      "name_key": "item.yak_wool",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "mantis_blade",
+      "name_key": "item.mantis_blade",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "kite_ribbon",
+      "name_key": "item.kite_ribbon",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "ibis_crest",
+      "name_key": "item.ibis_crest",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "jackal_tooth",
+      "name_key": "item.jackal_tooth",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "scorpion_sting",
+      "name_key": "item.scorpion_sting",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "ash_plume",
+      "name_key": "item.ash_plume",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "lizard_scale",
+      "name_key": "item.lizard_scale",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "ram_plate",
+      "name_key": "item.ram_plate",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "adder_skin",
+      "name_key": "item.adder_skin",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "bat_wing",
+      "name_key": "item.bat_wing",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "scarab_shell",
+      "name_key": "item.scarab_shell",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "vulture_quill",
+      "name_key": "item.vulture_quill",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "koi_scale",
+      "name_key": "item.koi_scale",
+      "kind": "mat",
+      "stack": 99
     }
   ]
 }
