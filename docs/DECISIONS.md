@@ -68,3 +68,14 @@
 - The debug overlay counts `InputEventScreenTouch` only. Android also emits mouse events, and counting both closed the overlay on the fifth tap.
 - Android export sets `permissions/vibrate=true` so hit and parry haptics can run.
 
+## 2026-12-22: Prompt 8 tribulation
+- Save version stays 1. Dao Heart, injury, stub consumables, Tribulation Insight, and the live tribulation snapshot default in `from_dict`.
+- Body Tempering to Qi Condensation needs no pill. Later gates need the realm pill or the GDD Insight threshold.
+- Heart Demon checks use the GDD formula. A choice whose karma sign matches current karma adds the authored bonus, then the result still clamps to 0.15-0.90.
+- Guard windows scale with Dao Heart, talismans, artifacts, and timing assist. A guard lasts that many ticks, so a long telegraph must be answered late.
+- Difficulty tiers are a seeded weighted pick, 5/4/4 for gentle/steady/harsh. Gentle telegraphs fit the unprepared window; later tiers do not, so a naive early guard fails them.
+- Full-tribulation score is 15 from Act I, 19 per Heart Demon check, and 15 or 10 from Absorption. Two checks wound a perfect Act I and III; three checks ascend.
+- Awakening Rain scores 34 per guarded wave. Three waves ascend; two waves wound.
+- Pill, talisman, and artifact counts are stubs until Prompt 10. Debug Foundation jump grants a foundation pill and a talisman.
+- Official 2000-run bands are measured on Qi Condensation to Foundation. Awakening Rain is a skill check: `manual_optimal` can clear every seed.
+

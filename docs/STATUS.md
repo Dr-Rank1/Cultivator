@@ -1,25 +1,25 @@
 # Status
 
 ## Phase
-Prompt 7: combat UI and feel. Training Grounds can start any duel, and the phone fight screen is playable.
+Prompt 8: breakthroughs and Heavenly Tribulation. Alpha 0.1 is playable: cultivate, fight, and break through.
 
 ## What changed
-- Game hosts a live CombatSim. Cultivation ticks pause during a duel.
-- Combat screen: night wash, telegraphs, Guard hold / tap Parry / swipe Dodge, technique cooldown sweeps, Auto, Pause, Flee on regular hunts.
-- Training Grounds lists every enemy and boss, sorted by tier, with realm and element glyph.
-- Settings: timing assist, auto-guard, reduced motion, haptics off, large text.
-- Hit feedback: damage numbers, ink blots, slash shader, hit-stop, shake, haptics. Debug overlay is 5-tap and debug-only.
-- Android export now requests VIBRATE.
+- Major-realm gates open a preparation screen with an honest success band, then a full-screen tribulation.
+- Body Tempering to Qi Condensation is Awakening Rain: Act I only, 3 waves, 3 lanes.
+- Qi Condensation onward uses Thunder, Heart Demon, and Absorption.
+- Outcomes are Ascend, Wounded, or Failed. Failures grant Tribulation Insight. The save is never deleted.
+- Mid-tribulation snapshots resume after a kill. Debug jumps reach Awakening Rain and the Foundation gate.
+- `scripts/sim_tribulation` measures prepared `manual_optimal` and unprepared `naive` ascend rates.
 
 ## Next 3 tasks
-1. Prompt 8: breakthroughs and tribulation.
-2. Prompt 9: world, exploration and events.
-3. Fold the 5-minute phone playtest notes into combat feel.
+1. Alpha 0.1 gate: play 20 minutes on the phone before Prompt 9.
+2. Prompt 9: world, exploration and events. Dialogue Manager stays uninstalled until that prompt asks.
+3. Fold phone playtest notes into combat and tribulation feel.
 
 ## Known issues
 - `scripts/sim_balance` is still a stub.
 - Adventure, Cave, Sect, and Dao stay sealed.
-- The major-realm gate is a stub: Break Through reports that the Tribulation arrives in a later build.
+- Pills, talismans, and artifact charges are stub counts until Prompt 10.
 - Qi thresholds are authored to the time targets; Prompt 14 must prove them with the balance bot.
 - Windowed boots on this Intel HD 630 PC print Godot's ANGLE fallback warning. Headless boot and the phone are clean.
 - Auto-battle is available from Training Grounds before Qi Condensation so duels can be checked.

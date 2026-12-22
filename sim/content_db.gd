@@ -5,11 +5,13 @@ extends RefCounted
 
 var tuning: Dictionary = {}
 var combat_tuning: Dictionary = {}
+var tribulation_tuning: Dictionary = {}
 var realms: Dictionary = {}
 var techniques: Dictionary = {}
 var origins: Dictionary = {}
 var enemies: Dictionary = {}
 var loot_tables: Dictionary = {}
+var tribulation: Dictionary = {}
 var load_errors: Array[String] = []
 
 
@@ -17,6 +19,8 @@ func load_from_dir(root: String = "res://data") -> void:
 	load_errors.clear()
 	tuning = _read_json(root.path_join("tuning/core.json"))
 	combat_tuning = _read_json(root.path_join("tuning/combat.json"))
+	tribulation_tuning = _read_json(root.path_join("tuning/tribulation.json"))
+	tribulation = _read_json(root.path_join("tribulation.json"))
 	var realm_file: Dictionary = _read_json(root.path_join("realms.json"))
 	realms = _index_by_id(realm_file.get("realms", []), "realms")
 	var tech_file: Dictionary = _read_json(root.path_join("techniques.json"))
@@ -43,6 +47,36 @@ func combat_float(key: String, fallback: float) -> float:
 
 func combat_int(key: String, fallback: int) -> int:
 	return int(combat_float(key, float(fallback)))
+
+
+func trib_float(key: String, fallback: float) -> float:
+	if tribulation_tuning.has(key):
+		return float(tribulation_tuning[key])
+	return fallback
+
+
+func trib_int(key: String, fallback: int) -> int:
+	return int(trib_float(key, float(fallback)))
+
+
+func tribulation_realm(realm_id: String) -> Dictionary:
+	var realms_data: Variant = tribulation.get("realms", {})
+	if typeof(realms_data) != TYPE_DICTIONARY:
+		return {}
+	var indexed: Dictionary = realms_data
+	if not indexed.has(realm_id):
+		return {}
+	var record: Variant = indexed[realm_id]
+	if typeof(record) != TYPE_DICTIONARY:
+		return {}
+	return record
+
+
+func heart_nodes() -> Array:
+	var nodes: Variant = tribulation.get("heart_nodes", [])
+	if typeof(nodes) != TYPE_ARRAY:
+		return []
+	return nodes
 
 
 func has_realm(realm_id: String) -> bool:
@@ -79,6 +113,18 @@ func realm_order(realm_id: String) -> int:
 
 func lifespan_add(realm_id: String) -> float:
 	return float(realm_record(realm_id).get("lifespan_add", 0.0))
+
+
+func gate_qi(realm_id: String) -> float:
+	return float(realm_record(realm_id).get("gate_qi", 0.0))
+
+
+func next_realm_id(realm_id: String) -> String:
+	var order: int = realm_order(realm_id)
+	for other_id: String in realms.keys():
+		if realm_order(other_id) == order + 1:
+			return other_id
+	return ""
 
 
 func realm_name_key(realm_id: String) -> String:

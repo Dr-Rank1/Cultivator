@@ -29,8 +29,13 @@ var combat_paused: bool = false
 var combat_auto: bool = false
 var combat_seed: int = 1
 var hit_stop_frames: int = 0
+var tribulation: TribulationSim
+var tribulation_seed: int = 1
+var last_tribulation_outcome: String = ""
+var last_tribulation_score: float = 0.0
 
 var _combat_pipeline: TickPipeline = TickPipeline.new()
+var _tribulation_pipeline: TickPipeline = TickPipeline.new()
 
 
 func _ready() -> void:
@@ -50,12 +55,14 @@ func _ready() -> void:
 		if sim.state.root_tier == "":
 			sim.prepare_new_life()
 		if sim.state.life_started:
-			var qi_before: float = sim.state.qi
-			var age_before: float = sim.state.age_years
-			offline_seconds = sim.apply_offline()
-			offline_qi = sim.state.qi - qi_before
-			offline_years = sim.state.age_years - age_before
-			show_offline = offline_seconds >= 1.0
+			_restore_tribulation()
+			if tribulation == null:
+				var qi_before: float = sim.state.qi
+				var age_before: float = sim.state.age_years
+				offline_seconds = sim.apply_offline()
+				offline_qi = sim.state.qi - qi_before
+				offline_years = sim.state.age_years - age_before
+				show_offline = offline_seconds >= 1.0
 	else:
 		sim.prepare_new_life()
 	_drain_events()
@@ -64,12 +71,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if sim == null:
 		return
-	if combat != null:
+	if tribulation != null:
+		_tick_tribulation(delta)
+	elif combat != null:
 		_tick_combat(delta)
 	else:
 		sim.process_frame(delta)
 		_drain_events()
-	Save.tick_autosave(delta, sim.snapshot())
+	Save.tick_autosave(delta, snapshot())
 
 
 func dismiss_offline() -> void:
@@ -99,6 +108,103 @@ func send_combat(kind: String, payload: Dictionary = {}) -> SimResult:
 	if combat == null:
 		return SimResult.fail("error.unknown_command")
 	return combat.apply_command(kind, payload)
+
+
+func snapshot() -> GameState:
+	var state: GameState = sim.snapshot()
+	if tribulation != null and tribulation.state.outcome == "ongoing":
+		state.tribulation = tribulation.state.to_dict()
+	else:
+		state.tribulation = {}
+	return state
+
+
+func start_tribulation(loadout: Dictionary) -> SimResult:
+	if sim == null:
+		return SimResult.fail("ui.break_no_life")
+	var block: String = TribulationPrep.block_key(sim.state, content)
+	if block != "":
+		return SimResult.fail(block)
+	var spent: Dictionary = TribulationPrep.build_prep(sim.state, loadout, Settings.timing_assist)
+	TribulationPrep.spend(sim.state, content, spent)
+	tribulation_seed = int(Time.get_ticks_msec())
+	tribulation = TribulationSim.new(SimRng.new(tribulation_seed), content)
+	tribulation.start(sim.state.realm_id, spent)
+	sim.state.tribulation = tribulation.state.to_dict()
+	last_tribulation_outcome = ""
+	last_tribulation_score = 0.0
+	_tribulation_pipeline = TickPipeline.new()
+	Audio.play_ui("tribulation")
+	return SimResult.success()
+
+
+func send_tribulation(kind: String, payload: Dictionary = {}) -> SimResult:
+	if tribulation == null:
+		return SimResult.fail("error.unknown_command")
+	return tribulation.apply_command(kind, payload)
+
+
+func finish_tribulation() -> void:
+	if tribulation == null or tribulation.state.outcome == "ongoing":
+		return
+	last_tribulation_outcome = tribulation.state.outcome
+	last_tribulation_score = tribulation.state.score
+	TribulationResolve.apply(sim.state, content, last_tribulation_outcome)
+	tribulation = null
+	Save.write_state(snapshot())
+
+
+func debug_jump_rain() -> void:
+	if not OS.is_debug_build() or sim == null or not sim.state.life_started:
+		return
+	sim.state.realm_id = "body_tempering"
+	sim.state.stage_index = content.stage_count("body_tempering")
+	sim.state.qi = content.gate_qi("body_tempering")
+	sim.state.injured = false
+
+
+func debug_jump_foundation() -> void:
+	if not OS.is_debug_build() or sim == null or not sim.state.life_started:
+		return
+	sim.state.realm_id = "qi_condensation"
+	sim.state.stage_index = content.stage_count("qi_condensation")
+	sim.state.qi = content.gate_qi("qi_condensation")
+	sim.state.foundation_pills = maxi(sim.state.foundation_pills, 1)
+	sim.state.insight = maxf(sim.state.insight, 40.0)
+	sim.state.talismans = maxi(sim.state.talismans, 1)
+	sim.state.injured = false
+	sim.state.lifespan_years = maxf(
+		sim.state.lifespan_years,
+		(
+			content.tuning_float("lifespan_start_years", 80.0)
+			+ content.lifespan_add("body_tempering")
+			+ content.lifespan_add("qi_condensation")
+		)
+	)
+
+
+func _restore_tribulation() -> void:
+	if sim.state.tribulation.is_empty():
+		return
+	tribulation = TribulationSim.new(SimRng.new(sim.state.seed), content)
+	tribulation.restore(sim.state.tribulation)
+	if tribulation.state.outcome != "ongoing":
+		tribulation = null
+		sim.state.tribulation = {}
+		return
+	_tribulation_pipeline = TickPipeline.new()
+
+
+func _tick_tribulation(delta: float) -> void:
+	if tribulation == null:
+		return
+	var ticks: int = _tribulation_pipeline.consume(delta)
+	for _i: int in ticks:
+		if tribulation == null or tribulation.state.outcome != "ongoing":
+			return
+		tribulation.tick()
+	if tribulation != null:
+		sim.state.tribulation = tribulation.state.to_dict()
 
 
 func end_duel() -> void:
@@ -152,7 +258,7 @@ func _notification(what: int) -> void:
 func _save_now() -> void:
 	if sim == null:
 		return
-	Save.write_state(sim.snapshot())
+	Save.write_state(snapshot())
 
 
 func _install_translations() -> void:

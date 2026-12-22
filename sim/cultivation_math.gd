@@ -29,10 +29,19 @@ static func qi_per_second(state: GameState, content: ContentDB) -> float:
 		* dao_term
 		* state.pill_qi_mult
 		* state.harmony_mult
+		* injury_mult(state, content)
 	)
 
 
+static func injury_mult(state: GameState, content: ContentDB) -> float:
+	if not state.injured:
+		return 1.0
+	return 1.0 - content.trib_float("injury_stat_penalty", 0.15)
+
+
 static func stage_cost(state: GameState, content: ContentDB) -> float:
+	if at_major_gate(state, content):
+		return content.gate_qi(state.realm_id)
 	return content.qi_needed(state.realm_id, state.stage_index)
 
 
@@ -46,10 +55,40 @@ static func breakthrough_block_key(state: GameState, content: ContentDB) -> Stri
 	if not state.life_started:
 		return "ui.break_no_life"
 	if at_major_gate(state, content):
-		return "ui.tribulation_later"
+		return major_gate_block_key(state, content)
 	if state.qi < stage_cost(state, content):
 		return "ui.break_need_qi"
 	return ""
+
+
+static func major_gate_block_key(state: GameState, content: ContentDB) -> String:
+	if content.next_realm_id(state.realm_id) == "":
+		return "ui.heaven_locked"
+	if state.qi < content.gate_qi(state.realm_id):
+		return "ui.break_need_qi"
+	if not prerequisite_met(state, content):
+		return "ui.tribulation_need_pill"
+	return ""
+
+
+static func prerequisite_met(state: GameState, content: ContentDB) -> bool:
+	match state.realm_id:
+		"body_tempering":
+			return true
+		"qi_condensation":
+			return (
+				state.foundation_pills > 0
+				or state.insight >= content.trib_float("insight_foundation", 40.0)
+			)
+		"foundation":
+			return state.core_pills > 0 or state.insight >= content.trib_float("insight_core", 80.0)
+		"core_formation":
+			return (
+				state.nascent_pills > 0
+				or state.insight >= content.trib_float("insight_nascent", 140.0)
+			)
+		_:
+			return false
 
 
 static func age_months_per_second(state: GameState, content: ContentDB, mode: String) -> float:

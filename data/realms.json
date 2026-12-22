@@ -8,6 +8,7 @@
       "qi_needed": [90, 55, 60, 62, 64, 66, 68, 68, 67],
       "qi_mult": 1.0,
       "lifespan_add": 40,
+      "gate_qi": 80,
       "starter_technique": "basic_strike"
     },
     {
@@ -18,6 +19,7 @@
       "qi_needed": [800, 1000, 1200, 1400, 1600, 1800, 2000, 2100, 2100],
       "qi_mult": 1.4,
       "lifespan_add": 80,
+      "gate_qi": 2400,
       "starter_technique": ""
     },
     {
@@ -28,6 +30,7 @@
       "qi_needed": [10000, 14000, 17000, 19000],
       "qi_mult": 2.0,
       "lifespan_add": 120,
+      "gate_qi": 22000,
       "starter_technique": ""
     },
     {
@@ -38,6 +41,7 @@
       "qi_needed": [40000, 50000, 60000, 70000],
       "qi_mult": 3.0,
       "lifespan_add": 200,
+      "gate_qi": 80000,
       "starter_technique": ""
     },
     {
@@ -48,6 +52,7 @@
       "qi_needed": [80000, 100000, 120000, 140000],
       "qi_mult": 4.5,
       "lifespan_add": 300,
+      "gate_qi": 160000,
       "starter_technique": ""
     }
   ]

@@ -1,0 +1,204 @@
+{
+  "realms": {
+    "body_tempering": {
+      "acts": 1,
+      "waves": 3,
+      "tiers": [
+        {
+          "id": "gentle",
+          "patterns": [
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [1]},
+            {"telegraph_ticks": 10, "lanes": [2]}
+          ]
+        },
+        {
+          "id": "steady",
+          "patterns": [
+            {"telegraph_ticks": 14, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]}
+          ]
+        },
+        {
+          "id": "harsh",
+          "patterns": [
+            {"telegraph_ticks": 12, "lanes": [0, 1]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]}
+          ]
+        }
+      ]
+    },
+    "qi_condensation": {
+      "acts": 3,
+      "waves": 9,
+      "tiers": [
+        {
+          "id": "gentle",
+          "patterns": [
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [1]},
+            {"telegraph_ticks": 10, "lanes": [2]},
+            {"telegraph_ticks": 10, "lanes": [0, 1]},
+            {"telegraph_ticks": 10, "lanes": [2]},
+            {"telegraph_ticks": 10, "lanes": [1]},
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [1, 2]},
+            {"telegraph_ticks": 10, "lanes": [0]}
+          ]
+        },
+        {
+          "id": "steady",
+          "patterns": [
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0]},
+            {"telegraph_ticks": 12, "lanes": [1, 2]},
+            {"telegraph_ticks": 12, "lanes": [0]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [0, 1]},
+            {"telegraph_ticks": 12, "lanes": [2]}
+          ]
+        },
+        {
+          "id": "harsh",
+          "patterns": [
+            {"telegraph_ticks": 12, "lanes": [0, 1]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 1, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 1]}
+          ]
+        }
+      ]
+    },
+    "foundation": {
+      "acts": 3,
+      "waves": 9,
+      "tiers": [
+        {
+          "id": "gentle",
+          "patterns": [
+            {"telegraph_ticks": 10, "lanes": [2]},
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [1]},
+            {"telegraph_ticks": 10, "lanes": [0, 2]},
+            {"telegraph_ticks": 10, "lanes": [1]},
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [2]},
+            {"telegraph_ticks": 10, "lanes": [1, 2]},
+            {"telegraph_ticks": 10, "lanes": [0]}
+          ]
+        },
+        {
+          "id": "steady",
+          "patterns": [
+            {"telegraph_ticks": 12, "lanes": [0]},
+            {"telegraph_ticks": 12, "lanes": [1, 2]},
+            {"telegraph_ticks": 12, "lanes": [0]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [0, 1]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]}
+          ]
+        },
+        {
+          "id": "harsh",
+          "patterns": [
+            {"telegraph_ticks": 12, "lanes": [1, 2]},
+            {"telegraph_ticks": 12, "lanes": [0]},
+            {"telegraph_ticks": 12, "lanes": [1, 2]},
+            {"telegraph_ticks": 12, "lanes": [0, 1]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [0, 1, 2]},
+            {"telegraph_ticks": 12, "lanes": [0]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]}
+          ]
+        }
+      ]
+    },
+    "core_formation": {
+      "acts": 3,
+      "waves": 9,
+      "tiers": [
+        {
+          "id": "gentle",
+          "patterns": [
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [2]},
+            {"telegraph_ticks": 10, "lanes": [1]},
+            {"telegraph_ticks": 10, "lanes": [0, 1]},
+            {"telegraph_ticks": 10, "lanes": [2]},
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [1, 2]},
+            {"telegraph_ticks": 10, "lanes": [0]},
+            {"telegraph_ticks": 10, "lanes": [1]}
+          ]
+        },
+        {
+          "id": "steady",
+          "patterns": [
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [0, 1]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0]},
+            {"telegraph_ticks": 12, "lanes": [1, 2]},
+            {"telegraph_ticks": 12, "lanes": [0]}
+          ]
+        },
+        {
+          "id": "harsh",
+          "patterns": [
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 1]},
+            {"telegraph_ticks": 12, "lanes": [2]},
+            {"telegraph_ticks": 12, "lanes": [0, 1, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 2]},
+            {"telegraph_ticks": 12, "lanes": [1]},
+            {"telegraph_ticks": 12, "lanes": [0, 1]}
+          ]
+        }
+      ]
+    }
+  },
+  "heart_nodes": [
+    {
+      "id": "doubt",
+      "prompt_key": "heart.doubt",
+      "choices": [
+        {"id": "face", "label_key": "heart.face", "karma_sign": 1, "bonus": 0.05},
+        {"id": "deny", "label_key": "heart.deny", "karma_sign": -1, "bonus": 0.05}
+      ]
+    },
+    {
+      "id": "debt",
+      "prompt_key": "heart.debt",
+      "choices": [
+        {"id": "repay", "label_key": "heart.repay", "karma_sign": 1, "bonus": 0.05},
+        {"id": "keep", "label_key": "heart.keep", "karma_sign": -1, "bonus": 0.05}
+      ]
+    },
+    {
+      "id": "name",
+      "prompt_key": "heart.name",
+      "choices": [
+        {"id": "accept", "label_key": "heart.accept", "karma_sign": 1, "bonus": 0.05},
+        {"id": "seize", "label_key": "heart.seize", "karma_sign": -1, "bonus": 0.05}
+      ]
+    }
+  ]
+}

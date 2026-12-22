@@ -19,6 +19,14 @@ func parry() -> void:
 	_buzz(55)
 
 
+func thunder() -> void:
+	_buzz(40)
+
+
+func crescendo() -> void:
+	_buzz(80)
+
+
 func _buzz(ms: int) -> void:
 	if Settings.haptics_off:
 		return

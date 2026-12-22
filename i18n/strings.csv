@@ -31,6 +31,56 @@ ui.break_need_qi,Qi is not full yet.
 ui.break_dead,This life has ended.
 ui.break_no_life,Begin a life first.
 ui.tribulation_later,The Tribulation arrives in a later build.
+ui.tribulation_prep,Prepare for the Tribulation.
+ui.tribulation_need_pill,A breakthrough pill or enough Insight is required.
+ui.tribulation_not_gate,The major gate is not open.
+ui.heaven_locked,The next Heaven stays sealed.
+ui.tribulation,Tribulation
+ui.awakening_rain,Awakening Rain
+ui.prep_title,Preparation
+ui.prep_begin,Face the sky
+ui.prep_pill,Use breakthrough pill
+ui.prep_talisman,Use talisman
+ui.prep_artifact,Use artifact charge
+ui.prep_estimate,Success band
+ui.prep_insight,Tribulation Insight
+ui.dao_heart,Dao Heart
+ui.karma,Karma
+ui.lane,Lane
+ui.shield,Qi shield
+ui.wave,Wave
+ui.act_thunder,Thunder
+ui.act_heart,Heart Demon
+ui.act_absorb,Absorption
+ui.hold_absorb,Hold
+ui.release_absorb,Release
+ui.tribulation_hint,Guard every struck lane before the lightning falls.
+ui.absorb_hint,Hold then release on the marked beat.
+ui.score,Score
+ui.beat,Beat
+ui.ascend,Ascend
+ui.wounded,Wounded
+ui.tribulation_failed,Failed
+ui.return_prep,Return
+ui.debug_rain,Debug: Awakening Rain
+ui.debug_foundation,Debug: Foundation gate
+ui.injured,Injured
+dao.awakening,The rain remembers every mortal who dared.
+dao.thunder,Stand. The sky does not bargain.
+dao.heart,What you kept will speak.
+dao.absorb,Take what you can hold.
+dao.ascend,The gate opens. Do not mistake it for mercy.
+dao.wound,You live. The body keeps the bill.
+dao.fail,The attempt ends. The life does not.
+heart.doubt,A doubt asks whether you are still the one who began.
+heart.face,Face it
+heart.deny,Deny it
+heart.debt,An old debt stands in the rain.
+heart.repay,Repay it
+heart.keep,Keep what you hold
+heart.name,The sky asks for your name.
+heart.accept,Accept it
+heart.seize,Seize a greater one
 ui.qi_per_second,Qi per second
 ui.stage,Stage
 ui.lifespan,Lifespan

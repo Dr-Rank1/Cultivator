@@ -4,6 +4,7 @@ extends ScrollContainer
 
 signal training_requested
 signal settings_requested
+signal tribulation_requested
 
 var _realm: Label
 var _meta: Label
@@ -74,6 +75,13 @@ func _ready() -> void:
 	var settings: Button = InkTheme.button(tr("ui.settings"))
 	settings.pressed.connect(func() -> void: settings_requested.emit())
 	column.add_child(settings)
+	if OS.is_debug_build():
+		var rain: Button = InkTheme.button(tr("ui.debug_rain"))
+		rain.pressed.connect(_on_debug_rain)
+		column.add_child(rain)
+		var foundation: Button = InkTheme.button(tr("ui.debug_foundation"))
+		foundation.pressed.connect(_on_debug_foundation)
+		column.add_child(foundation)
 	refresh()
 
 
@@ -106,6 +114,8 @@ func refresh() -> void:
 	_bar.value = 1.0 if cost <= 0.0 else clampf(state.qi / cost, 0.0, 1.0)
 	if _ring.has_method("set_phase"):
 		_ring.call("set_phase", state.breath_phase)
+	if state.injured:
+		_rate.text = "%s  %s" % [_rate.text, tr("ui.injured")]
 	var block: String = Game.sim.breakthrough_block_key()
 	_break_button.disabled = block != ""
 	_break_reason.text = "" if block == "" else tr(block)
@@ -140,9 +150,22 @@ func _on_breath() -> void:
 
 
 func _on_breakthrough() -> void:
+	if Game.sim.at_major_gate() and Game.sim.breakthrough_block_key() == "":
+		tribulation_requested.emit()
+		return
 	var result: SimResult = Game.send(SimCommand.new("breakthrough"))
 	if not result.ok:
 		_break_reason.text = tr(result.error_key)
+	refresh()
+
+
+func _on_debug_rain() -> void:
+	Game.debug_jump_rain()
+	refresh()
+
+
+func _on_debug_foundation() -> void:
+	Game.debug_jump_foundation()
 	refresh()
 
 

@@ -41,6 +41,15 @@ var dao_qi_bonus: float = 0.0
 var pill_qi_mult: float = 1.0
 var harmony_mult: float = 1.0
 var dao_seclusion_cap: bool = false
+var dao_heart: float = 50.0
+var tribulation_insight: int = 0
+var injured: bool = false
+var foundation_pills: int = 0
+var core_pills: int = 0
+var nascent_pills: int = 0
+var talismans: int = 0
+var artifact_charges: int = 0
+var tribulation: Dictionary = {}
 
 
 func to_dict() -> Dictionary:
@@ -80,6 +89,15 @@ func to_dict() -> Dictionary:
 		"pill_qi_mult": pill_qi_mult,
 		"harmony_mult": harmony_mult,
 		"dao_seclusion_cap": dao_seclusion_cap,
+		"dao_heart": dao_heart,
+		"tribulation_insight": tribulation_insight,
+		"injured": injured,
+		"foundation_pills": foundation_pills,
+		"core_pills": core_pills,
+		"nascent_pills": nascent_pills,
+		"talismans": talismans,
+		"artifact_charges": artifact_charges,
+		"tribulation": tribulation.duplicate(true),
 	}
 
 
@@ -120,6 +138,17 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.pill_qi_mult = float(data.get("pill_qi_mult", 1.0))
 	state.harmony_mult = float(data.get("harmony_mult", 1.0))
 	state.dao_seclusion_cap = bool(data.get("dao_seclusion_cap", false))
+	state.dao_heart = float(data.get("dao_heart", 50.0))
+	state.tribulation_insight = int(data.get("tribulation_insight", 0))
+	state.injured = bool(data.get("injured", false))
+	state.foundation_pills = int(data.get("foundation_pills", 0))
+	state.core_pills = int(data.get("core_pills", 0))
+	state.nascent_pills = int(data.get("nascent_pills", 0))
+	state.talismans = int(data.get("talismans", 0))
+	state.artifact_charges = int(data.get("artifact_charges", 0))
+	var trib_raw: Variant = data.get("tribulation", {})
+	if typeof(trib_raw) == TYPE_DICTIONARY:
+		state.tribulation = (trib_raw as Dictionary).duplicate(true)
 	return state
 
 

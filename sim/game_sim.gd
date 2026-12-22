@@ -140,6 +140,10 @@ func breakthrough_block_key() -> String:
 	return CultivationMath.breakthrough_block_key(state, _content)
 
 
+func at_major_gate() -> bool:
+	return CultivationMath.at_major_gate(state, _content)
+
+
 func seclusion_block_key() -> String:
 	return CultivationMath.seclusion_block_key(state, _content)
 
@@ -205,6 +209,8 @@ func _breakthrough() -> SimResult:
 	var block: String = breakthrough_block_key()
 	if block != "":
 		return SimResult.fail(block)
+	if CultivationMath.at_major_gate(state, _content):
+		return SimResult.fail("ui.tribulation_prep")
 	var cost: float = stage_cost()
 	state.qi -= cost
 	state.stage_index += 1

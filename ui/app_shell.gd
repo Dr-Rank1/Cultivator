@@ -15,6 +15,8 @@ var _training: ScrollContainer
 var _combat: Control
 var _settings: PanelContainer
 var _column: VBoxContainer
+var _prep: PanelContainer
+var _tribulation: Control
 
 
 func _ready() -> void:
@@ -71,6 +73,18 @@ func _ready() -> void:
 	_new_life.connect("began", _refresh_visibility)
 	_cultivate.connect("training_requested", _open_training)
 	_cultivate.connect("settings_requested", _open_settings)
+	_cultivate.connect("tribulation_requested", _open_prep)
+	_prep = PanelContainer.new()
+	_prep.set_script(load("res://ui/tribulation_prep_screen.gd"))
+	add_child(_prep)
+	_tribulation = Control.new()
+	_tribulation.set_script(load("res://ui/tribulation_screen.gd"))
+	_tribulation.visible = false
+	add_child(_tribulation)
+	_prep.connect("closed", _close_prep)
+	_prep.connect("begun", _start_tribulation)
+	_tribulation.connect("closed", _close_tribulation)
+	_tribulation.connect("retry_prep", _open_prep)
 	_training.connect("fight_requested", _start_fight)
 	_training.connect("closed", _close_training)
 	_combat.connect("closed", _close_combat)
@@ -83,11 +97,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _cultivate.visible and _cultivate.has_method("refresh"):
 		_cultivate.call("refresh")
+	if Game.tribulation != null and not _tribulation.visible:
+		_start_tribulation()
 	if Game.sim != null and Game.sim.state.dead and not _combat.visible:
 		_death.visible = true
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _tribulation != null and _tribulation.visible:
+		return
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _combat.visible:
 		if Game.combat != null and Game.combat.state.outcome == "ongoing":
 			_combat.call("_on_pause")
@@ -104,20 +122,48 @@ func _refresh_visibility() -> void:
 	var started: bool = Game.sim != null and Game.sim.state.life_started
 	var fighting: bool = _combat != null and _combat.visible
 	var training: bool = _training != null and _training.visible
+	var trial: bool = _tribulation != null and _tribulation.visible
 	_new_life.visible = not started
-	_tabs.visible = started and not fighting and not training
-	_cultivate.visible = started and _tab == "cultivate" and not fighting and not training
-	_sealed.visible = started and _tab != "cultivate" and not fighting and not training
+	_tabs.visible = started and not fighting and not training and not trial
+	_cultivate.visible = (
+		started and _tab == "cultivate" and not fighting and not training and not trial
+	)
+	_sealed.visible = (
+		started and _tab != "cultivate" and not fighting and not training and not trial
+	)
 	if _training != null:
-		_training.visible = started and training and not fighting
+		_training.visible = started and training and not fighting and not trial
 	if _combat != null:
 		_combat.visible = fighting
-	_margin.visible = not fighting
+	_margin.visible = not fighting and not trial
 	if _sealed.visible and _sealed.has_method("show_tab"):
 		_sealed.call("show_tab", "ui.%s" % _tab)
 	if _new_life.has_method("refresh"):
 		_new_life.call("refresh")
 	_death.visible = Game.sim != null and Game.sim.state.dead and not fighting
+
+
+func _open_prep() -> void:
+	if _prep.has_method("open"):
+		_prep.call("open")
+
+
+func _close_prep() -> void:
+	if _prep.has_method("refresh"):
+		_prep.visible = false
+
+
+func _start_tribulation() -> void:
+	_prep.visible = false
+	_tribulation.visible = true
+	if _tribulation.has_method("begin_trial"):
+		_tribulation.call("begin_trial")
+	_refresh_visibility()
+
+
+func _close_tribulation() -> void:
+	_tribulation.visible = false
+	_refresh_visibility()
 
 
 func _open_training() -> void:

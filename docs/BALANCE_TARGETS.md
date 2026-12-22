@@ -72,6 +72,17 @@ auto win_rate = 0.4360           (band 0.25-0.45)
 
 The same seed-1 run printed median duration 41 / 67 / 61 ticks and median damage 70.20 / 69.60 / 69.36. Seeds 42 and 99 stayed inside the same bands. `player_hp` 65-68 is a plateau; 69 lifts auto above 0.45.
 
+## Tribulation
+
+Prompt 8 requires a median-power prepared player to ascend 70-85% of the time, and an unprepared player 25-40%. Measured on Qi Condensation to Foundation, 2000 runs, seed 1:
+
+```
+prepared manual_optimal ascend_rate = 0.7310
+unprepared naive ascend_rate = 0.2785
+```
+
+Awakening Rain, same seed and run count: prepared `manual_optimal` 1.0000, unprepared `naive` 0.3770. The first gate is a hand-played skill check; the three-act gate carries the Heart Demon bands.
+
 ## Offline
 
 Let `q_off_8h` be qi gained from 8 hours offline on default meditation plus Wander.

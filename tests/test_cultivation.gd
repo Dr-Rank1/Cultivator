@@ -50,14 +50,18 @@ func test_breakthrough_blocked_until_qi_full() -> void:
 	assert_eq(result.error_key, "ui.break_need_qi")
 
 
-func test_major_gate_is_a_stub() -> void:
+func test_major_gate_opens_tribulation() -> void:
 	var sim: GameSim = _sim()
 	_begin_mixed(sim)
 	sim.state.stage_index = 9
+	sim.state.qi = 40.0
+	assert_eq(sim.breakthrough_block_key(), "ui.break_need_qi")
 	sim.state.qi = 100.0
+	assert_eq(sim.breakthrough_block_key(), "")
+	assert_true(sim.at_major_gate())
 	var result: SimResult = sim.apply_command(SimCommand.new("breakthrough"))
 	assert_false(result.ok)
-	assert_eq(result.error_key, "ui.tribulation_later")
+	assert_eq(result.error_key, "ui.tribulation_prep")
 	assert_almost_eq(sim.state.qi, 100.0, 0.001)
 
 

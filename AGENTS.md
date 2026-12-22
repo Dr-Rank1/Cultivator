@@ -13,7 +13,7 @@ Android-first, portrait, 2D cultivation (xianxia) RPG: idle cultivation plus han
 7. Keep diffs focused. No drive-by refactors. No new dependencies without asking me first.
 
 ## Commands
-scripts/doctor, scripts/test, scripts/lint, scripts/run, scripts/build_debug, scripts/install_run, scripts/sim_duel, scripts/sim_balance. Keep this list in sync with scripts/.
+scripts/doctor, scripts/test, scripts/lint, scripts/run, scripts/build_debug, scripts/install_run, scripts/sim_duel, scripts/sim_tribulation, scripts/sim_balance. Keep this list in sync with scripts/.
 
 ## Architecture (non-negotiable)
 - res://sim: pure simulation. RefCounted or Resource classes only. No Node, no SceneTree, no OS, Time or Engine calls, no autoload access. All randomness through an injected, seedable Rng; all time through an injected Clock. This is what tests and balance bots run.

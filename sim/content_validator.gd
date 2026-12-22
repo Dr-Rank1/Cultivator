@@ -13,6 +13,7 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 	_validate_origins(db, i18n_keys, errors)
 	_validate_enemies(db, i18n_keys, errors)
 	_validate_loot(db, errors)
+	_validate_tribulation(db, i18n_keys, errors)
 	return errors
 
 
@@ -60,6 +61,8 @@ func _validate_realms(db: ContentDB, i18n_keys: Dictionary, errors: Array[String
 			errors.append("realm %s qi_needed does not match stages" % realm_id)
 		if not realm.has("qi_mult") or not realm.has("lifespan_add"):
 			errors.append("realm %s missing qi_mult or lifespan_add" % realm_id)
+		if db.next_realm_id(realm_id) != "" and float(realm.get("gate_qi", 0.0)) <= 0.0:
+			errors.append("realm %s missing gate_qi" % realm_id)
 
 
 func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
@@ -142,3 +145,72 @@ func _validate_loot(db: ContentDB, errors: Array[String]) -> void:
 		var rolls: Variant = table.get("rolls", [])
 		if typeof(rolls) != TYPE_ARRAY or (rolls as Array).is_empty():
 			errors.append("loot %s missing rolls" % table_id)
+
+
+func _validate_tribulation(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
+	var required: Array[String] = [
+		"tribulation_lanes",
+		"tribulation_miss_shield",
+		"guard_window_base",
+		"dao_heart_start",
+		"heart_check_base",
+		"absorb_perfect_ticks",
+		"tribulation_ascend_score",
+		"tribulation_wound_score",
+		"injury_stat_penalty",
+		"tribulation_fail_qi_frac",
+		"tribulation_insight_cap",
+	]
+	for key: String in required:
+		if not db.tribulation_tuning.has(key):
+			errors.append("tribulation tuning missing %s" % key)
+	var gates: Array[String] = ["body_tempering", "qi_condensation", "foundation", "core_formation"]
+	for realm_id: String in gates:
+		_validate_tribulation_realm(db, realm_id, errors)
+	_validate_heart_nodes(db, i18n_keys, errors)
+
+
+func _validate_tribulation_realm(db: ContentDB, realm_id: String, errors: Array[String]) -> void:
+	var record: Dictionary = db.tribulation_realm(realm_id)
+	if record.is_empty():
+		errors.append("tribulation missing realm %s" % realm_id)
+		return
+	var waves: int = int(record.get("waves", 0))
+	var tiers: Variant = record.get("tiers", [])
+	if typeof(tiers) != TYPE_ARRAY or (tiers as Array).size() != 3:
+		errors.append("tribulation %s needs 3 tiers" % realm_id)
+		return
+	for tier_raw: Variant in tiers:
+		if typeof(tier_raw) != TYPE_DICTIONARY:
+			errors.append("tribulation %s tier is not an object" % realm_id)
+			continue
+		var tier: Dictionary = tier_raw
+		var patterns: Variant = tier.get("patterns", [])
+		if typeof(patterns) != TYPE_ARRAY or (patterns as Array).size() != waves:
+			errors.append("tribulation %s tier %s wave count" % [realm_id, str(tier.get("id", ""))])
+
+
+func _validate_heart_nodes(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
+	var nodes: Array = db.heart_nodes()
+	if nodes.size() != 3:
+		errors.append("expected 3 heart nodes")
+		return
+	for node_raw: Variant in nodes:
+		if typeof(node_raw) != TYPE_DICTIONARY:
+			errors.append("heart node is not an object")
+			continue
+		var node: Dictionary = node_raw
+		var prompt_key: String = str(node.get("prompt_key", ""))
+		if prompt_key.is_empty() or not i18n_keys.has(prompt_key):
+			errors.append("heart node missing i18n %s" % prompt_key)
+		var choices: Variant = node.get("choices", [])
+		if typeof(choices) != TYPE_ARRAY or (choices as Array).size() < 2:
+			errors.append("heart node %s needs 2 choices" % str(node.get("id", "")))
+			continue
+		for choice_raw: Variant in choices:
+			if typeof(choice_raw) != TYPE_DICTIONARY:
+				continue
+			var choice: Dictionary = choice_raw
+			var label_key: String = str(choice.get("label_key", ""))
+			if label_key.is_empty() or not i18n_keys.has(label_key):
+				errors.append("heart choice missing i18n %s" % label_key)
