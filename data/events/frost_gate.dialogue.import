@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cbvs2r3kdvg7w"
+path="res://.godot/imported/frost_gate.dialogue-d1aff24feb3538904ffbbdf66d7b03c3.tres"
+
+[deps]
+
+source_file="res://data/events/frost_gate.dialogue"
+dest_files=["res://.godot/imported/frost_gate.dialogue-d1aff24feb3538904ffbbdf66d7b03c3.tres"]
+
+[params]
+
+defaults=true

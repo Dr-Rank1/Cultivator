@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d2ulosq5wo2i"
+path="res://.godot/imported/mei_again.dialogue-f22b5d7b57785747d351b07b6819586c.tres"
+
+[deps]
+
+source_file="res://data/events/mei_again.dialogue"
+dest_files=["res://.godot/imported/mei_again.dialogue-f22b5d7b57785747d351b07b6819586c.tres"]
+
+[params]
+
+defaults=true

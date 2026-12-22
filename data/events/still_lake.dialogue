@@ -1,0 +1,12 @@
+~ start
+narrator: The lake holds a second sky. [ID:event.still_lake.1]
+- Watch until it moves [ID:event.still_lake.choice_a]
+	$> add_karma(1)
+	$> set_flag("still_lake_done")
+	narrator: The choice settles. [ID:event.still_lake.2]
+	=> END
+- Toss a stone [ID:event.still_lake.choice_b]
+	$> add_karma(-1)
+	$> set_flag("still_lake_done")
+	narrator: The road keeps the rest. [ID:event.still_lake.3]
+	=> END

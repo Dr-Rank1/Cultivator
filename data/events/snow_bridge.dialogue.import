@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ribmsb0c7ys0"
+path="res://.godot/imported/snow_bridge.dialogue-e59eb48ce838a8aa559b7565b990add6.tres"
+
+[deps]
+
+source_file="res://data/events/snow_bridge.dialogue"
+dest_files=["res://.godot/imported/snow_bridge.dialogue-e59eb48ce838a8aa559b7565b990add6.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cfrarpxn2vunq"
+path="res://.godot/imported/iron_rain.dialogue-8fcddfdb9f6831a385b60e0bb8adb2fd.tres"
+
+[deps]
+
+source_file="res://data/events/iron_rain.dialogue"
+dest_files=["res://.godot/imported/iron_rain.dialogue-8fcddfdb9f6831a385b60e0bb8adb2fd.tres"]
+
+[params]
+
+defaults=true

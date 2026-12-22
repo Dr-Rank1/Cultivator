@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bqmaa0ceydf8o"
+path="res://.godot/imported/canyon_echo.dialogue-c7827cda2535e90ad0b5e479a9e38b85.tres"
+
+[deps]
+
+source_file="res://data/events/canyon_echo.dialogue"
+dest_files=["res://.godot/imported/canyon_echo.dialogue-c7827cda2535e90ad0b5e479a9e38b85.tres"]
+
+[params]
+
+defaults=true

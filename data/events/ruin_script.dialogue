@@ -1,0 +1,12 @@
+~ start
+narrator: Old script names a forgotten hall. [ID:event.ruin_script.1]
+- Copy it [ID:event.ruin_script.choice_a]
+	$> add_karma(1)
+	$> set_flag("ruin_script_done")
+	narrator: The choice settles. [ID:event.ruin_script.2]
+	=> END
+- Leave it [ID:event.ruin_script.choice_b]
+	$> add_karma(-1)
+	$> set_flag("ruin_script_done")
+	narrator: The road keeps the rest. [ID:event.ruin_script.3]
+	=> END

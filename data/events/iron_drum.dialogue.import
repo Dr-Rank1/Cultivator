@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dubmlwj4px3p8"
+path="res://.godot/imported/iron_drum.dialogue-3e3448548c59facbec609cc3f6dbdea6.tres"
+
+[deps]
+
+source_file="res://data/events/iron_drum.dialogue"
+dest_files=["res://.godot/imported/iron_drum.dialogue-3e3448548c59facbec609cc3f6dbdea6.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,12 @@
+~ start
+narrator: The canyon repeats a stranger's name. [ID:event.canyon_echo.1]
+- Answer [ID:event.canyon_echo.choice_a]
+	$> add_karma(1)
+	$> set_flag("canyon_echo_done")
+	narrator: The choice settles. [ID:event.canyon_echo.2]
+	=> END
+- Stay quiet [ID:event.canyon_echo.choice_b]
+	$> add_karma(-1)
+	$> set_flag("canyon_echo_done")
+	narrator: The road keeps the rest. [ID:event.canyon_echo.3]
+	=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://55yx0jv88rxm"
+path="res://.godot/imported/river_stone.dialogue-17519593eff807d00525bf8e765484c5.tres"
+
+[deps]
+
+source_file="res://data/events/river_stone.dialogue"
+dest_files=["res://.godot/imported/river_stone.dialogue-17519593eff807d00525bf8e765484c5.tres"]
+
+[params]
+
+defaults=true

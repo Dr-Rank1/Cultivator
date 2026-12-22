@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cdmtlrgkb4nw6"
+path="res://.godot/imported/ruin_script.dialogue-afcfa51287441467a8fdb98ff6c2b579.tres"
+
+[deps]
+
+source_file="res://data/events/ruin_script.dialogue"
+dest_files=["res://.godot/imported/ruin_script.dialogue-afcfa51287441467a8fdb98ff6c2b579.tres"]
+
+[params]
+
+defaults=true

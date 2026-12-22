@@ -1,0 +1,12 @@
+~ start
+narrator: The first snow of the climb arrives. [ID:event.first_snow.1]
+- Stand in it [ID:event.first_snow.choice_a]
+	$> add_karma(1)
+	$> set_flag("first_snow_done")
+	narrator: The choice settles. [ID:event.first_snow.2]
+	=> END
+- Find shelter [ID:event.first_snow.choice_b]
+	$> add_karma(-1)
+	$> set_flag("first_snow_done")
+	narrator: The road keeps the rest. [ID:event.first_snow.3]
+	=> END

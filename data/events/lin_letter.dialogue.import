@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bvycr8x4ljx1c"
+path="res://.godot/imported/lin_letter.dialogue-89fb657be6075f268c8f67e978e4d147.tres"
+
+[deps]
+
+source_file="res://data/events/lin_letter.dialogue"
+dest_files=["res://.godot/imported/lin_letter.dialogue-89fb657be6075f268c8f67e978e4d147.tres"]
+
+[params]
+
+defaults=true

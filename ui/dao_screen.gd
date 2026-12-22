@@ -148,12 +148,19 @@ func _add_bestiary(state: GameState) -> void:
 		_body.add_child(
 			InkTheme.label(tr(str(enemy.get("name_key", enemy_id))), 32, InkTheme.INK_SOFT)
 		)
+		var blurb_key: String = "enemy.%s_blurb" % enemy_id
+		if TranslationServer.translate(blurb_key) != blurb_key:
+			_body.add_child(InkTheme.label(tr(blurb_key), 32, InkTheme.INK_SOFT))
 
 
 func _add_codex(state: GameState) -> void:
 	_body.add_child(InkTheme.label(tr("ui.codex"), 36, InkTheme.INK, true))
 	for event_id: String in state.codex.keys():
-		_body.add_child(InkTheme.label(event_id, 32, InkTheme.INK_SOFT))
+		var title_key: String = "event.%s" % event_id
+		var title: String = tr(title_key)
+		if title == title_key:
+			title = event_id
+		_body.add_child(InkTheme.label(title, 32, InkTheme.INK_SOFT))
 
 
 func _on_pick(node_id: String) -> void:

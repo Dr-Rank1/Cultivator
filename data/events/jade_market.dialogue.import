@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dwq8vvdyl3epl"
+path="res://.godot/imported/jade_market.dialogue-eea614152016d8a609c9624b76197954.tres"
+
+[deps]
+
+source_file="res://data/events/jade_market.dialogue"
+dest_files=["res://.godot/imported/jade_market.dialogue-eea614152016d8a609c9624b76197954.tres"]
+
+[params]
+
+defaults=true

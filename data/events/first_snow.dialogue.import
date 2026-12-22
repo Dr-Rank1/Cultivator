@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cdo238g148o67"
+path="res://.godot/imported/first_snow.dialogue-b48fd29ccd34c7c6d1db4915c97c9932.tres"
+
+[deps]
+
+source_file="res://data/events/first_snow.dialogue"
+dest_files=["res://.godot/imported/first_snow.dialogue-b48fd29ccd34c7c6d1db4915c97c9932.tres"]
+
+[params]
+
+defaults=true

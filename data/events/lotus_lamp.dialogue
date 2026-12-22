@@ -1,0 +1,12 @@
+~ start
+narrator: Lotus lamps drift without a hand. [ID:event.lotus_lamp.1]
+- Follow one [ID:event.lotus_lamp.choice_a]
+	$> add_karma(1)
+	$> set_flag("lotus_lamp_done")
+	narrator: The choice settles. [ID:event.lotus_lamp.2]
+	=> END
+- Light your own [ID:event.lotus_lamp.choice_b]
+	$> add_karma(-1)
+	$> set_flag("lotus_lamp_done")
+	narrator: The road keeps the rest. [ID:event.lotus_lamp.3]
+	=> END

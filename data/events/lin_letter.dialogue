@@ -1,0 +1,12 @@
+~ start
+narrator: A letter from Lin Qingyan is short. [ID:event.lin_letter.1]
+- Read it twice [ID:event.lin_letter.choice_a]
+	$> add_karma(1)
+	$> set_flag("lin_letter_done")
+	narrator: The choice settles. [ID:event.lin_letter.2]
+	=> END
+- Pocket it [ID:event.lin_letter.choice_b]
+	$> add_karma(-1)
+	$> set_flag("lin_letter_done")
+	narrator: The road keeps the rest. [ID:event.lin_letter.3]
+	=> END

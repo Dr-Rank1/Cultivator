@@ -1,0 +1,12 @@
+~ start
+narrator: Stairs appear when the lake is still. [ID:event.drowned_stair.1]
+- Descend [ID:event.drowned_stair.choice_a]
+	$> add_karma(1)
+	$> set_flag("drowned_stair_done")
+	narrator: The choice settles. [ID:event.drowned_stair.2]
+	=> END
+- Mark the spot [ID:event.drowned_stair.choice_b]
+	$> add_karma(-1)
+	$> set_flag("drowned_stair_done")
+	narrator: The road keeps the rest. [ID:event.drowned_stair.3]
+	=> END

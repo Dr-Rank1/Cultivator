@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://duw8l1mi5erfr"
+path="res://.godot/imported/last_step.dialogue-9911a1a75476bc5464d789aaa3061321.tres"
+
+[deps]
+
+source_file="res://data/events/last_step.dialogue"
+dest_files=["res://.godot/imported/last_step.dialogue-9911a1a75476bc5464d789aaa3061321.tres"]
+
+[params]
+
+defaults=true

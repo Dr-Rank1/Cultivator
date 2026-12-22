@@ -1,0 +1,12 @@
+~ start
+narrator: Iron Mountain drums at dusk. [ID:event.iron_drum.1]
+- Keep time [ID:event.iron_drum.choice_a]
+	$> add_karma(1)
+	$> set_flag("iron_drum_done")
+	narrator: The choice settles. [ID:event.iron_drum.2]
+	=> END
+- Leave the beat [ID:event.iron_drum.choice_b]
+	$> add_karma(-1)
+	$> set_flag("iron_drum_done")
+	narrator: The road keeps the rest. [ID:event.iron_drum.3]
+	=> END

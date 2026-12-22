@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bwtjhrr5g3g6v"
+path="res://.godot/imported/lotus_lamp.dialogue-862f88367976518a5d320a1afdd2bd32.tres"
+
+[deps]
+
+source_file="res://data/events/lotus_lamp.dialogue"
+dest_files=["res://.godot/imported/lotus_lamp.dialogue-862f88367976518a5d320a1afdd2bd32.tres"]
+
+[params]
+
+defaults=true

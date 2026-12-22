@@ -1,0 +1,12 @@
+~ start
+narrator: A night market sells wet silk. [ID:event.jade_market.1]
+- Buy a length [ID:event.jade_market.choice_a]
+	$> add_karma(1)
+	$> set_flag("jade_market_done")
+	narrator: The choice settles. [ID:event.jade_market.2]
+	=> END
+- Browse [ID:event.jade_market.choice_b]
+	$> add_karma(-1)
+	$> set_flag("jade_market_done")
+	narrator: The road keeps the rest. [ID:event.jade_market.3]
+	=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c7vxtvn2l64u7"
+path="res://.godot/imported/ram_path.dialogue-371aa89fd420392214ed326efad043b1.tres"
+
+[deps]
+
+source_file="res://data/events/ram_path.dialogue"
+dest_files=["res://.godot/imported/ram_path.dialogue-371aa89fd420392214ed326efad043b1.tres"]
+
+[params]
+
+defaults=true

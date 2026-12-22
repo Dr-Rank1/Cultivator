@@ -1,0 +1,12 @@
+~ start
+narrator: The last step is missing. [ID:event.last_step.1]
+- Jump [ID:event.last_step.choice_a]
+	$> add_karma(1)
+	$> set_flag("last_step_done")
+	narrator: The choice settles. [ID:event.last_step.2]
+	=> END
+- Build a step [ID:event.last_step.choice_b]
+	$> add_karma(-1)
+	$> set_flag("last_step_done")
+	narrator: The road keeps the rest. [ID:event.last_step.3]
+	=> END

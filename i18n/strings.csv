@@ -1327,3 +1327,121 @@ event.sword_dust.choice_b,Watch
 event.sword_dust.2,The choice settles.
 event.sword_dust.3,The road keeps the rest.
 event.sword_dust,Sword Dust
+event.canyon_echo.1,The canyon repeats a stranger's name.
+event.canyon_echo.choice_a,Answer
+event.canyon_echo.choice_b,Stay quiet
+event.canyon_echo.2,The choice settles.
+event.canyon_echo.3,The road keeps the rest.
+event.canyon_echo,Canyon Echo
+event.iron_rain.1,Metal dust falls like rain.
+event.iron_rain.choice_a,Cover your mouth
+event.iron_rain.choice_b,Collect a pinch
+event.iron_rain.2,The choice settles.
+event.iron_rain.3,The road keeps the rest.
+event.iron_rain,Iron Rain
+event.ram_path.1,Rams have worn a safer ledge.
+event.ram_path.choice_a,Follow it
+event.ram_path.choice_b,Take the old cut
+event.ram_path.2,The choice settles.
+event.ram_path.3,The road keeps the rest.
+event.ram_path,Ram Path
+event.jade_market.1,A night market sells wet silk.
+event.jade_market.choice_a,Buy a length
+event.jade_market.choice_b,Browse
+event.jade_market.2,The choice settles.
+event.jade_market.3,The road keeps the rest.
+event.jade_market,Jade Market
+event.lotus_lamp.1,Lotus lamps drift without a hand.
+event.lotus_lamp.choice_a,Follow one
+event.lotus_lamp.choice_b,Light your own
+event.lotus_lamp.2,The choice settles.
+event.lotus_lamp.3,The road keeps the rest.
+event.lotus_lamp,Lotus Lamp
+event.drowned_stair.1,Stairs appear when the lake is still.
+event.drowned_stair.choice_a,Descend
+event.drowned_stair.choice_b,Mark the spot
+event.drowned_stair.2,The choice settles.
+event.drowned_stair.3,The road keeps the rest.
+event.drowned_stair,Drowned Stair
+event.frost_gate.1,A gate opens only in shadow.
+event.frost_gate.choice_a,Step through
+event.frost_gate.choice_b,Wait for dusk
+event.frost_gate.2,The choice settles.
+event.frost_gate.3,The road keeps the rest.
+event.frost_gate,Frost Gate
+event.ruin_script.1,Old script names a forgotten hall.
+event.ruin_script.choice_a,Copy it
+event.ruin_script.choice_b,Leave it
+event.ruin_script.2,The choice settles.
+event.ruin_script.3,The road keeps the rest.
+event.ruin_script,Ruin Script
+event.snow_bridge.1,A snow bridge looks thinner than it is.
+event.snow_bridge.choice_a,Cross
+event.snow_bridge.choice_b,Go around
+event.snow_bridge.2,The choice settles.
+event.snow_bridge.3,The road keeps the rest.
+event.snow_bridge,Snow Bridge
+event.mei_again.1,Mei asks if you slept.
+event.mei_again.choice_a,Tell the truth
+event.mei_again.choice_b,Say you cultivated
+event.mei_again.2,The choice settles.
+event.mei_again.3,The road keeps the rest.
+event.mei_again,Mei Again
+event.lin_letter.1,A letter from Lin Qingyan is short.
+event.lin_letter.choice_a,Read it twice
+event.lin_letter.choice_b,Pocket it
+event.lin_letter.2,The choice settles.
+event.lin_letter.3,The road keeps the rest.
+event.lin_letter,Lin Letter
+event.furnace_smoke.1,Jade Furnace smoke leans west.
+event.furnace_smoke.choice_a,Visit the hall
+event.furnace_smoke.choice_b,Note the wind
+event.furnace_smoke.2,The choice settles.
+event.furnace_smoke.3,The road keeps the rest.
+event.furnace_smoke,Furnace Smoke
+event.iron_drum.1,Iron Mountain drums at dusk.
+event.iron_drum.choice_a,Keep time
+event.iron_drum.choice_b,Leave the beat
+event.iron_drum.2,The choice settles.
+event.iron_drum.3,The road keeps the rest.
+event.iron_drum,Iron Drum
+event.first_snow.1,The first snow of the climb arrives.
+event.first_snow.choice_a,Stand in it
+event.first_snow.choice_b,Find shelter
+event.first_snow.2,The choice settles.
+event.first_snow.3,The road keeps the rest.
+event.first_snow,First Snow
+event.river_stone.1,A river stone is warm for no reason.
+event.river_stone.choice_a,Keep it
+event.river_stone.choice_b,Put it back
+event.river_stone.2,The choice settles.
+event.river_stone.3,The road keeps the rest.
+event.river_stone,River Stone
+event.last_step.1,The last step is missing.
+event.last_step.choice_a,Jump
+event.last_step.choice_b,Build a step
+event.last_step.2,The choice settles.
+event.last_step.3,The road keeps the rest.
+event.last_step,Last Step
+event.still_lake.1,The lake holds a second sky.
+event.still_lake.choice_a,Watch until it moves
+event.still_lake.choice_b,Toss a stone
+event.still_lake.2,The choice settles.
+event.still_lake.3,The road keeps the rest.
+event.still_lake,Still Lake
+event.mei_herbs,Mei Herbs
+event.rain_shrine,Rain Shrine
+event.hungry_hare,Hungry Hare
+event.village_tax,Village Tax
+event.mist_lantern,Mist Lantern
+event.shen_woods,Shen in the Woods
+event.sword_terrace,Sword Terrace
+event.cloud_well,Cloud Well
+event.wounded_disciple,Wounded Disciple
+event.peak_toll,Peak Toll
+event.crane_omen,Crane Omen
+event.shen_peaks,Shen on the Peaks
+event.shen_return,Shen Returns
+enemy.azure_rival_blurb,A rival disciple of Azure Sword Pavilion.
+enemy.jade_rival_blurb,A rival disciple of Jade Furnace Hall.
+enemy.iron_rival_blurb,A rival disciple of Iron Mountain Body Hall.

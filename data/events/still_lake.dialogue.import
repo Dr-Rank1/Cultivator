@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b8p2yr12vmqkg"
+path="res://.godot/imported/still_lake.dialogue-2c1ce3ed68eae83977059fb1814792f7.tres"
+
+[deps]
+
+source_file="res://data/events/still_lake.dialogue"
+dest_files=["res://.godot/imported/still_lake.dialogue-2c1ce3ed68eae83977059fb1814792f7.tres"]
+
+[params]
+
+defaults=true

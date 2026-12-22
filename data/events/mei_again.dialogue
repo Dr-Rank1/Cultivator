@@ -1,0 +1,12 @@
+~ start
+narrator: Mei asks if you slept. [ID:event.mei_again.1]
+- Tell the truth [ID:event.mei_again.choice_a]
+	$> add_karma(1)
+	$> set_flag("mei_again_done")
+	narrator: The choice settles. [ID:event.mei_again.2]
+	=> END
+- Say you cultivated [ID:event.mei_again.choice_b]
+	$> add_karma(-1)
+	$> set_flag("mei_again_done")
+	narrator: The road keeps the rest. [ID:event.mei_again.3]
+	=> END

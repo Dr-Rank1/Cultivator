@@ -560,6 +560,227 @@
         "sword_dust_done"
       ],
       "repeatable": false
+    },
+    {
+      "id": "canyon_echo",
+      "file": "res://data/events/canyon_echo.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "canyon_echo_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "iron_rain",
+      "file": "res://data/events/iron_rain.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "iron_rain_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "ram_path",
+      "file": "res://data/events/ram_path.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "ram_path_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "jade_market",
+      "file": "res://data/events/jade_market.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "jade_market_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "lotus_lamp",
+      "file": "res://data/events/lotus_lamp.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "lotus_lamp_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "drowned_stair",
+      "file": "res://data/events/drowned_stair.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "drowned_stair_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "frost_gate",
+      "file": "res://data/events/frost_gate.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "frost_gate_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "ruin_script",
+      "file": "res://data/events/ruin_script.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "ruin_script_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "snow_bridge",
+      "file": "res://data/events/snow_bridge.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "snow_bridge_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "mei_again",
+      "file": "res://data/events/mei_again.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "mei_again_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "lin_letter",
+      "file": "res://data/events/lin_letter.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "lin_letter_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "furnace_smoke",
+      "file": "res://data/events/furnace_smoke.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "furnace_smoke_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "iron_drum",
+      "file": "res://data/events/iron_drum.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "iron_drum_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "first_snow",
+      "file": "res://data/events/first_snow.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "first_snow_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "river_stone",
+      "file": "res://data/events/river_stone.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "river_stone_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "last_step",
+      "file": "res://data/events/last_step.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "last_step_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "still_lake",
+      "file": "res://data/events/still_lake.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "still_lake_done"
+      ],
+      "repeatable": false
     }
   ]
 }

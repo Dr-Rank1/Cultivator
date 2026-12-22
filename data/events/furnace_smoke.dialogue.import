@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://lk0kpein347o"
+path="res://.godot/imported/furnace_smoke.dialogue-879a78c64fee0aa110165b7c50829c45.tres"
+
+[deps]
+
+source_file="res://data/events/furnace_smoke.dialogue"
+dest_files=["res://.godot/imported/furnace_smoke.dialogue-879a78c64fee0aa110165b7c50829c45.tres"]
+
+[params]
+
+defaults=true

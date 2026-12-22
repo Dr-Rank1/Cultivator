@@ -1,0 +1,12 @@
+~ start
+narrator: A river stone is warm for no reason. [ID:event.river_stone.1]
+- Keep it [ID:event.river_stone.choice_a]
+	$> add_karma(1)
+	$> set_flag("river_stone_done")
+	narrator: The choice settles. [ID:event.river_stone.2]
+	=> END
+- Put it back [ID:event.river_stone.choice_b]
+	$> add_karma(-1)
+	$> set_flag("river_stone_done")
+	narrator: The road keeps the rest. [ID:event.river_stone.3]
+	=> END

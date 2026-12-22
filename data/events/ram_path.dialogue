@@ -1,0 +1,12 @@
+~ start
+narrator: Rams have worn a safer ledge. [ID:event.ram_path.1]
+- Follow it [ID:event.ram_path.choice_a]
+	$> add_karma(1)
+	$> set_flag("ram_path_done")
+	narrator: The choice settles. [ID:event.ram_path.2]
+	=> END
+- Take the old cut [ID:event.ram_path.choice_b]
+	$> add_karma(-1)
+	$> set_flag("ram_path_done")
+	narrator: The road keeps the rest. [ID:event.ram_path.3]
+	=> END

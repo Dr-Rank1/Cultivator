@@ -1,0 +1,12 @@
+~ start
+narrator: A snow bridge looks thinner than it is. [ID:event.snow_bridge.1]
+- Cross [ID:event.snow_bridge.choice_a]
+	$> add_karma(1)
+	$> set_flag("snow_bridge_done")
+	narrator: The choice settles. [ID:event.snow_bridge.2]
+	=> END
+- Go around [ID:event.snow_bridge.choice_b]
+	$> add_karma(-1)
+	$> set_flag("snow_bridge_done")
+	narrator: The road keeps the rest. [ID:event.snow_bridge.3]
+	=> END
