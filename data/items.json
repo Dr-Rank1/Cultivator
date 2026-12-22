@@ -1,34 +1,306 @@
 {
   "items": [
-    {"id": "herbs", "name_key": "item.herbs", "kind": "herb", "stack": 99},
-    {"id": "bitterleaf", "name_key": "item.bitterleaf", "kind": "herb", "stack": 99},
-    {"id": "cloudmoss", "name_key": "item.cloudmoss", "kind": "herb", "stack": 99},
-    {"id": "dew_root", "name_key": "item.dew_root", "kind": "herb", "stack": 99},
-    {"id": "frost_petal", "name_key": "item.frost_petal", "kind": "herb", "stack": 99},
-    {"id": "ember_seed", "name_key": "item.ember_seed", "kind": "herb", "stack": 99},
-    {"id": "jade_leaf", "name_key": "item.jade_leaf", "kind": "herb", "stack": 99},
-    {"id": "thunder_moss", "name_key": "item.thunder_moss", "kind": "herb", "stack": 99},
-    {"id": "canyon_resin", "name_key": "item.canyon_resin", "kind": "herb", "stack": 99},
-    {"id": "iron_ore", "name_key": "item.iron_ore", "kind": "ore", "stack": 99},
-    {"id": "spirit_ore", "name_key": "item.spirit_ore", "kind": "ore", "stack": 99},
-    {"id": "night_iron", "name_key": "item.night_iron", "kind": "ore", "stack": 99},
-    {"id": "beast_core", "name_key": "item.beast_core", "kind": "core", "stack": 99},
-    {"id": "mist_core", "name_key": "item.mist_core", "kind": "core", "stack": 99},
-    {"id": "mist_silk", "name_key": "item.mist_silk", "kind": "mat", "stack": 99},
-    {"id": "wolf_hide", "name_key": "item.wolf_hide", "kind": "mat", "stack": 99},
-    {"id": "crane_feather", "name_key": "item.crane_feather", "kind": "mat", "stack": 99},
-    {"id": "spirit_dust", "name_key": "item.spirit_dust", "kind": "mat", "stack": 99},
-    {"id": "refine_stone", "name_key": "item.refine_stone", "kind": "mat", "stack": 99},
-    {"id": "soul_sand", "name_key": "item.soul_sand", "kind": "mat", "stack": 99},
-    {"id": "qi_pill", "name_key": "item.qi_pill", "kind": "pill", "stack": 20, "use": "qi", "power": 0.25, "grade": 1.0, "quality": "common"},
-    {"id": "heal_pill", "name_key": "item.heal_pill", "kind": "pill", "stack": 20, "use": "heal", "power": 0.35, "grade": 1.0, "quality": "common"},
-    {"id": "foundation_pill", "name_key": "item.foundation_pill", "kind": "pill", "stack": 10, "use": "gate", "power": 1.0, "grade": 1.2, "quality": "common"},
-    {"id": "core_pill", "name_key": "item.core_pill", "kind": "pill", "stack": 10, "use": "gate", "power": 1.0, "grade": 1.4, "quality": "common"},
-    {"id": "nascent_pill", "name_key": "item.nascent_pill", "kind": "pill", "stack": 10, "use": "gate", "power": 1.0, "grade": 1.6, "quality": "common"},
-    {"id": "longevity_pill", "name_key": "item.longevity_pill", "kind": "pill", "stack": 10, "use": "years", "power": 2.0, "grade": 1.1, "quality": "common"},
-    {"id": "marrow_pill", "name_key": "item.marrow_pill", "kind": "pill", "stack": 10, "use": "atk", "power": 0.08, "grade": 1.0, "quality": "common"},
-    {"id": "calm_pill", "name_key": "item.calm_pill", "kind": "pill", "stack": 10, "use": "heart", "power": 4.0, "grade": 0.8, "quality": "common"},
-    {"id": "talisman", "name_key": "item.talisman", "kind": "talisman", "stack": 20},
-    {"id": "ward_talisman", "name_key": "item.ward_talisman", "kind": "talisman", "stack": 20}
+    {
+      "id": "herbs",
+      "name_key": "item.herbs",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "bitterleaf",
+      "name_key": "item.bitterleaf",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "cloudmoss",
+      "name_key": "item.cloudmoss",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "dew_root",
+      "name_key": "item.dew_root",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "frost_petal",
+      "name_key": "item.frost_petal",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "ember_seed",
+      "name_key": "item.ember_seed",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "jade_leaf",
+      "name_key": "item.jade_leaf",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "thunder_moss",
+      "name_key": "item.thunder_moss",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "canyon_resin",
+      "name_key": "item.canyon_resin",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "iron_ore",
+      "name_key": "item.iron_ore",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "spirit_ore",
+      "name_key": "item.spirit_ore",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "night_iron",
+      "name_key": "item.night_iron",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "beast_core",
+      "name_key": "item.beast_core",
+      "kind": "core",
+      "stack": 99
+    },
+    {
+      "id": "mist_core",
+      "name_key": "item.mist_core",
+      "kind": "core",
+      "stack": 99
+    },
+    {
+      "id": "mist_silk",
+      "name_key": "item.mist_silk",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "wolf_hide",
+      "name_key": "item.wolf_hide",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "crane_feather",
+      "name_key": "item.crane_feather",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "spirit_dust",
+      "name_key": "item.spirit_dust",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "refine_stone",
+      "name_key": "item.refine_stone",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "soul_sand",
+      "name_key": "item.soul_sand",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "qi_pill",
+      "name_key": "item.qi_pill",
+      "kind": "pill",
+      "stack": 20,
+      "use": "qi",
+      "power": 0.25,
+      "grade": 1.0,
+      "quality": "common"
+    },
+    {
+      "id": "heal_pill",
+      "name_key": "item.heal_pill",
+      "kind": "pill",
+      "stack": 20,
+      "use": "heal",
+      "power": 0.35,
+      "grade": 1.0,
+      "quality": "common"
+    },
+    {
+      "id": "foundation_pill",
+      "name_key": "item.foundation_pill",
+      "kind": "pill",
+      "stack": 10,
+      "use": "gate",
+      "power": 1.0,
+      "grade": 1.2,
+      "quality": "common"
+    },
+    {
+      "id": "core_pill",
+      "name_key": "item.core_pill",
+      "kind": "pill",
+      "stack": 10,
+      "use": "gate",
+      "power": 1.0,
+      "grade": 1.4,
+      "quality": "common"
+    },
+    {
+      "id": "nascent_pill",
+      "name_key": "item.nascent_pill",
+      "kind": "pill",
+      "stack": 10,
+      "use": "gate",
+      "power": 1.0,
+      "grade": 1.6,
+      "quality": "common"
+    },
+    {
+      "id": "longevity_pill",
+      "name_key": "item.longevity_pill",
+      "kind": "pill",
+      "stack": 10,
+      "use": "years",
+      "power": 2.0,
+      "grade": 1.1,
+      "quality": "common"
+    },
+    {
+      "id": "marrow_pill",
+      "name_key": "item.marrow_pill",
+      "kind": "pill",
+      "stack": 10,
+      "use": "atk",
+      "power": 0.08,
+      "grade": 1.0,
+      "quality": "common"
+    },
+    {
+      "id": "calm_pill",
+      "name_key": "item.calm_pill",
+      "kind": "pill",
+      "stack": 10,
+      "use": "heart",
+      "power": 4.0,
+      "grade": 0.8,
+      "quality": "common"
+    },
+    {
+      "id": "talisman",
+      "name_key": "item.talisman",
+      "kind": "talisman",
+      "stack": 20
+    },
+    {
+      "id": "ward_talisman",
+      "name_key": "item.ward_talisman",
+      "kind": "talisman",
+      "stack": 20
+    },
+    {
+      "id": "reed_fiber",
+      "name_key": "item.reed_fiber",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "fox_brush",
+      "name_key": "item.fox_brush",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "toad_oil",
+      "name_key": "item.toad_oil",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "hawk_quill",
+      "name_key": "item.hawk_quill",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "serpent_scale",
+      "name_key": "item.serpent_scale",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "vole_pelt",
+      "name_key": "item.vole_pelt",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "moth_dust",
+      "name_key": "item.moth_dust",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "crab_shell",
+      "name_key": "item.crab_shell",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "marten_fur",
+      "name_key": "item.marten_fur",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "wisp_ash",
+      "name_key": "item.wisp_ash",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "frog_amber",
+      "name_key": "item.frog_amber",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "beetle_horn",
+      "name_key": "item.beetle_horn",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "wolf_fang",
+      "name_key": "item.wolf_fang",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "goat_horn",
+      "name_key": "item.goat_horn",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "crane_plume",
+      "name_key": "item.crane_plume",
+      "kind": "mat",
+      "stack": 99
+    }
   ]
 }
