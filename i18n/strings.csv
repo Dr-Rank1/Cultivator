@@ -124,6 +124,8 @@ ui.paused,Paused
 ui.resume,Resume
 ui.flee,Flee
 ui.hp,HP
+ui.atk,Attack
+ui.cooldown,Cooldown
 ui.phase,Phase
 ui.single,Single
 ui.area,Area
@@ -354,3 +356,105 @@ event.shen_return.choice_walk,Walk beside him
 event.shen_return.choice_leave,Take the other stair
 event.shen_return.2,Do not mistake proximity for alliance. I still intend to arrive first.
 event.shen_return.3,Wise. Or afraid. From here they look the same.
+item.bitterleaf,Bitterleaf
+item.cloudmoss,Cloudmoss
+item.dew_root,Dew Root
+item.frost_petal,Frost Petal
+item.ember_seed,Ember Seed
+item.jade_leaf,Jade Leaf
+item.thunder_moss,Thunder Moss
+item.canyon_resin,Canyon Resin
+item.iron_ore,Iron Ore
+item.spirit_ore,Spirit Ore
+item.night_iron,Night Iron
+item.beast_core,Beast Core
+item.mist_core,Mist Core
+item.mist_silk,Mist Silk
+item.wolf_hide,Wolf Hide
+item.crane_feather,Crane Feather
+item.spirit_dust,Spirit Dust
+item.refine_stone,Refine Stone
+item.soul_sand,Soul Sand
+item.qi_pill,Qi Pill
+item.heal_pill,Heal Pill
+item.foundation_pill,Foundation Pill
+item.core_pill,Core Pill
+item.nascent_pill,Nascent Pill
+item.longevity_pill,Longevity Pill
+item.marrow_pill,Marrow Pill
+item.calm_pill,Calm Pill
+item.talisman,Talisman
+item.ward_talisman,Ward Talisman
+recipe.qi_pill,Qi Pill
+recipe.heal_pill,Heal Pill
+recipe.foundation_pill,Foundation Pill
+recipe.longevity_pill,Longevity Pill
+recipe.marrow_pill,Marrow Pill
+recipe.calm_pill,Calm Pill
+recipe.talisman,Talisman
+recipe.ward_talisman,Ward Talisman
+artifact.reed_sword,Reed Sword
+artifact.iron_saber,Iron Saber
+artifact.peak_blade,Peak Blade
+artifact.hemp_robe,Hemp Robe
+artifact.mist_robe,Mist Robe
+artifact.cloud_robe,Cloud Robe
+artifact.paper_ward,Paper Ward
+artifact.jade_ward,Jade Ward
+artifact.thunder_ward,Thunder Ward
+artifact.copper_ring,Copper Ring
+artifact.jade_ring,Jade Ring
+artifact.heaven_ring,Heaven Ring
+ui.bag,Bag
+ui.alchemy,Alchemy
+ui.artifacts,Artifacts
+ui.toxicity,Toxicity
+ui.brew,Brew
+ui.use_pill,Use pill
+ui.equip,Equip
+ui.unequip,Unequip
+ui.dismantle,Dismantle
+ui.upgrade,Upgrade
+ui.refine,Refine
+ui.filter_all,All
+ui.filter_herb,Herbs
+ui.filter_pill,Pills
+ui.filter_ore,Ores
+ui.sort_name,Sort by name
+ui.bag_full,The bag is full.
+ui.need_herbs,Not enough materials.
+ui.need_pill,No pill of that kind.
+ui.need_stones,Not enough spirit stones.
+ui.need_refine_stone,Need a refine stone.
+ui.need_upgrade,Need stones and spirit ore.
+ui.alchemy_locked,Alchemy opens at Qi Condensation.
+ui.furnace_busy,The furnace is already lit.
+ui.furnace_idle,The furnace is cold.
+ui.furnace_left,Furnace
+ui.predicted,Predicted effect
+ui.toxicity_warn,The next pill will land poorly.
+ui.injury_risk,This pill may injure you.
+ui.artifact_max,This artifact is already Heaven grade.
+ui.debug_alchemy,Debug: unlock alchemy
+ui.explain_qi,Qi sources
+ui.explain_atk,Attack sources
+ui.source_spirit_array,Spirit array
+ui.source_dao_tree,Dao Tree
+ui.source_pill,Pill
+ui.source_harmony,Harmony
+ui.source_injury,Injury
+ui.source_origin,Origin
+error.unknown_item,That item is not in the bag.
+error.refine_slot,That refine slot is closed.
+ui.slot_weapon,Weapon
+ui.slot_robe,Robe
+ui.slot_talisman,Talisman
+ui.slot_ring,Ring
+quality.crude,Crude
+quality.common,Common
+quality.fine,Fine
+quality.perfect,Perfect
+rarity.mortal,Mortal
+rarity.spirit,Spirit
+rarity.earth,Earth
+rarity.heaven,Heaven

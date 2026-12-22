@@ -101,6 +101,8 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 	if sim != null and not sim.state.known_techniques.is_empty():
 		loadout = sim.state.known_techniques
 	combat.start(enemy_id, loadout, realm_id, Settings.timing_assist)
+	if sim != null:
+		ItemMods.apply_combat(combat, sim.state, content)
 	combat_paused = false
 	combat_auto = false
 	hit_stop_frames = 0
@@ -172,9 +174,10 @@ func debug_jump_foundation() -> void:
 	sim.state.realm_id = "qi_condensation"
 	sim.state.stage_index = content.stage_count("qi_condensation")
 	sim.state.qi = content.gate_qi("qi_condensation")
-	sim.state.foundation_pills = maxi(sim.state.foundation_pills, 1)
+	ItemBag.add(sim.state, content, "foundation_pill", 1.0)
 	sim.state.insight = maxf(sim.state.insight, 40.0)
-	sim.state.talismans = maxi(sim.state.talismans, 1)
+	ItemBag.add(sim.state, content, "talisman", 1.0)
+	sim.state.alchemy_unlocked = true
 	sim.state.injured = false
 	sim.state.lifespan_years = maxf(
 		sim.state.lifespan_years,
@@ -244,10 +247,7 @@ func _tick_combat(delta: float) -> void:
 func _grant_loot(item_id: String, amount: float) -> void:
 	if amount <= 0.0:
 		return
-	if item_id == "stones":
-		sim.state.stones += amount
-	elif item_id == "herbs":
-		sim.state.herbs += amount
+	LootRoll.grant(sim.state, item_id, amount)
 
 
 func _drain_events() -> void:

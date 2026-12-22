@@ -18,6 +18,10 @@ var region_order: Array[String] = []
 var nodes: Dictionary = {}
 var events: Dictionary = {}
 var event_order: Array[String] = []
+var item_tuning: Dictionary = {}
+var items: Dictionary = {}
+var recipes: Dictionary = {}
+var artifacts: Dictionary = {}
 var load_errors: Array[String] = []
 
 
@@ -42,6 +46,12 @@ func load_from_dir(root: String = "res://data") -> void:
 	_load_world(world_file)
 	var event_file: Dictionary = _read_json(root.path_join("events/index.json"))
 	_load_events(event_file)
+	item_tuning = _read_json(root.path_join("tuning/items.json"))
+	items = _index_by_id(_read_json(root.path_join("items.json")).get("items", []), "items")
+	recipes = _index_by_id(_read_json(root.path_join("recipes.json")).get("recipes", []), "recipes")
+	artifacts = _index_by_id(
+		_read_json(root.path_join("artifacts.json")).get("artifacts", []), "artifacts"
+	)
 
 
 func tuning_float(key: String, fallback: float) -> float:
@@ -76,6 +86,12 @@ func world_float(key: String, fallback: float) -> float:
 	return fallback
 
 
+func item_float(key: String, fallback: float) -> float:
+	if item_tuning.has(key):
+		return float(item_tuning[key])
+	return fallback
+
+
 func region(region_id: String) -> Dictionary:
 	if not regions.has(region_id):
 		return {}
@@ -106,18 +122,18 @@ func has_realm(realm_id: String) -> bool:
 	return realms.has(realm_id)
 
 
-func realm_record(realm_id: String) -> Dictionary:
+func _realm_record(realm_id: String) -> Dictionary:
 	if not realms.has(realm_id):
 		return {}
 	return realms[realm_id]
 
 
 func stage_count(realm_id: String) -> int:
-	return int(realm_record(realm_id).get("stages", 0))
+	return int(_realm_record(realm_id).get("stages", 0))
 
 
 func qi_needed(realm_id: String, stage_index: int) -> float:
-	var needed: Variant = realm_record(realm_id).get("qi_needed", [])
+	var needed: Variant = _realm_record(realm_id).get("qi_needed", [])
 	if typeof(needed) != TYPE_ARRAY:
 		return 0.0
 	var values: Array = needed
@@ -127,19 +143,19 @@ func qi_needed(realm_id: String, stage_index: int) -> float:
 
 
 func realm_qi_mult(realm_id: String) -> float:
-	return float(realm_record(realm_id).get("qi_mult", 1.0))
+	return float(_realm_record(realm_id).get("qi_mult", 1.0))
 
 
 func realm_order(realm_id: String) -> int:
-	return int(realm_record(realm_id).get("order", 0))
+	return int(_realm_record(realm_id).get("order", 0))
 
 
 func lifespan_add(realm_id: String) -> float:
-	return float(realm_record(realm_id).get("lifespan_add", 0.0))
+	return float(_realm_record(realm_id).get("lifespan_add", 0.0))
 
 
 func gate_qi(realm_id: String) -> float:
-	return float(realm_record(realm_id).get("gate_qi", 0.0))
+	return float(_realm_record(realm_id).get("gate_qi", 0.0))
 
 
 func next_realm_id(realm_id: String) -> String:
@@ -151,7 +167,7 @@ func next_realm_id(realm_id: String) -> String:
 
 
 func realm_name_key(realm_id: String) -> String:
-	return str(realm_record(realm_id).get("name_key", "realm.body_tempering"))
+	return str(_realm_record(realm_id).get("name_key", "realm.body_tempering"))
 
 
 func _load_world(world_file: Dictionary) -> void:

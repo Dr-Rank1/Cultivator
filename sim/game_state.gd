@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Typed, serializable snapshot of a life.
 
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 
 var save_version: int = SAVE_VERSION
 var seed: int = 1
@@ -60,6 +60,18 @@ var wander_accum: float = 0.0
 var known_techniques: Array[String] = ["basic_strike"]
 var pending_fight: String = ""
 var pending_node: String = ""
+var inventory: Dictionary = {}
+var bag_capacity: int = 24
+var toxicity: float = 0.0
+var alchemy_unlocked: bool = false
+var alchemy_skill: float = 0.0
+var furnace_recipe: String = ""
+var furnace_left_s: float = 0.0
+var furnace_quality: String = ""
+var pill_qi_left_s: float = 0.0
+var owned_artifacts: Array[Dictionary] = []
+var equipped: Dictionary = {}
+var artifact_seq: int = 0
 
 
 func to_dict() -> Dictionary:
@@ -118,6 +130,18 @@ func to_dict() -> Dictionary:
 		"known_techniques": known_techniques.duplicate(),
 		"pending_fight": pending_fight,
 		"pending_node": pending_node,
+		"inventory": inventory.duplicate(true),
+		"bag_capacity": bag_capacity,
+		"toxicity": toxicity,
+		"alchemy_unlocked": alchemy_unlocked,
+		"alchemy_skill": alchemy_skill,
+		"furnace_recipe": furnace_recipe,
+		"furnace_left_s": furnace_left_s,
+		"furnace_quality": furnace_quality,
+		"pill_qi_left_s": pill_qi_left_s,
+		"owned_artifacts": owned_artifacts.duplicate(true),
+		"equipped": equipped.duplicate(true),
+		"artifact_seq": artifact_seq,
 	}
 
 
@@ -179,6 +203,19 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.known_techniques = _read_strings(data.get("known_techniques", ["basic_strike"]))
 	state.pending_fight = str(data.get("pending_fight", ""))
 	state.pending_node = str(data.get("pending_node", ""))
+	state.inventory = _read_dict(data.get("inventory", {}))
+	state.bag_capacity = int(data.get("bag_capacity", 24))
+	state.toxicity = float(data.get("toxicity", 0.0))
+	state.alchemy_unlocked = bool(data.get("alchemy_unlocked", false))
+	state.alchemy_skill = float(data.get("alchemy_skill", 0.0))
+	state.furnace_recipe = str(data.get("furnace_recipe", ""))
+	state.furnace_left_s = float(data.get("furnace_left_s", 0.0))
+	state.furnace_quality = str(data.get("furnace_quality", ""))
+	state.pill_qi_left_s = float(data.get("pill_qi_left_s", 0.0))
+	state.owned_artifacts = _read_artifacts(data.get("owned_artifacts", []))
+	state.equipped = _read_dict(data.get("equipped", {}))
+	state.artifact_seq = int(data.get("artifact_seq", 0))
+	ItemBag.migrate_legacy(state)
 	return state
 
 
@@ -197,6 +234,16 @@ static func _read_strings(raw: Variant) -> Array[String]:
 	if values.is_empty():
 		values.append("basic_strike")
 	return values
+
+
+static func _read_artifacts(raw: Variant) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	if typeof(raw) != TYPE_ARRAY:
+		return rows
+	for item: Variant in raw:
+		if typeof(item) == TYPE_DICTIONARY:
+			rows.append((item as Dictionary).duplicate(true))
+	return rows
 
 
 static func _read_weights(raw: Variant) -> Array[int]:

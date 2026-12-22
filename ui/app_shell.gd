@@ -21,6 +21,9 @@ var _adventure: ScrollContainer
 var _balloon: PanelContainer
 var _toast: PanelContainer
 var _event_id: String = ""
+var _bag: PanelContainer
+var _alchemy: PanelContainer
+var _artifacts: PanelContainer
 
 
 func _ready() -> void:
@@ -83,6 +86,9 @@ func _ready() -> void:
 	_cultivate.connect("training_requested", _open_training)
 	_cultivate.connect("settings_requested", _open_settings)
 	_cultivate.connect("tribulation_requested", _open_prep)
+	_cultivate.connect("bag_requested", _open_item.bind("bag"))
+	_cultivate.connect("alchemy_requested", _open_item.bind("alchemy"))
+	_cultivate.connect("artifacts_requested", _open_item.bind("artifacts"))
 	_prep = PanelContainer.new()
 	_prep.set_script(load("res://ui/tribulation_prep_screen.gd"))
 	add_child(_prep)
@@ -103,6 +109,14 @@ func _ready() -> void:
 	_toast = PanelContainer.new()
 	_toast.set_script(load("res://ui/result_toast.gd"))
 	add_child(_toast)
+	var items: Dictionary = ShellChrome.attach_item_screens(self)
+	_bag = items["bag"]
+	_alchemy = items["alchemy"]
+	_artifacts = items["artifacts"]
+	_bag.connect("alchemy_requested", _open_item.bind("alchemy"))
+	_bag.connect("artifacts_requested", _open_item.bind("artifacts"))
+	_alchemy.connect("closed", _bag.refresh)
+	_artifacts.connect("closed", _bag.refresh)
 	_adventure.connect("fight_requested", _start_fight)
 	_adventure.connect("event_requested", _open_event)
 	_adventure.connect("toast_requested", _show_toast)
@@ -119,6 +133,8 @@ func _process(_delta: float) -> void:
 		_cultivate.call("refresh")
 	if _adventure != null and _adventure.visible and _adventure.has_method("refresh"):
 		_adventure.call("refresh")
+	if _alchemy != null and _alchemy.visible and _alchemy.has_method("refresh"):
+		_alchemy.call("refresh")
 	if Game.tribulation != null and not _tribulation.visible:
 		_start_tribulation()
 	if Game.sim != null and Game.sim.state.dead and not _combat.visible:
@@ -212,6 +228,15 @@ func _open_settings() -> void:
 		_settings.call("open")
 
 
+func _open_item(which: String) -> void:
+	if which == "bag":
+		_bag.call("open")
+	elif which == "alchemy":
+		_alchemy.call("open")
+	else:
+		_artifacts.call("open")
+
+
 func _start_fight(enemy_id: String) -> void:
 	Game.start_duel(enemy_id)
 	_training.visible = false
@@ -261,17 +286,7 @@ func _on_offline_ok() -> void:
 
 
 func _show_offline() -> void:
-	_offline_body.text = (
-		"%s %s\n%s %s\n%s %s"
-		% [
-			tr("ui.offline_away"),
-			"%s %s" % [NumberFormat.format(Game.offline_seconds), tr("ui.seconds")],
-			tr("ui.offline_qi"),
-			NumberFormat.format(Game.offline_qi),
-			tr("ui.offline_age"),
-			NumberFormat.format(Game.offline_years),
-		]
-	)
+	_offline_body.text = ShellChrome.offline_text()
 	_offline.visible = true
 
 

@@ -71,6 +71,9 @@ func apply_command(command: SimCommand) -> SimResult:
 		"finish_event":
 			WorldFlow.finish_event(state, _content, str(command.payload.get("event_id", "")))
 			result = SimResult.success()
+		_:
+			if ItemFlow.owns(command.kind):
+				result = ItemFlow.handle(state, _content, _rng, command)
 	return result
 
 
@@ -202,6 +205,7 @@ func _apply_seconds(seconds: float, mode: String) -> void:
 		events.push(SimEvent.new("natural_death", {"age_years": state.age_years}))
 	if mode == "online":
 		WorldFlow.tick_wander(state, _content, _rng, seconds)
+	AlchemyFlow.tick(state, _content, seconds)
 	state.last_unix = _clock.unix_seconds()
 
 

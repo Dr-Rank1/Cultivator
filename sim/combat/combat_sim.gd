@@ -165,6 +165,7 @@ func _cast(technique_id: String) -> SimResult:
 	if state.player.chilled:
 		var chill: float = 1.0 + _content.combat_float("status_chill_cooldown", 0.25)
 		cooldown = int(ceil(float(cooldown) * chill))
+	cooldown = int(ceil(float(cooldown) * state.player.cooldown_mult))
 	state.player.cooldowns[technique_id] = cooldown
 	var element: String = str(tech.get("element", "wood"))
 	state.player.resonance = CombatMath.next_resonance(

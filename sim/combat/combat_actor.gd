@@ -27,6 +27,7 @@ var staggered: bool = false
 var entangled: bool = false
 var sundered: bool = false
 var chilled: bool = false
+var cooldown_mult: float = 1.0
 
 
 func has_status(status_id: String) -> bool:
@@ -102,6 +103,7 @@ func to_dict() -> Dictionary:
 		"entangled": entangled,
 		"sundered": sundered,
 		"chilled": chilled,
+		"cooldown_mult": cooldown_mult,
 	}
 
 
@@ -147,3 +149,4 @@ func from_dict(data: Dictionary) -> void:
 	entangled = bool(data.get("entangled", has_status("entangle")))
 	sundered = bool(data.get("sundered", has_status("sunder")))
 	chilled = bool(data.get("chilled", has_status("chill")))
+	cooldown_mult = float(data.get("cooldown_mult", 1.0))

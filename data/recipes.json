@@ -1,0 +1,12 @@
+{
+  "recipes": [
+    {"id": "qi_pill", "name_key": "recipe.qi_pill", "output": "qi_pill", "seconds": 12, "element": "wood", "cost": {"herbs": 3, "cloudmoss": 1}},
+    {"id": "heal_pill", "name_key": "recipe.heal_pill", "output": "heal_pill", "seconds": 12, "element": "water", "cost": {"herbs": 3, "dew_root": 1}},
+    {"id": "foundation_pill", "name_key": "recipe.foundation_pill", "output": "foundation_pill", "seconds": 20, "element": "earth", "cost": {"herbs": 6, "cloudmoss": 2, "beast_core": 1}},
+    {"id": "longevity_pill", "name_key": "recipe.longevity_pill", "output": "longevity_pill", "seconds": 18, "element": "wood", "cost": {"herbs": 5, "jade_leaf": 1}},
+    {"id": "marrow_pill", "name_key": "recipe.marrow_pill", "output": "marrow_pill", "seconds": 16, "element": "metal", "cost": {"herbs": 4, "iron_ore": 1}},
+    {"id": "calm_pill", "name_key": "recipe.calm_pill", "output": "calm_pill", "seconds": 10, "element": "water", "cost": {"herbs": 2, "cloudmoss": 1}},
+    {"id": "talisman", "name_key": "recipe.talisman", "output": "talisman", "seconds": 14, "element": "fire", "cost": {"herbs": 2, "spirit_dust": 1}},
+    {"id": "ward_talisman", "name_key": "recipe.ward_talisman", "output": "ward_talisman", "seconds": 16, "element": "earth", "cost": {"mist_silk": 1, "spirit_dust": 1}}
+  ]
+}

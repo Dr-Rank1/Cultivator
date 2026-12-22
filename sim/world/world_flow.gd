@@ -58,7 +58,9 @@ static func finish_fight(
 	var rolled: Dictionary = {"item": "", "amount": 0.0}
 	if loot_id != "" and content.loot_tables.has(loot_id):
 		rolled = LootRoll.roll(content.loot_tables[loot_id], rng)
-		LootRoll.grant(state, str(rolled.get("item", "")), float(rolled.get("amount", 0.0)))
+		_grant_drop(
+			state, content, rng, str(rolled.get("item", "")), float(rolled.get("amount", 0.0))
+		)
 	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))
 	return (
@@ -153,8 +155,11 @@ static func _gather(
 	)
 	LootRoll.grant(state, "herbs", herbs)
 	LootRoll.grant(state, "stones", stones)
-	WorldMath.mark_cooldown(state, content, node_id)
 	var node: Dictionary = WorldMath.node_record(content, node_id)
+	var named: String = str(node.get("gather_item", ""))
+	if named != "":
+		LootRoll.grant(state, named, 1.0)
+	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))
 	state.pending_node = ""
 	return SimResult.success_data(
@@ -170,7 +175,8 @@ static func _treasure(
 	var rolled: Dictionary = {"item": "stones", "amount": 1.0}
 	if content.loot_tables.has(loot_id):
 		rolled = LootRoll.roll(content.loot_tables[loot_id], rng)
-	LootRoll.grant(state, str(rolled.get("item", "")), float(rolled.get("amount", 0.0)))
+	_grant_drop(state, content, rng, str(rolled.get("item", "")), float(rolled.get("amount", 0.0)))
+	_grant_story_artifact(state, content, rng, node_id)
 	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))
 	state.pending_node = ""
@@ -185,6 +191,26 @@ static func _treasure(
 			}
 		)
 	)
+
+
+static func _grant_drop(
+	state: GameState, content: ContentDB, rng: SimRng, item_id: String, amount: float
+) -> void:
+	if content.artifacts.has(item_id):
+		ArtifactFlow.grant(state, content, item_id, rng)
+		return
+	LootRoll.grant(state, item_id, amount)
+
+
+static func _grant_story_artifact(
+	state: GameState, content: ContentDB, rng: SimRng, node_id: String
+) -> void:
+	if node_id == "woods_cache" and not bool(state.flags.get("got_reed_sword", false)):
+		ArtifactFlow.grant(state, content, "reed_sword", rng)
+		state.flags["got_reed_sword"] = true
+	elif node_id == "peaks_cache" and not bool(state.flags.get("got_iron_saber", false)):
+		ArtifactFlow.grant(state, content, "iron_saber", rng)
+		state.flags["got_iron_saber"] = true
 
 
 static func _add_progress(state: GameState, region_id: String) -> void:

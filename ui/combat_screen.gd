@@ -27,6 +27,7 @@ var _swipe_from: Vector2 = Vector2.ZERO
 var _guard_msec: int = 0
 var _tech_buttons: Array[Button] = []
 var _tech_sweeps: Array[ProgressBar] = []
+var _heal: Button
 
 
 func _ready() -> void:
@@ -85,6 +86,9 @@ func _ready() -> void:
 		_techs.add_child(button)
 		_tech_buttons.append(button)
 		_tech_sweeps.append(InkTheme.cooldown_sweep(button))
+	_heal = InkTheme.night_button(tr("item.heal_pill"))
+	_heal.pressed.connect(_on_heal)
+	column.add_child(_heal)
 	_guard = InkTheme.night_button(tr("ui.guard"))
 	_guard.button_down.connect(_on_guard_down)
 	_guard.button_up.connect(_on_guard_up)
@@ -151,6 +155,7 @@ func refresh() -> void:
 			NumberFormat.format(float(state.telegraph_left)),
 		]
 	)
+	CombatQuick.refresh(_heal)
 	_player_hp.text = (
 		"%s %s / %s"
 		% [
@@ -248,6 +253,11 @@ func _on_pause() -> void:
 func _on_resume() -> void:
 	Game.combat_paused = false
 	(_panels.get("pause") as PanelContainer).visible = false
+
+
+func _on_heal() -> void:
+	CombatQuick.use_heal()
+	refresh()
 
 
 func _on_flee() -> void:

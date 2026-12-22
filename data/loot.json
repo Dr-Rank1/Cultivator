@@ -3,36 +3,51 @@
     {
       "id": "tier1",
       "rolls": [
-        {"item": "stones", "weight": 70, "min": 2, "max": 6},
-        {"item": "herbs", "weight": 30, "min": 1, "max": 2}
+        {"item": "stones", "weight": 50, "min": 2, "max": 6},
+        {"item": "herbs", "weight": 25, "min": 1, "max": 2},
+        {"item": "iron_ore", "weight": 10, "min": 1, "max": 1},
+        {"item": "beast_core", "weight": 8, "min": 1, "max": 1},
+        {"item": "spirit_dust", "weight": 7, "min": 1, "max": 1}
       ]
     },
     {
       "id": "tier2",
       "rolls": [
-        {"item": "stones", "weight": 60, "min": 6, "max": 12},
-        {"item": "herbs", "weight": 40, "min": 1, "max": 3}
+        {"item": "stones", "weight": 42, "min": 6, "max": 12},
+        {"item": "herbs", "weight": 22, "min": 1, "max": 3},
+        {"item": "dew_root", "weight": 10, "min": 1, "max": 2},
+        {"item": "spirit_ore", "weight": 10, "min": 1, "max": 1},
+        {"item": "mist_silk", "weight": 8, "min": 1, "max": 1},
+        {"item": "refine_stone", "weight": 8, "min": 1, "max": 1}
       ]
     },
     {
       "id": "tier3",
       "rolls": [
-        {"item": "stones", "weight": 55, "min": 10, "max": 18},
-        {"item": "herbs", "weight": 45, "min": 2, "max": 4}
+        {"item": "stones", "weight": 40, "min": 10, "max": 18},
+        {"item": "herbs", "weight": 22, "min": 2, "max": 4},
+        {"item": "night_iron", "weight": 12, "min": 1, "max": 2},
+        {"item": "mist_core", "weight": 10, "min": 1, "max": 1},
+        {"item": "soul_sand", "weight": 8, "min": 1, "max": 1},
+        {"item": "crane_feather", "weight": 8, "min": 1, "max": 1}
       ]
     },
     {
       "id": "boss1",
       "rolls": [
-        {"item": "stones", "weight": 50, "min": 20, "max": 30},
-        {"item": "herbs", "weight": 50, "min": 3, "max": 5}
+        {"item": "stones", "weight": 40, "min": 20, "max": 30},
+        {"item": "herbs", "weight": 30, "min": 3, "max": 5},
+        {"item": "beast_core", "weight": 15, "min": 1, "max": 2},
+        {"item": "hemp_robe", "weight": 15, "min": 1, "max": 1}
       ]
     },
     {
       "id": "boss2",
       "rolls": [
-        {"item": "stones", "weight": 50, "min": 30, "max": 45},
-        {"item": "herbs", "weight": 50, "min": 4, "max": 7}
+        {"item": "stones", "weight": 40, "min": 30, "max": 45},
+        {"item": "herbs", "weight": 30, "min": 4, "max": 7},
+        {"item": "spirit_ore", "weight": 15, "min": 1, "max": 2},
+        {"item": "mist_robe", "weight": 15, "min": 1, "max": 1}
       ]
     }
   ]

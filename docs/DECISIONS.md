@@ -88,3 +88,12 @@
 - Wander auto-resolves hunts, gathers, and treasures. Events and bosses stop Wander so those stay hand-played.
 - Event text lives in `i18n/strings.csv` and `.dialogue` lines carry `[ID:]` keys.
 
+## 2026-12-22: Prompt 10 items, alchemy, and artifacts
+- Save version is 2. Version 1 herbs, foundation pills, and talismans migrate into inventory stacks.
+- One ModifierStack is the source of truth for qi gain, combat stats, and cooldowns. UI and tests read `explain(stat)`.
+- The furnace ticks with applied game seconds, so a brew finishes during offline catch-up.
+- Alchemy unlocks at Qi Condensation. Debug Foundation also sets `alchemy_unlocked` so the sheet can be checked early.
+- Region 2 gather grants cloudmoss, which is the Qi Pill reagent, so a new Qi Condensation life can brew there.
+- Well Cache grants Iron Saber once. Comparison deltas are attack, HP, qi, and cooldown, not qi alone, because many early artifacts do not change qi.
+- Toxicity warning fires when the next pill would push toxicity past 50. Injury risk stays on the GDD threshold of 70.
+

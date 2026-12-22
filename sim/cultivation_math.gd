@@ -19,18 +19,8 @@ static func root_mult(tier: String, content: ContentDB) -> float:
 static func qi_per_second(state: GameState, content: ContentDB) -> float:
 	var base: float = content.tuning_float("qi_base_per_second", 1.0)
 	var realm_mult: float = content.realm_qi_mult(state.realm_id)
-	var array_term: float = 1.0 + state.spirit_array_bonus
-	var dao_term: float = 1.0 + state.dao_qi_bonus
-	return (
-		base
-		* root_mult(state.root_tier, content)
-		* realm_mult
-		* array_term
-		* dao_term
-		* state.pill_qi_mult
-		* state.harmony_mult
-		* injury_mult(state, content)
-	)
+	var raw: float = base * root_mult(state.root_tier, content) * realm_mult
+	return ItemMods.from_state(state, content).total("qi_gain", raw)
 
 
 static func injury_mult(state: GameState, content: ContentDB) -> float:

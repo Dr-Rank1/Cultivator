@@ -32,6 +32,39 @@ static func overlay(
 	return panel
 
 
+static func attach_item_screens(host: Control) -> Dictionary:
+	var bag: PanelContainer = PanelContainer.new()
+	bag.set_script(load("res://ui/bag_screen.gd"))
+	host.add_child(bag)
+	var alchemy: PanelContainer = PanelContainer.new()
+	alchemy.set_script(load("res://ui/alchemy_screen.gd"))
+	host.add_child(alchemy)
+	var artifacts: PanelContainer = PanelContainer.new()
+	artifacts.set_script(load("res://ui/artifact_screen.gd"))
+	host.add_child(artifacts)
+	return {"bag": bag, "alchemy": alchemy, "artifacts": artifacts}
+
+
+static func offline_text() -> String:
+	return (
+		"%s %s\n%s %s\n%s %s"
+		% [
+			TranslationServer.translate("ui.offline_away"),
+			(
+				"%s %s"
+				% [
+					NumberFormat.format(Game.offline_seconds),
+					TranslationServer.translate("ui.seconds"),
+				]
+			),
+			TranslationServer.translate("ui.offline_qi"),
+			NumberFormat.format(Game.offline_qi),
+			TranslationServer.translate("ui.offline_age"),
+			NumberFormat.format(Game.offline_years),
+		]
+	)
+
+
 static func apply_safe_area(host: Control, margin: MarginContainer) -> void:
 	var window_size: Vector2i = DisplayServer.window_get_size()
 	var safe: Rect2i = DisplayServer.get_display_safe_area()

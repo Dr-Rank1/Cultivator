@@ -5,6 +5,9 @@ extends ScrollContainer
 signal training_requested
 signal settings_requested
 signal tribulation_requested
+signal bag_requested
+signal alchemy_requested
+signal artifacts_requested
 
 var _realm: Label
 var _meta: Label
@@ -72,6 +75,15 @@ func _ready() -> void:
 	var training: Button = InkTheme.button(tr("ui.training"))
 	training.pressed.connect(func() -> void: training_requested.emit())
 	column.add_child(training)
+	var bag: Button = InkTheme.button(tr("ui.bag"))
+	bag.pressed.connect(func() -> void: bag_requested.emit())
+	column.add_child(bag)
+	var alchemy: Button = InkTheme.button(tr("ui.alchemy"))
+	alchemy.pressed.connect(func() -> void: alchemy_requested.emit())
+	column.add_child(alchemy)
+	var artifacts: Button = InkTheme.button(tr("ui.artifacts"))
+	artifacts.pressed.connect(func() -> void: artifacts_requested.emit())
+	column.add_child(artifacts)
 	var settings: Button = InkTheme.button(tr("ui.settings"))
 	settings.pressed.connect(func() -> void: settings_requested.emit())
 	column.add_child(settings)
@@ -82,6 +94,9 @@ func _ready() -> void:
 		var foundation: Button = InkTheme.button(tr("ui.debug_foundation"))
 		foundation.pressed.connect(_on_debug_foundation)
 		column.add_child(foundation)
+		var alchemy_debug: Button = InkTheme.button(tr("ui.debug_alchemy"))
+		alchemy_debug.pressed.connect(_on_debug_alchemy)
+		column.add_child(alchemy_debug)
 	refresh()
 
 
@@ -166,6 +181,11 @@ func _on_debug_rain() -> void:
 
 func _on_debug_foundation() -> void:
 	Game.debug_jump_foundation()
+	refresh()
+
+
+func _on_debug_alchemy() -> void:
+	Game.send(SimCommand.new("unlock_alchemy"))
 	refresh()
 
 

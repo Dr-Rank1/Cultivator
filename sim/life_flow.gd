@@ -90,7 +90,7 @@ static func _apply_origin(state: GameState, content: ContentDB, origin_id: Strin
 			state.contribution += content.tuning_float("origin_disciple_contribution", 10.0)
 		"merchant_heir":
 			state.stones += content.tuning_float("origin_merchant_stones", 80.0)
-			state.herbs += content.tuning_float("origin_merchant_herbs", 6.0)
+			ItemBag.add(state, content, "herbs", content.tuning_float("origin_merchant_herbs", 6.0))
 		"fallen_noble":
 			state.hp_bonus += content.tuning_float("origin_noble_hp_bonus", 0.10)
 			state.atk_bonus += content.tuning_float("origin_noble_atk_bonus", 0.10)

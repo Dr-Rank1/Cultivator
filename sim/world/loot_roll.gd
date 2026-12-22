@@ -32,16 +32,14 @@ static func roll(table: Dictionary, rng: SimRng) -> Dictionary:
 static func grant(state: GameState, item_id: String, amount: float) -> void:
 	if amount == 0.0:
 		return
-	match item_id:
-		"stones":
+	if item_id == "stones" or item_id == "insight":
+		if item_id == "stones":
 			state.stones = maxf(state.stones + amount, 0.0)
-		"herbs":
-			state.herbs = maxf(state.herbs + amount, 0.0)
-		"insight":
+		else:
 			state.insight = maxf(state.insight + amount, 0.0)
-		"foundation_pill":
-			state.foundation_pills = maxi(state.foundation_pills + int(amount), 0)
-		"talisman":
-			state.talismans = maxi(state.talismans + int(amount), 0)
-		_:
-			pass
+		return
+	if amount < 0.0:
+		ItemBag.remove(state, item_id, -amount)
+		return
+	state.inventory[item_id] = ItemBag.count(state, item_id) + amount
+	ItemBag.sync_legacy(state)
