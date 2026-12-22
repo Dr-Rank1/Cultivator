@@ -13,6 +13,10 @@ func test_required_keys_exist() -> void:
 		"error.save_recovered",
 		"realm.body_tempering",
 		"technique.basic_strike",
+		"ui.training",
+		"ui.guard",
+		"intent.lash",
+		"item.stones",
 	]
 	var missing: Array[String] = catalog.missing_from(required)
 	assert_eq(missing.size(), 0, str(missing))

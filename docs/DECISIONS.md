@@ -60,3 +60,11 @@
 - Auto-battle Guards only in the last `auto_guard_telegraph_ticks`, casts in generating order when it can, and never Parries or Dodges. Guarding the whole wind-up starved qi and stalled the kill.
 - First-boss bands use `player_hp` 67 and `enemy_basic_power` 20. HP 65-68 holds the Prompt 6 rates; 69 pushes auto over 45%.
 
+## 2026-12-22: Prompt 7 combat UI
+- Timing assist widens parry and dodge by `timing_assist_parry_bonus` and `timing_assist_dodge_bonus` in `data/tuning/combat.json`.
+- Combat buttons use paper fills on the night wash. Ink fills disappeared against `#243038`.
+- Training Grounds sorts by tier and prints the realm, so a Body Tempering life does not open on a Foundation hunt.
+- Auto-battle is reachable from Training Grounds before Qi Condensation. The GDD unlock stays for the later adventure loop.
+- The debug overlay counts `InputEventScreenTouch` only. Android also emits mouse events, and counting both closed the overlay on the fifth tap.
+- Android export sets `permissions/vibrate=true` so hit and parry haptics can run.
+

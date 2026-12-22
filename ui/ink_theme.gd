@@ -10,6 +10,13 @@ const INK_SOFT: Color = Color(0.290, 0.271, 0.235, 1.0)
 const JADE: Color = Color(0.247, 0.478, 0.384, 1.0)
 const CINNABAR: Color = Color(0.698, 0.227, 0.184, 1.0)
 const GOLD: Color = Color(0.769, 0.631, 0.353, 1.0)
+const NIGHT: Color = Color(0.141, 0.188, 0.220, 1.0)
+const MIST: Color = Color(0.788, 0.816, 0.784, 1.0)
+const WOOD: Color = Color(0.239, 0.478, 0.290, 1.0)
+const FIRE: Color = Color(0.769, 0.271, 0.176, 1.0)
+const EARTH: Color = Color(0.690, 0.537, 0.282, 1.0)
+const METAL: Color = Color(0.753, 0.776, 0.808, 1.0)
+const WATER: Color = Color(0.227, 0.435, 0.561, 1.0)
 
 static var _ui_font: Font
 static var _display_font: Font
@@ -75,12 +82,97 @@ static func label(text: String, size: int, color: Color, display: bool = false) 
 	return node
 
 
+static func element_color(element: String) -> Color:
+	match element:
+		"wood":
+			return WOOD
+		"fire":
+			return FIRE
+		"earth":
+			return EARTH
+		"metal":
+			return METAL
+		"water":
+			return WATER
+		_:
+			return INK
+
+
+static func element_glyph(element: String) -> String:
+	match element:
+		"wood":
+			return "▲"
+		"fire":
+			return "△"
+		"earth":
+			return "■"
+		"metal":
+			return "◆"
+		"water":
+			return "●"
+		_:
+			return "○"
+
+
+static func pips(stacks: int) -> String:
+	var text: String = ""
+	for i: int in 4:
+		text += "●" if i < stacks else "○"
+	return text
+
+
+static func bar(fill: Color) -> ProgressBar:
+	var node: ProgressBar = ProgressBar.new()
+	node.custom_minimum_size = Vector2(0, 28)
+	node.show_percentage = false
+	node.max_value = 1.0
+	var fill_box: StyleBoxFlat = StyleBoxFlat.new()
+	fill_box.bg_color = fill
+	node.add_theme_stylebox_override("fill", fill_box)
+	return node
+
+
 static func button(text: String) -> Button:
 	var node: Button = Button.new()
 	node.text = text
 	node.custom_minimum_size = Vector2(0, 96)
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return node
+
+
+static func night_button(text: String) -> Button:
+	var node: Button = button(text)
+	var idle: StyleBoxFlat = _button_box(PAPER)
+	var pressed: StyleBoxFlat = _button_box(GOLD)
+	var disabled: StyleBoxFlat = _button_box(Color(MIST.r, MIST.g, MIST.b, 0.45))
+	node.add_theme_stylebox_override("normal", idle)
+	node.add_theme_stylebox_override("hover", idle)
+	node.add_theme_stylebox_override("pressed", pressed)
+	node.add_theme_stylebox_override("disabled", disabled)
+	node.add_theme_stylebox_override("focus", idle)
+	node.add_theme_color_override("font_color", INK)
+	node.add_theme_color_override("font_hover_color", INK)
+	node.add_theme_color_override("font_pressed_color", INK)
+	node.add_theme_color_override("font_disabled_color", INK_SOFT)
+	return node
+
+
+static func cooldown_sweep(host: Button) -> ProgressBar:
+	var sweep: ProgressBar = bar(GOLD)
+	sweep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sweep.show_percentage = false
+	sweep.max_value = 1.0
+	sweep.visible = false
+	var empty: StyleBoxFlat = StyleBoxFlat.new()
+	empty.bg_color = Color(0, 0, 0, 0)
+	sweep.add_theme_stylebox_override("background", empty)
+	sweep.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	sweep.offset_left = 12.0
+	sweep.offset_right = -12.0
+	sweep.offset_top = -16.0
+	sweep.offset_bottom = -8.0
+	host.add_child(sweep)
+	return sweep
 
 
 static func _button_box(fill: Color) -> StyleBoxFlat:

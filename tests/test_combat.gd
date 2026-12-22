@@ -90,6 +90,23 @@ func test_guard_mitigation() -> void:
 	assert_almost_eq(guard_loss, open_loss * 0.4, 0.05)
 
 
+func test_timing_assist_widens_parry_window() -> void:
+	var content: ContentDB = _content()
+	var sim: CombatSim = CombatSim.new(SimRng.new(1), content)
+	var loadout: Array[String] = ["basic_strike"]
+	sim.start("dew_hare", loadout, "body_tempering", true)
+	for _i: int in 7:
+		sim.tick()
+	assert_eq(sim.state.telegraph_left, 3)
+	assert_true(sim.apply_command("parry").ok)
+	sim.state.enemy.basic_cd = 99
+	var hp_before: float = sim.state.player.hp
+	for _j: int in 3:
+		sim.tick()
+	assert_almost_eq(sim.state.player.hp, hp_before, 0.0001)
+	assert_true(sim.state.enemy.has_status("stagger"))
+
+
 func test_parry_negates_and_staggers() -> void:
 	var sim: CombatSim = _sim()
 	for _i: int in 9:

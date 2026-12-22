@@ -2,6 +2,9 @@ extends ScrollContainer
 
 ## Cultivate screen. Reads sim state and sends commands.
 
+signal training_requested
+signal settings_requested
+
 var _realm: Label
 var _meta: Label
 var _qi: Label
@@ -65,6 +68,12 @@ func _ready() -> void:
 	column.add_child(_seclusion_button)
 	_seclusion_reason = InkTheme.label("", 32, InkTheme.INK_SOFT)
 	column.add_child(_seclusion_reason)
+	var training: Button = InkTheme.button(tr("ui.training"))
+	training.pressed.connect(func() -> void: training_requested.emit())
+	column.add_child(training)
+	var settings: Button = InkTheme.button(tr("ui.settings"))
+	settings.pressed.connect(func() -> void: settings_requested.emit())
+	column.add_child(settings)
 	refresh()
 
 

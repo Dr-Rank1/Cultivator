@@ -4,7 +4,6 @@ extends RefCounted
 ## Deterministic 10 Hz duel. Commands in, ticks forward.
 
 var state: CombatState = CombatState.new()
-
 var _rng: SimRng
 var _content: ContentDB
 var _enemy_record: Dictionary = {}
@@ -35,7 +34,13 @@ func _init(rng: SimRng, content: ContentDB) -> void:
 	_tune.load_from(content)
 
 
-func start(enemy_id: String, loadout: Array[String], realm_id: String = "body_tempering") -> void:
+func start(
+	enemy_id: String,
+	loadout: Array[String],
+	realm_id: String = "body_tempering",
+	assist: bool = false
+) -> void:
+	_tune.load_from(_content, assist)
 	_enemy_record = _content.enemies.get(enemy_id, {})
 	state = CombatState.new()
 	state.enemy_id = enemy_id
@@ -44,8 +49,7 @@ func start(enemy_id: String, loadout: Array[String], realm_id: String = "body_te
 	_fill_player(loadout, realm_id)
 	_fill_enemy()
 	_has_phases = typeof(_enemy_record.get("phases", [])) == TYPE_ARRAY
-	if _has_phases:
-		_has_phases = not (_enemy_record.get("phases", []) as Array).is_empty()
+	_has_phases = _has_phases and not (_enemy_record.get("phases", []) as Array).is_empty()
 	_refresh_intent()
 
 
@@ -67,7 +71,7 @@ func apply_command(kind: String, payload: Dictionary = {}) -> SimResult:
 			result = SimResult.success()
 		"dodge":
 			if state.player.dodge_cd <= 0:
-				state.player.dodge_left = _content.combat_int("dodge_window_ticks", 3)
+				state.player.dodge_left = _tune.dodge_window
 				state.player.dodge_cd = _content.combat_int("dodge_cooldown_ticks", 5)
 				result = SimResult.success()
 		"cast":
@@ -107,8 +111,7 @@ func restore(data: Dictionary) -> void:
 	_enemy_record = _content.enemies.get(state.enemy_id, {})
 	_intent = CombatHit.intent_by_id(_enemy_record, state.intent_id)
 	_has_phases = typeof(_enemy_record.get("phases", [])) == TYPE_ARRAY
-	if _has_phases:
-		_has_phases = not (_enemy_record.get("phases", []) as Array).is_empty()
+	_has_phases = _has_phases and not (_enemy_record.get("phases", []) as Array).is_empty()
 
 
 func current_intent() -> Dictionary:

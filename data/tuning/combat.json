@@ -35,5 +35,7 @@
   "player_def": 10.0,
   "player_qi": 100.0,
   "max_fight_ticks": 1800,
-  "auto_guard_telegraph_ticks": 6
+  "auto_guard_telegraph_ticks": 6,
+  "timing_assist_parry_bonus": 2,
+  "timing_assist_dodge_bonus": 2
 }

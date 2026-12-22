@@ -50,6 +50,76 @@ ui.death_title,This life has ended
 ui.death_body,Karmic Return begins a new life and keeps a thread of Insight.
 ui.karmic_return,Return
 ui.primary,Primary
+ui.training,Training Grounds
+ui.training_body,Fight any foe from the records. Bosses cannot be fled.
+ui.settings,Settings
+ui.timing_assist,Timing assist
+ui.auto_guard,Auto Guard
+ui.reduced_motion,Reduced motion
+ui.haptics_off,Haptics off
+ui.large_text,Large text
+ui.on,On
+ui.off,Off
+ui.back,Back
+ui.boss,Boss
+ui.hunt,Hunt
+ui.guard,Guard
+ui.combat_hint,Hold Guard. Tap Guard to Parry. Swipe the field to Dodge.
+ui.foe,Foe
+ui.you,You
+ui.auto,Auto
+ui.auto_on,Auto on
+ui.pause,Pause
+ui.paused,Paused
+ui.resume,Resume
+ui.flee,Flee
+ui.hp,HP
+ui.phase,Phase
+ui.single,Single
+ui.area,Area
+ui.resonance,Resonance
+ui.cd,CD
+ui.seed,Seed
+ui.telegraph,Telegraph
+ui.parry_tick,Parry tick
+ui.fps,FPS
+ui.fight_over,The duel is over
+ui.victory,Victory
+ui.defeat,Defeat
+ui.fled,Fled
+item.stones,Stones
+item.herbs,Herbs
+status.burn,Burn
+status.entangle,Entangle
+status.chill,Chill
+status.stagger,Stagger
+status.sunder,Sunder
+intent.nip,Nip
+intent.bind,Bind
+intent.feint,Feint
+intent.chill_bite,Chill Bite
+intent.slam,Slam
+intent.leap,Leap
+intent.dive,Dive
+intent.talons,Talons
+intent.sunder,Sunder
+intent.lunge,Lunge
+intent.charge,Charge
+intent.peck,Peck
+intent.gust,Gust
+intent.swarm,Swarm
+intent.razor,Razor
+intent.harass,Harass
+intent.sting,Sting
+intent.strafe,Strafe
+intent.burn_dive,Burn Dive
+intent.spit,Spit
+intent.lash,Lash
+intent.chill_wave,Chill Wave
+intent.drown,Drown
+intent.cleave,Cleave
+intent.sunder_roar,Sunder Roar
+intent.execute,Execute
 realm.body_tempering,Body Tempering
 realm.qi_condensation,Qi Condensation
 realm.foundation,Foundation Establishment
