@@ -6,6 +6,7 @@ extends RefCounted
 var tuning: Dictionary = {}
 var realms: Dictionary = {}
 var techniques: Dictionary = {}
+var origins: Dictionary = {}
 var load_errors: Array[String] = []
 
 
@@ -16,6 +17,8 @@ func load_from_dir(root: String = "res://data") -> void:
 	realms = _index_by_id(realm_file.get("realms", []), "realms")
 	var tech_file: Dictionary = _read_json(root.path_join("techniques.json"))
 	techniques = _index_by_id(tech_file.get("techniques", []), "techniques")
+	var origin_file: Dictionary = _read_json(root.path_join("origins.json"))
+	origins = _index_by_id(origin_file.get("origins", []), "origins")
 
 
 func tuning_float(key: String, fallback: float) -> float:
@@ -26,6 +29,42 @@ func tuning_float(key: String, fallback: float) -> float:
 
 func has_realm(realm_id: String) -> bool:
 	return realms.has(realm_id)
+
+
+func realm_record(realm_id: String) -> Dictionary:
+	if not realms.has(realm_id):
+		return {}
+	return realms[realm_id]
+
+
+func stage_count(realm_id: String) -> int:
+	return int(realm_record(realm_id).get("stages", 0))
+
+
+func qi_needed(realm_id: String, stage_index: int) -> float:
+	var needed: Variant = realm_record(realm_id).get("qi_needed", [])
+	if typeof(needed) != TYPE_ARRAY:
+		return 0.0
+	var values: Array = needed
+	if stage_index < 0 or stage_index >= values.size():
+		return 0.0
+	return float(values[stage_index])
+
+
+func realm_qi_mult(realm_id: String) -> float:
+	return float(realm_record(realm_id).get("qi_mult", 1.0))
+
+
+func realm_order(realm_id: String) -> int:
+	return int(realm_record(realm_id).get("order", 0))
+
+
+func lifespan_add(realm_id: String) -> float:
+	return float(realm_record(realm_id).get("lifespan_add", 0.0))
+
+
+func realm_name_key(realm_id: String) -> String:
+	return str(realm_record(realm_id).get("name_key", "realm.body_tempering"))
 
 
 func _index_by_id(rows: Variant, label: String) -> Dictionary:

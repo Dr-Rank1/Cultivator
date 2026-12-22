@@ -18,6 +18,10 @@ var content: ContentDB
 var catalog: I18nCatalog
 var version_text: String = "0.1.0"
 var did_load_save: bool = false
+var show_offline: bool = false
+var offline_seconds: float = 0.0
+var offline_qi: float = 0.0
+var offline_years: float = 0.0
 
 
 func _ready() -> void:
@@ -28,13 +32,23 @@ func _ready() -> void:
 	content = ContentDB.new()
 	content.load_from_dir()
 	var clock: SystemClock = SystemClock.new()
-	var rng: SimRng = SimRng.new(1)
+	var rng: SimRng = SimRng.new(int(Time.get_unix_time_from_system()))
 	sim = GameSim.new(rng, clock, content)
 	var loaded: Variant = Save.load_state()
 	if loaded != null:
 		did_load_save = true
 		sim.load_state(loaded)
-		sim.apply_offline()
+		if sim.state.root_tier == "":
+			sim.prepare_new_life()
+		if sim.state.life_started:
+			var qi_before: float = sim.state.qi
+			var age_before: float = sim.state.age_years
+			offline_seconds = sim.apply_offline()
+			offline_qi = sim.state.qi - qi_before
+			offline_years = sim.state.age_years - age_before
+			show_offline = offline_seconds >= 1.0
+	else:
+		sim.prepare_new_life()
 	_drain_events()
 
 
@@ -44,6 +58,10 @@ func _process(delta: float) -> void:
 	sim.process_frame(delta)
 	_drain_events()
 	Save.tick_autosave(delta, sim.snapshot())
+
+
+func dismiss_offline() -> void:
+	show_offline = false
 
 
 func send(command: SimCommand) -> SimResult:

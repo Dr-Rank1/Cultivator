@@ -19,6 +19,8 @@ func test_online_and_offline_qi_match_within_one_percent() -> void:
 	var clock_b: ManualClock = ManualClock.new()
 	var online: GameSim = _make_sim(clock_a)
 	var offline: GameSim = _make_sim(clock_b)
+	online.state.life_started = true
+	offline.state.life_started = true
 	var seconds: float = 120.0
 	var steps: int = int(seconds / 0.1)
 	for _i: int in steps:
@@ -34,6 +36,8 @@ func test_long_offline_chunks_match_short_advance() -> void:
 	var clock_b: ManualClock = ManualClock.new()
 	var fine: GameSim = _make_sim(clock_a)
 	var chunked: GameSim = _make_sim(clock_b)
+	fine.state.life_started = true
+	chunked.state.life_started = true
 	fine.advance(900.0)
 	chunked.advance(900.0)
 	assert_almost_eq(fine.state.qi, chunked.state.qi, 0.001)

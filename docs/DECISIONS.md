@@ -45,3 +45,11 @@
 - A corrupt primary is deleted instead of rotated into backup 1, so the last good backups stay intact.
 - Android export excludes `addons/gut` and `tests`. `project.godot` registers `res://i18n/strings.en.translation`, and the APK also packs `*.csv` so the runtime catalog can load.
 
+## 2026-12-22: Prompt 5 cultivation loop
+- Breath combo bonus is a multiplier: `base * (1 + combo * 0.01)`. The GDD says each stack adds 0.01 to that tap's bonus; treating 0.01 as extra qi would be invisible next to an 8 qi Perfect.
+- `LifeFlow.assign_name` is the command helper. GDScript already owns `set_name` on Object, so a one-argument `set_name` on the helper failed at runtime.
+- Save version stays 1. New life fields default in `from_dict`, so Prompt 4 saves still load and open the new-life screen.
+- UI fonts are Source Sans 3 and Cormorant Garamond, both SIL OFL 1.1. Licenses and credits live in `CREDITS.md` and `assets/fonts/`.
+- Seclusion stays locked until Qi Condensation. The button is disabled and the reason is shown.
+- Offline summary shows elapsed time in seconds through NumberFormat.
+

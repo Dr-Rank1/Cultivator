@@ -7,10 +7,80 @@ ui.tick,Tick
 ui.save_ok,Saved
 ui.save_loaded,Save loaded
 ui.save_new,New life
+ui.new_life,A new life
+ui.root_reveal,Spirit root
+ui.reroll,Reroll root
+ui.rerolls_left,Rerolls left
+ui.name,Name
+ui.begin,Begin this life
+ui.origin,Origin
+ui.cultivate,Cultivate
+ui.adventure,Adventure
+ui.cave,Cave
+ui.sect,Sect
+ui.dao,Dao
+ui.sealed,Sealed
+ui.sealed_body,This hall opens in a later season.
+ui.breath,Breathe
+ui.breakthrough,Break Through
+ui.seclusion,Seclusion
+ui.seclusion_locked,Seclusion opens at Qi Condensation.
+ui.seclusion_active,Already in seclusion.
+ui.seclusion_start,Enter seclusion for 1 hour
+ui.break_need_qi,Qi is not full yet.
+ui.break_dead,This life has ended.
+ui.break_no_life,Begin a life first.
+ui.tribulation_later,The Tribulation arrives in a later build.
+ui.qi_per_second,Qi per second
+ui.stage,Stage
+ui.lifespan,Lifespan
+ui.age,Age
+ui.dantian,Dantian
+ui.combo,Combo
+ui.perfect,Perfect
+ui.good,Good
+ui.miss,Miss
+ui.offline_title,While you were away
+ui.offline_away,Time away
+ui.seconds,seconds
+ui.offline_qi,Qi gained
+ui.offline_age,Years aged
+ui.offline_ok,Continue
+ui.death_title,This life has ended
+ui.death_body,Karmic Return begins a new life and keeps a thread of Insight.
+ui.karmic_return,Return
+ui.primary,Primary
 realm.body_tempering,Body Tempering
+realm.qi_condensation,Qi Condensation
+realm.foundation,Foundation Establishment
+realm.core_formation,Core Formation
+realm.nascent_soul,Nascent Soul
+origin.orphan,Orphan
+origin.orphan_blurb,Starts with Insight and a few stones.
+origin.sect_disciple,Sect Disciple
+origin.sect_disciple_blurb,Starts with a sect contact and contribution.
+origin.merchant_heir,Merchant Heir
+origin.merchant_heir_blurb,Starts with stones and herbs.
+origin.fallen_noble,Fallen Noble
+origin.fallen_noble_blurb,Starts stronger and carries worse karma.
+element.wood,Wood
+element.fire,Fire
+element.earth,Earth
+element.metal,Metal
+element.water,Water
+tier.heavenly,Heavenly
+tier.true,True
+tier.mixed,Mixed
+tier.chaotic,Chaotic
 technique.basic_strike,Basic Strike
 error.unknown_command,Unknown command
 error.save_write,Could not write the save
 error.save_rename,Could not finish the save
 error.save_recovered,Save was damaged; restored the last good backup
 error.save_missing,No valid save found
+error.need_name,Enter a name of 1 to 16 characters.
+error.need_origin,Choose an origin.
+error.no_rerolls,No rerolls remain.
+error.life_started,This life has already begun.
+error.seclusion_duration,Choose a seclusion length.
+error.not_dead,This life has not ended.

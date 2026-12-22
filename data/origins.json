@@ -1,0 +1,24 @@
+{
+  "origins": [
+    {
+      "id": "orphan",
+      "name_key": "origin.orphan",
+      "blurb_key": "origin.orphan_blurb"
+    },
+    {
+      "id": "sect_disciple",
+      "name_key": "origin.sect_disciple",
+      "blurb_key": "origin.sect_disciple_blurb"
+    },
+    {
+      "id": "merchant_heir",
+      "name_key": "origin.merchant_heir",
+      "blurb_key": "origin.merchant_heir_blurb"
+    },
+    {
+      "id": "fallen_noble",
+      "name_key": "origin.fallen_noble",
+      "blurb_key": "origin.fallen_noble_blurb"
+    }
+  ]
+}

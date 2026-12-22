@@ -1,7 +1,7 @@
 class_name GameState
 extends RefCounted
 
-## Typed, serializable snapshot of a life. Prompt 4 keeps a trivial tick state.
+## Typed, serializable snapshot of a life.
 
 const SAVE_VERSION: int = 1
 
@@ -15,6 +15,32 @@ var qi: float = 0.0
 var realm_id: String = "body_tempering"
 var stage_index: int = 0
 var recovery_key: String = ""
+var life_started: bool = false
+var cultivator_name: String = ""
+var origin_id: String = ""
+var pending_origin: String = ""
+var root_tier: String = ""
+var root_weights: Array[int] = [0, 0, 0, 0, 0]
+var root_primary: String = "wood"
+var rerolls_left: int = 3
+var insight: float = 0.0
+var stones: float = 0.0
+var herbs: float = 0.0
+var contribution: float = 0.0
+var karma: float = 0.0
+var hp_bonus: float = 0.0
+var atk_bonus: float = 0.0
+var age_years: float = 0.0
+var lifespan_years: float = 80.0
+var dead: bool = false
+var breath_phase: float = 0.0
+var breath_combo: int = 0
+var seclusion_remaining: float = 0.0
+var spirit_array_bonus: float = 0.0
+var dao_qi_bonus: float = 0.0
+var pill_qi_mult: float = 1.0
+var harmony_mult: float = 1.0
+var dao_seclusion_cap: bool = false
 
 
 func to_dict() -> Dictionary:
@@ -28,6 +54,32 @@ func to_dict() -> Dictionary:
 		"qi": qi,
 		"realm_id": realm_id,
 		"stage_index": stage_index,
+		"life_started": life_started,
+		"cultivator_name": cultivator_name,
+		"origin_id": origin_id,
+		"pending_origin": pending_origin,
+		"root_tier": root_tier,
+		"root_weights": root_weights.duplicate(),
+		"root_primary": root_primary,
+		"rerolls_left": rerolls_left,
+		"insight": insight,
+		"stones": stones,
+		"herbs": herbs,
+		"contribution": contribution,
+		"karma": karma,
+		"hp_bonus": hp_bonus,
+		"atk_bonus": atk_bonus,
+		"age_years": age_years,
+		"lifespan_years": lifespan_years,
+		"dead": dead,
+		"breath_phase": breath_phase,
+		"breath_combo": breath_combo,
+		"seclusion_remaining": seclusion_remaining,
+		"spirit_array_bonus": spirit_array_bonus,
+		"dao_qi_bonus": dao_qi_bonus,
+		"pill_qi_mult": pill_qi_mult,
+		"harmony_mult": harmony_mult,
+		"dao_seclusion_cap": dao_seclusion_cap,
 	}
 
 
@@ -42,4 +94,40 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.qi = float(data.get("qi", 0.0))
 	state.realm_id = str(data.get("realm_id", "body_tempering"))
 	state.stage_index = int(data.get("stage_index", 0))
+	state.life_started = bool(data.get("life_started", false))
+	state.cultivator_name = str(data.get("cultivator_name", ""))
+	state.origin_id = str(data.get("origin_id", ""))
+	state.pending_origin = str(data.get("pending_origin", ""))
+	state.root_tier = str(data.get("root_tier", ""))
+	state.root_weights = _read_weights(data.get("root_weights", []))
+	state.root_primary = str(data.get("root_primary", "wood"))
+	state.rerolls_left = int(data.get("rerolls_left", 3))
+	state.insight = float(data.get("insight", 0.0))
+	state.stones = float(data.get("stones", 0.0))
+	state.herbs = float(data.get("herbs", 0.0))
+	state.contribution = float(data.get("contribution", 0.0))
+	state.karma = float(data.get("karma", 0.0))
+	state.hp_bonus = float(data.get("hp_bonus", 0.0))
+	state.atk_bonus = float(data.get("atk_bonus", 0.0))
+	state.age_years = float(data.get("age_years", 0.0))
+	state.lifespan_years = float(data.get("lifespan_years", 80.0))
+	state.dead = bool(data.get("dead", false))
+	state.breath_phase = float(data.get("breath_phase", 0.0))
+	state.breath_combo = int(data.get("breath_combo", 0))
+	state.seclusion_remaining = float(data.get("seclusion_remaining", 0.0))
+	state.spirit_array_bonus = float(data.get("spirit_array_bonus", 0.0))
+	state.dao_qi_bonus = float(data.get("dao_qi_bonus", 0.0))
+	state.pill_qi_mult = float(data.get("pill_qi_mult", 1.0))
+	state.harmony_mult = float(data.get("harmony_mult", 1.0))
+	state.dao_seclusion_cap = bool(data.get("dao_seclusion_cap", false))
 	return state
+
+
+static func _read_weights(raw: Variant) -> Array[int]:
+	var weights: Array[int] = [0, 0, 0, 0, 0]
+	if typeof(raw) != TYPE_ARRAY:
+		return weights
+	var values: Array = raw
+	for i: int in mini(values.size(), 5):
+		weights[i] = int(values[i])
+	return weights

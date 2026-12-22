@@ -1,7 +1,12 @@
 extends Node
 
-## Haptics stub until combat and Breath Sync land.
+## Short haptic tick. Mobile only.
 
 
 func tick() -> void:
-	pass
+	perfect()
+
+
+func perfect() -> void:
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(30)

@@ -10,6 +10,7 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 	_require_tuning(db, errors)
 	_validate_realms(db, i18n_keys, errors)
 	_validate_techniques(db, i18n_keys, errors)
+	_validate_origins(db, i18n_keys, errors)
 	return errors
 
 
@@ -17,8 +18,13 @@ func _require_tuning(db: ContentDB, errors: Array[String]) -> void:
 	var required: Array[String] = [
 		"qi_base_per_second",
 		"offline_cap_seconds",
+		"offline_efficiency",
 		"tick_hz",
 		"autosave_seconds",
+		"root_free_rerolls",
+		"breath_period_s",
+		"seclusion_cap_hours",
+		"lifespan_start_years",
 	]
 	for key: String in required:
 		if not db.tuning.has(key):
@@ -36,6 +42,11 @@ func _validate_realms(db: ContentDB, i18n_keys: Dictionary, errors: Array[String
 			errors.append("realm %s missing i18n %s" % [realm_id, name_key])
 		if not realm.has("stages"):
 			errors.append("realm %s missing stages" % realm_id)
+		var needed: Variant = realm.get("qi_needed", [])
+		if typeof(needed) != TYPE_ARRAY or (needed as Array).size() != int(realm.get("stages", 0)):
+			errors.append("realm %s qi_needed does not match stages" % realm_id)
+		if not realm.has("qi_mult") or not realm.has("lifespan_add"):
+			errors.append("realm %s missing qi_mult or lifespan_add" % realm_id)
 
 
 func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
@@ -59,3 +70,16 @@ func _validate_techniques(db: ContentDB, i18n_keys: Dictionary, errors: Array[St
 	for tech_id: String in db.techniques.keys():
 		if not used.has(tech_id):
 			errors.append("orphaned technique %s" % tech_id)
+
+
+func _validate_origins(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
+	if db.origins.size() != 4:
+		errors.append("expected 4 origins")
+	for origin_id: String in db.origins.keys():
+		var origin: Dictionary = db.origins[origin_id]
+		var name_key: String = str(origin.get("name_key", ""))
+		var blurb_key: String = str(origin.get("blurb_key", ""))
+		if name_key.is_empty() or not i18n_keys.has(name_key):
+			errors.append("origin %s missing i18n %s" % [origin_id, name_key])
+		if blurb_key.is_empty() or not i18n_keys.has(blurb_key):
+			errors.append("origin %s missing i18n %s" % [origin_id, blurb_key])
