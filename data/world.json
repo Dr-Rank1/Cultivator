@@ -54,6 +54,9 @@
         "jade_herbs",
         "jade_event",
         "jade_cache",
+        "jade_koi_hunt",
+        "jade_guard_hunt",
+        "jade_lantern_hunt",
         "jade_boss"
       ]
     },
@@ -66,44 +69,313 @@
         "frost_herbs",
         "frost_event",
         "frost_cache",
+        "frost_ape_hunt",
+        "frost_sentinel_hunt",
+        "frost_wolf_hunt",
         "frost_boss"
       ]
     }
   ],
   "nodes": [
-    {"id": "woods_hare", "region_id": "misty_woods", "kind": "hunt", "name_key": "node.woods_hare", "enemy_id": "dew_hare", "loot_id": "tier1"},
-    {"id": "woods_fox", "region_id": "misty_woods", "kind": "hunt", "name_key": "node.woods_fox", "enemy_id": "mist_fox", "loot_id": "tier1"},
-    {"id": "woods_toad", "region_id": "misty_woods", "kind": "hunt", "name_key": "node.woods_toad", "enemy_id": "moss_toad", "loot_id": "tier1"},
-    {"id": "woods_herbs", "region_id": "misty_woods", "kind": "gather", "name_key": "node.woods_herbs", "gather_item": "bitterleaf"},
-    {"id": "woods_event", "region_id": "misty_woods", "kind": "event", "name_key": "node.woods_event"},
-    {"id": "woods_cache", "region_id": "misty_woods", "kind": "treasure", "name_key": "node.woods_cache", "loot_id": "tier1"},
-    {"id": "woods_hawk", "region_id": "misty_woods", "kind": "hunt", "name_key": "node.woods_hawk", "enemy_id": "thorn_hawk", "loot_id": "tier1"},
-    {"id": "woods_boss", "region_id": "misty_woods", "kind": "boss", "name_key": "node.woods_boss", "enemy_id": "mist_sovereign", "loot_id": "boss1"},
-    {"id": "peaks_wolf", "region_id": "azure_peaks", "kind": "hunt", "name_key": "node.peaks_wolf", "enemy_id": "terrace_wolf", "loot_id": "tier2"},
-    {"id": "peaks_goat", "region_id": "azure_peaks", "kind": "hunt", "name_key": "node.peaks_goat", "enemy_id": "peak_goat", "loot_id": "tier2"},
-    {"id": "peaks_crane", "region_id": "azure_peaks", "kind": "hunt", "name_key": "node.peaks_crane", "enemy_id": "cloud_crane", "loot_id": "tier2"},
-    {"id": "peaks_herbs", "region_id": "azure_peaks", "kind": "gather", "name_key": "node.peaks_herbs", "gather_item": "cloudmoss"},
-    {"id": "peaks_event", "region_id": "azure_peaks", "kind": "event", "name_key": "node.peaks_event"},
-    {"id": "peaks_cache", "region_id": "azure_peaks", "kind": "treasure", "name_key": "node.peaks_cache", "loot_id": "tier2"},
-    {"id": "peaks_moth", "region_id": "azure_peaks", "kind": "hunt", "name_key": "node.peaks_moth", "enemy_id": "sword_moth", "loot_id": "tier2"},
-    {"id": "peaks_boss", "region_id": "azure_peaks", "kind": "boss", "name_key": "node.peaks_boss", "enemy_id": "peak_tyrant", "loot_id": "boss2"},
-    {"id": "canyon_jackal", "region_id": "blackwind_canyon", "kind": "hunt", "name_key": "node.canyon_jackal", "enemy_id": "dust_jackal", "loot_id": "tier3"},
-    {"id": "canyon_scorpion", "region_id": "blackwind_canyon", "kind": "hunt", "name_key": "node.canyon_scorpion", "enemy_id": "canyon_scorpion", "loot_id": "tier3"},
-    {"id": "canyon_kite", "region_id": "blackwind_canyon", "kind": "hunt", "name_key": "node.canyon_kite", "enemy_id": "ash_kite", "loot_id": "tier3"},
-    {"id": "canyon_herbs", "region_id": "blackwind_canyon", "kind": "gather", "name_key": "node.canyon_herbs", "gather_item": "canyon_resin"},
-    {"id": "canyon_event", "region_id": "blackwind_canyon", "kind": "event", "name_key": "node.canyon_event"},
-    {"id": "canyon_cache", "region_id": "blackwind_canyon", "kind": "treasure", "name_key": "node.canyon_cache", "loot_id": "tier3"},
-    {"id": "canyon_lizard", "region_id": "blackwind_canyon", "kind": "hunt", "name_key": "node.canyon_lizard", "enemy_id": "cinder_lizard", "loot_id": "tier3"},
-    {"id": "canyon_boss", "region_id": "blackwind_canyon", "kind": "boss", "name_key": "node.canyon_boss", "enemy_id": "canyon_scorpion", "loot_id": "tier3"},
-    {"id": "jade_hunt", "region_id": "sunken_jade", "kind": "hunt", "name_key": "node.jade_hunt", "enemy_id": "cinder_lizard", "loot_id": "tier3"},
-    {"id": "jade_herbs", "region_id": "sunken_jade", "kind": "gather", "name_key": "node.jade_herbs", "gather_item": "jade_leaf"},
-    {"id": "jade_event", "region_id": "sunken_jade", "kind": "event", "name_key": "node.jade_event"},
-    {"id": "jade_cache", "region_id": "sunken_jade", "kind": "treasure", "name_key": "node.jade_cache", "loot_id": "tier3"},
-    {"id": "jade_boss", "region_id": "sunken_jade", "kind": "boss", "name_key": "node.jade_boss", "enemy_id": "cinder_lizard", "loot_id": "tier3"},
-    {"id": "frost_hunt", "region_id": "frostpeak_ruins", "kind": "hunt", "name_key": "node.frost_hunt", "enemy_id": "cinder_lizard", "loot_id": "tier3"},
-    {"id": "frost_herbs", "region_id": "frostpeak_ruins", "kind": "gather", "name_key": "node.frost_herbs", "gather_item": "frost_petal"},
-    {"id": "frost_event", "region_id": "frostpeak_ruins", "kind": "event", "name_key": "node.frost_event"},
-    {"id": "frost_cache", "region_id": "frostpeak_ruins", "kind": "treasure", "name_key": "node.frost_cache", "loot_id": "tier3"},
-    {"id": "frost_boss", "region_id": "frostpeak_ruins", "kind": "boss", "name_key": "node.frost_boss", "enemy_id": "cinder_lizard", "loot_id": "tier3"}
+    {
+      "id": "woods_hare",
+      "region_id": "misty_woods",
+      "kind": "hunt",
+      "name_key": "node.woods_hare",
+      "enemy_id": "dew_hare",
+      "loot_id": "tier1"
+    },
+    {
+      "id": "woods_fox",
+      "region_id": "misty_woods",
+      "kind": "hunt",
+      "name_key": "node.woods_fox",
+      "enemy_id": "mist_fox",
+      "loot_id": "tier1"
+    },
+    {
+      "id": "woods_toad",
+      "region_id": "misty_woods",
+      "kind": "hunt",
+      "name_key": "node.woods_toad",
+      "enemy_id": "moss_toad",
+      "loot_id": "tier1"
+    },
+    {
+      "id": "woods_herbs",
+      "region_id": "misty_woods",
+      "kind": "gather",
+      "name_key": "node.woods_herbs",
+      "gather_item": "bitterleaf"
+    },
+    {
+      "id": "woods_event",
+      "region_id": "misty_woods",
+      "kind": "event",
+      "name_key": "node.woods_event"
+    },
+    {
+      "id": "woods_cache",
+      "region_id": "misty_woods",
+      "kind": "treasure",
+      "name_key": "node.woods_cache",
+      "loot_id": "tier1"
+    },
+    {
+      "id": "woods_hawk",
+      "region_id": "misty_woods",
+      "kind": "hunt",
+      "name_key": "node.woods_hawk",
+      "enemy_id": "thorn_hawk",
+      "loot_id": "tier1"
+    },
+    {
+      "id": "woods_boss",
+      "region_id": "misty_woods",
+      "kind": "boss",
+      "name_key": "node.woods_boss",
+      "enemy_id": "mist_sovereign",
+      "loot_id": "boss1"
+    },
+    {
+      "id": "peaks_wolf",
+      "region_id": "azure_peaks",
+      "kind": "hunt",
+      "name_key": "node.peaks_wolf",
+      "enemy_id": "terrace_wolf",
+      "loot_id": "tier2"
+    },
+    {
+      "id": "peaks_goat",
+      "region_id": "azure_peaks",
+      "kind": "hunt",
+      "name_key": "node.peaks_goat",
+      "enemy_id": "peak_goat",
+      "loot_id": "tier2"
+    },
+    {
+      "id": "peaks_crane",
+      "region_id": "azure_peaks",
+      "kind": "hunt",
+      "name_key": "node.peaks_crane",
+      "enemy_id": "cloud_crane",
+      "loot_id": "tier2"
+    },
+    {
+      "id": "peaks_herbs",
+      "region_id": "azure_peaks",
+      "kind": "gather",
+      "name_key": "node.peaks_herbs",
+      "gather_item": "cloudmoss"
+    },
+    {
+      "id": "peaks_event",
+      "region_id": "azure_peaks",
+      "kind": "event",
+      "name_key": "node.peaks_event"
+    },
+    {
+      "id": "peaks_cache",
+      "region_id": "azure_peaks",
+      "kind": "treasure",
+      "name_key": "node.peaks_cache",
+      "loot_id": "tier2"
+    },
+    {
+      "id": "peaks_moth",
+      "region_id": "azure_peaks",
+      "kind": "hunt",
+      "name_key": "node.peaks_moth",
+      "enemy_id": "sword_moth",
+      "loot_id": "tier2"
+    },
+    {
+      "id": "peaks_boss",
+      "region_id": "azure_peaks",
+      "kind": "boss",
+      "name_key": "node.peaks_boss",
+      "enemy_id": "peak_tyrant",
+      "loot_id": "boss2"
+    },
+    {
+      "id": "canyon_jackal",
+      "region_id": "blackwind_canyon",
+      "kind": "hunt",
+      "name_key": "node.canyon_jackal",
+      "enemy_id": "dust_jackal",
+      "loot_id": "tier3"
+    },
+    {
+      "id": "canyon_scorpion",
+      "region_id": "blackwind_canyon",
+      "kind": "hunt",
+      "name_key": "node.canyon_scorpion",
+      "enemy_id": "canyon_scorpion",
+      "loot_id": "tier3"
+    },
+    {
+      "id": "canyon_kite",
+      "region_id": "blackwind_canyon",
+      "kind": "hunt",
+      "name_key": "node.canyon_kite",
+      "enemy_id": "ash_kite",
+      "loot_id": "tier3"
+    },
+    {
+      "id": "canyon_herbs",
+      "region_id": "blackwind_canyon",
+      "kind": "gather",
+      "name_key": "node.canyon_herbs",
+      "gather_item": "canyon_resin"
+    },
+    {
+      "id": "canyon_event",
+      "region_id": "blackwind_canyon",
+      "kind": "event",
+      "name_key": "node.canyon_event"
+    },
+    {
+      "id": "canyon_cache",
+      "region_id": "blackwind_canyon",
+      "kind": "treasure",
+      "name_key": "node.canyon_cache",
+      "loot_id": "tier3"
+    },
+    {
+      "id": "canyon_lizard",
+      "region_id": "blackwind_canyon",
+      "kind": "hunt",
+      "name_key": "node.canyon_lizard",
+      "enemy_id": "cinder_lizard",
+      "loot_id": "tier3"
+    },
+    {
+      "id": "canyon_boss",
+      "region_id": "blackwind_canyon",
+      "kind": "boss",
+      "name_key": "node.canyon_boss",
+      "enemy_id": "canyon_iron_tyrant",
+      "loot_id": "boss3"
+    },
+    {
+      "id": "jade_hunt",
+      "region_id": "sunken_jade",
+      "kind": "hunt",
+      "name_key": "node.jade_hunt",
+      "enemy_id": "jade_koi",
+      "loot_id": "tier4"
+    },
+    {
+      "id": "jade_herbs",
+      "region_id": "sunken_jade",
+      "kind": "gather",
+      "name_key": "node.jade_herbs",
+      "gather_item": "jade_leaf"
+    },
+    {
+      "id": "jade_event",
+      "region_id": "sunken_jade",
+      "kind": "event",
+      "name_key": "node.jade_event"
+    },
+    {
+      "id": "jade_cache",
+      "region_id": "sunken_jade",
+      "kind": "treasure",
+      "name_key": "node.jade_cache",
+      "loot_id": "tier4"
+    },
+    {
+      "id": "jade_boss",
+      "region_id": "sunken_jade",
+      "kind": "boss",
+      "name_key": "node.jade_boss",
+      "enemy_id": "jade_abyss_warden",
+      "loot_id": "boss4"
+    },
+    {
+      "id": "frost_hunt",
+      "region_id": "frostpeak_ruins",
+      "kind": "hunt",
+      "name_key": "node.frost_hunt",
+      "enemy_id": "rime_ape",
+      "loot_id": "tier5"
+    },
+    {
+      "id": "frost_herbs",
+      "region_id": "frostpeak_ruins",
+      "kind": "gather",
+      "name_key": "node.frost_herbs",
+      "gather_item": "frost_petal"
+    },
+    {
+      "id": "frost_event",
+      "region_id": "frostpeak_ruins",
+      "kind": "event",
+      "name_key": "node.frost_event"
+    },
+    {
+      "id": "frost_cache",
+      "region_id": "frostpeak_ruins",
+      "kind": "treasure",
+      "name_key": "node.frost_cache",
+      "loot_id": "tier5"
+    },
+    {
+      "id": "frost_boss",
+      "region_id": "frostpeak_ruins",
+      "kind": "boss",
+      "name_key": "node.frost_boss",
+      "enemy_id": "frostpeak_remnant",
+      "loot_id": "boss5"
+    },
+    {
+      "id": "jade_koi_hunt",
+      "region_id": "sunken_jade",
+      "kind": "hunt",
+      "name_key": "node.jade_koi_hunt",
+      "enemy_id": "jade_koi",
+      "loot_id": "tier4"
+    },
+    {
+      "id": "jade_guard_hunt",
+      "region_id": "sunken_jade",
+      "kind": "hunt",
+      "name_key": "node.jade_guard_hunt",
+      "enemy_id": "drowned_guard",
+      "loot_id": "tier4"
+    },
+    {
+      "id": "jade_lantern_hunt",
+      "region_id": "sunken_jade",
+      "kind": "hunt",
+      "name_key": "node.jade_lantern_hunt",
+      "enemy_id": "lake_lantern",
+      "loot_id": "tier4"
+    },
+    {
+      "id": "frost_ape_hunt",
+      "region_id": "frostpeak_ruins",
+      "kind": "hunt",
+      "name_key": "node.frost_ape_hunt",
+      "enemy_id": "rime_ape",
+      "loot_id": "tier5"
+    },
+    {
+      "id": "frost_sentinel_hunt",
+      "region_id": "frostpeak_ruins",
+      "kind": "hunt",
+      "name_key": "node.frost_sentinel_hunt",
+      "enemy_id": "ruin_sentinel",
+      "loot_id": "tier5"
+    },
+    {
+      "id": "frost_wolf_hunt",
+      "region_id": "frostpeak_ruins",
+      "kind": "hunt",
+      "name_key": "node.frost_wolf_hunt",
+      "enemy_id": "frost_wolf",
+      "loot_id": "tier5"
+    }
   ]
 }

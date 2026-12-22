@@ -961,3 +961,27 @@ enemy.ice_beetle,Ice Beetle
 enemy.ice_beetle_blurb,Ice Beetle hunts the nascent soul wilds.
 enemy.rime_fox,Rime Fox
 enemy.rime_fox_blurb,Rime Fox hunts the nascent soul wilds.
+enemy.mist_sovereign_blurb,Mist Sovereign holds the gate of body tempering.
+enemy.mistveil_matriarch,Mistveil Matriarch
+enemy.mistveil_matriarch_blurb,Mistveil Matriarch holds the gate of body tempering.
+enemy.peak_tyrant_blurb,Peak Tyrant holds the gate of qi condensation.
+enemy.gale_roc,Peak Gale Roc
+enemy.gale_roc_blurb,Peak Gale Roc holds the gate of qi condensation.
+enemy.canyon_iron_tyrant,Canyon Iron Tyrant
+enemy.canyon_iron_tyrant_blurb,Canyon Iron Tyrant holds the gate of foundation.
+enemy.blackwind_reaver,Blackwind Reaver
+enemy.blackwind_reaver_blurb,Blackwind Reaver holds the gate of foundation.
+enemy.jade_abyss_warden,Jade Abyss Warden
+enemy.jade_abyss_warden_blurb,Jade Abyss Warden holds the gate of core formation.
+enemy.sunken_choir,Sunken Choir
+enemy.sunken_choir_blurb,Sunken Choir holds the gate of core formation.
+enemy.frostpeak_remnant,Frostpeak Remnant
+enemy.frostpeak_remnant_blurb,Frostpeak Remnant holds the gate of nascent soul.
+enemy.rime_regent,Rime Regent
+enemy.rime_regent_blurb,Rime Regent holds the gate of nascent soul.
+node.jade_koi_hunt,Jade Koi Hunt
+node.jade_guard_hunt,Jade Guard Hunt
+node.jade_lantern_hunt,Jade Lantern Hunt
+node.frost_ape_hunt,Frost Ape Hunt
+node.frost_sentinel_hunt,Frost Sentinel Hunt
+node.frost_wolf_hunt,Frost Wolf Hunt

@@ -143,8 +143,8 @@ func _validate_enemies(db: ContentDB, i18n_keys: Dictionary, errors: Array[Strin
 			errors.append("enemy %s missing intents" % enemy_id)
 	if regular != 60:
 		errors.append("expected 60 regular enemies")
-	if bosses != 2:
-		errors.append("expected 2 bosses")
+	if bosses != 10:
+		errors.append("expected 10 bosses")
 	if rivals != 3:
 		errors.append("expected 3 sect rivals")
 	for tier: int in [1, 2, 3, 4, 5]:
