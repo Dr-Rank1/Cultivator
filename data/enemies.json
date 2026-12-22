@@ -1334,6 +1334,326 @@
         }
       ],
       "phases": []
+    },
+    {
+      "id": "stone_ram",
+      "name_key": "enemy.stone_ram",
+      "element": "earth",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "dust_adder",
+      "name_key": "enemy.dust_adder",
+      "element": "earth",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "canyon_bat",
+      "name_key": "enemy.canyon_bat",
+      "element": "metal",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "iron_beetle",
+      "name_key": "enemy.iron_beetle",
+      "element": "metal",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "slag_toad",
+      "name_key": "enemy.slag_toad",
+      "element": "fire",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "wind_hyena",
+      "name_key": "enemy.wind_hyena",
+      "element": "wood",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "ember_scarab",
+      "name_key": "enemy.ember_scarab",
+      "element": "fire",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "ridge_vulture",
+      "name_key": "enemy.ridge_vulture",
+      "element": "metal",
+      "tier": 3,
+      "boss": false,
+      "realm_id": "foundation",
+      "hp": 104.0,
+      "atk": 17.0,
+      "def": 9.5,
+      "qi": 38.0,
+      "loot_id": "tier3",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 13.600000000000001,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 11.899999999999999,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
     }
   ]
 }
