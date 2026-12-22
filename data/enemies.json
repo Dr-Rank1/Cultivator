@@ -1654,6 +1654,486 @@
         }
       ],
       "phases": []
+    },
+    {
+      "id": "jade_koi",
+      "name_key": "enemy.jade_koi",
+      "element": "water",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "drowned_guard",
+      "name_key": "enemy.drowned_guard",
+      "element": "metal",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "lake_lantern",
+      "name_key": "enemy.lake_lantern",
+      "element": "fire",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "silt_eel",
+      "name_key": "enemy.silt_eel",
+      "element": "water",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "jade_crab",
+      "name_key": "enemy.jade_crab",
+      "element": "earth",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "lotus_sprite",
+      "name_key": "enemy.lotus_sprite",
+      "element": "wood",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "lake_heron",
+      "name_key": "enemy.lake_heron",
+      "element": "water",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "ruin_carp",
+      "name_key": "enemy.ruin_carp",
+      "element": "water",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "moss_turtle",
+      "name_key": "enemy.moss_turtle",
+      "element": "wood",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "lantern_jelly",
+      "name_key": "enemy.lantern_jelly",
+      "element": "fire",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "jade_newt",
+      "name_key": "enemy.jade_newt",
+      "element": "wood",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "drowned_monk",
+      "name_key": "enemy.drowned_monk",
+      "element": "metal",
+      "tier": 4,
+      "boss": false,
+      "realm_id": "core_formation",
+      "hp": 126.0,
+      "atk": 20.0,
+      "def": 11.0,
+      "qi": 44.0,
+      "loot_id": "tier4",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 14,
+          "targeting": "single",
+          "power": 16.0,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 16,
+          "targeting": "single",
+          "power": 14.0,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
     }
   ]
 }
