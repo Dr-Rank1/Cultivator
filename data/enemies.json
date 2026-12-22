@@ -694,6 +694,326 @@
         }
       ],
       "phases": []
+    },
+    {
+      "id": "reed_serpent",
+      "name_key": "enemy.reed_serpent",
+      "element": "wood",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "rain_vole",
+      "name_key": "enemy.rain_vole",
+      "element": "water",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "lantern_moth",
+      "name_key": "enemy.lantern_moth",
+      "element": "fire",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "brook_crab",
+      "name_key": "enemy.brook_crab",
+      "element": "earth",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "pine_marten",
+      "name_key": "enemy.pine_marten",
+      "element": "wood",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "wood",
+          "effects": []
+        },
+        {
+          "id": "entangle",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "wood",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "entangle"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "willow_wisp",
+      "name_key": "enemy.willow_wisp",
+      "element": "fire",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "stone_frog",
+      "name_key": "enemy.stone_frog",
+      "element": "earth",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "qing_beetle",
+      "name_key": "enemy.qing_beetle",
+      "element": "metal",
+      "tier": 1,
+      "boss": false,
+      "realm_id": "body_tempering",
+      "hp": 60.0,
+      "atk": 11.0,
+      "def": 6.5,
+      "qi": 26.0,
+      "loot_id": "tier1",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 11,
+          "targeting": "single",
+          "power": 8.8,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 13,
+          "targeting": "single",
+          "power": 7.699999999999999,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
     }
   ]
 }

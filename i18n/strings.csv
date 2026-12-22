@@ -853,3 +853,23 @@ error.origin_locked,That origin is still sealed
 error.mandate_none,No such mandate today
 error.mandate_claimed,Already claimed
 error.mandate_progress,The mandate is not finished
+enemy.dew_hare_blurb,Dewhorn Hare hunts the body tempering wilds.
+enemy.mist_fox_blurb,Mistveil Fox hunts the body tempering wilds.
+enemy.moss_toad_blurb,Mossback Toad hunts the body tempering wilds.
+enemy.thorn_hawk_blurb,Thornquill Hawk hunts the body tempering wilds.
+enemy.reed_serpent,Reedbank Serpent
+enemy.reed_serpent_blurb,Reedbank Serpent hunts the body tempering wilds.
+enemy.rain_vole,Rainvole
+enemy.rain_vole_blurb,Rainvole hunts the body tempering wilds.
+enemy.lantern_moth,Lantern Moth
+enemy.lantern_moth_blurb,Lantern Moth hunts the body tempering wilds.
+enemy.brook_crab,Brook Crab
+enemy.brook_crab_blurb,Brook Crab hunts the body tempering wilds.
+enemy.pine_marten,Pine Marten
+enemy.pine_marten_blurb,Pine Marten hunts the body tempering wilds.
+enemy.willow_wisp,Willow Wisp
+enemy.willow_wisp_blurb,Willow Wisp hunts the body tempering wilds.
+enemy.stone_frog,Stone Frog
+enemy.stone_frog_blurb,Stone Frog hunts the body tempering wilds.
+enemy.qing_beetle,Qing Beetle
+enemy.qing_beetle_blurb,Qing Beetle hunts the body tempering wilds.
