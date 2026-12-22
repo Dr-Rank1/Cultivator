@@ -20,6 +20,10 @@ func test_required_keys_exist() -> void:
 		"ui.awakening_rain",
 		"dao.thunder",
 		"heart.doubt",
+		"ui.wander",
+		"region.misty_woods",
+		"event.mei_herbs.1",
+		"speaker.shen_wuya",
 	]
 	var missing: Array[String] = catalog.missing_from(required)
 	assert_eq(missing.size(), 0, str(missing))

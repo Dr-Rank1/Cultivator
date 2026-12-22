@@ -1,0 +1,13 @@
+~ start
+narrator: A paper lantern drifts between trunks with no hand holding it. Your name is written on the side in wet ink. [ID:event.mist_lantern.1]
+- Follow it [ID:event.mist_lantern.choice_follow]
+	$> add_insight(3)
+	$> add_years(-1)
+	$> set_flag("mist_lantern_done")
+	narrator: It leads you to a dry root and a year you cannot account for. [ID:event.mist_lantern.2]
+	=> END
+- Snuff it [ID:event.mist_lantern.choice_snuff]
+	$> add_dao_heart(1)
+	$> set_flag("mist_lantern_done")
+	narrator: The flame dies. The woods feel ordinary again, which is worse. [ID:event.mist_lantern.3]
+	=> END

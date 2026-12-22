@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cnchcnr50cye6"
+path="res://.godot/imported/hungry_hare.dialogue-9783dc00e99e82dfd7d63cf947f0468c.tres"
+
+[deps]
+
+source_file="res://data/events/hungry_hare.dialogue"
+dest_files=["res://.godot/imported/hungry_hare.dialogue-9783dc00e99e82dfd7d63cf947f0468c.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,13 @@
+~ start
+narrator: Two outer disciples demand a toll for the cloud stair. Their swords are cleaner than their argument. [ID:event.peak_toll.1]
+- Pay the toll [ID:event.peak_toll.choice_pay]
+	$> give_item("stones", -6)
+	$> set_flag("peak_toll_done")
+	narrator: They wave you through and immediately argue about the split. [ID:event.peak_toll.2]
+	=> END
+- Refuse [ID:event.peak_toll.choice_refuse]
+	$> add_dao_heart(1)
+	$> start_fight("terrace_wolf")
+	$> set_flag("peak_toll_done")
+	narrator: They whistle. Something on the terrace answers. [ID:event.peak_toll.3]
+	=> END

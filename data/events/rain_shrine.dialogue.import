@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dowo22t36ehx4"
+path="res://.godot/imported/rain_shrine.dialogue-d60142adffa45ce612cf7f73e3bf7cf3.tres"
+
+[deps]
+
+source_file="res://data/events/rain_shrine.dialogue"
+dest_files=["res://.godot/imported/rain_shrine.dialogue-d60142adffa45ce612cf7f73e3bf7cf3.tres"]
+
+[params]
+
+defaults=true

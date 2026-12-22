@@ -1,0 +1,13 @@
+~ start
+shen_wuya: You are the village root Lin Qingyan bothered to collect. How quaint. [ID:event.shen_woods.1]
+- Bow and keep walking [ID:event.shen_woods.choice_bow]
+	$> add_karma(1)
+	$> set_flag("shen_met")
+	shen_wuya: Polite. The peaks will eat polite first. [ID:event.shen_woods.2]
+	=> END
+- Ask him to spar [ID:event.shen_woods.choice_spar]
+	$> add_dao_heart(1)
+	$> set_flag("shen_met")
+	$> start_fight("mist_fox")
+	shen_wuya: If you can stand after this fox, I may remember your name. [ID:event.shen_woods.3]
+	=> END

@@ -1,0 +1,13 @@
+~ start
+narrator: A junior disciple is arguing with a broom. The broom is winning. [ID:event.sword_terrace.1]
+- Help him finish the chore [ID:event.sword_terrace.choice_help]
+	$> add_karma(2)
+	$> teach_technique("reed_bind")
+	$> set_flag("sword_terrace_done")
+	narrator: He shows you a bind that looks like laundry and works like rope. [ID:event.sword_terrace.2]
+	=> END
+- Laugh and leave [ID:event.sword_terrace.choice_laugh]
+	$> add_karma(-1)
+	$> set_flag("sword_terrace_done")
+	narrator: The broom salutes you. The disciple does not. [ID:event.sword_terrace.3]
+	=> END

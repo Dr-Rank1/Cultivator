@@ -1,0 +1,15 @@
+~ start
+narrator: A dew-horn hare limps across the path. Its eyes are too tired to flee. [ID:event.hungry_hare.1]
+- Spare it and leave herbs [ID:event.hungry_hare.choice_spare]
+	$> give_item("herbs", -1)
+	$> add_karma(3)
+	$> add_dao_heart(2)
+	$> set_flag("hungry_hare_done")
+	narrator: It eats. Then it watches you go as if memorizing a debt. [ID:event.hungry_hare.2]
+	=> END
+- Hunt it [ID:event.hungry_hare.choice_hunt]
+	$> add_karma(-3)
+	$> start_fight("dew_hare")
+	$> set_flag("hungry_hare_done")
+	narrator: Mercy would have been quieter. The woods do not argue. [ID:event.hungry_hare.3]
+	=> END

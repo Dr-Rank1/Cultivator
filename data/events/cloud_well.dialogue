@@ -1,0 +1,13 @@
+~ start
+narrator: The cloud well reflects a sky that is not today's. A second moon sits in the water. [ID:event.cloud_well.1]
+- Drop a stone [ID:event.cloud_well.choice_stone]
+	$> give_item("stones", -1)
+	$> add_insight(2)
+	$> set_flag("cloud_well_done")
+	narrator: The false moon cracks. For a moment the real sky looks thinner. [ID:event.cloud_well.2]
+	=> END
+- Step back [ID:event.cloud_well.choice_back]
+	$> add_dao_heart(2)
+	$> set_flag("cloud_well_done")
+	narrator: Some wells are only thirsty for attention. [ID:event.cloud_well.3]
+	=> END

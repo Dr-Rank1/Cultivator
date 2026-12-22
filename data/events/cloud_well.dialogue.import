@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://broa63bvdeysq"
+path="res://.godot/imported/cloud_well.dialogue-f1d618d3419d7acc8a114c87cdc1cf3e.tres"
+
+[deps]
+
+source_file="res://data/events/cloud_well.dialogue"
+dest_files=["res://.godot/imported/cloud_well.dialogue-f1d618d3419d7acc8a114c87cdc1cf3e.tres"]
+
+[params]
+
+defaults=true

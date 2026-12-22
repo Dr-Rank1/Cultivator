@@ -1,0 +1,147 @@
+{
+  "events": [
+    {
+      "id": "mei_herbs",
+      "file": "res://data/events/mei_herbs.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["mei_herbs_done"],
+      "repeatable": false
+    },
+    {
+      "id": "rain_shrine",
+      "file": "res://data/events/rain_shrine.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["rain_shrine_done"],
+      "repeatable": false
+    },
+    {
+      "id": "hungry_hare",
+      "file": "res://data/events/hungry_hare.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["hungry_hare_done"],
+      "repeatable": false
+    },
+    {
+      "id": "village_tax",
+      "file": "res://data/events/village_tax.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["village_tax_done"],
+      "repeatable": false
+    },
+    {
+      "id": "mist_lantern",
+      "file": "res://data/events/mist_lantern.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["mist_lantern_done"],
+      "repeatable": false
+    },
+    {
+      "id": "shen_woods",
+      "file": "res://data/events/shen_woods.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["shen_met"],
+      "repeatable": false
+    },
+    {
+      "id": "sword_terrace",
+      "file": "res://data/events/sword_terrace.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["sword_terrace_done"],
+      "repeatable": false
+    },
+    {
+      "id": "cloud_well",
+      "file": "res://data/events/cloud_well.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["cloud_well_done"],
+      "repeatable": false
+    },
+    {
+      "id": "wounded_disciple",
+      "file": "res://data/events/wounded_disciple.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["wounded_disciple_done"],
+      "repeatable": false
+    },
+    {
+      "id": "peak_toll",
+      "file": "res://data/events/peak_toll.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["peak_toll_done"],
+      "repeatable": false
+    },
+    {
+      "id": "crane_omen",
+      "file": "res://data/events/crane_omen.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["crane_omen_done"],
+      "repeatable": false
+    },
+    {
+      "id": "shen_peaks",
+      "file": "res://data/events/shen_peaks.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": ["shen_met"],
+      "flags_none": ["shen_peaks_done"],
+      "repeatable": false
+    },
+    {
+      "id": "shen_return",
+      "file": "res://data/events/shen_return.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": ["shen_peaks_done"],
+      "flags_none": [],
+      "repeatable": true
+    }
+  ]
+}

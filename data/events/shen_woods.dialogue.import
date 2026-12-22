@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b2jb2e7ttk73e"
+path="res://.godot/imported/shen_woods.dialogue-c950787a04232065f17c0f518e4fd2f7.tres"
+
+[deps]
+
+source_file="res://data/events/shen_woods.dialogue"
+dest_files=["res://.godot/imported/shen_woods.dialogue-c950787a04232065f17c0f518e4fd2f7.tres"]
+
+[params]
+
+defaults=true

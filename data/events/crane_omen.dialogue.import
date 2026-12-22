@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://byqc4bogkf8ex"
+path="res://.godot/imported/crane_omen.dialogue-57a973779e598a0a3a4c93286bbb847a.tres"
+
+[deps]
+
+source_file="res://data/events/crane_omen.dialogue"
+dest_files=["res://.godot/imported/crane_omen.dialogue-57a973779e598a0a3a4c93286bbb847a.tres"]
+
+[params]
+
+defaults=true

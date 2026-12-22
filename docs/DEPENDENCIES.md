@@ -18,5 +18,7 @@ Pinned third-party inputs. Nothing else enters the game unless a later prompt as
 
 Both skill repos are MIT. Skills were read before install. No hooks or install scripts were copied. The ziva `tests/check_snippets.py` helper stayed in the clone and was not installed.
 
-## Later prompts
-Dialogue Manager is not installed yet. Record its pin here when that prompt lands.
+## Runtime addons
+| Name | Version | Notes |
+| --- | --- | --- |
+| Dialogue Manager | 4.2.0 | Vendored in `addons/dialogue_manager`. MIT. Release notes say Godot 4.7. v4.3.0 targets 4.8 and was skipped. Plugin enabled for import. No seventh autoload. |

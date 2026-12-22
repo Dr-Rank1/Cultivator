@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bkvx0vciv707n"
+path="res://.godot/imported/shen_return.dialogue-ae9640fd08a5b130a9188a9312ce7749.tres"
+
+[deps]
+
+source_file="res://data/events/shen_return.dialogue"
+dest_files=["res://.godot/imported/shen_return.dialogue-ae9640fd08a5b130a9188a9312ce7749.tres"]
+
+[params]
+
+defaults=true

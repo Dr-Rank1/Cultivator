@@ -50,6 +50,16 @@ var nascent_pills: int = 0
 var talismans: int = 0
 var artifact_charges: int = 0
 var tribulation: Dictionary = {}
+var flags: Dictionary = {}
+var bestiary: Dictionary = {}
+var node_ready_at: Dictionary = {}
+var region_progress: Dictionary = {}
+var completed_events: Dictionary = {}
+var wander_on: bool = false
+var wander_accum: float = 0.0
+var known_techniques: Array[String] = ["basic_strike"]
+var pending_fight: String = ""
+var pending_node: String = ""
 
 
 func to_dict() -> Dictionary:
@@ -98,6 +108,16 @@ func to_dict() -> Dictionary:
 		"talismans": talismans,
 		"artifact_charges": artifact_charges,
 		"tribulation": tribulation.duplicate(true),
+		"flags": flags.duplicate(true),
+		"bestiary": bestiary.duplicate(true),
+		"node_ready_at": node_ready_at.duplicate(true),
+		"region_progress": region_progress.duplicate(true),
+		"completed_events": completed_events.duplicate(true),
+		"wander_on": wander_on,
+		"wander_accum": wander_accum,
+		"known_techniques": known_techniques.duplicate(),
+		"pending_fight": pending_fight,
+		"pending_node": pending_node,
 	}
 
 
@@ -149,7 +169,34 @@ static func from_dict(data: Dictionary) -> GameState:
 	var trib_raw: Variant = data.get("tribulation", {})
 	if typeof(trib_raw) == TYPE_DICTIONARY:
 		state.tribulation = (trib_raw as Dictionary).duplicate(true)
+	state.flags = _read_dict(data.get("flags", {}))
+	state.bestiary = _read_dict(data.get("bestiary", {}))
+	state.node_ready_at = _read_dict(data.get("node_ready_at", {}))
+	state.region_progress = _read_dict(data.get("region_progress", {}))
+	state.completed_events = _read_dict(data.get("completed_events", {}))
+	state.wander_on = bool(data.get("wander_on", false))
+	state.wander_accum = float(data.get("wander_accum", 0.0))
+	state.known_techniques = _read_strings(data.get("known_techniques", ["basic_strike"]))
+	state.pending_fight = str(data.get("pending_fight", ""))
+	state.pending_node = str(data.get("pending_node", ""))
 	return state
+
+
+static func _read_dict(raw: Variant) -> Dictionary:
+	if typeof(raw) != TYPE_DICTIONARY:
+		return {}
+	return (raw as Dictionary).duplicate(true)
+
+
+static func _read_strings(raw: Variant) -> Array[String]:
+	var values: Array[String] = []
+	if typeof(raw) != TYPE_ARRAY:
+		return ["basic_strike"]
+	for item: Variant in raw:
+		values.append(str(item))
+	if values.is_empty():
+		values.append("basic_strike")
+	return values
 
 
 static func _read_weights(raw: Variant) -> Array[int]:

@@ -1,0 +1,16 @@
+~ start
+narrator: A disciple bleeds on the stair. His token says Azure Sword Pavilion. His wound says he lost. [ID:event.wounded_disciple.1]
+- Bind the wound [ID:event.wounded_disciple.choice_bind]
+	$> give_item("herbs", -1)
+	$> add_karma(3)
+	$> add_dao_heart(1)
+	$> set_flag("wounded_disciple_done")
+	narrator: He does not thank you. He tells you which stair bites. [ID:event.wounded_disciple.2]
+	=> END
+- Take his token and go [ID:event.wounded_disciple.choice_take]
+	$> give_item("stones", 8)
+	$> add_karma(-4)
+	$> add_dao_heart(-2)
+	$> set_flag("wounded_disciple_done")
+	narrator: The token is warm. That is not a comfort. [ID:event.wounded_disciple.3]
+	=> END

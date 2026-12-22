@@ -17,6 +17,10 @@ var _settings: PanelContainer
 var _column: VBoxContainer
 var _prep: PanelContainer
 var _tribulation: Control
+var _adventure: ScrollContainer
+var _balloon: PanelContainer
+var _toast: PanelContainer
+var _event_id: String = ""
 
 
 func _ready() -> void:
@@ -30,7 +34,7 @@ func _ready() -> void:
 	_margin = MarginContainer.new()
 	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_margin)
-	_apply_safe_area()
+	ShellChrome.apply_safe_area(self, _margin)
 	_column = VBoxContainer.new()
 	_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -47,6 +51,9 @@ func _ready() -> void:
 	_sealed = VBoxContainer.new()
 	_sealed.set_script(load("res://ui/sealed_screen.gd"))
 	column.add_child(_sealed)
+	_adventure = ScrollContainer.new()
+	_adventure.set_script(load("res://ui/adventure_screen.gd"))
+	column.add_child(_adventure)
 	_tabs = HBoxContainer.new()
 	_tabs.add_theme_constant_override("separation", 8)
 	column.add_child(_tabs)
@@ -54,10 +61,12 @@ func _ready() -> void:
 		var button: Button = InkTheme.button(tr("ui.%s" % tab_id))
 		button.pressed.connect(_on_tab.bind(tab_id))
 		_tabs.add_child(button)
-	_death = _make_overlay(
-		tr("ui.death_title"), tr("ui.death_body"), tr("ui.karmic_return"), _on_return
+	_death = ShellChrome.overlay(
+		self, tr("ui.death_title"), tr("ui.death_body"), tr("ui.karmic_return"), _on_return
 	)
-	_offline = _make_overlay(tr("ui.offline_title"), "", tr("ui.offline_ok"), _on_offline_ok)
+	_offline = ShellChrome.overlay(
+		self, tr("ui.offline_title"), "", tr("ui.offline_ok"), _on_offline_ok
+	)
 	_offline_body = _offline.get_node("Pad/Box/Body") as Label
 	_training = ScrollContainer.new()
 	_training.set_script(load("res://ui/training_screen.gd"))
@@ -88,6 +97,17 @@ func _ready() -> void:
 	_training.connect("fight_requested", _start_fight)
 	_training.connect("closed", _close_training)
 	_combat.connect("closed", _close_combat)
+	_balloon = PanelContainer.new()
+	_balloon.set_script(load("res://ui/dialogue_balloon.gd"))
+	add_child(_balloon)
+	_toast = PanelContainer.new()
+	_toast.set_script(load("res://ui/result_toast.gd"))
+	add_child(_toast)
+	_adventure.connect("fight_requested", _start_fight)
+	_adventure.connect("event_requested", _open_event)
+	_adventure.connect("toast_requested", _show_toast)
+	_balloon.connect("finished", _on_event_finished)
+	_balloon.connect("fight_requested", _start_fight)
 	EventBus.save_message.connect(_on_save_message)
 	_refresh_visibility()
 	if Game.show_offline:
@@ -97,6 +117,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _cultivate.visible and _cultivate.has_method("refresh"):
 		_cultivate.call("refresh")
+	if _adventure != null and _adventure.visible and _adventure.has_method("refresh"):
+		_adventure.call("refresh")
 	if Game.tribulation != null and not _tribulation.visible:
 		_start_tribulation()
 	if Game.sim != null and Game.sim.state.dead and not _combat.visible:
@@ -128,8 +150,17 @@ func _refresh_visibility() -> void:
 	_cultivate.visible = (
 		started and _tab == "cultivate" and not fighting and not training and not trial
 	)
+	if _adventure != null:
+		_adventure.visible = (
+			started and _tab == "adventure" and not fighting and not training and not trial
+		)
 	_sealed.visible = (
-		started and _tab != "cultivate" and not fighting and not training and not trial
+		started
+		and _tab != "cultivate"
+		and _tab != "adventure"
+		and not fighting
+		and not training
+		and not trial
 	)
 	if _training != null:
 		_training.visible = started and training and not fighting and not trial
@@ -192,7 +223,30 @@ func _start_fight(enemy_id: String) -> void:
 
 func _close_combat() -> void:
 	_combat.visible = false
+	if _event_id != "":
+		Game.send(SimCommand.new("finish_event", {"event_id": _event_id}))
+		_event_id = ""
 	_refresh_visibility()
+
+
+func _open_event(event_id: String, path: String) -> void:
+	_event_id = event_id
+	if _balloon.has_method("open_event"):
+		_balloon.call("open_event", event_id, path)
+
+
+func _on_event_finished(event_id: String) -> void:
+	if Game.sim != null and Game.sim.state.pending_fight != "":
+		_event_id = event_id
+		return
+	Game.send(SimCommand.new("finish_event", {"event_id": event_id}))
+	_event_id = ""
+	_show_toast(tr("ui.toast_loot"))
+
+
+func _show_toast(text: String) -> void:
+	if _toast.has_method("show_text"):
+		_toast.call("show_text", text)
 
 
 func _on_return() -> void:
@@ -225,47 +279,3 @@ func _on_save_message(message_key: String) -> void:
 	if message_key == "error.save_recovered":
 		_offline_body.text = tr(message_key)
 		_offline.visible = true
-
-
-func _make_overlay(
-	title: String, body: String, action: String, handler: Callable
-) -> PanelContainer:
-	var panel: PanelContainer = PanelContainer.new()
-	panel.visible = false
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(panel)
-	var pad: MarginContainer = MarginContainer.new()
-	pad.name = "Pad"
-	pad.add_theme_constant_override("margin_left", 48)
-	pad.add_theme_constant_override("margin_right", 48)
-	pad.add_theme_constant_override("margin_top", 240)
-	pad.add_theme_constant_override("margin_bottom", 240)
-	panel.add_child(pad)
-	var box: VBoxContainer = VBoxContainer.new()
-	box.name = "Box"
-	box.add_theme_constant_override("separation", 20)
-	pad.add_child(box)
-	box.add_child(InkTheme.label(title, 48, InkTheme.INK, true))
-	var body_label: Label = InkTheme.label(body, 32, InkTheme.INK)
-	body_label.name = "Body"
-	box.add_child(body_label)
-	var button: Button = InkTheme.button(action)
-	button.pressed.connect(handler)
-	box.add_child(button)
-	return panel
-
-
-func _apply_safe_area() -> void:
-	var window_size: Vector2i = DisplayServer.window_get_size()
-	var safe: Rect2i = DisplayServer.get_display_safe_area()
-	var view: Vector2 = get_viewport().get_visible_rect().size
-	var scale_x: float = view.x / maxf(float(window_size.x), 1.0)
-	var scale_y: float = view.y / maxf(float(window_size.y), 1.0)
-	var left: int = maxi(int(float(safe.position.x) * scale_x), 24)
-	var top: int = maxi(int(float(safe.position.y) * scale_y), 36)
-	var right: int = maxi(int(float(window_size.x - safe.end.x) * scale_x), 24)
-	var bottom: int = maxi(int(float(window_size.y - safe.end.y) * scale_y), 24)
-	_margin.add_theme_constant_override("margin_left", left)
-	_margin.add_theme_constant_override("margin_top", top)
-	_margin.add_theme_constant_override("margin_right", right)
-	_margin.add_theme_constant_override("margin_bottom", bottom)

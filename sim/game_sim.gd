@@ -58,6 +58,19 @@ func apply_command(command: SimCommand) -> SimResult:
 			result = _start_seclusion(float(command.payload.get("seconds", 0.0)))
 		"karmic_return":
 			result = _karmic_return()
+		"explore_node":
+			result = WorldFlow.explore(
+				state, _content, _rng, str(command.payload.get("node_id", ""))
+			)
+		"set_wander":
+			result = WorldFlow.set_wander(state, bool(command.payload.get("enabled", false)))
+		"finish_fight":
+			result = WorldFlow.finish_fight(
+				state, _content, _rng, bool(command.payload.get("victory", false))
+			)
+		"finish_event":
+			WorldFlow.finish_event(state, _content, str(command.payload.get("event_id", "")))
+			result = SimResult.success()
 	return result
 
 
@@ -96,6 +109,7 @@ func apply_offline() -> float:
 		advance_mode(seclusion_time, "seclusion")
 	if rest > 0.0:
 		advance_mode(rest, "offline")
+		WorldFlow.apply_offline_wander(state, _content, _rng, rest)
 	state.last_unix = now
 	if elapsed > 0.0:
 		events.push(SimEvent.new("offline_applied", {"seconds": elapsed}))
@@ -186,6 +200,8 @@ func _apply_seconds(seconds: float, mode: String) -> void:
 		state.dead = true
 		state.seclusion_remaining = 0.0
 		events.push(SimEvent.new("natural_death", {"age_years": state.age_years}))
+	if mode == "online":
+		WorldFlow.tick_wander(state, _content, _rng, seconds)
 	state.last_unix = _clock.unix_seconds()
 
 

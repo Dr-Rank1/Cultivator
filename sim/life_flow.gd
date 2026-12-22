@@ -55,6 +55,7 @@ static func begin(
 	state.stage_index = 0
 	state.realm_id = "body_tempering"
 	state.dao_heart = content.trib_float("dao_heart_start", 50.0)
+	state.known_techniques = ["basic_strike"]
 	state.age_years = 0.0
 	var start_years: float = content.tuning_float("lifespan_start_years", 80.0)
 	state.lifespan_years = start_years + content.lifespan_add("body_tempering")

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://fess7pytqihg"
+path="res://.godot/imported/sword_terrace.dialogue-774ecfbb7aaca3f14f537797c263461e.tres"
+
+[deps]
+
+source_file="res://data/events/sword_terrace.dialogue"
+dest_files=["res://.godot/imported/sword_terrace.dialogue-774ecfbb7aaca3f14f537797c263461e.tres"]
+
+[params]
+
+defaults=true

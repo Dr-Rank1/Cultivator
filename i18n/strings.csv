@@ -227,3 +227,130 @@ error.no_rerolls,No rerolls remain.
 error.life_started,This life has already begun.
 error.seclusion_duration,Choose a seclusion length.
 error.not_dead,This life has not ended.
+error.unknown_node,That path is not on the map.
+ui.wander,Wander
+ui.wander_on,Wander is walking the map.
+ui.wander_off,Wander is resting.
+ui.explore,Explore
+ui.close,Close
+ui.region_locked,This region is still sealed.
+ui.node_cooldown,This path needs time to recover.
+ui.node_no_years,Too little lifespan remains.
+ui.event_none,The woods are quiet for now.
+ui.node_sheet,Path
+ui.node_ready,The path is open.
+ui.bestiary,Bestiary
+ui.progress,Progress
+ui.karma,Karma
+ui.dao_heart,Dao Heart
+ui.toast_loot,You gather what the path offered.
+ui.dialogue_skip,Skip
+ui.dialogue_continue,Continue
+region.misty_woods,Misty Woods
+region.azure_peaks,Azure Peaks
+region.blackwind_canyon,Blackwind Canyon
+region.sunken_jade,Sunken Jade City
+region.frostpeak_ruins,Frostpeak Ruins
+node.woods_hare,Dewhorn Trail
+node.woods_fox,Fox Path
+node.woods_toad,Moss Hollow
+node.woods_herbs,Herb Stand
+node.woods_event,Woods Encounter
+node.woods_cache,Root Cache
+node.woods_hawk,Hawk Ridge
+node.woods_boss,Mist Sovereign
+node.peaks_wolf,Wolf Stair
+node.peaks_goat,Goat Terrace
+node.peaks_crane,Crane Ledge
+node.peaks_herbs,Cloud Herbs
+node.peaks_event,Peak Encounter
+node.peaks_cache,Well Cache
+node.peaks_moth,Moth Terrace
+node.peaks_boss,Peak Tyrant
+node.canyon_jackal,Jackal Cut
+node.canyon_scorpion,Scorpion Shelf
+node.canyon_kite,Kite Rim
+node.canyon_herbs,Dust Herbs
+node.canyon_event,Canyon Encounter
+node.canyon_cache,Wind Cache
+node.canyon_lizard,Lizard Shelf
+node.canyon_boss,Canyon Tyrant
+node.jade_hunt,Drowned Hunt
+node.jade_herbs,Jade Herbs
+node.jade_event,City Encounter
+node.jade_cache,Lake Cache
+node.jade_boss,Jade Warden
+node.frost_hunt,Snow Hunt
+node.frost_herbs,Frost Herbs
+node.frost_event,Ruin Encounter
+node.frost_cache,Ice Cache
+node.frost_boss,Frost Remnant
+speaker.mei,Mei
+speaker.shen_wuya,Shen Wuya
+speaker.narrator,Narrator
+speaker.lin_qingyan,Lin Qingyan
+event.mei_herbs.1,You picked the bitterleaf again. That is either courage or a head cold.
+event.mei_herbs.choice_ask,Ask her to show the right leaf
+event.mei_herbs.choice_pride,Insist yours are fine
+event.mei_herbs.2,Good. Pride is a poor seasoning.
+event.mei_herbs.3,Then enjoy the stomachache. I will enjoy being right.
+event.rain_shrine.1,Rain beads on a shrine with no name. The bowl is full of clear water and one black hair.
+event.rain_shrine.choice_pour,Pour the bowl out
+event.rain_shrine.choice_drink,Drink it
+event.rain_shrine.2,The rain stops for one breath. Something in the trees exhales.
+event.rain_shrine.3,It tastes like a held breath. You remember a road you have never walked.
+event.hungry_hare.1,A dew-horn hare limps across the path. Its eyes are too tired to flee.
+event.hungry_hare.choice_spare,Spare it and leave herbs
+event.hungry_hare.choice_hunt,Hunt it
+event.hungry_hare.2,It eats. Then it watches you go as if memorizing a debt.
+event.hungry_hare.3,Mercy would have been quieter. The woods do not argue.
+event.village_tax.1,A village clerk blocks the ford. Qingshi owes the peaks a basket of herbs by dusk.
+event.village_tax.choice_pay,Pay with your own herbs
+event.village_tax.choice_refuse,Walk through
+event.village_tax.2,The clerk stamps the slip and looks almost ashamed.
+event.village_tax.3,He writes your face down. Ink is cheaper than courage.
+event.mist_lantern.1,A paper lantern drifts between trunks with no hand holding it. Your name is written on the side in wet ink.
+event.mist_lantern.choice_follow,Follow it
+event.mist_lantern.choice_snuff,Snuff it
+event.mist_lantern.2,It leads you to a dry root and a year you cannot account for.
+event.mist_lantern.3,The flame dies. The woods feel ordinary again, which is worse.
+event.shen_woods.1,You are the village root Lin Qingyan bothered to collect. How quaint.
+event.shen_woods.choice_bow,Bow and keep walking
+event.shen_woods.choice_spar,Ask him to spar
+event.shen_woods.2,Polite. The peaks will eat polite first.
+event.shen_woods.3,If you can stand after this fox, I may remember your name.
+event.sword_terrace.1,A junior disciple is arguing with a broom. The broom is winning.
+event.sword_terrace.choice_help,Help him finish the chore
+event.sword_terrace.choice_laugh,Laugh and leave
+event.sword_terrace.2,He shows you a bind that looks like laundry and works like rope.
+event.sword_terrace.3,The broom salutes you. The disciple does not.
+event.cloud_well.1,The cloud well reflects a sky that is not today's. A second moon sits in the water.
+event.cloud_well.choice_stone,Drop a stone
+event.cloud_well.choice_back,Step back
+event.cloud_well.2,The false moon cracks. For a moment the real sky looks thinner.
+event.cloud_well.3,Some wells are only thirsty for attention.
+event.wounded_disciple.1,A disciple bleeds on the stair. His token says Azure Sword Pavilion. His wound says he lost.
+event.wounded_disciple.choice_bind,Bind the wound
+event.wounded_disciple.choice_take,Take his token and go
+event.wounded_disciple.2,He does not thank you. He tells you which stair bites.
+event.wounded_disciple.3,The token is warm. That is not a comfort.
+event.peak_toll.1,Two outer disciples demand a toll for the cloud stair. Their swords are cleaner than their argument.
+event.peak_toll.choice_pay,Pay the toll
+event.peak_toll.choice_refuse,Refuse
+event.peak_toll.2,They wave you through and immediately argue about the split.
+event.peak_toll.3,They whistle. Something on the terrace answers.
+event.crane_omen.1,A cloudstep crane lands on one leg and stares until your thoughts feel loud.
+event.crane_omen.choice_bow,Bow
+event.crane_omen.choice_shoo,Shoo it
+event.crane_omen.2,It leaves a white feather. The wind refuses to take it.
+event.crane_omen.3,It goes. The stair feels longer afterward.
+event.shen_peaks.1,Still climbing. I wondered whether the rain had washed you off the mountain.
+event.shen_peaks.choice_duel,Offer a fair duel
+event.shen_peaks.choice_ask,Ask what he wants
+event.shen_peaks.2,Fair is a word people use when they hope the mountain is listening.
+event.shen_peaks.3,A witness. Heavenly roots are lonely when no one is allowed to envy them.
+event.shen_return.1,We meet when the path narrows. That is not fate. That is architecture.
+event.shen_return.choice_walk,Walk beside him
+event.shen_return.choice_leave,Take the other stair
+event.shen_return.2,Do not mistake proximity for alliance. I still intend to arrive first.
+event.shen_return.3,Wise. Or afraid. From here they look the same.

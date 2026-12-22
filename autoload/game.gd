@@ -97,7 +97,10 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 	var realm_id: String = "body_tempering"
 	if sim != null and sim.state.life_started:
 		realm_id = sim.state.realm_id
-	combat.start(enemy_id, DEFAULT_LOADOUT, realm_id, Settings.timing_assist)
+	var loadout: Array[String] = DEFAULT_LOADOUT
+	if sim != null and not sim.state.known_techniques.is_empty():
+		loadout = sim.state.known_techniques
+	combat.start(enemy_id, loadout, realm_id, Settings.timing_assist)
 	combat_paused = false
 	combat_auto = false
 	hit_stop_frames = 0
@@ -208,7 +211,10 @@ func _tick_tribulation(delta: float) -> void:
 
 
 func end_duel() -> void:
-	if combat != null and combat.state.outcome == "victory" and sim != null:
+	if sim != null and sim.state.pending_node != "":
+		var victory: bool = combat != null and combat.state.outcome == "victory"
+		send(SimCommand.new("finish_fight", {"victory": victory}))
+	elif combat != null and combat.state.outcome == "victory" and sim != null:
 		_grant_loot(combat.state.loot_item, combat.state.loot_amount)
 	combat = null
 	combat_paused = false

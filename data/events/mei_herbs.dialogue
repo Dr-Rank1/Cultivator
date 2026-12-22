@@ -1,0 +1,14 @@
+~ start
+mei: You picked the bitterleaf again. That is either courage or a head cold. [ID:event.mei_herbs.1]
+- Ask her to show the right leaf [ID:event.mei_herbs.choice_ask]
+	$> give_item("herbs", 2)
+	$> add_karma(1)
+	$> add_dao_heart(1)
+	$> set_flag("mei_herbs_done")
+	mei: Good. Pride is a poor seasoning. [ID:event.mei_herbs.2]
+	=> END
+- Insist yours are fine [ID:event.mei_herbs.choice_pride]
+	$> add_karma(-1)
+	$> set_flag("mei_herbs_done")
+	mei: Then enjoy the stomachache. I will enjoy being right. [ID:event.mei_herbs.3]
+	=> END

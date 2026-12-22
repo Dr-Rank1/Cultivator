@@ -1,0 +1,10 @@
+~ start
+shen_wuya: We meet when the path narrows. That is not fate. That is architecture. [ID:event.shen_return.1]
+- Walk beside him [ID:event.shen_return.choice_walk]
+	$> add_dao_heart(1)
+	shen_wuya: Do not mistake proximity for alliance. I still intend to arrive first. [ID:event.shen_return.2]
+	=> END
+- Take the other stair [ID:event.shen_return.choice_leave]
+	$> add_karma(1)
+	shen_wuya: Wise. Or afraid. From here they look the same. [ID:event.shen_return.3]
+	=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://mhfiqo5rkjhj"
+path="res://.godot/imported/mist_lantern.dialogue-f58c6f3f1604f78a5c410733db03c073.tres"
+
+[deps]
+
+source_file="res://data/events/mist_lantern.dialogue"
+dest_files=["res://.godot/imported/mist_lantern.dialogue-f58c6f3f1604f78a5c410733db03c073.tres"]
+
+[params]
+
+defaults=true

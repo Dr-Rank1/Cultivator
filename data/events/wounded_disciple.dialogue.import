@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dsn70dv81u7wd"
+path="res://.godot/imported/wounded_disciple.dialogue-c6796803d4b8a7841dc98b366b1e449d.tres"
+
+[deps]
+
+source_file="res://data/events/wounded_disciple.dialogue"
+dest_files=["res://.godot/imported/wounded_disciple.dialogue-c6796803d4b8a7841dc98b366b1e449d.tres"]
+
+[params]
+
+defaults=true

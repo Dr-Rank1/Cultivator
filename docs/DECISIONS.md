@@ -79,3 +79,12 @@
 - Pill, talisman, and artifact counts are stubs until Prompt 10. Debug Foundation jump grants a foundation pill and a talisman.
 - Official 2000-run bands are measured on Qi Condensation to Foundation. Awakening Rain is a skill check: `manual_optimal` can clear every seed.
 
+## 2026-12-22: Prompt 9 world and events
+- Dialogue Manager 4.2.0 is the Godot 4.7 pin. v4.3.0 targets Godot 4.8 and was not used.
+- The plugin stays enabled for `.dialogue` import. `DialogueManager` is not an autoload, so the six-singleton cap holds. UI hosts the manager node and it registers the engine singleton.
+- Dialogue may call only `EventAPI` methods. `validate_member_access` blocks autoload and class access at runtime, and `EventGraph` rejects other mutations in data.
+- Save version stays 1. Flags, bestiary, cooldowns, Wander, and known techniques default in `from_dict`.
+- Region bosses use the existing combat ids `mist_sovereign` and `peak_tyrant`.
+- Wander auto-resolves hunts, gathers, and treasures. Events and bosses stop Wander so those stay hand-played.
+- Event text lives in `i18n/strings.csv` and `.dialogue` lines carry `[ID:]` keys.
+

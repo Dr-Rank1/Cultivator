@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://nrurh5vabpch"
+path="res://.godot/imported/shen_peaks.dialogue-65000d9c4c9c63ab50365991fb61ee92.tres"
+
+[deps]
+
+source_file="res://data/events/shen_peaks.dialogue"
+dest_files=["res://.godot/imported/shen_peaks.dialogue-65000d9c4c9c63ab50365991fb61ee92.tres"]
+
+[params]
+
+defaults=true

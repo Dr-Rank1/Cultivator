@@ -1,0 +1,12 @@
+~ start
+shen_wuya: Still climbing. I wondered whether the rain had washed you off the mountain. [ID:event.shen_peaks.1]
+- Offer a fair duel [ID:event.shen_peaks.choice_duel]
+	$> set_flag("shen_peaks_done")
+	$> start_fight("terrace_wolf")
+	shen_wuya: Fair is a word people use when they hope the mountain is listening. [ID:event.shen_peaks.2]
+	=> END
+- Ask what he wants [ID:event.shen_peaks.choice_ask]
+	$> add_karma(1)
+	$> set_flag("shen_peaks_done")
+	shen_wuya: A witness. Heavenly roots are lonely when no one is allowed to envy them. [ID:event.shen_peaks.3]
+	=> END

@@ -1,0 +1,14 @@
+~ start
+narrator: Rain beads on a shrine with no name. The bowl is full of clear water and one black hair. [ID:event.rain_shrine.1]
+- Pour the bowl out [ID:event.rain_shrine.choice_pour]
+	$> add_karma(2)
+	$> add_dao_heart(2)
+	$> set_flag("rain_shrine_done")
+	narrator: The rain stops for one breath. Something in the trees exhales. [ID:event.rain_shrine.2]
+	=> END
+- Drink it [ID:event.rain_shrine.choice_drink]
+	$> add_insight(2)
+	$> add_dao_heart(-2)
+	$> set_flag("rain_shrine_done")
+	narrator: It tastes like a held breath. You remember a road you have never walked. [ID:event.rain_shrine.3]
+	=> END

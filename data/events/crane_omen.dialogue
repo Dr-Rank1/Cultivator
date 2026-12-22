@@ -1,0 +1,13 @@
+~ start
+narrator: A cloudstep crane lands on one leg and stares until your thoughts feel loud. [ID:event.crane_omen.1]
+- Bow [ID:event.crane_omen.choice_bow]
+	$> add_dao_heart(2)
+	$> add_insight(1)
+	$> set_flag("crane_omen_done")
+	narrator: It leaves a white feather. The wind refuses to take it. [ID:event.crane_omen.2]
+	=> END
+- Shoo it [ID:event.crane_omen.choice_shoo]
+	$> add_karma(-1)
+	$> set_flag("crane_omen_done")
+	narrator: It goes. The stair feels longer afterward. [ID:event.crane_omen.3]
+	=> END

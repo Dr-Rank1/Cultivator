@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dqwv2l5jkp04g"
+path="res://.godot/imported/mei_herbs.dialogue-63a2426cfdda25033429b79860dedc66.tres"
+
+[deps]
+
+source_file="res://data/events/mei_herbs.dialogue"
+dest_files=["res://.godot/imported/mei_herbs.dialogue-63a2426cfdda25033429b79860dedc66.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,14 @@
+~ start
+narrator: A village clerk blocks the ford. Qingshi owes the peaks a basket of herbs by dusk. [ID:event.village_tax.1]
+- Pay with your own herbs [ID:event.village_tax.choice_pay]
+	$> give_item("herbs", -2)
+	$> add_karma(2)
+	$> set_flag("village_tax_done")
+	narrator: The clerk stamps the slip and looks almost ashamed. [ID:event.village_tax.2]
+	=> END
+- Walk through [ID:event.village_tax.choice_refuse]
+	$> add_karma(-2)
+	$> add_dao_heart(-1)
+	$> set_flag("village_tax_done")
+	narrator: He writes your face down. Ink is cheaper than courage. [ID:event.village_tax.3]
+	=> END

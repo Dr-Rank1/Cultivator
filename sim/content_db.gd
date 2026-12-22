@@ -12,6 +12,12 @@ var origins: Dictionary = {}
 var enemies: Dictionary = {}
 var loot_tables: Dictionary = {}
 var tribulation: Dictionary = {}
+var world_tuning: Dictionary = {}
+var regions: Dictionary = {}
+var region_order: Array[String] = []
+var nodes: Dictionary = {}
+var events: Dictionary = {}
+var event_order: Array[String] = []
 var load_errors: Array[String] = []
 
 
@@ -31,6 +37,11 @@ func load_from_dir(root: String = "res://data") -> void:
 	enemies = _index_by_id(enemy_file.get("enemies", []), "enemies")
 	var loot_file: Dictionary = _read_json(root.path_join("loot.json"))
 	loot_tables = _index_by_id(loot_file.get("tables", []), "loot")
+	world_tuning = _read_json(root.path_join("tuning/world.json"))
+	var world_file: Dictionary = _read_json(root.path_join("world.json"))
+	_load_world(world_file)
+	var event_file: Dictionary = _read_json(root.path_join("events/index.json"))
+	_load_events(event_file)
 
 
 func tuning_float(key: String, fallback: float) -> float:
@@ -57,6 +68,18 @@ func trib_float(key: String, fallback: float) -> float:
 
 func trib_int(key: String, fallback: int) -> int:
 	return int(trib_float(key, float(fallback)))
+
+
+func world_float(key: String, fallback: float) -> float:
+	if world_tuning.has(key):
+		return float(world_tuning[key])
+	return fallback
+
+
+func region(region_id: String) -> Dictionary:
+	if not regions.has(region_id):
+		return {}
+	return regions[region_id]
 
 
 func tribulation_realm(realm_id: String) -> Dictionary:
@@ -129,6 +152,47 @@ func next_realm_id(realm_id: String) -> String:
 
 func realm_name_key(realm_id: String) -> String:
 	return str(realm_record(realm_id).get("name_key", "realm.body_tempering"))
+
+
+func _load_world(world_file: Dictionary) -> void:
+	regions.clear()
+	region_order.clear()
+	nodes = _index_by_id(world_file.get("nodes", []), "nodes")
+	var rows: Variant = world_file.get("regions", [])
+	if typeof(rows) != TYPE_ARRAY:
+		load_errors.append("regions is not an array")
+		return
+	for row: Variant in rows:
+		if typeof(row) != TYPE_DICTIONARY:
+			load_errors.append("region row is not an object")
+			continue
+		var record: Dictionary = row
+		var region_id: String = str(record.get("id", ""))
+		if region_id.is_empty():
+			load_errors.append("region row missing id")
+			continue
+		regions[region_id] = record
+		region_order.append(region_id)
+
+
+func _load_events(event_file: Dictionary) -> void:
+	events.clear()
+	event_order.clear()
+	var rows: Variant = event_file.get("events", [])
+	if typeof(rows) != TYPE_ARRAY:
+		load_errors.append("events is not an array")
+		return
+	for row: Variant in rows:
+		if typeof(row) != TYPE_DICTIONARY:
+			load_errors.append("event row is not an object")
+			continue
+		var record: Dictionary = row
+		var event_id: String = str(record.get("id", ""))
+		if event_id.is_empty():
+			load_errors.append("event row missing id")
+			continue
+		events[event_id] = record
+		event_order.append(event_id)
 
 
 func _index_by_id(rows: Variant, label: String) -> Dictionary:
