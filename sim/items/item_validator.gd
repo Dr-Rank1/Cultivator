@@ -39,8 +39,8 @@ func _items(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void
 
 
 func _recipes(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
-	if db.recipes.size() != 8:
-		errors.append("expected 8 recipes")
+	if db.recipes.size() != 30:
+		errors.append("expected 30 recipes")
 	for recipe_id: String in db.recipes.keys():
 		var recipe: Dictionary = db.recipes[recipe_id]
 		var name_key: String = str(recipe.get("name_key", ""))
@@ -60,8 +60,8 @@ func _recipes(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> vo
 
 
 func _artifacts(db: ContentDB, i18n_keys: Dictionary, errors: Array[String]) -> void:
-	if db.artifacts.size() != 12:
-		errors.append("expected 12 artifacts")
+	if db.artifacts.size() != 40:
+		errors.append("expected 40 artifacts")
 	var slots: Dictionary = {}
 	for artifact_id: String in db.artifacts.keys():
 		var artifact: Dictionary = db.artifacts[artifact_id]
