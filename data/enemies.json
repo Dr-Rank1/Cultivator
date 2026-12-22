@@ -2134,6 +2134,486 @@
         }
       ],
       "phases": []
+    },
+    {
+      "id": "rime_ape",
+      "name_key": "enemy.rime_ape",
+      "element": "water",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "ruin_sentinel",
+      "name_key": "enemy.ruin_sentinel",
+      "element": "earth",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "frost_wolf",
+      "name_key": "enemy.frost_wolf",
+      "element": "water",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "snow_hare",
+      "name_key": "enemy.snow_hare",
+      "element": "water",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "ice_moth",
+      "name_key": "enemy.ice_moth",
+      "element": "water",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "rime_goat",
+      "name_key": "enemy.rime_goat",
+      "element": "earth",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "peak_owl",
+      "name_key": "enemy.peak_owl",
+      "element": "metal",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "frost_serpent",
+      "name_key": "enemy.frost_serpent",
+      "element": "water",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "ruin_bat",
+      "name_key": "enemy.ruin_bat",
+      "element": "earth",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "earth",
+          "effects": []
+        },
+        {
+          "id": "stagger",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "earth",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "stagger"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "snow_crane",
+      "name_key": "enemy.snow_crane",
+      "element": "water",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "water",
+          "effects": []
+        },
+        {
+          "id": "chill",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "water",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "chill"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "ice_beetle",
+      "name_key": "enemy.ice_beetle",
+      "element": "metal",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "metal",
+          "effects": []
+        },
+        {
+          "id": "sunder",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "metal",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "sunder"
+            }
+          ]
+        }
+      ],
+      "phases": []
+    },
+    {
+      "id": "rime_fox",
+      "name_key": "enemy.rime_fox",
+      "element": "fire",
+      "tier": 5,
+      "boss": false,
+      "realm_id": "nascent_soul",
+      "hp": 148.0,
+      "atk": 23.0,
+      "def": 12.5,
+      "qi": 50.0,
+      "loot_id": "tier5",
+      "intents": [
+        {
+          "id": "strike",
+          "priority": 1,
+          "telegraph_ticks": 15,
+          "targeting": "single",
+          "power": 18.400000000000002,
+          "element": "fire",
+          "effects": []
+        },
+        {
+          "id": "burn",
+          "priority": 2,
+          "every_n": 2,
+          "telegraph_ticks": 17,
+          "targeting": "single",
+          "power": 16.099999999999998,
+          "element": "fire",
+          "effects": [
+            {
+              "kind": "status",
+              "status": "burn"
+            }
+          ]
+        }
+      ],
+      "phases": []
     }
   ]
 }
