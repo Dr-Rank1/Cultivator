@@ -1,0 +1,14 @@
+---
+description: GDScript naming, typing, member order, and style for Ninefold Ascension
+globs: "**/*.gd"
+alwaysApply: false
+---
+
+# GDScript
+
+- File names and functions: snake_case. Classes: PascalCase via class_name.
+- Member order: signals, enums, constants, @export, public vars, private vars, @onready, lifecycle, public methods, private methods.
+- Static typing on every variable, parameter, and return. Use Array[Type] and typed Dictionary where the value type is known.
+- Public APIs get a ## doc comment. Keep lines at or under 100 columns.
+- No magic numbers. Tunables belong in data/tuning/*.json.
+- Prefer early returns. Scripts stay under 300 lines.

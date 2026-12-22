@@ -1,0 +1,13 @@
+---
+description: Mobile UI scene rules for Ninefold Ascension
+globs: "**/*.tscn,ui/**"
+alwaysApply: false
+---
+
+# UI scenes
+
+- Touch targets are at least 48dp (about 96 px on the 1080x1920 base).
+- Prefer Containers, anchors, and size flags over absolute positions.
+- Use Theme resources instead of per-node style overrides.
+- Respect the safe area on every full-screen Control.
+- Nothing important is hover-only. Portrait layout is the default.

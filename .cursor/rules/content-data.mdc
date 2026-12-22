@@ -1,0 +1,13 @@
+---
+description: JSON content conventions for Ninefold Ascension data files
+globs: "data/**/*.json"
+alwaysApply: false
+---
+
+# Content data
+
+- Ids are snake_case and unique within their file.
+- Every record includes the required keys for its schema. Do not invent optional keys without updating the validator.
+- Player-visible text uses i18n keys, never prose English in JSON.
+- Cross-references must point at existing ids.
+- Tuning numbers live in data/tuning/*.json and match the [T] names in docs/GDD.md.

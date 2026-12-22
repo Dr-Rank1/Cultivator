@@ -2,7 +2,7 @@
 
 Ninefold Ascension, a portrait 2D cultivation RPG built with Godot 4.7.2.
 
-This repository currently contains the Prompt 1 hello-world Android pipeline: a centered counter scene, debug export, and helper scripts.
+This repository currently contains the Prompt 1 hello-world Android pipeline and the Prompt 2 project constitution: AGENTS.md, scoped rules, a pinned Godot MCP server, and vetted skills.
 
 ## Quick start
 
