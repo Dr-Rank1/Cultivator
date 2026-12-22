@@ -1,16 +1,584 @@
 {
   "artifacts": [
-    {"id": "reed_sword", "name_key": "artifact.reed_sword", "slot": "weapon", "rarity": "mortal", "element": "wood", "affixes": [{"stat": "atk", "kind": "add", "amount": 2}]},
-    {"id": "iron_saber", "name_key": "artifact.iron_saber", "slot": "weapon", "rarity": "spirit", "element": "metal", "affixes": [{"stat": "atk", "kind": "add", "amount": 5}]},
-    {"id": "peak_blade", "name_key": "artifact.peak_blade", "slot": "weapon", "rarity": "earth", "element": "metal", "affixes": [{"stat": "atk", "kind": "add", "amount": 9}, {"stat": "qi_gain", "kind": "mult", "amount": 1.04}]},
-    {"id": "hemp_robe", "name_key": "artifact.hemp_robe", "slot": "robe", "rarity": "mortal", "element": "earth", "affixes": [{"stat": "hp", "kind": "add", "amount": 8}]},
-    {"id": "mist_robe", "name_key": "artifact.mist_robe", "slot": "robe", "rarity": "spirit", "element": "water", "affixes": [{"stat": "hp", "kind": "add", "amount": 16}]},
-    {"id": "cloud_robe", "name_key": "artifact.cloud_robe", "slot": "robe", "rarity": "earth", "element": "water", "affixes": [{"stat": "hp", "kind": "add", "amount": 28}, {"stat": "qi_gain", "kind": "mult", "amount": 1.05}]},
-    {"id": "paper_ward", "name_key": "artifact.paper_ward", "slot": "talisman", "rarity": "mortal", "element": "fire", "affixes": [{"stat": "cooldown", "kind": "mult", "amount": 0.98}]},
-    {"id": "jade_ward", "name_key": "artifact.jade_ward", "slot": "talisman", "rarity": "spirit", "element": "wood", "affixes": [{"stat": "qi_gain", "kind": "mult", "amount": 1.06}]},
-    {"id": "thunder_ward", "name_key": "artifact.thunder_ward", "slot": "talisman", "rarity": "earth", "element": "fire", "affixes": [{"stat": "atk", "kind": "add", "amount": 4}, {"stat": "cooldown", "kind": "mult", "amount": 0.95}]},
-    {"id": "copper_ring", "name_key": "artifact.copper_ring", "slot": "ring", "rarity": "mortal", "element": "metal", "affixes": [{"stat": "qi_gain", "kind": "mult", "amount": 1.03}]},
-    {"id": "jade_ring", "name_key": "artifact.jade_ring", "slot": "ring", "rarity": "spirit", "element": "wood", "affixes": [{"stat": "qi_gain", "kind": "mult", "amount": 1.08}]},
-    {"id": "heaven_ring", "name_key": "artifact.heaven_ring", "slot": "ring", "rarity": "heaven", "element": "fire", "affixes": [{"stat": "qi_gain", "kind": "mult", "amount": 1.12}, {"stat": "atk", "kind": "add", "amount": 6}]}
+    {
+      "id": "reed_sword",
+      "name_key": "artifact.reed_sword",
+      "slot": "weapon",
+      "rarity": "mortal",
+      "element": "wood",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "iron_saber",
+      "name_key": "artifact.iron_saber",
+      "slot": "weapon",
+      "rarity": "spirit",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "peak_blade",
+      "name_key": "artifact.peak_blade",
+      "slot": "weapon",
+      "rarity": "earth",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 9
+        },
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.04
+        }
+      ]
+    },
+    {
+      "id": "hemp_robe",
+      "name_key": "artifact.hemp_robe",
+      "slot": "robe",
+      "rarity": "mortal",
+      "element": "earth",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "id": "mist_robe",
+      "name_key": "artifact.mist_robe",
+      "slot": "robe",
+      "rarity": "spirit",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 16
+        }
+      ]
+    },
+    {
+      "id": "cloud_robe",
+      "name_key": "artifact.cloud_robe",
+      "slot": "robe",
+      "rarity": "earth",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 28
+        },
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.05
+        }
+      ]
+    },
+    {
+      "id": "paper_ward",
+      "name_key": "artifact.paper_ward",
+      "slot": "talisman",
+      "rarity": "mortal",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "cooldown",
+          "kind": "mult",
+          "amount": 0.98
+        }
+      ]
+    },
+    {
+      "id": "jade_ward",
+      "name_key": "artifact.jade_ward",
+      "slot": "talisman",
+      "rarity": "spirit",
+      "element": "wood",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.06
+        }
+      ]
+    },
+    {
+      "id": "thunder_ward",
+      "name_key": "artifact.thunder_ward",
+      "slot": "talisman",
+      "rarity": "earth",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 4
+        },
+        {
+          "stat": "cooldown",
+          "kind": "mult",
+          "amount": 0.95
+        }
+      ]
+    },
+    {
+      "id": "copper_ring",
+      "name_key": "artifact.copper_ring",
+      "slot": "ring",
+      "rarity": "mortal",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.03
+        }
+      ]
+    },
+    {
+      "id": "jade_ring",
+      "name_key": "artifact.jade_ring",
+      "slot": "ring",
+      "rarity": "spirit",
+      "element": "wood",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.08
+        }
+      ]
+    },
+    {
+      "id": "heaven_ring",
+      "name_key": "artifact.heaven_ring",
+      "slot": "ring",
+      "rarity": "heaven",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.12
+        },
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "id": "reed_saber",
+      "name_key": "artifact.reed_saber",
+      "slot": "weapon",
+      "rarity": "mortal",
+      "element": "wood",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "fox_fang",
+      "name_key": "artifact.fox_fang",
+      "slot": "weapon",
+      "rarity": "mortal",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "hawk_bow",
+      "name_key": "artifact.hawk_bow",
+      "slot": "weapon",
+      "rarity": "spirit",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "id": "wolf_glaive",
+      "name_key": "artifact.wolf_glaive",
+      "slot": "weapon",
+      "rarity": "spirit",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 7
+        }
+      ]
+    },
+    {
+      "id": "jade_spear",
+      "name_key": "artifact.jade_spear",
+      "slot": "weapon",
+      "rarity": "earth",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "rime_blade",
+      "name_key": "artifact.rime_blade",
+      "slot": "weapon",
+      "rarity": "heaven",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "id": "vole_cloak",
+      "name_key": "artifact.vole_cloak",
+      "slot": "robe",
+      "rarity": "mortal",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "yak_coat",
+      "name_key": "artifact.yak_coat",
+      "slot": "robe",
+      "rarity": "spirit",
+      "element": "earth",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 18
+        }
+      ]
+    },
+    {
+      "id": "ram_mail",
+      "name_key": "artifact.ram_mail",
+      "slot": "robe",
+      "rarity": "earth",
+      "element": "earth",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 30
+        }
+      ]
+    },
+    {
+      "id": "ape_mantle",
+      "name_key": "artifact.ape_mantle",
+      "slot": "robe",
+      "rarity": "heaven",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 40
+        }
+      ]
+    },
+    {
+      "id": "moth_charm",
+      "name_key": "artifact.moth_charm",
+      "slot": "talisman",
+      "rarity": "mortal",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.04
+        }
+      ]
+    },
+    {
+      "id": "ibis_charm",
+      "name_key": "artifact.ibis_charm",
+      "slot": "talisman",
+      "rarity": "spirit",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.07
+        }
+      ]
+    },
+    {
+      "id": "lantern_charm",
+      "name_key": "artifact.lantern_charm",
+      "slot": "talisman",
+      "rarity": "earth",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.09
+        }
+      ]
+    },
+    {
+      "id": "owl_charm",
+      "name_key": "artifact.owl_charm",
+      "slot": "talisman",
+      "rarity": "heaven",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.11
+        }
+      ]
+    },
+    {
+      "id": "crab_ring",
+      "name_key": "artifact.crab_ring",
+      "slot": "ring",
+      "rarity": "mortal",
+      "element": "earth",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "id": "pearl_ring",
+      "name_key": "artifact.pearl_ring",
+      "slot": "ring",
+      "rarity": "spirit",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.06
+        }
+      ]
+    },
+    {
+      "id": "scarab_ring",
+      "name_key": "artifact.scarab_ring",
+      "slot": "ring",
+      "rarity": "earth",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "crystal_ring",
+      "name_key": "artifact.crystal_ring",
+      "slot": "ring",
+      "rarity": "heaven",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.13
+        }
+      ]
+    },
+    {
+      "id": "serpent_whip",
+      "name_key": "artifact.serpent_whip",
+      "slot": "weapon",
+      "rarity": "spirit",
+      "element": "wood",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "id": "kite_saber",
+      "name_key": "artifact.kite_saber",
+      "slot": "weapon",
+      "rarity": "earth",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 9
+        }
+      ]
+    },
+    {
+      "id": "lotus_robe",
+      "name_key": "artifact.lotus_robe",
+      "slot": "robe",
+      "rarity": "spirit",
+      "element": "wood",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 20
+        }
+      ]
+    },
+    {
+      "id": "ruin_robe",
+      "name_key": "artifact.ruin_robe",
+      "slot": "robe",
+      "rarity": "earth",
+      "element": "earth",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 32
+        }
+      ]
+    },
+    {
+      "id": "wisp_ward",
+      "name_key": "artifact.wisp_ward",
+      "slot": "talisman",
+      "rarity": "mortal",
+      "element": "fire",
+      "affixes": [
+        {
+          "stat": "cooldown",
+          "kind": "mult",
+          "amount": 0.97
+        }
+      ]
+    },
+    {
+      "id": "sentinel_ward",
+      "name_key": "artifact.sentinel_ward",
+      "slot": "talisman",
+      "rarity": "earth",
+      "element": "earth",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "id": "beetle_ring",
+      "name_key": "artifact.beetle_ring",
+      "slot": "ring",
+      "rarity": "mortal",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "koi_ring",
+      "name_key": "artifact.koi_ring",
+      "slot": "ring",
+      "rarity": "spirit",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "qi_gain",
+          "kind": "mult",
+          "amount": 1.07
+        }
+      ]
+    },
+    {
+      "id": "vulture_ring",
+      "name_key": "artifact.vulture_ring",
+      "slot": "ring",
+      "rarity": "earth",
+      "element": "metal",
+      "affixes": [
+        {
+          "stat": "atk",
+          "kind": "add",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "snow_ring",
+      "name_key": "artifact.snow_ring",
+      "slot": "ring",
+      "rarity": "heaven",
+      "element": "water",
+      "affixes": [
+        {
+          "stat": "hp",
+          "kind": "add",
+          "amount": 16
+        }
+      ]
+    }
   ]
 }
