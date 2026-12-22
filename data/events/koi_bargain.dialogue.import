@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dndkrd5m4bn7f"
+path="res://.godot/imported/koi_bargain.dialogue-d8e2e955ef39c760ce4f344a21613eaa.tres"
+
+[deps]
+
+source_file="res://data/events/koi_bargain.dialogue"
+dest_files=["res://.godot/imported/koi_bargain.dialogue-d8e2e955ef39c760ce4f344a21613eaa.tres"]
+
+[params]
+
+defaults=true

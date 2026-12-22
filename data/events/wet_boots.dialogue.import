@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://iax70twvj180"
+path="res://.godot/imported/wet_boots.dialogue-ff63fd5334c6f2f6b0ea7f8bb1948c9d.tres"
+
+[deps]
+
+source_file="res://data/events/wet_boots.dialogue"
+dest_files=["res://.godot/imported/wet_boots.dialogue-ff63fd5334c6f2f6b0ea7f8bb1948c9d.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,12 @@
+~ start
+narrator: A lantern burns with no oil. [ID:event.black_lantern.1]
+- Snuff it [ID:event.black_lantern.choice_a]
+	$> add_karma(1)
+	$> set_flag("black_lantern_done")
+	narrator: The choice settles. [ID:event.black_lantern.2]
+	=> END
+- Follow it [ID:event.black_lantern.choice_b]
+	$> add_karma(-1)
+	$> set_flag("black_lantern_done")
+	narrator: The road keeps the rest. [ID:event.black_lantern.3]
+	=> END

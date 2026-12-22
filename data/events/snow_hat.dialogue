@@ -1,0 +1,12 @@
+~ start
+narrator: Snow builds a hat on your head. [ID:event.snow_hat.1]
+- Wear it [ID:event.snow_hat.choice_a]
+	$> add_karma(1)
+	$> set_flag("snow_hat_done")
+	narrator: The choice settles. [ID:event.snow_hat.2]
+	=> END
+- Shake it off [ID:event.snow_hat.choice_b]
+	$> add_karma(-1)
+	$> set_flag("snow_hat_done")
+	narrator: The road keeps the rest. [ID:event.snow_hat.3]
+	=> END

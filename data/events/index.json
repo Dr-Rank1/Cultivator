@@ -8,7 +8,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["mei_herbs_done"],
+      "flags_none": [
+        "mei_herbs_done"
+      ],
       "repeatable": false
     },
     {
@@ -19,7 +21,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["rain_shrine_done"],
+      "flags_none": [
+        "rain_shrine_done"
+      ],
       "repeatable": false
     },
     {
@@ -30,7 +34,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["hungry_hare_done"],
+      "flags_none": [
+        "hungry_hare_done"
+      ],
       "repeatable": false
     },
     {
@@ -41,7 +47,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["village_tax_done"],
+      "flags_none": [
+        "village_tax_done"
+      ],
       "repeatable": false
     },
     {
@@ -52,7 +60,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["mist_lantern_done"],
+      "flags_none": [
+        "mist_lantern_done"
+      ],
       "repeatable": false
     },
     {
@@ -63,7 +73,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["shen_met"],
+      "flags_none": [
+        "shen_met"
+      ],
       "repeatable": false
     },
     {
@@ -74,7 +86,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["sword_terrace_done"],
+      "flags_none": [
+        "sword_terrace_done"
+      ],
       "repeatable": false
     },
     {
@@ -85,7 +99,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["cloud_well_done"],
+      "flags_none": [
+        "cloud_well_done"
+      ],
       "repeatable": false
     },
     {
@@ -96,7 +112,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["wounded_disciple_done"],
+      "flags_none": [
+        "wounded_disciple_done"
+      ],
       "repeatable": false
     },
     {
@@ -107,7 +125,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["peak_toll_done"],
+      "flags_none": [
+        "peak_toll_done"
+      ],
       "repeatable": false
     },
     {
@@ -118,7 +138,9 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": ["crane_omen_done"],
+      "flags_none": [
+        "crane_omen_done"
+      ],
       "repeatable": false
     },
     {
@@ -128,8 +150,12 @@
       "realm_min": "qi_condensation",
       "karma_min": -100,
       "karma_max": 100,
-      "flags_all": ["shen_met"],
-      "flags_none": ["shen_peaks_done"],
+      "flags_all": [
+        "shen_met"
+      ],
+      "flags_none": [
+        "shen_peaks_done"
+      ],
       "repeatable": false
     },
     {
@@ -139,9 +165,206 @@
       "realm_min": "qi_condensation",
       "karma_min": -100,
       "karma_max": 100,
-      "flags_all": ["shen_peaks_done"],
+      "flags_all": [
+        "shen_peaks_done"
+      ],
       "flags_none": [],
       "repeatable": true
+    },
+    {
+      "id": "hungry_fox",
+      "file": "res://data/events/hungry_fox.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "hungry_fox_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "wet_boots",
+      "file": "res://data/events/wet_boots.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "wet_boots_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "lost_ladle",
+      "file": "res://data/events/lost_ladle.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "lost_ladle_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "goat_stare",
+      "file": "res://data/events/goat_stare.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "goat_stare_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "wrong_tea",
+      "file": "res://data/events/wrong_tea.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "wrong_tea_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "echo_prank",
+      "file": "res://data/events/echo_prank.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "echo_prank_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "koi_bargain",
+      "file": "res://data/events/koi_bargain.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "koi_bargain_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "snow_hat",
+      "file": "res://data/events/snow_hat.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "snow_hat_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "empty_village",
+      "file": "res://data/events/empty_village.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "empty_village_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "night_well",
+      "file": "res://data/events/night_well.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "night_well_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "fallen_disciple",
+      "file": "res://data/events/fallen_disciple.dialogue",
+      "region_id": "azure_peaks",
+      "realm_min": "qi_condensation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "fallen_disciple_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "canyon_bones",
+      "file": "res://data/events/canyon_bones.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "canyon_bones_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "drowned_bell",
+      "file": "res://data/events/drowned_bell.dialogue",
+      "region_id": "sunken_jade",
+      "realm_min": "core_formation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "drowned_bell_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "frozen_choir",
+      "file": "res://data/events/frozen_choir.dialogue",
+      "region_id": "frostpeak_ruins",
+      "realm_min": "nascent_soul",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "frozen_choir_done"
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "black_lantern",
+      "file": "res://data/events/black_lantern.dialogue",
+      "region_id": "blackwind_canyon",
+      "realm_min": "foundation",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": [
+        "black_lantern_done"
+      ],
+      "repeatable": false
     }
   ]
 }

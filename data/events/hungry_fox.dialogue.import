@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://oce6wiq3b14p"
+path="res://.godot/imported/hungry_fox.dialogue-43436b5b2f1729923f012c3d85d8fa81.tres"
+
+[deps]
+
+source_file="res://data/events/hungry_fox.dialogue"
+dest_files=["res://.godot/imported/hungry_fox.dialogue-43436b5b2f1729923f012c3d85d8fa81.tres"]
+
+[params]
+
+defaults=true

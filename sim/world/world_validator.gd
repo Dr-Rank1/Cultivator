@@ -11,8 +11,8 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 		errors.append("need regions 1 and 2")
 	for region_id: String in db.region_order:
 		_validate_region(db, region_id, i18n_keys, errors)
-	if db.event_order.size() < 12:
-		errors.append("need at least 12 events")
+	if db.event_order.size() < 28:
+		errors.append("need at least 28 events")
 	for event_id: String in db.event_order:
 		_validate_event(db, event_id, i18n_keys, errors)
 	return errors

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cotl7yskuab17"
+path="res://.godot/imported/fallen_disciple.dialogue-b0a372a7a8eb6a618db9bee4bbd1017b.tres"
+
+[deps]
+
+source_file="res://data/events/fallen_disciple.dialogue"
+dest_files=["res://.godot/imported/fallen_disciple.dialogue-b0a372a7a8eb6a618db9bee4bbd1017b.tres"]
+
+[params]
+
+defaults=true

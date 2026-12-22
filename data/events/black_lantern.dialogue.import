@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cbs582bnb70t4"
+path="res://.godot/imported/black_lantern.dialogue-38c339a357b3ab4556346ec5b7a9e111.tres"
+
+[deps]
+
+source_file="res://data/events/black_lantern.dialogue"
+dest_files=["res://.godot/imported/black_lantern.dialogue-38c339a357b3ab4556346ec5b7a9e111.tres"]
+
+[params]
+
+defaults=true

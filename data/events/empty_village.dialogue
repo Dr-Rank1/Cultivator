@@ -1,0 +1,12 @@
+~ start
+narrator: A side path ends at cold hearths. [ID:event.empty_village.1]
+- Leave an offering [ID:event.empty_village.choice_a]
+	$> add_karma(1)
+	$> set_flag("empty_village_done")
+	narrator: The choice settles. [ID:event.empty_village.2]
+	=> END
+- Search the houses [ID:event.empty_village.choice_b]
+	$> add_karma(-1)
+	$> set_flag("empty_village_done")
+	narrator: The road keeps the rest. [ID:event.empty_village.3]
+	=> END

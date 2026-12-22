@@ -1,0 +1,12 @@
+~ start
+narrator: Mei finds a ladle in a tree. [ID:event.lost_ladle.1]
+- Return it to the village [ID:event.lost_ladle.choice_a]
+	$> add_karma(1)
+	$> set_flag("lost_ladle_done")
+	narrator: The choice settles. [ID:event.lost_ladle.2]
+	=> END
+- Keep it as a staff [ID:event.lost_ladle.choice_b]
+	$> add_karma(-1)
+	$> set_flag("lost_ladle_done")
+	narrator: The road keeps the rest. [ID:event.lost_ladle.3]
+	=> END

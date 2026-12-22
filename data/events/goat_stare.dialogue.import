@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ceo6y0t8v4m1q"
+path="res://.godot/imported/goat_stare.dialogue-1dcad156c336f4b5f1d3bfba5cc5d4ad.tres"
+
+[deps]
+
+source_file="res://data/events/goat_stare.dialogue"
+dest_files=["res://.godot/imported/goat_stare.dialogue-1dcad156c336f4b5f1d3bfba5cc5d4ad.tres"]
+
+[params]
+
+defaults=true

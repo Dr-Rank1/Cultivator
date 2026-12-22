@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dn47shnya6ohv"
+path="res://.godot/imported/frozen_choir.dialogue-5d868d201dba94c71759edbdf7afa930.tres"
+
+[deps]
+
+source_file="res://data/events/frozen_choir.dialogue"
+dest_files=["res://.godot/imported/frozen_choir.dialogue-5d868d201dba94c71759edbdf7afa930.tres"]
+
+[params]
+
+defaults=true

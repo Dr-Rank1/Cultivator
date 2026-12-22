@@ -1,0 +1,12 @@
+~ start
+narrator: A fox sits on your lunch. [ID:event.hungry_fox.1]
+- Share the bun [ID:event.hungry_fox.choice_a]
+	$> add_karma(1)
+	$> set_flag("hungry_fox_done")
+	narrator: The choice settles. [ID:event.hungry_fox.2]
+	=> END
+- Chase it off [ID:event.hungry_fox.choice_b]
+	$> add_karma(-1)
+	$> set_flag("hungry_fox_done")
+	narrator: The road keeps the rest. [ID:event.hungry_fox.3]
+	=> END

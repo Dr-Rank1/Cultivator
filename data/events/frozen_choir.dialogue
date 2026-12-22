@@ -1,0 +1,12 @@
+~ start
+narrator: Statues still hold a last note. [ID:event.frozen_choir.1]
+- Finish the song [ID:event.frozen_choir.choice_a]
+	$> add_karma(1)
+	$> set_flag("frozen_choir_done")
+	narrator: The choice settles. [ID:event.frozen_choir.2]
+	=> END
+- Break the circle [ID:event.frozen_choir.choice_b]
+	$> add_karma(-1)
+	$> set_flag("frozen_choir_done")
+	narrator: The road keeps the rest. [ID:event.frozen_choir.3]
+	=> END

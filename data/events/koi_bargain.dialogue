@@ -1,0 +1,12 @@
+~ start
+narrator: A koi offers a scale for a crumb. [ID:event.koi_bargain.1]
+- Trade the crumb [ID:event.koi_bargain.choice_a]
+	$> add_karma(1)
+	$> set_flag("koi_bargain_done")
+	narrator: The choice settles. [ID:event.koi_bargain.2]
+	=> END
+- Refuse politely [ID:event.koi_bargain.choice_b]
+	$> add_karma(-1)
+	$> set_flag("koi_bargain_done")
+	narrator: The road keeps the rest. [ID:event.koi_bargain.3]
+	=> END

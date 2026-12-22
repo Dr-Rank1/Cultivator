@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cv0fh0brflkcp"
+path="res://.godot/imported/wrong_tea.dialogue-946210472cbaa4e5952dfa8b1dca0e7d.tres"
+
+[deps]
+
+source_file="res://data/events/wrong_tea.dialogue"
+dest_files=["res://.godot/imported/wrong_tea.dialogue-946210472cbaa4e5952dfa8b1dca0e7d.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://i1qlp6nk3ps1"
+path="res://.godot/imported/empty_village.dialogue-ece1a2e5511e0bce7635aac0dad7efe5.tres"
+
+[deps]
+
+source_file="res://data/events/empty_village.dialogue"
+dest_files=["res://.godot/imported/empty_village.dialogue-ece1a2e5511e0bce7635aac0dad7efe5.tres"]
+
+[params]
+
+defaults=true

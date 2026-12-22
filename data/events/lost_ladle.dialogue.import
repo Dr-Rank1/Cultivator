@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cim1pb7ukvtxm"
+path="res://.godot/imported/lost_ladle.dialogue-d7fb0b910c7c638b2bd6e47ba1801b9f.tres"
+
+[deps]
+
+source_file="res://data/events/lost_ladle.dialogue"
+dest_files=["res://.godot/imported/lost_ladle.dialogue-d7fb0b910c7c638b2bd6e47ba1801b9f.tres"]
+
+[params]
+
+defaults=true

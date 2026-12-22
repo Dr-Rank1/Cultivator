@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://domd6afg50xwm"
+path="res://.godot/imported/drowned_bell.dialogue-8f5ed859cf76a7f074219e8297dce5ba.tres"
+
+[deps]
+
+source_file="res://data/events/drowned_bell.dialogue"
+dest_files=["res://.godot/imported/drowned_bell.dialogue-8f5ed859cf76a7f074219e8297dce5ba.tres"]
+
+[params]
+
+defaults=true

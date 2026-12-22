@@ -1,0 +1,12 @@
+~ start
+narrator: Your boots have opinions about the mud. [ID:event.wet_boots.1]
+- Laugh and wring them [ID:event.wet_boots.choice_a]
+	$> add_karma(1)
+	$> set_flag("wet_boots_done")
+	narrator: The choice settles. [ID:event.wet_boots.2]
+	=> END
+- Blame the path [ID:event.wet_boots.choice_b]
+	$> add_karma(-1)
+	$> set_flag("wet_boots_done")
+	narrator: The road keeps the rest. [ID:event.wet_boots.3]
+	=> END

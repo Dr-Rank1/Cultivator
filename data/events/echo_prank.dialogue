@@ -1,0 +1,12 @@
+~ start
+narrator: Your own shout comes back as advice. [ID:event.echo_prank.1]
+- Shout again [ID:event.echo_prank.choice_a]
+	$> add_karma(1)
+	$> set_flag("echo_prank_done")
+	narrator: The choice settles. [ID:event.echo_prank.2]
+	=> END
+- Walk on [ID:event.echo_prank.choice_b]
+	$> add_karma(-1)
+	$> set_flag("echo_prank_done")
+	narrator: The road keeps the rest. [ID:event.echo_prank.3]
+	=> END

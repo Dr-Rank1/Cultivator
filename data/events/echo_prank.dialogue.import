@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cdiuah2tlsdmx"
+path="res://.godot/imported/echo_prank.dialogue-2a6c5a5594fc83c613719f79c1a962f9.tres"
+
+[deps]
+
+source_file="res://data/events/echo_prank.dialogue"
+dest_files=["res://.godot/imported/echo_prank.dialogue-2a6c5a5594fc83c613719f79c1a962f9.tres"]
+
+[params]
+
+defaults=true

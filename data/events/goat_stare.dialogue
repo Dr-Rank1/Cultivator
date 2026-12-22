@@ -1,0 +1,12 @@
+~ start
+narrator: A goat blocks the stair and judges you. [ID:event.goat_stare.1]
+- Bow to the goat [ID:event.goat_stare.choice_a]
+	$> add_karma(1)
+	$> set_flag("goat_stare_done")
+	narrator: The choice settles. [ID:event.goat_stare.2]
+	=> END
+- Wait it out [ID:event.goat_stare.choice_b]
+	$> add_karma(-1)
+	$> set_flag("goat_stare_done")
+	narrator: The road keeps the rest. [ID:event.goat_stare.3]
+	=> END

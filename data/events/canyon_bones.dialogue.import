@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://duisr7exd2wmd"
+path="res://.godot/imported/canyon_bones.dialogue-42a694c1b6ed4e0c4ca0e90f78f95e7d.tres"
+
+[deps]
+
+source_file="res://data/events/canyon_bones.dialogue"
+dest_files=["res://.godot/imported/canyon_bones.dialogue-42a694c1b6ed4e0c4ca0e90f78f95e7d.tres"]
+
+[params]
+
+defaults=true

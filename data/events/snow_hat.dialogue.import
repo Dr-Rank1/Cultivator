@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://qrf4g80nu2j8"
+path="res://.godot/imported/snow_hat.dialogue-3803393795d706408585977b5ecebae8.tres"
+
+[deps]
+
+source_file="res://data/events/snow_hat.dialogue"
+dest_files=["res://.godot/imported/snow_hat.dialogue-3803393795d706408585977b5ecebae8.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,12 @@
+~ start
+narrator: A disciple lies still on the terrace. [ID:event.fallen_disciple.1]
+- Carry them down [ID:event.fallen_disciple.choice_a]
+	$> add_karma(1)
+	$> set_flag("fallen_disciple_done")
+	narrator: The choice settles. [ID:event.fallen_disciple.2]
+	=> END
+- Take their token [ID:event.fallen_disciple.choice_b]
+	$> add_karma(-1)
+	$> set_flag("fallen_disciple_done")
+	narrator: The road keeps the rest. [ID:event.fallen_disciple.3]
+	=> END

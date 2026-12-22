@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dwrlxfg44jpih"
+path="res://.godot/imported/night_well.dialogue-9c900fe3551075c300ffe599de9c0b42.tres"
+
+[deps]
+
+source_file="res://data/events/night_well.dialogue"
+dest_files=["res://.godot/imported/night_well.dialogue-9c900fe3551075c300ffe599de9c0b42.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,12 @@
+~ start
+narrator: The well answers with a second voice. [ID:event.night_well.1]
+- Seal the well [ID:event.night_well.choice_a]
+	$> add_karma(1)
+	$> set_flag("night_well_done")
+	narrator: The choice settles. [ID:event.night_well.2]
+	=> END
+- Listen longer [ID:event.night_well.choice_b]
+	$> add_karma(-1)
+	$> set_flag("night_well_done")
+	narrator: The road keeps the rest. [ID:event.night_well.3]
+	=> END

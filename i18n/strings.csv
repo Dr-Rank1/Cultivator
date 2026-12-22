@@ -1147,3 +1147,93 @@ artifact.beetle_ring,Beetle Ring
 artifact.koi_ring,Koi Ring
 artifact.vulture_ring,Vulture Ring
 artifact.snow_ring,Snow Ring
+event.hungry_fox.1,A fox sits on your lunch.
+event.hungry_fox.choice_a,Share the bun
+event.hungry_fox.choice_b,Chase it off
+event.hungry_fox.2,The choice settles.
+event.hungry_fox.3,The road keeps the rest.
+event.hungry_fox,Hungry Fox
+event.wet_boots.1,Your boots have opinions about the mud.
+event.wet_boots.choice_a,Laugh and wring them
+event.wet_boots.choice_b,Blame the path
+event.wet_boots.2,The choice settles.
+event.wet_boots.3,The road keeps the rest.
+event.wet_boots,Wet Boots
+event.lost_ladle.1,Mei finds a ladle in a tree.
+event.lost_ladle.choice_a,Return it to the village
+event.lost_ladle.choice_b,Keep it as a staff
+event.lost_ladle.2,The choice settles.
+event.lost_ladle.3,The road keeps the rest.
+event.lost_ladle,Lost Ladle
+event.goat_stare.1,A goat blocks the stair and judges you.
+event.goat_stare.choice_a,Bow to the goat
+event.goat_stare.choice_b,Wait it out
+event.goat_stare.2,The choice settles.
+event.goat_stare.3,The road keeps the rest.
+event.goat_stare,Goat Stare
+event.wrong_tea.1,A disciple offers tea that tastes like rain.
+event.wrong_tea.choice_a,Drink it anyway
+event.wrong_tea.choice_b,Ask for water
+event.wrong_tea.2,The choice settles.
+event.wrong_tea.3,The road keeps the rest.
+event.wrong_tea,Wrong Tea
+event.echo_prank.1,Your own shout comes back as advice.
+event.echo_prank.choice_a,Shout again
+event.echo_prank.choice_b,Walk on
+event.echo_prank.2,The choice settles.
+event.echo_prank.3,The road keeps the rest.
+event.echo_prank,Echo Prank
+event.koi_bargain.1,A koi offers a scale for a crumb.
+event.koi_bargain.choice_a,Trade the crumb
+event.koi_bargain.choice_b,Refuse politely
+event.koi_bargain.2,The choice settles.
+event.koi_bargain.3,The road keeps the rest.
+event.koi_bargain,Koi Bargain
+event.snow_hat.1,Snow builds a hat on your head.
+event.snow_hat.choice_a,Wear it
+event.snow_hat.choice_b,Shake it off
+event.snow_hat.2,The choice settles.
+event.snow_hat.3,The road keeps the rest.
+event.snow_hat,Snow Hat
+event.empty_village.1,A side path ends at cold hearths.
+event.empty_village.choice_a,Leave an offering
+event.empty_village.choice_b,Search the houses
+event.empty_village.2,The choice settles.
+event.empty_village.3,The road keeps the rest.
+event.empty_village,Empty Village
+event.night_well.1,The well answers with a second voice.
+event.night_well.choice_a,Seal the well
+event.night_well.choice_b,Listen longer
+event.night_well.2,The choice settles.
+event.night_well.3,The road keeps the rest.
+event.night_well,Night Well
+event.fallen_disciple.1,A disciple lies still on the terrace.
+event.fallen_disciple.choice_a,Carry them down
+event.fallen_disciple.choice_b,Take their token
+event.fallen_disciple.2,The choice settles.
+event.fallen_disciple.3,The road keeps the rest.
+event.fallen_disciple,Fallen Disciple
+event.canyon_bones.1,Wind uncovers old bones.
+event.canyon_bones.choice_a,Bury them
+event.canyon_bones.choice_b,Take the ring
+event.canyon_bones.2,The choice settles.
+event.canyon_bones.3,The road keeps the rest.
+event.canyon_bones,Canyon Bones
+event.drowned_bell.1,A bell rings under the lake.
+event.drowned_bell.choice_a,Dive for it
+event.drowned_bell.choice_b,Leave the shore
+event.drowned_bell.2,The choice settles.
+event.drowned_bell.3,The road keeps the rest.
+event.drowned_bell,Drowned Bell
+event.frozen_choir.1,Statues still hold a last note.
+event.frozen_choir.choice_a,Finish the song
+event.frozen_choir.choice_b,Break the circle
+event.frozen_choir.2,The choice settles.
+event.frozen_choir.3,The road keeps the rest.
+event.frozen_choir,Frozen Choir
+event.black_lantern.1,A lantern burns with no oil.
+event.black_lantern.choice_a,Snuff it
+event.black_lantern.choice_b,Follow it
+event.black_lantern.2,The choice settles.
+event.black_lantern.3,The road keeps the rest.
+event.black_lantern,Black Lantern
