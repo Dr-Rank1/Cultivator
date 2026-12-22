@@ -689,6 +689,96 @@
       "power": 0.12,
       "grade": 1.1,
       "quality": "common"
+    },
+    {
+      "id": "guard_talisman",
+      "name_key": "item.guard_talisman",
+      "kind": "talisman",
+      "stack": 20
+    },
+    {
+      "id": "swift_talisman",
+      "name_key": "item.swift_talisman",
+      "kind": "talisman",
+      "stack": 20
+    },
+    {
+      "id": "seek_talisman",
+      "name_key": "item.seek_talisman",
+      "kind": "talisman",
+      "stack": 20
+    },
+    {
+      "id": "mist_incense",
+      "name_key": "item.mist_incense",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "peak_incense",
+      "name_key": "item.peak_incense",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "jade_incense",
+      "name_key": "item.jade_incense",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "rime_incense",
+      "name_key": "item.rime_incense",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "spirit_rice",
+      "name_key": "item.spirit_rice",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "moon_dew",
+      "name_key": "item.moon_dew",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "sun_resin",
+      "name_key": "item.sun_resin",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "star_sand",
+      "name_key": "item.star_sand",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "void_silk",
+      "name_key": "item.void_silk",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "heaven_dust",
+      "name_key": "item.heaven_dust",
+      "kind": "mat",
+      "stack": 99
+    },
+    {
+      "id": "river_stone",
+      "name_key": "item.river_stone",
+      "kind": "ore",
+      "stack": 99
+    },
+    {
+      "id": "echo_core",
+      "name_key": "item.echo_core",
+      "kind": "core",
+      "stack": 99
     }
   ]
 }
