@@ -481,6 +481,96 @@
       "name_key": "item.rain_stem",
       "kind": "herb",
       "stack": 99
+    },
+    {
+      "id": "pine_needle",
+      "name_key": "item.pine_needle",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "willow_bark",
+      "name_key": "item.willow_bark",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "peak_moss",
+      "name_key": "item.peak_moss",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "cloud_bud",
+      "name_key": "item.cloud_bud",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "terrace_tea",
+      "name_key": "item.terrace_tea",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "well_cress",
+      "name_key": "item.well_cress",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "canyon_sage",
+      "name_key": "item.canyon_sage",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "ash_bloom",
+      "name_key": "item.ash_bloom",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "iron_lichen",
+      "name_key": "item.iron_lichen",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "jade_lotus",
+      "name_key": "item.jade_lotus",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "lake_reed",
+      "name_key": "item.lake_reed",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "silt_root",
+      "name_key": "item.silt_root",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "frost_lichen",
+      "name_key": "item.frost_lichen",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "snow_lotus",
+      "name_key": "item.snow_lotus",
+      "kind": "herb",
+      "stack": 99
+    },
+    {
+      "id": "ruin_moss",
+      "name_key": "item.ruin_moss",
+      "kind": "herb",
+      "stack": 99
     }
   ]
 }
