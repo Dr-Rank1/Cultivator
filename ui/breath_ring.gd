@@ -8,6 +8,7 @@ var phase: float = 0.0
 func _ready() -> void:
 	custom_minimum_size = Vector2(280, 280)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	accessibility_name = tr("ui.breath")
 
 
 func set_phase(value: float) -> void:

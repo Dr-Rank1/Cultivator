@@ -17,22 +17,23 @@ Prompt 16 is in progress. CPH2375 is connected. Some device rows now have eviden
 - [x] Back order is implemented: close the top sheet, then Cultivate, then confirm exit. `quit_on_go_back` is false. Covered by `tests/test_back_nav.gd`.
 - [x] The same back order on CPH2375: Settings closed, Adventure returned to Cultivate, Cultivate asked before leaving, combat paused, and the combat result closed.
 - [x] Home and return on CPH2375 kept process 17779 and the same life: Body Tempering Stage 10, Qi 18.82K.
-- [ ] Audio focus and call interruption on a phone.
+- [x] Audio focus on CPH2375: the game OpenSL player was started in the foreground, paused after Home, and started again after return. Process 19674 stayed alive.
+- [ ] Call interruption on a phone.
 
 ## Performance and battery
 - [x] Idle screens cap at 30 fps and combat at 60 fps. Idle screens also request low-processor mode.
 - [ ] A 30-minute idle drain on a phone. USB debugging keeps CPH2375 charging, so drain was not measured.
-- [x] Cold start on CPH2375 after lazy screen creation: five samples from process start to `OnGodotMainLoopStarted` were 2.78, 3.17, 2.77, 2.69, and 2.70 s. Median 2.77 s. One sample is still over 3 s.
+- [x] Cold start on CPH2375 after lazy screen creation: five samples from process start to `OnGodotMainLoopStarted` were 2.78, 3.17, 2.77, 2.69, and 2.70 s. After the accessibility build, the first launch was 3.69 s, then 3.17, 2.78, 2.71, and 2.76 s. Samples over 3 s remain.
 - [x] meminfo on CPH2375: TOTAL PSS 251062 KB after launch, under 350 MB. Graphics about 75 MB.
 - [x] Combat frame times on CPH2375 from SurfaceFlinger while Brook Crab was visible: p50 16.64 ms and 16.50 ms, p90 20.59 ms and 19.12 ms. A few frames exceeded 33 ms. Cultivate idle p50 was 33.36 ms.
-- [x] Installed debug APK is 99,030,329 bytes, under the 120 MB install budget. Duplicate jpg art and the style board are excluded from the Android export.
+- [x] Installed debug APK is 99,025,925 bytes, under the 120 MB install budget. Duplicate jpg art and the style board are excluded from the Android export.
 
 ## Accessibility
 - [x] Large text scales labels and buttons to 150%. New-life screens at 1080x1920 and 720x1280 stayed readable.
 - [x] `python tools/contrast_check.py`: ink 14.90:1, ink soft 8.16:1, cinnabar 5.09:1, jade 5.09:1 on paper, ink 5.15:1 on the sampled combat wash.
 - [x] Combat labels on the phone wash are ink and stayed readable after the contrast fix.
 - [x] Reduced Motion and the Ink effects toggle hide grain, mist, drift, wipes, and stamps.
-- [x] Screen reader gap: Godot 4.7 exposes `accessibility_name`, and TalkBack is installed on CPH2375. A `uiautomator` dump of the running game showed 7 nodes and 0 names. adb cannot turn TalkBack on here because `settings put secure` is denied without WRITE_SECURE_SETTINGS. Buttons and labels do not set `accessibility_name` yet.
+- [x] Screen reader names: buttons, labels, the name field, and the breath ring set `accessibility_name` from their visible text. `tests/test_access.gd` covers the initial name and a later text change. A CPH2375 `uiautomator` dump still showed 7 nodes and 0 names. TalkBack is installed, but adb cannot turn it on without WRITE_SECURE_SETTINGS, so TalkBack itself is still unchecked.
 
 ## Localization
 - [x] Pseudo-locale: `tests/test_pseudo.gd` lengthens every string, and a 720x1280 new-life capture with accents and brackets kept the origin buttons and Begin this life visible.

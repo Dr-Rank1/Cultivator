@@ -97,6 +97,7 @@ func _process(_delta: float) -> void:
 	)
 	if Game.show_offline and _offline != null and not _offline.visible:
 		_show_offline()
+	InkTheme.sync_access(self)
 
 
 func _notification(what: int) -> void:

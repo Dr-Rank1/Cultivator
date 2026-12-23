@@ -47,6 +47,7 @@ func _ready() -> void:
 	_col.add_child(reroll)
 	_name = LineEdit.new()
 	_name.placeholder_text = tr("ui.name")
+	_name.accessibility_name = tr("ui.name")
 	_name.custom_minimum_size = Vector2(0, 96)
 	_name.max_length = 16
 	_name.alignment = HORIZONTAL_ALIGNMENT_CENTER

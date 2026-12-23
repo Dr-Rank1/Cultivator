@@ -72,6 +72,7 @@ static func make_theme() -> Theme:
 static func label(text: String, size: int, color: Color, display: bool = false) -> Label:
 	var node: Label = Label.new()
 	node.text = text
+	node.accessibility_name = text
 	node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	node.set_meta("base_font", size)
@@ -136,6 +137,7 @@ static func bar(fill: Color) -> ProgressBar:
 static func button(text: String) -> Button:
 	var node: Button = Button.new()
 	node.text = text
+	node.accessibility_name = text
 	node.custom_minimum_size = Vector2(0, 96)
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	node.set_meta("base_font", 36)
@@ -222,6 +224,20 @@ static func _panel_box() -> StyleBox:
 	box.content_margin_top = 20
 	box.content_margin_bottom = 20
 	return box
+
+
+static func sync_access(root: Node) -> void:
+	if root is Label:
+		(root as Label).accessibility_name = (root as Label).text
+	elif root is Button:
+		(root as Button).accessibility_name = (root as Button).text
+	elif root is LineEdit:
+		var field: LineEdit = root as LineEdit
+		field.accessibility_name = field.text if field.text != "" else field.placeholder_text
+	elif root is RichTextLabel:
+		(root as RichTextLabel).accessibility_name = (root as RichTextLabel).get_parsed_text()
+	for child: Node in root.get_children():
+		sync_access(child)
 
 
 static func _line_box() -> StyleBoxFlat:
