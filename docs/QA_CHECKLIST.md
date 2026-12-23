@@ -16,6 +16,7 @@ Prompt 16 is in progress. CPH2375 is connected. Some device rows now have eviden
 - [x] Save already writes on pause, focus-out, close, and back.
 - [x] Back order is implemented: close the top sheet, then Cultivate, then confirm exit. `quit_on_go_back` is false. Covered by `tests/test_back_nav.gd`.
 - [x] The same back order on CPH2375: Settings closed, Adventure returned to Cultivate, Cultivate asked before leaving, combat paused, and the combat result closed.
+- [x] Home and return on CPH2375 kept process 17779 and the same life: Body Tempering Stage 10, Qi 18.82K.
 - [ ] Audio focus and call interruption on a phone.
 
 ## Performance and battery
@@ -31,18 +32,18 @@ Prompt 16 is in progress. CPH2375 is connected. Some device rows now have eviden
 - [x] `python tools/contrast_check.py`: ink 14.90:1, ink soft 8.16:1, cinnabar 5.09:1, jade 5.09:1 on paper, ink 5.15:1 on the sampled combat wash.
 - [x] Combat labels on the phone wash are ink and stayed readable after the contrast fix.
 - [x] Reduced Motion and the Ink effects toggle hide grain, mist, drift, wipes, and stamps.
-- [ ] Screen reader: Godot 4.7 includes AccessKit, but TalkBack has not been checked on a phone. Custom-drawn combat and breath controls may not expose names.
+- [x] Screen reader gap: Godot 4.7 exposes `accessibility_name`, and TalkBack is installed on CPH2375. A `uiautomator` dump of the running game showed 7 nodes and 0 names. adb cannot turn TalkBack on here because `settings put secure` is denied without WRITE_SECURE_SETTINGS. Buttons and labels do not set `accessibility_name` yet.
 
 ## Localization
 - [x] Pseudo-locale: `tests/test_pseudo.gd` lengthens every string, and a 720x1280 new-life capture with accents and brackets kept the origin buttons and Begin this life visible.
-- [ ] Pseudo-locale overflow on the other screens.
+- [x] Pseudo-locale at 720x1280 on Cultivate, Adventure, Cave, Sect, Dao, Settings, Bag, Training Grounds, and Brook Crab combat. Lengthened labels stayed inside their buttons. Adventure and Dao needed a scroll to reach the last actions, and those last actions stayed above the tab bar. Settings needed a scroll to reach Copy diagnostics, and Continue stayed pinned.
 - [x] Simplified Chinese is not added.
 
 ## Robustness
 - [x] `tests/test_robust.gd`: qi at 1e300 formats in scientific notation, and 40 corrupt saves load as null or a state.
 - [ ] 30-minute monkey test on two screen sizes.
 - [x] CPH2375 monkey, seed 16: 6000 events in 412 s, then 28000 events in 2005 s. Process 18268 stayed alive. No crash in the crash buffer. `wm size` is denied on this phone, and no emulator is installed, so the second size is still open.
-- [ ] Nearly full storage on a device.
+- [ ] Nearly full storage on a device. The phone was not filled. Save rename failure is covered by `tests/test_save.gd`, and the deviation is in docs/DECISIONS.md.
 
 ## Diagnostics
 - [x] Settings can copy version, Godot version, seed, and the last 200 log lines.

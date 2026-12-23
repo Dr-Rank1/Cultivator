@@ -161,6 +161,8 @@
 - Bag, Alchemy, and Artifacts use a 140 px bottom margin so Close stays above the tab bar on the phone.
 - The second monkey screen size stays open. CPH2375 rejects `wm size` without WRITE_SECURE_SETTINGS, and this PC has no emulator image.
 - `ui/app_shell.gd` stays under 300 lines by handing first-time screen creation to `ShellBoot`. Boot still builds new life, Cultivate, the tab bar, death, the offline sheet, the toast, and the tutorial.
+- TalkBack stays unchecked. CPH2375 has TalkBack installed, but adb cannot enable it without WRITE_SECURE_SETTINGS. The accessibility dump without TalkBack showed no control names. Screen-reader support is not claimed.
+- Nearly full storage was not tested on the phone. Filling the user's device is not an acceptable check. Save writes already keep the previous file when a rename fails, and `tests/test_save.gd` covers that.
 
 
 
