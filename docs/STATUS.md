@@ -1,22 +1,24 @@
 # Status
 
 ## Phase
-Prompt 15 is still open: 42 portraits and the phone look check remain. Prompt 16 has desktop back-navigation, pseudo-locale, and diagnostics scripts in place. Device checks are still open.
+Prompt 15 is still open: 42 portraits remain, and the phone look still needs approval. Prompt 16 device checks have started on the connected phone. Cold start is over the 3 s budget.
 
 ## What changed
-- Android Back closes the top sheet, then returns to Cultivate, then asks before leaving. Combat results close instead of quitting the app.
-- Pseudo-locale lengthens strings. A 720x1280 new-life capture stayed readable.
-- `tools/logcat_ninefold.ps1` captures a filtered device log when a phone is connected.
-- Forty-two enemy and boss portraits are still missing, and the phone is disconnected.
+- Combat and tribulation labels that sit on the mist wash now use ink, so they stay readable on the phone.
+- The Android export leaves out duplicate jpg art and the style board. The installed debug APK is 99,021,684 bytes.
+- Phone checks on CPH2375 covered five main screens, combat, Settings, and the Back order, including pause and the combat result.
+- Cold start from process start to the Godot main loop was 6.4 s. Memory stayed under 350 MB.
 
 ## Next 3 tasks
-1. Finish the remaining 42 enemy and boss portraits when image generation works, then check the look on the phone.
-2. Finish Prompt 16 device checks: layouts, monkey test, cold start, battery, and TalkBack.
+1. Finish the remaining 42 enemy and boss portraits when image generation works, then get a phone look approval.
+2. Finish Prompt 16 device checks: monkey test, battery, TalkBack, and the cold-start miss.
 3. Prompt 17: signed AAB, target SDK 36, and release evidence.
 
 ## Known issues
 - Image generation is failing, so later-region enemies and bosses still show the mist fox portrait.
-- The phone is disconnected, so Prompt 15 and Prompt 16 device checks have not been done.
+- Cold start on the debug build is 6.4 s, over the 3 s budget.
+- `dumpsys gfxinfo` reported no frames after a reset on this Oppo, so combat frame times are not proven yet.
+- Cave and sect banners are darker and more photographic than the mountain wash behind them.
 - Buttons, tabs, and bars still use flat ink fills. Only panels use the brush 9-slice.
 - The Dao Tree is a two-column list of nodes. A pannable ink constellation waits for the art pass.
 - Windowed boots on this Intel HD 630 PC print Godot's ANGLE fallback warning. Headless boot is clean.

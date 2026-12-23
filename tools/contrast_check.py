@@ -24,6 +24,8 @@ def contrast(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
 
 def main() -> None:
     paper = (0xF3, 0xED, 0xE2)
+    # Phone combat wash sampled behind the phase label on CPH2375.
+    combat_wash = (143, 140, 128)
     pairs = {
         "ink": (0x1C, 0x1A, 0x17),
         "ink_soft": (0x4A, 0x45, 0x3C),
@@ -36,6 +38,10 @@ def main() -> None:
         print(f"{name} {ratio:.2f}:1")
         if ratio < 4.5:
             failed = True
+    wash_ratio = contrast((0x1C, 0x1A, 0x17), combat_wash)
+    print(f"ink_on_combat_wash {wash_ratio:.2f}:1")
+    if wash_ratio < 4.5:
+        failed = True
     if failed:
         raise SystemExit("contrast below 4.5:1")
 

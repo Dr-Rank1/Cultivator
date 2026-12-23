@@ -154,5 +154,10 @@
 - Copy diagnostics includes the app version, Godot version, life seed, and the last 200 engine log lines. It does not add the cultivator name.
 - Android Back no longer quits immediately. `quit_on_go_back` is false. Back closes the top sheet, then returns to Cultivate, then asks before leaving. Tribulation, dialogue, and death hold the back press so a trial or event is not abandoned by accident.
 
+## 2026-12-23: Phone look check and install size
+- Combat and tribulation text on the mist wash uses ink. Paper, mist, and gold labels failed contrast on the light mountain art even though the night color sits underneath.
+- The Android export excludes `*.jpg` and `assets/style_board/*`. Runtime art already loads the matching webp, and the duplicate jpg imports had pushed the debug APK to about 161 MB.
+- Cold start on the debug build is still over 3 s. That miss stays open until a later measurement shows otherwise.
+
 
 
