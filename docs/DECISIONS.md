@@ -157,9 +157,10 @@
 ## 2026-12-23: Phone look check and install size
 - Combat and tribulation text on the mist wash uses ink. Paper, mist, and gold labels failed contrast on the light mountain art even though the night color sits underneath.
 - The Android export excludes `*.jpg` and `assets/style_board/*`. Runtime art already loads the matching webp, and the duplicate jpg imports had pushed the debug APK to about 161 MB.
-- Cold start on the debug build is still over 3 s. That miss stays open until a later measurement shows otherwise.
+- Cold start on the debug build was 6.4 s because the shell built every tab and sheet at boot. Those screens now open on first use. Five later samples had a 2.77 s median, and one sample was still 3.17 s.
 - Bag, Alchemy, and Artifacts use a 140 px bottom margin so Close stays above the tab bar on the phone.
 - The second monkey screen size stays open. CPH2375 rejects `wm size` without WRITE_SECURE_SETTINGS, and this PC has no emulator image.
+- `ui/app_shell.gd` stays under 300 lines by handing first-time screen creation to `ShellBoot`. Boot still builds new life, Cultivate, the tab bar, death, the offline sheet, the toast, and the tutorial.
 
 
 

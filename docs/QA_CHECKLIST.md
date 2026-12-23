@@ -20,11 +20,11 @@ Prompt 16 is in progress. CPH2375 is connected. Some device rows now have eviden
 
 ## Performance and battery
 - [x] Idle screens cap at 30 fps and combat at 60 fps. Idle screens also request low-processor mode.
-- [ ] Cold start, gfxinfo, meminfo, and a 30-minute idle drain on a phone.
-- [x] Cold start on CPH2375 debug build: activity displayed in 1296 ms, Godot main loop 6.4 s after process start. This misses the 3 s budget.
+- [ ] A 30-minute idle drain on a phone. USB debugging keeps CPH2375 charging, so drain was not measured.
+- [x] Cold start on CPH2375 after lazy screen creation: five samples from process start to `OnGodotMainLoopStarted` were 2.78, 3.17, 2.77, 2.69, and 2.70 s. Median 2.77 s. One sample is still over 3 s.
 - [x] meminfo on CPH2375: TOTAL PSS 251062 KB after launch, under 350 MB. Graphics about 75 MB.
-- [ ] Combat frame times on the phone. `dumpsys gfxinfo` reported 0 frames after a reset.
-- [x] Installed debug APK is 99,021,684 bytes, under the 120 MB install budget. Duplicate jpg art and the style board are excluded from the Android export.
+- [x] Combat frame times on CPH2375 from SurfaceFlinger while Brook Crab was visible: p50 16.64 ms and 16.50 ms, p90 20.59 ms and 19.12 ms. A few frames exceeded 33 ms. Cultivate idle p50 was 33.36 ms.
+- [x] Installed debug APK is 99,030,329 bytes, under the 120 MB install budget. Duplicate jpg art and the style board are excluded from the Android export.
 
 ## Accessibility
 - [x] Large text scales labels and buttons to 150%. New-life screens at 1080x1920 and 720x1280 stayed readable.
