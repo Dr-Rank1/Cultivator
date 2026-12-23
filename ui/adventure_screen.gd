@@ -26,6 +26,7 @@ func _ready() -> void:
 	_column.add_theme_constant_override("separation", 10)
 	add_child(_column)
 	_column.add_child(InkTheme.label(tr("ui.adventure"), 48, InkTheme.INK, true))
+	_column.add_child(ShellChrome.banner("misty_woods"))
 	_meta = InkTheme.label("", 32, InkTheme.INK_SOFT)
 	_column.add_child(_meta)
 	_wander = InkTheme.button(tr("ui.wander"))

@@ -139,3 +139,11 @@
 - `scripts/sim_balance` defaults to 20 lives for a quick check. The Prompt 14 evidence runs used `--runs 500` per style and `--soft 2000`.
 - The GUT balance test stops a casual bot at Qi Condensation so `scripts/test` stays inside the 20 s budget. Full 500-life contracts stay in `scripts/sim_balance`.
 
+## 2026-12-23: Prompt 15 art pass, still open
+- The shown style board is the working style lock. Scale generation continued after that board was reviewed.
+- Safe-area margins apply only to window edges that lie on the current screen. A desktop window taller than the monitor must not treat the off-screen remainder as a phone inset.
+- One Ink effects toggle, plus Reduced Motion, turns off grain, mist, parallax drift, tab wipes, and seal stamps. Separate per-shader toggles would crowd Settings.
+- The style-board UI frame is a collage, so the panel 9-slice is a single cropped brush card. Buttons stay flat ink fills so labels remain readable at 96 px.
+- Missing enemy portraits still fall back to the mist fox until those paintings exist. That fallback is temporary and Prompt 15 stays open.
+- Monetization stays skipped. The game remains offline and ad-free unless a later request asks for revenue.
+

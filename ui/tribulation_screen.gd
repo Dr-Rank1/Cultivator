@@ -35,6 +35,7 @@ func _ready() -> void:
 	night.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	night.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(night)
+	ShellChrome.add_night_art(self, "tribulation")
 	_fx = Control.new()
 	_fx.set_script(load("res://ui/tribulation_fx.gd"))
 	add_child(_fx)
@@ -210,6 +211,7 @@ func _note_strikes(state: TribulationState) -> void:
 		if _fx.has_method("strike"):
 			_fx.call("strike", _last_lanes, state.near_miss)
 		Haptics.thunder()
+		Audio.play_ui("thunder")
 	_prev_wave = state.wave_index
 	_last_lanes = state.struck_lanes.duplicate()
 

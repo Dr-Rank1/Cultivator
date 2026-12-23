@@ -6,14 +6,18 @@ var _slash: ColorRect
 var _slash_mat: ShaderMaterial
 var _shake_left: float = 0.0
 var _host: Control
+var _foe: TextureRect
+var _you: TextureRect
+var _swipe_from: Vector2 = Vector2.ZERO
 
 
 func setup(host: Control) -> void:
 	_host = host
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_add_silhouette(tr("ui.foe"), Vector2(0.50, 0.28), InkTheme.CINNABAR)
-	_add_silhouette(tr("ui.you"), Vector2(0.50, 0.72), InkTheme.JADE)
+	_foe = _add_portrait(Vector2(0.50, 0.28))
+	_you = _add_portrait(Vector2(0.50, 0.72))
+	set_fighters("mist_fox")
 	_slash = ColorRect.new()
 	_slash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_slash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -40,11 +44,13 @@ func burst(at: Vector2, amount: float, element: String, overcome: bool, on_playe
 	Game.hit_stop_frames = 3 if overcome else 2
 	if on_player:
 		Haptics.hit()
+	Audio.play_ui("hit")
 
 
 func note_hits(
 	state: CombatState, prev_player: float, prev_enemy: float, prev_stagger: bool
 ) -> void:
+	set_fighters(state.enemy_id)
 	if prev_player < 0.0:
 		return
 	if state.enemy.hp < prev_enemy - 0.01:
@@ -74,6 +80,7 @@ func note_hits(
 
 func parry_flash() -> void:
 	Haptics.parry()
+	Audio.play_ui("parry")
 	if Settings.reduced_motion:
 		return
 	_shake_left = 0.06
@@ -94,29 +101,44 @@ func _set_slash(value: float) -> void:
 	_slash_mat.set_shader_parameter("progress", value)
 
 
-func _add_silhouette(caption: String, anchor: Vector2, fill: Color) -> void:
-	var body: Panel = Panel.new()
+func handle_field_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var touch: InputEventScreenTouch = event
+		if touch.pressed:
+			_swipe_from = touch.position
+		elif _swipe_from.distance_to(touch.position) >= 80.0:
+			Game.send_combat("dodge")
+	elif event is InputEventMouseButton:
+		var mouse: InputEventMouseButton = event
+		if mouse.pressed:
+			_swipe_from = mouse.position
+		elif _swipe_from.distance_to(mouse.position) >= 80.0:
+			Game.send_combat("dodge")
+
+
+func set_fighters(enemy_id: String) -> void:
+	if _foe != null:
+		_foe.texture = ArtCatalog.portrait(enemy_id)
+	if _you != null:
+		_you.texture = ArtCatalog.portrait("player")
+
+
+func _add_portrait(anchor: Vector2) -> TextureRect:
+	var body: TextureRect = TextureRect.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.custom_minimum_size = Vector2(120, 120)
+	body.custom_minimum_size = Vector2(160, 160)
+	body.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	body.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	body.anchor_left = anchor.x
 	body.anchor_right = anchor.x
 	body.anchor_top = anchor.y
 	body.anchor_bottom = anchor.y
-	body.offset_left = -60
-	body.offset_right = 60
-	body.offset_top = -60
-	body.offset_bottom = 60
-	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = Color(fill.r, fill.g, fill.b, 0.35)
-	box.border_color = InkTheme.PAPER
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(60)
-	body.add_theme_stylebox_override("panel", box)
+	body.offset_left = -80
+	body.offset_right = 80
+	body.offset_top = -80
+	body.offset_bottom = 80
 	add_child(body)
-	var label: Label = InkTheme.label(caption, 28, InkTheme.PAPER)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	body.add_child(label)
+	return body
 
 
 func _spawn_blots(at: Vector2, element: String) -> void:

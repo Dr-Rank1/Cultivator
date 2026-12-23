@@ -137,6 +137,7 @@ static func button(text: String) -> Button:
 	node.text = text
 	node.custom_minimum_size = Vector2(0, 96)
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node.pressed.connect(func() -> void: Audio.play_ui("click"))
 	return node
 
 
@@ -189,7 +190,19 @@ static func _button_box(fill: Color) -> StyleBoxFlat:
 	return box
 
 
-static func _panel_box() -> StyleBoxFlat:
+static func _panel_box() -> StyleBox:
+	if ResourceLoader.exists("res://assets/ui/panel_frame.png"):
+		var framed: StyleBoxTexture = StyleBoxTexture.new()
+		framed.texture = load("res://assets/ui/panel_frame.png") as Texture2D
+		framed.texture_margin_left = 36.0
+		framed.texture_margin_right = 36.0
+		framed.texture_margin_top = 36.0
+		framed.texture_margin_bottom = 36.0
+		framed.content_margin_left = 32.0
+		framed.content_margin_right = 32.0
+		framed.content_margin_top = 28.0
+		framed.content_margin_bottom = 32.0
+		return framed
 	var box: StyleBoxFlat = StyleBoxFlat.new()
 	box.bg_color = PAPER
 	box.border_color = Color(INK.r, INK.g, INK.b, 0.4)

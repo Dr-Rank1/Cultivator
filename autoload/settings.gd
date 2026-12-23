@@ -13,6 +13,7 @@ var auto_guard: bool = false
 var reduced_motion: bool = false
 var haptics_off: bool = false
 var large_text: bool = false
+var fx_high: bool = true
 
 
 func _ready() -> void:
@@ -32,6 +33,7 @@ func load_from_disk() -> void:
 	reduced_motion = bool(cfg.get_value("play", "reduced_motion", false))
 	haptics_off = bool(cfg.get_value("play", "haptics_off", false))
 	large_text = bool(cfg.get_value("play", "large_text", false))
+	fx_high = bool(cfg.get_value("play", "fx_high", true))
 
 
 func save_to_disk() -> void:
@@ -45,6 +47,7 @@ func save_to_disk() -> void:
 	cfg.set_value("play", "reduced_motion", reduced_motion)
 	cfg.set_value("play", "haptics_off", haptics_off)
 	cfg.set_value("play", "large_text", large_text)
+	cfg.set_value("play", "fx_high", fx_high)
 	cfg.save(PATH)
 
 

@@ -28,6 +28,7 @@ static func use_heal() -> void:
 	var result: SimResult = Game.send(SimCommand.new("use_pill", {"item_id": "heal_pill"}))
 	if not result.ok:
 		return
+	Audio.play_ui("pill")
 	var heal: float = Game.combat.state.player.max_hp * float(preview.get("predicted", 0.35))
 	Game.combat.state.player.hp = minf(
 		Game.combat.state.player.max_hp, Game.combat.state.player.hp + heal

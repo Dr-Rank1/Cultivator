@@ -64,6 +64,8 @@ func _brew(recipe_id: String) -> void:
 	var result: SimResult = Game.send(SimCommand.new("brew", {"recipe_id": recipe_id}))
 	if not result.ok:
 		_body.text = tr(result.error_key)
+	else:
+		Audio.play_ui("furnace")
 	refresh()
 
 

@@ -29,6 +29,7 @@ func refresh() -> void:
 		child.queue_free()
 	var state: GameState = Game.sim.state
 	_body.add_child(InkTheme.label(tr("ui.cave"), 48, InkTheme.INK, true))
+	_body.add_child(ShellChrome.banner("cave"))
 	if not CaveFlow.unlocked(state, Game.content):
 		_body.add_child(InkTheme.label(tr("ui.cave_locked"), 32, InkTheme.INK_SOFT))
 		return

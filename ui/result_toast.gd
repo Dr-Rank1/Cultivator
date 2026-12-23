@@ -21,6 +21,7 @@ func show_text(text: String) -> void:
 	_label.text = text
 	visible = true
 	_left = 2.4
+	InkFx.stamp(self)
 
 
 func _process(delta: float) -> void:

@@ -30,6 +30,12 @@ func refresh() -> void:
 		child.queue_free()
 	var state: GameState = Game.sim.state
 	_body.add_child(InkTheme.label(tr("ui.sect"), 48, InkTheme.INK, true))
+	var hall: String = "sect_azure"
+	if state.sect_id == "jade_furnace":
+		hall = "sect_jade"
+	elif state.sect_id == "iron_mountain":
+		hall = "sect_iron"
+	_body.add_child(ShellChrome.banner(hall))
 	if not SectFlow.unlocked(state, Game.content):
 		_body.add_child(InkTheme.label(tr("ui.sect_locked"), 32, InkTheme.INK_SOFT))
 		return

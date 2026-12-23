@@ -33,11 +33,9 @@ var _realm: PanelContainer
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = InkTheme.make_theme()
-	var background: ColorRect = ColorRect.new()
-	background.color = InkTheme.PAPER
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(background)
+	ShellChrome.add_paper(self)
+	Audio.play_music("explore")
+	Audio.play_ambient("misty_woods")
 	_margin = MarginContainer.new()
 	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_margin)
@@ -163,6 +161,7 @@ func _notification(what: int) -> void:
 
 func _on_tab(tab_id: String) -> void:
 	_tab = tab_id
+	InkFx.wipe(self)
 	_refresh_visibility()
 
 

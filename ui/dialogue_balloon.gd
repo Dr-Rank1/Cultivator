@@ -6,7 +6,7 @@ signal finished(event_id: String)
 signal fight_requested(enemy_id: String)
 
 var _host: DialogueHost
-var _portrait: ColorRect
+var _portrait: TextureRect
 var _speaker: Label
 var _body: Label
 var _choices: VBoxContainer
@@ -35,9 +35,10 @@ func _ready() -> void:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 16)
 	pad.add_child(box)
-	_portrait = ColorRect.new()
+	_portrait = TextureRect.new()
 	_portrait.custom_minimum_size = Vector2(160, 160)
-	_portrait.color = InkTheme.INK
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(_portrait)
 	_speaker = InkTheme.label("", 40, InkTheme.INK, true)
@@ -86,6 +87,7 @@ func _advance(key: String) -> void:
 func _show_line(line: Variant) -> void:
 	var speaker_id: String = str(line.get("character")).to_lower()
 	_speaker.text = tr("speaker.%s" % speaker_id) if speaker_id != "" else tr("speaker.narrator")
+	_portrait.texture = ArtCatalog.speaker_portrait(speaker_id)
 	var static_id: String = str(line.get("static_id"))
 	_full_text = tr(static_id) if static_id != "" else str(line.get("text"))
 	_shown = 0

@@ -115,6 +115,7 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 	combat_auto = false
 	hit_stop_frames = 0
 	_combat_pipeline = TickPipeline.new()
+	Audio.play_music("combat")
 
 
 func combat_loadout() -> Array[String]:
@@ -157,7 +158,7 @@ func start_tribulation(loadout: Dictionary) -> SimResult:
 	last_tribulation_outcome = ""
 	last_tribulation_score = 0.0
 	_tribulation_pipeline = TickPipeline.new()
-	Audio.play_ui("tribulation")
+	Audio.play_music("tribulation")
 	return SimResult.success()
 
 
@@ -177,6 +178,7 @@ func finish_tribulation() -> void:
 	Achievements.evaluate(sim.state, content)
 	tribulation = null
 	Save.write_state(snapshot())
+	Audio.play_music("explore")
 
 
 func debug_jump_rain() -> void:
@@ -227,6 +229,7 @@ func end_duel() -> void:
 	combat_paused = false
 	combat_auto = false
 	hit_stop_frames = 0
+	Audio.play_music("explore")
 
 
 func _tick_combat(delta: float) -> void:

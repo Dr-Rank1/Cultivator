@@ -23,7 +23,6 @@ var _debug: Control
 var _prev_player_hp: float = -1.0
 var _prev_enemy_hp: float = -1.0
 var _prev_stagger: bool = false
-var _swipe_from: Vector2 = Vector2.ZERO
 var _guard_msec: int = 0
 var _tech_buttons: Array[Button] = []
 var _tech_sweeps: Array[ProgressBar] = []
@@ -38,6 +37,7 @@ func _ready() -> void:
 	night.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	night.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(night)
+	ShellChrome.add_night_art(self, "misty_woods")
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 24)
@@ -50,7 +50,7 @@ func _ready() -> void:
 	margin.add_child(column)
 	_enemy_name = InkTheme.label("", Settings.font_size(44), InkTheme.PAPER, true)
 	_enemy_name.mouse_filter = Control.MOUSE_FILTER_STOP
-	_enemy_name.gui_input.connect(_on_debug_tap)
+	_enemy_name.gui_input.connect(_debug_tap)
 	column.add_child(_enemy_name)
 	_enemy_meta = InkTheme.label("", Settings.font_size(32), InkTheme.MIST)
 	column.add_child(_enemy_meta)
@@ -64,7 +64,7 @@ func _ready() -> void:
 	_field = Control.new()
 	_field.custom_minimum_size = Vector2(0, 280)
 	_field.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_field.gui_input.connect(_on_field_input)
+	_field.gui_input.connect(_fx_field_input)
 	column.add_child(_field)
 	_fx = Control.new()
 	_fx.set_script(load("res://ui/combat_fx.gd"))
@@ -231,6 +231,7 @@ func _on_cast_slot(index: int) -> void:
 func _on_guard_down() -> void:
 	_guard_msec = Time.get_ticks_msec()
 	Game.send_combat("guard_on")
+	Audio.play_ui("guard")
 	Game.send(SimCommand.new("mandate_note", {"kind": "guard"}))
 	Game.send(SimCommand.new("tutorial_advance", {"step_id": "guard"}))
 
@@ -241,19 +242,9 @@ func _on_guard_up() -> void:
 		Game.send_combat("parry")
 
 
-func _on_field_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch:
-		var touch: InputEventScreenTouch = event
-		if touch.pressed:
-			_swipe_from = touch.position
-		elif _swipe_from.distance_to(touch.position) >= 80.0:
-			Game.send_combat("dodge")
-	elif event is InputEventMouseButton:
-		var mouse: InputEventMouseButton = event
-		if mouse.pressed:
-			_swipe_from = mouse.position
-		elif _swipe_from.distance_to(mouse.position) >= 80.0:
-			Game.send_combat("dodge")
+func _fx_field_input(event: InputEvent) -> void:
+	if _fx.has_method("handle_field_input"):
+		_fx.call("handle_field_input", event)
 
 
 func _on_auto() -> void:
@@ -285,14 +276,9 @@ func _on_close() -> void:
 	closed.emit()
 
 
-func _on_debug_tap(event: InputEvent) -> void:
-	var pressed: bool = false
-	if DisplayServer.is_touchscreen_available():
-		pressed = event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed
-	elif event is InputEventMouseButton:
-		pressed = (event as InputEventMouseButton).pressed
-	if pressed and _debug.has_method("note_tap"):
-		_debug.call("note_tap")
+func _debug_tap(event: InputEvent) -> void:
+	if _debug.has_method("on_name_tap"):
+		_debug.call("on_name_tap", event)
 
 
 func begin_fight() -> void:

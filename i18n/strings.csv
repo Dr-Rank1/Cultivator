@@ -108,6 +108,7 @@ ui.auto_guard,Auto Guard
 ui.reduced_motion,Reduced motion
 ui.haptics_off,Haptics off
 ui.large_text,Large text
+ui.fx_high,Ink effects
 ui.on,On
 ui.off,Off
 ui.back,Back

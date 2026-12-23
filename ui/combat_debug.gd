@@ -17,6 +17,16 @@ func _ready() -> void:
 	add_child(_body)
 
 
+func on_name_tap(event: InputEvent) -> void:
+	var pressed: bool = false
+	if DisplayServer.is_touchscreen_available():
+		pressed = event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed
+	elif event is InputEventMouseButton:
+		pressed = (event as InputEventMouseButton).pressed
+	if pressed:
+		note_tap()
+
+
 func note_tap() -> void:
 	if not OS.is_debug_build():
 		return

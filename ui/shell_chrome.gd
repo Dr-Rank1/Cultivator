@@ -169,17 +169,74 @@ static func offline_text() -> String:
 	return text
 
 
+static func add_paper(host: Control) -> void:
+	var background: ColorRect = ColorRect.new()
+	background.color = InkTheme.PAPER
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	host.add_child(background)
+	add_backdrop(host)
+	InkFx.attach(host)
+
+
+static func add_backdrop(host: Control, region_id: String = "misty_woods") -> TextureRect:
+	var backdrop: TextureRect = TextureRect.new()
+	backdrop.name = "Backdrop"
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.texture = ArtCatalog.region_bg(region_id)
+	backdrop.modulate = Color(1, 1, 1, 0.38)
+	host.add_child(backdrop)
+	return backdrop
+
+
+static func add_night_art(host: Control, art_id: String) -> TextureRect:
+	var backdrop: TextureRect = add_backdrop(host, art_id)
+	backdrop.modulate = Color(1, 1, 1, 0.55)
+	return backdrop
+
+
+static func banner(art_id: String) -> Control:
+	var view: Control = Control.new()
+	view.set_script(load("res://ui/ink_banner.gd"))
+	view.set("art_id", art_id)
+	return view
+
+
 static func apply_safe_area(host: Control, margin: MarginContainer) -> void:
-	var window_size: Vector2i = DisplayServer.window_get_size()
-	var safe: Rect2i = DisplayServer.get_display_safe_area()
+	var screen_id: int = DisplayServer.window_get_current_screen()
+	var screen: Rect2i = Rect2i(
+		DisplayServer.screen_get_position(screen_id), DisplayServer.screen_get_size(screen_id)
+	)
+	var window_rect: Rect2i = Rect2i(
+		DisplayServer.window_get_position(), DisplayServer.window_get_size()
+	)
+	var on_screen: Rect2i = window_rect.intersection(screen)
+	var cut: Rect2i = on_screen.intersection(DisplayServer.get_display_safe_area())
 	var view: Vector2 = host.get_viewport().get_visible_rect().size
-	var scale_x: float = view.x / maxf(float(window_size.x), 1.0)
-	var scale_y: float = view.y / maxf(float(window_size.y), 1.0)
-	var left: int = maxi(int(float(safe.position.x) * scale_x), 24)
-	var top: int = maxi(int(float(safe.position.y) * scale_y), 36)
-	var right: int = maxi(int(float(window_size.x - safe.end.x) * scale_x), 24)
-	var bottom: int = maxi(int(float(window_size.y - safe.end.y) * scale_y), 24)
-	margin.add_theme_constant_override("margin_left", left)
-	margin.add_theme_constant_override("margin_top", top)
-	margin.add_theme_constant_override("margin_right", right)
-	margin.add_theme_constant_override("margin_bottom", bottom)
+	var scale_x: float = view.x / maxf(float(window_rect.size.x), 1.0)
+	var scale_y: float = view.y / maxf(float(window_rect.size.y), 1.0)
+	var left_px: int = 0
+	var top_px: int = 0
+	var right_px: int = 0
+	var bottom_px: int = 0
+	if cut.size.x > 0 and cut.size.y > 0:
+		left_px = _edge_inset(window_rect.position.x, cut.position.x, screen.position.x, true)
+		top_px = _edge_inset(window_rect.position.y, cut.position.y, screen.position.y, true)
+		right_px = _edge_inset(window_rect.end.x, cut.end.x, screen.end.x, false)
+		bottom_px = _edge_inset(window_rect.end.y, cut.end.y, screen.end.y, false)
+	margin.add_theme_constant_override("margin_left", maxi(int(float(left_px) * scale_x), 24))
+	margin.add_theme_constant_override("margin_top", maxi(int(float(top_px) * scale_y), 36))
+	margin.add_theme_constant_override("margin_right", maxi(int(float(right_px) * scale_x), 24))
+	margin.add_theme_constant_override("margin_bottom", maxi(int(float(bottom_px) * scale_y), 24))
+
+
+static func _edge_inset(window_edge: int, safe_edge: int, screen_edge: int, leading: bool) -> int:
+	var on_screen: bool = window_edge >= screen_edge if leading else window_edge <= screen_edge
+	if not on_screen:
+		return 0
+	if leading:
+		return maxi(safe_edge - window_edge, 0)
+	return maxi(window_edge - safe_edge, 0)

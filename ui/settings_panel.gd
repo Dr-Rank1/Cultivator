@@ -38,6 +38,7 @@ func _ready() -> void:
 	_add_toggle("ui.reduced_motion", "reduced_motion")
 	_add_toggle("ui.haptics_off", "haptics_off")
 	_add_toggle("ui.large_text", "large_text")
+	_add_toggle("ui.fx_high", "fx_high")
 	_box.add_child(
 		InkTheme.label("%s: %s" % [tr("ui.language"), tr("ui.english")], 32, InkTheme.INK)
 	)
@@ -118,6 +119,7 @@ func _on_toggle(button: Button) -> void:
 func _on_volume(value: float, field: String) -> void:
 	Settings.set(field, value)
 	Settings.save_to_disk()
+	Audio.refresh_volumes()
 
 
 func _on_export() -> void:

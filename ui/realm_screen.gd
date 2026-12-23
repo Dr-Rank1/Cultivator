@@ -46,6 +46,7 @@ func refresh() -> void:
 	for child: Node in _body.get_children():
 		child.queue_free()
 	_body.add_child(InkTheme.label(tr("ui.secret_realm"), 48, InkTheme.INK, true))
+	_body.add_child(ShellChrome.banner("realm_map"))
 	if not RealmFlow.unlocked(Game.sim.state, Game.content):
 		_body.add_child(InkTheme.label(tr("ui.secret_locked"), 32, InkTheme.INK_SOFT))
 		_close_button()
