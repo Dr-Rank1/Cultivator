@@ -6,7 +6,8 @@ Prompt 16 is in progress. Device rows stay open until the phone is connected.
 - [x] 1080x1920 new-life capture: origin buttons and Begin this life are fully visible.
 - [x] 720x1280 new-life capture: same controls stay readable.
 - [x] Safe-area API is applied, and desktop windows taller than the monitor do not invent a bottom inset.
-- [ ] 360x640, 412x915, 1080x2400, 1200x1920, and a foldable-width window on device or emulator.
+- [x] Desktop captures at 360x640, 412x915, 1080x2400, and 1200x1920 keep Begin this life and the origin buttons visible. These are window captures, not phone captures.
+- [ ] The same sizes on a device or emulator, plus a foldable-width window.
 - [x] Portrait-only is recorded in docs/DECISIONS.md. `project.godot` sets handheld orientation to portrait.
 
 ## Lifecycle

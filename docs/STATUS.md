@@ -6,6 +6,7 @@ Prompt 15 is still open: 42 portraits and the phone look check remain. Prompt 16
 ## What changed
 - Large text now scales to 150 percent. Jade labels were darkened to clear 4.5:1 on paper.
 - Idle screens cap at 30 fps. Settings can copy diagnostics. Corrupt-save fuzz and a 1e300 qi format check are in the test suite.
+- Desktop new-life captures at 360x640, 412x915, 1080x2400, and 1200x1920 keep the origin buttons and Begin this life visible.
 - Prompt 15 art, safe-area, ink effects, and the brush panel frame are already on main. Forty-two portraits are still missing.
 
 ## Next 3 tasks
