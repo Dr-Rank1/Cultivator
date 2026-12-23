@@ -111,6 +111,9 @@ ui.large_text,Large text
 ui.fx_high,Ink effects
 ui.copy_diagnostics,Copy diagnostics
 ui.diagnostics_ok,Diagnostics copied
+ui.exit_title,Leave the mountain?
+ui.exit_body,The save is written. You can return to this life.
+ui.exit_confirm,Leave
 ui.on,On
 ui.off,Off
 ui.back,Back

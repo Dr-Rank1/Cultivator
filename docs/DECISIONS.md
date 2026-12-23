@@ -152,5 +152,7 @@
 - Large text is 150 percent, matching the Prompt 16 ceiling. Jade text darkened from `#3F7A62` to `#386E58` so jade labels clear 4.5:1 on paper.
 - Idle screens run at 30 fps with low-processor mode. Combat returns to 60 fps.
 - Copy diagnostics includes the app version, Godot version, life seed, and the last 200 engine log lines. It does not add the cultivator name.
+- Android Back no longer quits immediately. `quit_on_go_back` is false. Back closes the top sheet, then returns to Cultivate, then asks before leaving. Tribulation, dialogue, and death hold the back press so a trial or event is not abandoned by accident.
+
 
 

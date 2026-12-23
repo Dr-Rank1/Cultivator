@@ -150,13 +150,8 @@ func _process(_delta: float) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _tribulation != null and _tribulation.visible:
-		return
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _combat.visible:
-		if Game.combat != null and Game.combat.state.outcome == "ongoing":
-			_combat.call("_on_pause")
-		else:
-			_combat.call("_on_close")
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		BackNav.handle(self)
 
 
 func _on_tab(tab_id: String) -> void:

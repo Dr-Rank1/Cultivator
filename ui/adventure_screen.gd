@@ -107,6 +107,15 @@ func _build_map() -> void:
 			_column.add_child(button)
 
 
+func sheet_open() -> bool:
+	return _sheet != null and _sheet.visible
+
+
+func close_sheet() -> void:
+	if _sheet != null:
+		_sheet.visible = false
+
+
 func _open_sheet(node_id: String) -> void:
 	_selected = node_id
 	var node: Dictionary = Game.content.nodes.get(node_id, {})
