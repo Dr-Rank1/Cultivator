@@ -1,5 +1,5 @@
 {
-  "qi_base_per_second": 1.0,
+  "qi_base_per_second": 1.09,
   "offline_cap_seconds": 28800,
   "offline_efficiency": 0.42,
   "tick_hz": 10,

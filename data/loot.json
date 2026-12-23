@@ -73,6 +73,12 @@
           "weight": 8,
           "min": 1,
           "max": 1
+        },
+        {
+          "item": "beast_core",
+          "weight": 8,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -100,6 +106,12 @@
         {
           "item": "mist_core",
           "weight": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "jade_core",
+          "weight": 8,
           "min": 1,
           "max": 1
         },
@@ -207,6 +219,12 @@
           "weight": 8,
           "min": 1,
           "max": 1
+        },
+        {
+          "item": "rime_core",
+          "weight": 8,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -239,6 +257,12 @@
         },
         {
           "item": "beast_core",
+          "weight": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "rime_core",
           "weight": 8,
           "min": 1,
           "max": 1
@@ -277,6 +301,12 @@
           "weight": 8,
           "min": 1,
           "max": 1
+        },
+        {
+          "item": "jade_core",
+          "weight": 10,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -310,6 +340,12 @@
         {
           "item": "beast_core",
           "weight": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "rime_core",
+          "weight": 10,
           "min": 1,
           "max": 1
         }

@@ -57,6 +57,18 @@ func test_bestiary_on_first_kill() -> void:
 	assert_true(bool(sim.state.bestiary.get("dew_hare", false)))
 
 
+func test_wander_skips_events_and_still_gathers() -> void:
+	var sim: GameSim = _sim()
+	sim.apply_command(SimCommand.new("set_wander", {"enabled": true}))
+	var herbs_before: float = ItemBag.count(sim.state, "herbs")
+	var stones_before: float = sim.state.stones
+	sim.advance(64.0)
+	var gained: bool = (
+		ItemBag.count(sim.state, "herbs") > herbs_before or sim.state.stones > stones_before
+	)
+	assert_true(gained)
+
+
 func test_wander_respects_lifespan() -> void:
 	var sim: GameSim = _sim()
 	sim.state.age_years = sim.state.lifespan_years - 0.005

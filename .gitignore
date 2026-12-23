@@ -21,3 +21,6 @@ export_credentials.cfg
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local generator caches
+tools/__pycache__/

@@ -130,3 +130,12 @@
 - Tapping a Dao node spends insight immediately. The Inscribe button remains for the same action.
 - The new-life screen scrolls on short phones so Begin this life stays reachable. Settings pins Continue under the scroll.
 
+## 2026-12-23: Prompt 14 content scale and balance bot
+- Wander still auto-resolves hunts, gathers, and treasures. It now skips event and boss nodes instead of stopping, because a ready event froze Wander forever.
+- Gate pills need cores that earlier loot tables never dropped. `beast_core`, `jade_core`, and `rime_core` now appear on the matching hunt and boss tables.
+- Later regular enemies were unwinnable for a median loadout. Non-boss tier 3 to 5 stats were scaled down. `mist_sovereign` stayed on the Prompt 6 bands.
+- `qi_base_per_second` is 1.09 so all three bot styles land inside the Foundation, Core, and Nascent time bands.
+- The contract bot uses mixed root, Orphan, and no Dao Tree. If three rerolls miss mixed, the bot sets mixed so the default profile stays comparable.
+- `scripts/sim_balance` defaults to 20 lives for a quick check. The Prompt 14 evidence runs used `--runs 500` per style and `--soft 2000`.
+- The GUT balance test stops a casual bot at Qi Condensation so `scripts/test` stays inside the 20 s budget. Full 500-life contracts stay in `scripts/sim_balance`.
+

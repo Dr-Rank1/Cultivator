@@ -24,18 +24,20 @@ func _begin_mixed(sim: GameSim) -> void:
 func test_qi_formula_hand_example() -> void:
 	var sim: GameSim = _sim()
 	_begin_mixed(sim)
-	assert_almost_eq(sim.qi_per_second(), 1.0, 0.0001)
+	var base: float = _content().tuning_float("qi_base_per_second", 1.0)
+	assert_almost_eq(sim.qi_per_second(), base, 0.0001)
 	sim.state.root_tier = "heavenly"
-	assert_almost_eq(sim.qi_per_second(), 2.0, 0.0001)
+	assert_almost_eq(sim.qi_per_second(), base * 2.0, 0.0001)
 	sim.state.root_tier = "chaotic"
 	sim.state.realm_id = "qi_condensation"
-	assert_almost_eq(sim.qi_per_second(), 0.7 * 1.4, 0.0001)
+	assert_almost_eq(sim.qi_per_second(), base * 0.7 * 1.4, 0.0001)
 
 
 func test_first_minor_breakthrough_costs_ninety() -> void:
 	var sim: GameSim = _sim()
 	_begin_mixed(sim)
-	sim.advance(90.0)
+	var base: float = _content().tuning_float("qi_base_per_second", 1.0)
+	sim.advance(90.0 / base)
 	assert_almost_eq(sim.state.qi, 90.0, 0.001)
 	assert_true(sim.apply_command(SimCommand.new("breakthrough")).ok)
 	assert_eq(sim.state.stage_index, 1)
@@ -153,7 +155,8 @@ func test_seclusion_rate_and_cap() -> void:
 	sim.state.seclusion_remaining = 10.0
 	var before: float = sim.state.qi
 	sim.advance(10.0)
-	var expected: float = 1.0 * 1.4 * 1.35 * 10.0
+	var base: float = _content().tuning_float("qi_base_per_second", 1.0)
+	var expected: float = base * 1.4 * 1.35 * 10.0
 	assert_almost_eq(sim.state.qi - before, expected, 0.001)
 	assert_almost_eq(sim.state.seclusion_remaining, 0.0, 0.001)
 

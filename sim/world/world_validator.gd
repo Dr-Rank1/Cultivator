@@ -7,8 +7,8 @@ extends RefCounted
 func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 	var errors: Array[String] = []
 	_require_tuning(db, errors)
-	if db.region_order.size() < 2:
-		errors.append("need regions 1 and 2")
+	if db.region_order.size() != 5:
+		errors.append("expected 5 regions")
 	for region_id: String in db.region_order:
 		_validate_region(db, region_id, i18n_keys, errors)
 	if db.event_order.size() != 60:
@@ -44,8 +44,8 @@ func _validate_region(
 	if not db.has_realm(unlock):
 		errors.append("region %s bad unlock realm" % region_id)
 	var nodes: Variant = region.get("nodes", [])
-	if typeof(nodes) != TYPE_ARRAY or (nodes as Array).is_empty():
-		errors.append("region %s has no nodes" % region_id)
+	if typeof(nodes) != TYPE_ARRAY or (nodes as Array).size() != 8:
+		errors.append("region %s needs 8 nodes" % region_id)
 		return
 	for node_raw: Variant in nodes:
 		var node_id: String = str(node_raw)

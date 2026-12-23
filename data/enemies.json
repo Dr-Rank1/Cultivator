@@ -311,9 +311,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 140.0,
-      "atk": 24.0,
-      "def": 12.0,
+      "hp": 70.0,
+      "atk": 13.2,
+      "def": 10.2,
       "qi": 36.0,
       "loot_id": "tier3",
       "intents": [
@@ -322,7 +322,7 @@
           "priority": 1,
           "telegraph_ticks": 9,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "metal",
           "effects": [
             {
@@ -337,7 +337,7 @@
           "every_n": 2,
           "telegraph_ticks": 12,
           "targeting": "single",
-          "power": 18.0,
+          "power": 9.9,
           "element": "metal",
           "effects": []
         }
@@ -351,9 +351,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 150.0,
-      "atk": 22.0,
-      "def": 16.0,
+      "hp": 75.0,
+      "atk": 12.1,
+      "def": 13.6,
       "qi": 32.0,
       "loot_id": "tier3",
       "intents": [
@@ -362,7 +362,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "earth",
           "effects": [
             {
@@ -381,9 +381,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 120.0,
-      "atk": 25.0,
-      "def": 10.0,
+      "hp": 60.0,
+      "atk": 13.8,
+      "def": 8.5,
       "qi": 34.0,
       "loot_id": "tier3",
       "intents": [
@@ -392,7 +392,7 @@
           "priority": 1,
           "telegraph_ticks": 8,
           "targeting": "single",
-          "power": 13.0,
+          "power": 7.15,
           "element": "fire",
           "effects": []
         },
@@ -402,7 +402,7 @@
           "every_n": 2,
           "telegraph_ticks": 12,
           "targeting": "area",
-          "power": 15.0,
+          "power": 8.25,
           "element": "fire",
           "effects": [
             {
@@ -421,9 +421,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 135.0,
-      "atk": 23.0,
-      "def": 11.0,
+      "hp": 67.5,
+      "atk": 12.7,
+      "def": 9.3,
       "qi": 30.0,
       "loot_id": "tier3",
       "intents": [
@@ -432,7 +432,7 @@
           "priority": 1,
           "telegraph_ticks": 11,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "fire",
           "effects": [
             {
@@ -1342,9 +1342,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1353,7 +1353,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "earth",
           "effects": []
         },
@@ -1363,7 +1363,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "earth",
           "effects": [
             {
@@ -1382,9 +1382,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1393,7 +1393,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "earth",
           "effects": []
         },
@@ -1403,7 +1403,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "earth",
           "effects": [
             {
@@ -1422,9 +1422,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1433,7 +1433,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "metal",
           "effects": []
         },
@@ -1443,7 +1443,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "metal",
           "effects": [
             {
@@ -1462,9 +1462,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1473,7 +1473,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "metal",
           "effects": []
         },
@@ -1483,7 +1483,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "metal",
           "effects": [
             {
@@ -1502,9 +1502,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1513,7 +1513,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "fire",
           "effects": []
         },
@@ -1523,7 +1523,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "fire",
           "effects": [
             {
@@ -1542,9 +1542,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1553,7 +1553,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "wood",
           "effects": []
         },
@@ -1563,7 +1563,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "wood",
           "effects": [
             {
@@ -1582,9 +1582,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1593,7 +1593,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "fire",
           "effects": []
         },
@@ -1603,7 +1603,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "fire",
           "effects": [
             {
@@ -1622,9 +1622,9 @@
       "tier": 3,
       "boss": false,
       "realm_id": "foundation",
-      "hp": 104.0,
-      "atk": 17.0,
-      "def": 9.5,
+      "hp": 52.0,
+      "atk": 9.4,
+      "def": 8.1,
       "qi": 38.0,
       "loot_id": "tier3",
       "intents": [
@@ -1633,7 +1633,7 @@
           "priority": 1,
           "telegraph_ticks": 13,
           "targeting": "single",
-          "power": 13.600000000000001,
+          "power": 7.48,
           "element": "metal",
           "effects": []
         },
@@ -1643,7 +1643,7 @@
           "every_n": 2,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 11.899999999999999,
+          "power": 6.54,
           "element": "metal",
           "effects": [
             {
@@ -1662,9 +1662,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1673,7 +1673,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "water",
           "effects": []
         },
@@ -1683,7 +1683,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "water",
           "effects": [
             {
@@ -1702,9 +1702,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1713,7 +1713,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "metal",
           "effects": []
         },
@@ -1723,7 +1723,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "metal",
           "effects": [
             {
@@ -1742,9 +1742,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1753,7 +1753,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "fire",
           "effects": []
         },
@@ -1763,7 +1763,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "fire",
           "effects": [
             {
@@ -1782,9 +1782,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1793,7 +1793,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "water",
           "effects": []
         },
@@ -1803,7 +1803,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "water",
           "effects": [
             {
@@ -1822,9 +1822,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1833,7 +1833,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "earth",
           "effects": []
         },
@@ -1843,7 +1843,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "earth",
           "effects": [
             {
@@ -1862,9 +1862,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1873,7 +1873,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "wood",
           "effects": []
         },
@@ -1883,7 +1883,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "wood",
           "effects": [
             {
@@ -1902,9 +1902,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1913,7 +1913,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "water",
           "effects": []
         },
@@ -1923,7 +1923,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "water",
           "effects": [
             {
@@ -1942,9 +1942,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1953,7 +1953,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "water",
           "effects": []
         },
@@ -1963,7 +1963,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "water",
           "effects": [
             {
@@ -1982,9 +1982,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -1993,7 +1993,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "wood",
           "effects": []
         },
@@ -2003,7 +2003,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "wood",
           "effects": [
             {
@@ -2022,9 +2022,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -2033,7 +2033,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "fire",
           "effects": []
         },
@@ -2043,7 +2043,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "fire",
           "effects": [
             {
@@ -2062,9 +2062,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -2073,7 +2073,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "wood",
           "effects": []
         },
@@ -2083,7 +2083,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "wood",
           "effects": [
             {
@@ -2102,9 +2102,9 @@
       "tier": 4,
       "boss": false,
       "realm_id": "core_formation",
-      "hp": 126.0,
-      "atk": 20.0,
-      "def": 11.0,
+      "hp": 63.0,
+      "atk": 11.0,
+      "def": 9.3,
       "qi": 44.0,
       "loot_id": "tier4",
       "intents": [
@@ -2113,7 +2113,7 @@
           "priority": 1,
           "telegraph_ticks": 14,
           "targeting": "single",
-          "power": 16.0,
+          "power": 8.8,
           "element": "metal",
           "effects": []
         },
@@ -2123,7 +2123,7 @@
           "every_n": 2,
           "telegraph_ticks": 16,
           "targeting": "single",
-          "power": 14.0,
+          "power": 7.7,
           "element": "metal",
           "effects": [
             {
@@ -2142,9 +2142,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2153,7 +2153,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "water",
           "effects": []
         },
@@ -2163,7 +2163,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "water",
           "effects": [
             {
@@ -2182,9 +2182,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2193,7 +2193,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "earth",
           "effects": []
         },
@@ -2203,7 +2203,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "earth",
           "effects": [
             {
@@ -2222,9 +2222,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2233,7 +2233,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "water",
           "effects": []
         },
@@ -2243,7 +2243,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "water",
           "effects": [
             {
@@ -2262,9 +2262,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2273,7 +2273,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "water",
           "effects": []
         },
@@ -2283,7 +2283,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "water",
           "effects": [
             {
@@ -2302,9 +2302,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2313,7 +2313,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "water",
           "effects": []
         },
@@ -2323,7 +2323,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "water",
           "effects": [
             {
@@ -2342,9 +2342,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2353,7 +2353,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "earth",
           "effects": []
         },
@@ -2363,7 +2363,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "earth",
           "effects": [
             {
@@ -2382,9 +2382,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2393,7 +2393,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "metal",
           "effects": []
         },
@@ -2403,7 +2403,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "metal",
           "effects": [
             {
@@ -2422,9 +2422,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2433,7 +2433,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "water",
           "effects": []
         },
@@ -2443,7 +2443,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "water",
           "effects": [
             {
@@ -2462,9 +2462,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2473,7 +2473,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "earth",
           "effects": []
         },
@@ -2483,7 +2483,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "earth",
           "effects": [
             {
@@ -2502,9 +2502,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2513,7 +2513,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "water",
           "effects": []
         },
@@ -2523,7 +2523,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "water",
           "effects": [
             {
@@ -2542,9 +2542,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2553,7 +2553,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "metal",
           "effects": []
         },
@@ -2563,7 +2563,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "metal",
           "effects": [
             {
@@ -2582,9 +2582,9 @@
       "tier": 5,
       "boss": false,
       "realm_id": "nascent_soul",
-      "hp": 148.0,
-      "atk": 23.0,
-      "def": 12.5,
+      "hp": 74.0,
+      "atk": 12.7,
+      "def": 10.6,
       "qi": 50.0,
       "loot_id": "tier5",
       "intents": [
@@ -2593,7 +2593,7 @@
           "priority": 1,
           "telegraph_ticks": 15,
           "targeting": "single",
-          "power": 18.400000000000002,
+          "power": 10.12,
           "element": "fire",
           "effects": []
         },
@@ -2603,7 +2603,7 @@
           "every_n": 2,
           "telegraph_ticks": 17,
           "targeting": "single",
-          "power": 16.099999999999998,
+          "power": 8.86,
           "element": "fire",
           "effects": [
             {

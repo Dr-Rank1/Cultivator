@@ -1,27 +1,24 @@
 # Status
 
 ## Phase
-Prompt 13: reincarnation, Dao Tree, achievements, onboarding, and settings. Alpha 0.5. The long game is playable from a new life through reincarnation.
+Prompt 14: content scale-up and the balance bot. Alpha 0.6. A seeded bot can play a mixed-root orphan from new life to Nascent Soul, and the v1 content counts are in.
 
 ## What changed
-- Chosen reincarnation unlocks at Core Formation. Karmic Return before that still keeps meta progress. Dao Insight uses the GDD formula. The new-life screen shows the last life, peak realm, age, insight, bestiary, and achievements.
-- The Dao Tree has 40 nodes. Tapping a node spends Dao Insight when the prerequisites and cost allow it. Respec refunds every spent point.
-- Sixty achievements, a bestiary, a codex, and three daily Heavenly Mandates. Mandate days use local time and do not reset when the clock moves backward.
-- A skippable tutorial teaches Breath, breakthrough, fight, Guard, loot, and the Awakening Rain, then one-shot hints take over.
-- Settings cover language, volume, haptics, reduced motion, text size, timing assist, auto-guard, clipboard save export and import, double-confirm delete, and credits.
-- Save version is 5, with earlier fixtures migrating forward.
+- Content now meets the v1 counts: 5 regions with 8 nodes each, 60 regular enemies, 10 bosses, 50 techniques, 120 items, 30 recipes, 40 artifacts, 60 events, 3 sects with 12 missions each, 40 relics, and 60 achievements.
+- `tools/bot_player.gd` plays efficient, casual, and impatient lives with public sim Commands. `scripts/sim_balance` fails when a BALANCE_TARGETS time, combat, tribulation, offline, root, lifespan, or soft-lock contract misses.
+- Tuning and content fixes: `qi_base_per_second` 1.09, gate cores on the matching loot tables, later regular enemies scaled down, and Wander skips event and boss nodes.
+- Five-hundred-life medians for all three styles sit inside the time bands. A 2000-life sweep found zero soft-locks.
 
 ## Next 3 tasks
-1. Prompt 14: scale content to the v1 counts and make `scripts/sim_balance` enforce the balance contracts.
-2. Prompt 15: generate the six-image style board and wait for approval before drawing at scale.
-3. Prompt 16: mobile hardening, accessibility, and the QA checklist.
+1. Prompt 15: wait for style-board approval, then replace placeholders and record licenses.
+2. Prompt 16: mobile hardening, accessibility, and the QA checklist.
+3. Prompt 17: signed AAB, target SDK 36, and release evidence.
 
 ## Known issues
-- `scripts/sim_balance` is still a stub.
 - The Dao Tree is a two-column list of nodes. A pannable ink constellation waits for the art pass.
-- Regions 3 to 5 have hunt nodes, but their authored bosses wait for later content.
 - Windowed boots on this Intel HD 630 PC print Godot's ANGLE fallback warning. Headless boot and the phone are clean.
 - Auto-battle is available from Training Grounds before Qi Condensation so duels can be checked.
 - Android BACK on the combat result screen can leave the app instead of closing the result. Relaunch restores the save.
 - A killed Secret Realm fight resumes the same floor and saved HP ratio. The duel itself restarts from the opening telegraph.
 - At 720x1280, Settings still needs a scroll to reach Copy save. Continue stays pinned at the bottom.
+- The balance bot forces a mixed spirit root when three rerolls miss, matching the BALANCE_TARGETS default profile.

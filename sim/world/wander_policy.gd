@@ -20,6 +20,8 @@ static func next_node(state: GameState, content: ContentDB) -> String:
 				continue
 			var node: Dictionary = WorldMath.node_record(content, node_id)
 			var kind: String = str(node.get("kind", "hunt"))
+			if kind == "event" or kind == "boss":
+				continue
 			var priority: int = int(content.world_float("priority_%s" % kind, 0.0))
 			if priority > best_priority:
 				best_priority = priority
