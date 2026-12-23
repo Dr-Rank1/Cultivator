@@ -10,6 +10,7 @@ Prompt 16 is in progress. CPH2375 is connected. Some device rows now have eviden
 - [ ] The same sizes on a device or emulator, plus a foldable-width window.
 - [x] Portrait-only is recorded in docs/DECISIONS.md. `project.godot` sets handheld orientation to portrait.
 - [x] CPH2375 at 720x1612: Cultivate, Adventure, Cave, Sect, Dao, Settings, and combat stayed readable. The status bar and gesture inset did not cover the title or the tab bar.
+- [x] Bag and Artifacts keep Close visible above the tab bar on CPH2375.
 
 ## Lifecycle
 - [x] Save already writes on pause, focus-out, close, and back.
@@ -40,6 +41,7 @@ Prompt 16 is in progress. CPH2375 is connected. Some device rows now have eviden
 ## Robustness
 - [x] `tests/test_robust.gd`: qi at 1e300 formats in scientific notation, and 40 corrupt saves load as null or a state.
 - [ ] 30-minute monkey test on two screen sizes.
+- [x] CPH2375 monkey, seed 16: 6000 events in 412 s, then 28000 events in 2005 s. Process 18268 stayed alive. No crash in the crash buffer. `wm size` is denied on this phone, and no emulator is installed, so the second size is still open.
 - [ ] Nearly full storage on a device.
 
 ## Diagnostics

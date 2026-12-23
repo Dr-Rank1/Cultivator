@@ -24,7 +24,7 @@ func _ready() -> void:
 	pad.add_theme_constant_override("margin_left", 36)
 	pad.add_theme_constant_override("margin_right", 36)
 	pad.add_theme_constant_override("margin_top", 48)
-	pad.add_theme_constant_override("margin_bottom", 36)
+	pad.add_theme_constant_override("margin_bottom", 140)
 	add_child(pad)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL

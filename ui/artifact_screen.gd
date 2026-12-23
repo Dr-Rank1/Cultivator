@@ -20,7 +20,7 @@ func _ready() -> void:
 	pad.add_theme_constant_override("margin_left", 36)
 	pad.add_theme_constant_override("margin_right", 36)
 	pad.add_theme_constant_override("margin_top", 48)
-	pad.add_theme_constant_override("margin_bottom", 36)
+	pad.add_theme_constant_override("margin_bottom", 140)
 	add_child(pad)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -114,7 +114,7 @@ func _delta_line(
 	var worse: bool = delta > 0.0 if lower_better else delta < 0.0
 	var color: String = "#4A453C"
 	if better:
-		color = "#3F7A62"
+		color = "#386E58"
 	elif worse:
 		color = "#B23A2F"
 	var sign_text: String = "+" if delta > 0.0 else ""
