@@ -53,5 +53,5 @@ func save_to_disk() -> void:
 
 func font_size(base: int) -> int:
 	if large_text:
-		return int(round(float(base) * 1.15))
+		return int(round(float(base) * 1.5))
 	return base

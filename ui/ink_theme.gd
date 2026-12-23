@@ -7,7 +7,7 @@ const PAPER: Color = Color(0.953, 0.929, 0.886, 1.0)
 const PAPER_SHADOW: Color = Color(0.894, 0.847, 0.769, 1.0)
 const INK: Color = Color(0.110, 0.102, 0.090, 1.0)
 const INK_SOFT: Color = Color(0.290, 0.271, 0.235, 1.0)
-const JADE: Color = Color(0.247, 0.478, 0.384, 1.0)
+const JADE: Color = Color(0.220, 0.431, 0.345, 1.0)
 const CINNABAR: Color = Color(0.698, 0.227, 0.184, 1.0)
 const GOLD: Color = Color(0.769, 0.631, 0.353, 1.0)
 const NIGHT: Color = Color(0.141, 0.188, 0.220, 1.0)
@@ -74,7 +74,8 @@ static func label(text: String, size: int, color: Color, display: bool = false) 
 	node.text = text
 	node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	node.add_theme_font_size_override("font_size", size)
+	node.set_meta("base_font", size)
+	node.add_theme_font_size_override("font_size", Settings.font_size(size))
 	node.add_theme_color_override("font_color", color)
 	var font: Font = display_font() if display else ui_font()
 	if font != null:
@@ -137,6 +138,8 @@ static func button(text: String) -> Button:
 	node.text = text
 	node.custom_minimum_size = Vector2(0, 96)
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node.set_meta("base_font", 36)
+	node.add_theme_font_size_override("font_size", Settings.font_size(36))
 	node.pressed.connect(func() -> void: Audio.play_ui("click"))
 	return node
 

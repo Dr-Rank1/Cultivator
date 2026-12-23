@@ -49,6 +49,7 @@ func _ready() -> void:
 	_add_action("ui.import_save", _on_import)
 	_add_action("ui.delete_save", _on_delete)
 	_add_action("ui.credits", _on_credits)
+	_add_action("ui.copy_diagnostics", _on_diagnostics)
 	_status = InkTheme.label("", 32, InkTheme.INK_SOFT)
 	_box.add_child(_status)
 	_credits = InkTheme.label("", 28, InkTheme.INK_SOFT)
@@ -114,6 +115,8 @@ func _on_toggle(button: Button) -> void:
 	Settings.set(field, not bool(Settings.get(field)))
 	Settings.save_to_disk()
 	_refresh_labels()
+	if field == "large_text" or field == "fx_high" or field == "reduced_motion":
+		ShellChrome.refresh_fonts(get_tree().root)
 
 
 func _on_volume(value: float, field: String) -> void:
@@ -141,6 +144,11 @@ func _on_delete() -> void:
 	GameSession.begin_fresh()
 	_delete_armed = false
 	_status.text = tr("ui.delete_save")
+
+
+func _on_diagnostics() -> void:
+	DisplayServer.clipboard_set(ShellChrome.diagnostics_text())
+	_status.text = tr("ui.diagnostics_ok")
 
 
 func _on_credits() -> void:

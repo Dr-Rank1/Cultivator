@@ -192,6 +192,7 @@ func _refresh_visibility() -> void:
 	if _new_life.has_method("refresh"):
 		_new_life.call("refresh")
 	_death.visible = Game.sim != null and Game.sim.state.dead and not fighting
+	ShellChrome.pace(fighting)
 
 
 func _open_prep() -> void:

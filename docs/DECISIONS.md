@@ -147,3 +147,10 @@
 - Missing enemy portraits still fall back to the mist fox until those paintings exist. That fallback is temporary and Prompt 15 stays open.
 - Monetization stays skipped. The game remains offline and ad-free unless a later request asks for revenue.
 
+## 2026-12-23: Prompt 16 started, device checks still open
+- The game stays portrait-only. `display/window/handheld/orientation` is portrait, and landscape layouts are out of scope.
+- Large text is 150 percent, matching the Prompt 16 ceiling. Jade text darkened from `#3F7A62` to `#386E58` so jade labels clear 4.5:1 on paper.
+- Idle screens run at 30 fps with low-processor mode. Combat returns to 60 fps.
+- Copy diagnostics includes the app version, Godot version, life seed, and the last 200 engine log lines. It does not add the cultivator name.
+
+

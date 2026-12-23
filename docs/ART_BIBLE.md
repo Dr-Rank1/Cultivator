@@ -12,7 +12,7 @@ Ink-wash identity for Ninefold Ascension. Compatibility renderer. Portrait 1080x
 | Ink soft | `#4A453C` | Secondary text |
 | Mist | `#C9D0C8` | Fog, inactive chrome |
 | Cinnabar | `#B23A2F` | Danger, breakthrough, seals |
-| Jade | `#3F7A62` | Success, healing, safe states |
+| Jade | `#386E58` | Success, healing, safe states |
 | Gold leaf | `#C4A15A` | Rare rewards, Heaven rarity |
 | Night wash | `#243038` | Combat backdrop, tribulation sky |
 

@@ -1,18 +1,16 @@
 # Status
 
 ## Phase
-Prompt 15: art and audio. The style board is the working lock. Main screens now use ink-wash art, icons, and sound. Prompt 15 is not finished.
+Prompt 15 is still open: 42 portraits and the phone look check remain. Prompt 16 has started on desktop-verifiable hardening.
 
 ## What changed
-- Safe-area insets ignore window edges that sit off the desktop display, so a 1080x1920 capture no longer crushes the new-life buttons.
-- Paper grain, mist, parallax banners, tab ink-bleed, and seal stamps follow Reduced Motion and the Ink effects toggle.
-- Panels use a 9-slice brush frame cropped from the style board. Adaptive launcher icon layers are wired in the Android preset.
-- CREDITS.md lists generated art, derived icons, CC0 audio, and 188 game-icons.net icons. Assets are about 47 MB, under the 120 MB budget.
-- 38 enemy and cast portraits are in. 42 enemy and boss portraits are still missing and fall back to the mist fox.
+- Large text now scales to 150 percent. Jade labels were darkened to clear 4.5:1 on paper.
+- Idle screens cap at 30 fps. Settings can copy diagnostics. Corrupt-save fuzz and a 1e300 qi format check are in the test suite.
+- Prompt 15 art, safe-area, ink effects, and the brush panel frame are already on main. Forty-two portraits are still missing.
 
 ## Next 3 tasks
-1. Finish the remaining 42 enemy and boss portraits, then recheck combat on the phone.
-2. Prompt 16: mobile hardening, accessibility, and the QA checklist.
+1. Finish the remaining 42 enemy and boss portraits when image generation works, then check the look on the phone.
+2. Finish Prompt 16 device checks: layouts, monkey test, cold start, and battery.
 3. Prompt 17: signed AAB, target SDK 36, and release evidence.
 
 ## Known issues

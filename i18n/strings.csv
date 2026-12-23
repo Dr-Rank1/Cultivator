@@ -109,6 +109,8 @@ ui.reduced_motion,Reduced motion
 ui.haptics_off,Haptics off
 ui.large_text,Large text
 ui.fx_high,Ink effects
+ui.copy_diagnostics,Copy diagnostics
+ui.diagnostics_ok,Diagnostics copied
 ui.on,On
 ui.off,Off
 ui.back,Back

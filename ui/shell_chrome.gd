@@ -198,6 +198,49 @@ static func add_night_art(host: Control, art_id: String) -> TextureRect:
 	return backdrop
 
 
+static func pace(fighting: bool) -> void:
+	Engine.max_fps = 60 if fighting else 30
+	OS.low_processor_usage_mode = not fighting
+
+
+static func refresh_fonts(root: Node) -> void:
+	for child: Node in root.get_children():
+		if child is Label and child.has_meta("base_font"):
+			var label: Label = child as Label
+			label.add_theme_font_size_override(
+				"font_size", Settings.font_size(int(label.get_meta("base_font")))
+			)
+		elif child is Button and child.has_meta("base_font"):
+			var button: Button = child as Button
+			button.add_theme_font_size_override(
+				"font_size", Settings.font_size(int(button.get_meta("base_font")))
+			)
+		refresh_fonts(child)
+
+
+static func diagnostics_text() -> String:
+	var seed_text: String = "0"
+	if Game.sim != null:
+		seed_text = str(Game.sim.state.seed)
+	var lines: PackedStringArray = PackedStringArray()
+	var log_path: String = OS.get_user_data_dir().path_join("logs").path_join("godot.log")
+	if FileAccess.file_exists(log_path):
+		var file: FileAccess = FileAccess.open(log_path, FileAccess.READ)
+		if file != null:
+			lines = file.get_as_text().split("\n")
+	var start: int = maxi(lines.size() - 200, 0)
+	var tail: PackedStringArray = lines.slice(start)
+	return (
+		"Ninefold Ascension %s\nGodot %s\nseed %s\n%s"
+		% [
+			Game.version_text,
+			Engine.get_version_info().get("string", ""),
+			seed_text,
+			"\n".join(tail)
+		]
+	)
+
+
 static func banner(art_id: String) -> Control:
 	var view: Control = Control.new()
 	view.set_script(load("res://ui/ink_banner.gd"))
