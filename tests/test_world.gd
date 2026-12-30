@@ -111,3 +111,46 @@ func test_save_defaults_keep_old_lives() -> void:
 	assert_false(loaded.wander_on)
 	assert_true(loaded.known_techniques.has("basic_strike"))
 	assert_true(loaded.flags.is_empty())
+
+
+func test_wander_matches_a_full_scan() -> void:
+	var sim: GameSim = _sim()
+	var content: ContentDB = _content()
+	sim.state.realm_id = "core_formation"
+	var rng: SimRng = SimRng.new(7)
+	for _i: int in 40:
+		var best: String = ""
+		var top: int = -1
+		for region_id: String in content.region_order:
+			for raw: Variant in content.region(region_id)["nodes"]:
+				var kind: String = str(content.nodes[str(raw)]["kind"])
+				var rank: int = int(content.world_float("priority_%s" % kind, 0.0))
+				if kind in ["event", "boss"] or rank <= top:
+					continue
+				if WorldMath.block_key(sim.state, content, str(raw)) == "":
+					top = rank
+					best = str(raw)
+		assert_eq(WanderPolicy.next_node(sim.state, content), best)
+		for node_id: String in content.nodes.keys():
+			if rng.randf() < 0.2:
+				sim.state.node_ready_at[node_id] = 100.0
+			elif rng.randf() < 0.1:
+				sim.state.node_ready_at.erase(node_id)
+
+
+func test_event_lookup_matches_a_full_scan() -> void:
+	var sim: GameSim = _sim()
+	var content: ContentDB = _content()
+	sim.state.realm_id = "nascent_soul"
+	for pass_index: int in 2:
+		for region_id: String in content.region_order:
+			var found: bool = false
+			for event_id: String in content.event_order:
+				var event: Dictionary = content.events[event_id]
+				if str(event.get("region_id", "")) == region_id:
+					found = found or EventPreconditions.eligible(sim.state, content, event)
+			assert_eq(EventPreconditions.any_for_region(sim.state, content, region_id), found)
+			var pick: Dictionary = EventPreconditions.pick_for_region(sim.state, content, region_id)
+			assert_eq(not pick.is_empty(), found, "%s %d" % [region_id, pass_index])
+		for event_id: String in content.event_order:
+			sim.state.completed_events[event_id] = true

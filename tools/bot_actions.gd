@@ -10,7 +10,7 @@ static func count(sim: GameSim, item_id: String) -> float:
 
 static func node_of_kind(sim: GameSim, content: ContentDB, kind: String) -> String:
 	var realm: int = content.realm_order(sim.state.realm_id)
-	var fallback: String = ""
+	var open: Array[String] = []
 	for region_id: String in content.region_order:
 		var region: Dictionary = content.region(region_id)
 		if content.realm_order(str(region.get("unlock_realm", ""))) > realm:
@@ -21,16 +21,19 @@ static func node_of_kind(sim: GameSim, content: ContentDB, kind: String) -> Stri
 		for node_raw: Variant in nodes:
 			var node_id: String = str(node_raw)
 			var node: Dictionary = content.nodes.get(node_id, {})
-			if str(node.get("kind", "")) != kind:
+			if str(node.get("kind", "")) != kind or WorldMath.on_cooldown(sim.state, node_id):
 				continue
-			if WorldMath.block_key(sim.state, content, node_id) != "":
-				continue
-			fallback = node_id
+			open.append(node_id)
 			if kind == "hunt" and sim.state.realm_id == "qi_condensation":
 				var loot_id: String = str(node.get("loot_id", ""))
 				if loot_id == "tier1" or loot_id == "tier2":
-					return node_id
-	return fallback
+					if WorldMath.block_key(sim.state, content, node_id) == "":
+						return node_id
+	# The last ready node in map order wins.
+	for i: int in range(open.size() - 1, -1, -1):
+		if WorldMath.block_key(sim.state, content, open[i]) == "":
+			return open[i]
+	return ""
 
 
 static func explore_kind(sim: GameSim, content: ContentDB, kind: String) -> SimResult:

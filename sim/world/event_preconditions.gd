@@ -5,12 +5,12 @@ extends RefCounted
 
 
 static func eligible(state: GameState, content: ContentDB, event: Dictionary) -> bool:
-	var ok: bool = not event.is_empty()
 	var event_id: String = str(event.get("id", ""))
-	ok = ok and not event_id.is_empty()
 	var done: bool = bool(state.completed_events.get(event_id, false))
-	ok = ok and (bool(event.get("repeatable", false)) or not done)
+	if event_id.is_empty() or (done and not bool(event.get("repeatable", false))):
+		return false
 	var region_id: String = str(event.get("region_id", ""))
+	var ok: bool = true
 	ok = ok and (region_id == "" or WorldMath.region_unlocked(state, content, region_id))
 	var realm_min: String = str(event.get("realm_min", ""))
 	ok = (
@@ -31,19 +31,27 @@ static func eligible(state: GameState, content: ContentDB, event: Dictionary) ->
 
 static func pick_for_region(state: GameState, content: ContentDB, region_id: String) -> Dictionary:
 	var again: Dictionary = {}
-	for event_id: String in content.event_order:
+	for event_id: String in content.region_events.get(region_id, []):
 		var event: Dictionary = content.events.get(event_id, {})
-		if str(event.get("region_id", "")) != region_id:
+		var seen: bool = bool(state.completed_events.get(event_id, false))
+		if seen and not again.is_empty():
 			continue
 		if not eligible(state, content, event):
 			continue
 		# A repeatable event already seen waits until fresh ones run out.
-		if bool(state.completed_events.get(event_id, false)):
-			if again.is_empty():
-				again = event
+		if seen:
+			again = event
 			continue
 		return event
 	return again
+
+
+## Same answer as a non-empty pick_for_region, without choosing between events.
+static func any_for_region(state: GameState, content: ContentDB, region_id: String) -> bool:
+	for event_id: String in content.region_events.get(region_id, []):
+		if eligible(state, content, content.events.get(event_id, {})):
+			return true
+	return false
 
 
 static func _flags_ok(state: GameState, raw: Variant, want_present: bool) -> bool:

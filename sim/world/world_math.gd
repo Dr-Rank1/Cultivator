@@ -57,7 +57,7 @@ static func block_key(state: GameState, content: ContentDB, node_id: String) -> 
 		key = "ui.node_no_years"
 	elif (
 		str(node.get("kind", "")) == "event"
-		and EventPreconditions.pick_for_region(state, content, region_id).is_empty()
+		and not EventPreconditions.any_for_region(state, content, region_id)
 	):
 		key = "ui.event_none"
 	return key

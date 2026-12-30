@@ -18,6 +18,7 @@ var region_order: Array[String] = []
 var nodes: Dictionary = {}
 var events: Dictionary = {}
 var event_order: Array[String] = []
+var region_events: Dictionary = {}
 var item_tuning: Dictionary = {}
 var items: Dictionary = {}
 var recipes: Dictionary = {}
@@ -234,6 +235,7 @@ func _load_world(world_file: Dictionary) -> void:
 func _load_events(event_file: Dictionary) -> void:
 	events.clear()
 	event_order.clear()
+	region_events.clear()
 	var rows: Variant = event_file.get("events", [])
 	if typeof(rows) != TYPE_ARRAY:
 		load_errors.append("events is not an array")
@@ -249,6 +251,10 @@ func _load_events(event_file: Dictionary) -> void:
 			continue
 		events[event_id] = record
 		event_order.append(event_id)
+		var home: String = str(record.get("region_id", ""))
+		if not region_events.has(home):
+			region_events[home] = []
+		(region_events[home] as Array).append(event_id)
 
 
 func _index_by_id(rows: Variant, label: String) -> Dictionary:

@@ -1,10 +1,12 @@
 extends SceneTree
 
-## Headless balance bot. Args: --runs 500 --styles all --seed 1 --soft 2000
+## Headless balance bot. Args: --runs 500 --styles all --seed 1 --soft 2000 --jobs 4
 
 const LOADOUT: Array[String] = ["basic_strike", "cinder_palm", "stone_fist", "iron_needle"]
+const POOL: GDScript = preload("res://tools/balance_pool.gd")
 
 var _rank_worst: int = 0
+var _jobs: int = 1
 
 
 func _init() -> void:
@@ -16,6 +18,8 @@ func _run() -> void:
 	var styles_text: String = "all"
 	var seed_value: int = 1
 	var soft_runs: int = 0
+	var part: String = ""
+	var out: String = ""
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var i: int = 0
 	while i < args.size():
@@ -30,27 +34,34 @@ func _run() -> void:
 				seed_value = int(value)
 			"--soft":
 				soft_runs = int(value)
+			"--jobs":
+				_jobs = maxi(int(value), 1)
+			"--part":
+				part = value
+			"--out":
+				out = value
 		i += 2
 	var content: ContentDB = ContentDB.new()
 	content.load_from_dir()
+	if part != "":
+		POOL.work(content, POOL.jobs(styles_text, runs, seed_value), part, out)
+		quit(0)
+		return
 	var styles: Array[String] = ["efficient", "casual", "impatient"]
 	if styles_text != "all":
 		styles = [styles_text]
 	var failed: int = 0
-	var bot_script: GDScript = load("res://tools/bot_player.gd")
 	for style: String in styles:
-		failed += _run_style(content, style, runs, seed_value, bot_script)
+		failed += _run_style(content, style, runs, seed_value)
 	failed += _combat_contracts(content, seed_value)
 	failed += _offline_contract(content)
 	failed += _root_contract(content, seed_value)
 	if soft_runs > 0:
-		failed += _soft_sweep(content, soft_runs, seed_value, bot_script)
+		failed += _soft_sweep(content, soft_runs, seed_value)
 	quit(0 if failed == 0 else 1)
 
 
-func _run_style(
-	content: ContentDB, style: String, runs: int, seed_value: int, bot_script: GDScript
-) -> int:
+func _run_style(content: ContentDB, style: String, runs: int, seed_value: int) -> int:
 	var first_minor: Array[float] = []
 	var qi_times: Array[float] = []
 	var found_times: Array[float] = []
@@ -60,24 +71,14 @@ func _run_style(
 	var reached: int = 0
 	var life_left: Array[float] = []
 	var stones_hour: Array[float] = []
-	for n: int in runs:
-		var bot: RefCounted = bot_script.new(content, style, seed_value + n)
-		var row: Dictionary = bot.play()
+	for row: Dictionary in POOL.gather(content, style, runs, seed_value, _jobs):
 		if bool(row.get("soft_lock", false)):
 			locks += 1
 		var times: Dictionary = row.get("times", {})
 		if not times.has("nascent_soul"):
-			print(
-				(
-					"miss style=%s seed=%d realm=%s h=%.2f"
-					% [
-						style,
-						seed_value + n,
-						str(row.get("realm_id", "")),
-						float(row.get("elapsed_s", 0.0)) / 3600.0
-					]
-				)
-			)
+			var hours: float = float(row.get("elapsed_s", 0.0)) / 3600.0
+			var where: String = str(row.get("realm_id", ""))
+			print("miss style=%s seed=%d realm=%s h=%.2f" % [style, row["seed"], where, hours])
 		if times.has("first_minor"):
 			first_minor.append(float(times["first_minor"]) / 60.0)
 		if times.has("qi_condensation"):
@@ -92,8 +93,7 @@ func _run_style(
 			life_left.append(float(row.get("lifespan_left", 0.0)))
 			_rank_worst = maxi(_rank_worst, int(row.get("rank", 0)))
 		stones_hour.append(float(row.get("stones_per_hour", 0.0)))
-		if (n + 1) % 25 == 0:
-			print("progress style=%s done=%d/%d" % [style, n + 1, runs])
+
 	print("style=%s runs=%d nascent=%d soft_locks=%d" % [style, runs, reached, locks])
 	print("t_first_minor_median_min=%.2f" % _median(first_minor))
 	print("t_qi_median_min=%.2f" % _median(qi_times))
@@ -227,19 +227,14 @@ func _root_contract(content: ContentDB, seed_value: int) -> int:
 	return fail
 
 
-func _soft_sweep(content: ContentDB, runs: int, seed_value: int, bot_script: GDScript) -> int:
+func _soft_sweep(content: ContentDB, runs: int, seed_value: int) -> int:
 	var locks: int = 0
-	var styles: Array[String] = ["efficient", "casual", "impatient"]
-	for n: int in runs:
-		var style: String = styles[n % styles.size()]
-		var bot: RefCounted = bot_script.new(content, style, seed_value + n)
-		var row: Dictionary = bot.play()
+	var rows: Array = POOL.gather(content, "mixed", runs, seed_value, _jobs)
+	for row: Dictionary in rows:
 		if bool(row.get("soft_lock", false)):
 			locks += 1
-		if (n + 1) % 50 == 0:
-			print("progress soft done=%d/%d locks=%d" % [n + 1, runs, locks])
-	print("soft_sweep runs=%d locks=%d" % [runs, locks])
-	return 0 if locks == 0 else 1
+	print("soft_sweep runs=%d locks=%d" % [rows.size(), locks])
+	return 0 if locks == 0 and rows.size() == runs else 1
 
 
 func _win_rate(

@@ -16,6 +16,16 @@ func test_balance_bot_early_contracts() -> void:
 	assert_lt(float(times["qi_condensation"]) / 60.0, 15.0)
 
 
+func test_balance_pool_restores_seed_order() -> void:
+	var pool: GDScript = load("res://tools/balance_pool.gd")
+	var list: Array = pool.jobs("mixed", 7, 10)
+	assert_eq(list[4], ["casual", 14])
+	var parts: Array = [[], [], []]
+	for i: int in list.size():
+		parts[i % 3].append(list[i])
+	assert_eq(pool.merge(parts, 7), list)
+
+
 func test_content_counts_hold() -> void:
 	var content: ContentDB = ContentDB.new()
 	content.load_from_dir()
