@@ -11,18 +11,19 @@ func build() -> void:
 	backdrop("cave", 0.7)
 	header(tr("ui.alchemy"))
 	_pick = BagInfo.recipe_for(db(), arg) if not db().recipes.has(arg) else arg
-	var stage: Control = Ui.area(380)
+	var stage: Control = Ui.area(300)
+	stage.custom_minimum_size.x = 300
+	stage.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var mid: Vector2 = Vector2(0.5, 0.5)
 	_fire = Kit.glow(Tokens.element("fire", 0.6))
-	stage.add_child(Kit.pin(_fire, Vector2(0.5, 0.5), Vector2(560, 560)))
+	stage.add_child(Kit.pin(_fire, mid, Vector2(420, 420)))
 	Ui.pulse(_fire, 0.5, 1.0, 1.2)
-	_ring = Ring.new(Tokens.c("gold"), 14)
-	stage.add_child(Kit.pin(_ring, Vector2(0.5, 0.5), Vector2(370, 370)))
-	stage.add_child(Kit.pin(Kit.picture(Kit.art("furnace")), Vector2(0.5, 0.5), Vector2(280, 290)))
-	_status = Kit.label("", "LabelGold", true)
+	_ring = Ring.new(Tokens.c("gold"), 12)
+	stage.add_child(Kit.pin(_ring, mid, Vector2(290, 290)))
+	stage.add_child(Kit.pin(Kit.picture(Kit.art("furnace")), mid, Vector2(220, 230)))
+	_status = Kit.label("", "LabelHeading")
 	_tox = Kit.col()
-	body.add_child(stage)
-	body.add_child(_status)
-	body.add_child(_tox)
+	body.add_child(Kit.panel("PanelLacquer", Look.hero(stage, [_status, _tox])))
 	scroller()
 
 
