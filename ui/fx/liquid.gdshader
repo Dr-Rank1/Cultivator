@@ -22,7 +22,7 @@ void fragment() {
 	float in_front = smoothstep(front, front + 0.01, UV.y);
 	float in_back = smoothstep(back, back + 0.01, UV.y);
 	vec3 col = mix(bright.rgb, deep.rgb, smoothstep(front, 1.1, UV.y));
-	col += vec3(0.25) * smoothstep(0.03, 0.0, abs(UV.y - front - 0.01));
+	col += vec3(0.1, 0.25, 0.2) * smoothstep(0.035, 0.0, abs(UV.y - front - 0.01));
 	for (int i = 0; i < 8; i++) {
 		float f = float(i);
 		vec2 b = vec2(0.2 + 0.6 * hash(f + 1.0), 1.0 - fract(t * (0.3 + 0.3 * hash(f)) + hash(f + 7.0)));

@@ -37,13 +37,13 @@ func _init() -> void:
 	var front: Control = _layer(Ui.area())
 	var pine: TextureRect = Kit.picture(Look.night("pine"))
 	front.add_child(Kit.pin(pine, Vector2(0.0, 0.42), Vector2(420, 620), Vector2(90, 0)))
-	_light = Kit.glow(Tokens.c("gold", 0.35))
+	_light = Kit.glow(Tokens.c("gold", 0.22))
 	_light.modulate.a = 0.0
 	add_child(Kit.fill(_light, -200))
 	add_child(Ui.fade(Tokens.c("ink-night"), 0.0, 0.22, true))
-	add_child(Ui.fade(Tokens.c("ink-night"), 0.5, 0.75))
+	add_child(Ui.fade(Tokens.c("ink-night"), 0.42, 0.7))
 	var floor_fill: ColorRect = Ui.veil(Tokens.c("ink-night"))
-	floor_fill.anchor_top = 0.75
+	floor_fill.anchor_top = 0.7
 	add_child(floor_fill)
 
 
@@ -68,7 +68,7 @@ func show_realm(realm_id: String) -> void:
 func brighten(on: bool) -> void:
 	var tw: Tween = Ui.tween(self).set_parallel()
 	tw.tween_property(_light, "modulate:a", 1.0 if on else 0.0, 0.6)
-	var k: float = 1.35 if on else 1.0
+	var k: float = 1.15 if on else 1.0
 	tw.tween_property(_far, "self_modulate", Color(k, k, k), 0.6)
 
 

@@ -19,16 +19,25 @@ func _init() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	custom_minimum_size.y = 420
 	_period = Game.content.tuning_float("breath_period_s", 2.4)
-	var ledge: TextureRect = Kit.picture(Kit.art("ledge"))
-	ledge.stretch_mode = TextureRect.STRETCH_SCALE
-	add_child(Kit.pin(ledge, Vector2(0.2, 1.0), Vector2(1100, 420), Vector2(0, 150)))
+	var seat: Vector2 = Vector2(0.4, 1.0)
 	var melt: TextureRect = Ui.fade(Tokens.c("ink-night"), 1.0, 1.0)
-	melt.offset_top = 120
-	melt.offset_bottom = 370
+	melt.offset_top = -200
+	melt.offset_bottom = 200
 	melt.offset_left = -40
 	melt.offset_right = 40
 	add_child(melt)
-	var seat: Vector2 = Vector2(0.4, 1.0)
+	var ground: ColorRect = Ui.veil(Tokens.c("ink-night"))
+	ground.anchor_top = 1.0
+	ground.offset_top = 199
+	ground.offset_bottom = 900
+	ground.offset_left = -40
+	ground.offset_right = 40
+	add_child(ground)
+	for i: int in 2:
+		var mound: TextureRect = Kit.picture(Kit.tex("glow"))
+		mound.stretch_mode = TextureRect.STRETCH_SCALE
+		mound.self_modulate = Tokens.c("ink-night")
+		add_child(Kit.pin(mound, seat, Vector2(1300, 360), Vector2(0, 20)))
 	_aura = Kit.glow(tint)
 	add_child(Kit.pin(_aura, seat, Vector2(760, 760), Vector2(0, -220)))
 	Ui.pulse(_aura, 0.55, 1.0, Tokens.t("breath"))
@@ -77,9 +86,13 @@ func _process(delta: float) -> void:
 func _draw_fx() -> void:
 	var core: Vector2 = dantian()
 	var mote: Texture2D = Kit.tex("glow")
-	_fx.draw_set_transform(core + Vector2(0, 120), 0.0, Vector2(1.0, 0.25))
-	_fx.draw_arc(Vector2.ZERO, 250, 0, TAU, 64, Color(tint, 0.8), 8.0, true)
-	_fx.draw_arc(Vector2.ZERO, 200, 0, TAU, 64, Color(tint, 0.4), 6.0, true)
+	var pool: Vector2 = core + Vector2(0, 120)
+	_fx.draw_texture_rect(
+		mote, Rect2(pool - Vector2(360, 90), Vector2(720, 180)), false, Color(tint, 0.5)
+	)
+	_fx.draw_set_transform(pool, 0.0, Vector2(1.0, 0.2))
+	_fx.draw_arc(Vector2.ZERO, 240, 0, TAU, 64, Color(tint, 0.6), 8.0, true)
+	_fx.draw_arc(Vector2.ZERO, 190, 0, TAU, 64, Color(tint, 0.3), 6.0, true)
 	_fx.draw_set_transform(Vector2.ZERO)
 	_fx.draw_texture_rect(mote, Rect2(core - Vector2(70, 70), Vector2(140, 140)), false, tint)
 	if not Settings.reduced_motion:
@@ -106,5 +119,5 @@ func _draw_fx() -> void:
 	for r: Array in _ripples:
 		var k: float = r[0]
 		var c: Color = r[1]
-		var reach: float = 200.0 if Settings.reduced_motion else 170.0 + k * 900.0 * float(r[2])
+		var reach: float = 200.0 if Settings.reduced_motion else 170.0 + k * 500.0 * float(r[2])
 		_fx.draw_arc(core, reach, 0, TAU, 72, Color(c, 1.0 - k), 14.0 * (1.0 - k) + 2.0, true)

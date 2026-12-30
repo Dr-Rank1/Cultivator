@@ -25,8 +25,8 @@ func _init() -> void:
 	Kit.fill(liquid, 62)
 	_mat = ShaderMaterial.new()
 	_mat.shader = load("res://ui/fx/liquid.gdshader")
-	_mat.set_shader_parameter("deep", Tokens.c("jade-deep"))
-	_mat.set_shader_parameter("bright", Tokens.c("jade"))
+	_mat.set_shader_parameter("deep", Tokens.c("jade-ink").lerp(Tokens.c("ink-night"), 0.4))
+	_mat.set_shader_parameter("bright", Tokens.c("jade-deep"))
 	_mat.set_shader_parameter("motion", 0.0 if Settings.reduced_motion else 1.0)
 	liquid.material = _mat
 	add_child(liquid)
@@ -37,7 +37,12 @@ func _init() -> void:
 	_value.add_theme_color_override("font_outline_color", Tokens.c("ink-night"))
 	_value.add_theme_constant_override("outline_size", 14)
 	_cost = Kit.line("", "LabelScene")
-	var box: VBoxContainer = Kit.col([_value, _cost], -8)
+	_cost.add_theme_constant_override("outline_size", 14)
+	var shade: TextureRect = Kit.picture(Kit.tex("glow"))
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.self_modulate = Tokens.c("ink-night", 0.9)
+	add_child(Kit.pin(shade, Vector2(0.5, 0.5), Vector2(280, 200)))
+	var box: VBoxContainer = Kit.col([_value, _cost], 0)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(Kit.fill(box))
