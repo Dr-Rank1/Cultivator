@@ -90,6 +90,7 @@ func _tour() -> void:
 	await _home(s)
 	for id: String in Nav.PAGES:
 		if id not in ["cultivate", "realm"] and _want(id):
+			CeremonyDirector.main.clear()
 			shell.call("go", id)
 			await _shot(id, 1.2)
 	await More.new(self).run()
@@ -97,6 +98,7 @@ func _tour() -> void:
 
 func _home(s: GameState) -> void:
 	if _want("home"):
+		CeremonyDirector.main.hold(true)
 		await _shot("home")
 		var page: Control = shell.get("page")
 		page.call("_on_action")
@@ -110,6 +112,8 @@ func _home(s: GameState) -> void:
 		await _shot("home_full", 1.0)
 		s.qi = keep
 		shell.call("refresh")
+		CeremonyDirector.main.clear()
+		CeremonyDirector.main.hold(false)
 	if _want("cer") or ",".join(only).contains("cer_"):
 		var specs: Dictionary = Stage.ceremonies()
 		for id: String in specs:
