@@ -83,20 +83,31 @@ func apply_command(kind: String, payload: Dictionary = {}) -> SimResult:
 
 
 func tick() -> void:
-	if state.outcome != "ongoing":
+	var st: CombatState = state
+	if st.outcome != "ongoing":
 		return
-	state.tick += 1
-	_regen_and_guard()
-	_tick_actor(state.player)
-	_tick_actor(state.enemy)
-	_try_basic(state.player, state.enemy, true)
-	_try_basic(state.enemy, state.player, false)
-	_advance_intent()
+	st.tick += 1
+	var p: CombatActor = st.player
+	var e: CombatActor = st.enemy
+	p.qi = minf(p.max_qi, p.qi + p.max_qi * _tune.qi_regen)
+	if p.guarding:
+		_drain_guard()
+	_tick_actor(p)
+	_tick_actor(e)
+	if p.basic_cd <= 0:
+		_try_basic(p, e, true)
+	if e.basic_cd <= 0:
+		_try_basic(e, p, false)
+	if st.telegraph_left > 1 and not e.staggered:
+		st.telegraph_left -= 1
+	else:
+		_advance_intent()
 	if _has_phases:
-		CombatHit.update_phase(state, _enemy_record)
-	if state.player.resonance > 0:
-		state.resonance_ticks += 1
-	_check_end()
+		CombatHit.update_phase(st, _enemy_record)
+	if p.resonance > 0:
+		st.resonance_ticks += 1
+	if e.hp <= 0.0 or p.hp <= 0.0 or st.tick >= _max_fight:
+		_check_end()
 
 
 func snapshot() -> Dictionary:
@@ -185,12 +196,7 @@ func _cast(technique_id: String) -> SimResult:
 	return SimResult.success()
 
 
-func _regen_and_guard() -> void:
-	state.player.qi = minf(
-		state.player.max_qi, state.player.qi + state.player.max_qi * _tune.qi_regen
-	)
-	if not state.player.guarding:
-		return
+func _drain_guard() -> void:
 	state.player.qi = maxf(0.0, state.player.qi - state.player.max_qi * _tune.guard_drain)
 	if state.player.qi <= 0.0:
 		state.player.guarding = false
