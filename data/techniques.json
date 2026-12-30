@@ -20,12 +20,7 @@
       "cooldown_ticks": 30,
       "power": 8.0,
       "targeting": "single",
-      "effects": [
-        {
-          "kind": "status",
-          "status": "entangle"
-        }
-      ]
+      "effects": [{"kind": "status", "status": "entangle"}]
     },
     {
       "id": "cinder_palm",
@@ -47,12 +42,7 @@
       "cooldown_ticks": 32,
       "power": 9.0,
       "targeting": "single",
-      "effects": [
-        {
-          "kind": "status",
-          "status": "burn"
-        }
-      ]
+      "effects": [{"kind": "status", "status": "burn"}]
     },
     {
       "id": "stone_fist",
@@ -74,12 +64,7 @@
       "cooldown_ticks": 36,
       "power": 10.0,
       "targeting": "area",
-      "effects": [
-        {
-          "kind": "status",
-          "status": "stagger"
-        }
-      ]
+      "effects": [{"kind": "status", "status": "stagger"}]
     },
     {
       "id": "iron_needle",
@@ -101,12 +86,7 @@
       "cooldown_ticks": 34,
       "power": 8.0,
       "targeting": "single",
-      "effects": [
-        {
-          "kind": "status",
-          "status": "sunder"
-        }
-      ]
+      "effects": [{"kind": "status", "status": "sunder"}]
     },
     {
       "id": "mist_needle",
@@ -128,12 +108,7 @@
       "cooldown_ticks": 30,
       "power": 8.0,
       "targeting": "single",
-      "effects": [
-        {
-          "kind": "status",
-          "status": "chill"
-        }
-      ]
+      "effects": [{"kind": "status", "status": "chill"}]
     },
     {
       "id": "azure_cut",
@@ -158,7 +133,7 @@
       "cooldown_ticks": 28,
       "power": 12.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "shield", "frac": 0.1}],
       "sect_id": "azure_sword",
       "rank_needed": 0,
       "learn_cost": 16
@@ -172,7 +147,7 @@
       "cooldown_ticks": 26,
       "power": 14.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "status", "status": "entangle"}],
       "sect_id": "azure_sword",
       "rank_needed": 1,
       "learn_cost": 24
@@ -186,7 +161,7 @@
       "cooldown_ticks": 30,
       "power": 18.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "status", "status": "sunder"}],
       "sect_id": "azure_sword",
       "rank_needed": 1,
       "learn_cost": 32
@@ -200,7 +175,7 @@
       "cooldown_ticks": 34,
       "power": 20.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "resource", "amount": 8}],
       "sect_id": "azure_sword",
       "rank_needed": 2,
       "learn_cost": 48
@@ -214,7 +189,7 @@
       "cooldown_ticks": 38,
       "power": 24.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "status", "status": "sunder"}, {"kind": "damage", "frac": 0.02}],
       "sect_id": "azure_sword",
       "rank_needed": 3,
       "learn_cost": 72
@@ -242,7 +217,7 @@
       "cooldown_ticks": 28,
       "power": 11.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "status", "status": "entangle"}],
       "sect_id": "jade_furnace",
       "rank_needed": 0,
       "learn_cost": 16
@@ -256,7 +231,7 @@
       "cooldown_ticks": 26,
       "power": 17.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "status", "status": "burn"}],
       "sect_id": "jade_furnace",
       "rank_needed": 1,
       "learn_cost": 24
@@ -270,7 +245,7 @@
       "cooldown_ticks": 30,
       "power": 13.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "heal", "frac": 0.08}],
       "sect_id": "jade_furnace",
       "rank_needed": 1,
       "learn_cost": 32
@@ -284,7 +259,7 @@
       "cooldown_ticks": 34,
       "power": 21.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "status", "status": "burn"}],
       "sect_id": "jade_furnace",
       "rank_needed": 2,
       "learn_cost": 48
@@ -298,7 +273,7 @@
       "cooldown_ticks": 36,
       "power": 19.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "dispel"}, {"kind": "heal", "frac": 0.08}],
       "sect_id": "jade_furnace",
       "rank_needed": 3,
       "learn_cost": 72
@@ -312,7 +287,7 @@
       "cooldown_ticks": 24,
       "power": 13.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "shield", "frac": 0.1}],
       "sect_id": "iron_mountain",
       "rank_needed": 0,
       "learn_cost": 10
@@ -340,7 +315,7 @@
       "cooldown_ticks": 30,
       "power": 12.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "shield", "frac": 0.14}],
       "sect_id": "iron_mountain",
       "rank_needed": 1,
       "learn_cost": 24
@@ -354,7 +329,7 @@
       "cooldown_ticks": 32,
       "power": 18.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "resource", "amount": 10}],
       "sect_id": "iron_mountain",
       "rank_needed": 1,
       "learn_cost": 32
@@ -368,7 +343,7 @@
       "cooldown_ticks": 34,
       "power": 20.0,
       "targeting": "single",
-      "effects": [],
+      "effects": [{"kind": "status", "status": "stagger"}],
       "sect_id": "iron_mountain",
       "rank_needed": 2,
       "learn_cost": 48
@@ -381,8 +356,8 @@
       "qi_cost": 8.0,
       "cooldown_ticks": 38,
       "power": 23.0,
-      "targeting": "single",
-      "effects": [],
+      "targeting": "area",
+      "effects": [{"kind": "status", "status": "sunder"}],
       "sect_id": "iron_mountain",
       "rank_needed": 3,
       "learn_cost": 72
@@ -418,7 +393,7 @@
       "cooldown_ticks": 28,
       "power": 12.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "shield", "frac": 0.1}]
     },
     {
       "id": "crane_step",
@@ -429,7 +404,7 @@
       "cooldown_ticks": 24,
       "power": 15.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "dispel"}]
     },
     {
       "id": "well_bind",
@@ -440,7 +415,7 @@
       "cooldown_ticks": 30,
       "power": 11.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "chill"}]
     },
     {
       "id": "mist_palm",
@@ -462,7 +437,7 @@
       "cooldown_ticks": 22,
       "power": 17.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "entangle"}]
     },
     {
       "id": "goat_charge",
@@ -473,18 +448,18 @@
       "cooldown_ticks": 32,
       "power": 18.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "stagger"}]
     },
     {
       "id": "moth_dust",
       "name_key": "technique.moth_dust",
       "realm_id": "qi_condensation",
-      "element": "metal",
+      "element": "fire",
       "qi_cost": 8.0,
       "cooldown_ticks": 26,
       "power": 13.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "burn"}]
     },
     {
       "id": "stone_wave",
@@ -494,7 +469,7 @@
       "qi_cost": 12.0,
       "cooldown_ticks": 34,
       "power": 19.0,
-      "targeting": "single",
+      "targeting": "area",
       "effects": []
     },
     {
@@ -505,7 +480,7 @@
       "qi_cost": 14.0,
       "cooldown_ticks": 28,
       "power": 24.0,
-      "targeting": "single",
+      "targeting": "area",
       "effects": []
     },
     {
@@ -517,7 +492,7 @@
       "cooldown_ticks": 30,
       "power": 26.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "sunder"}]
     },
     {
       "id": "lotus_ward",
@@ -528,7 +503,7 @@
       "cooldown_ticks": 26,
       "power": 18.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "shield", "frac": 0.12}, {"kind": "heal", "frac": 0.04}]
     },
     {
       "id": "drowned_chain",
@@ -539,7 +514,7 @@
       "cooldown_ticks": 34,
       "power": 22.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "chill"}]
     },
     {
       "id": "lantern_burst",
@@ -549,8 +524,8 @@
       "qi_cost": 15.0,
       "cooldown_ticks": 28,
       "power": 25.0,
-      "targeting": "single",
-      "effects": []
+      "targeting": "area",
+      "effects": [{"kind": "status", "status": "burn"}]
     },
     {
       "id": "silt_grasp",
@@ -561,7 +536,7 @@
       "cooldown_ticks": 32,
       "power": 20.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "stagger"}]
     },
     {
       "id": "rime_spear",
@@ -572,18 +547,18 @@
       "cooldown_ticks": 30,
       "power": 30.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "chill"}]
     },
     {
       "id": "ruin_bell",
       "name_key": "technique.ruin_bell",
       "realm_id": "nascent_soul",
-      "element": "earth",
+      "element": "fire",
       "qi_cost": 17.0,
       "cooldown_ticks": 34,
       "power": 28.0,
-      "targeting": "single",
-      "effects": []
+      "targeting": "area",
+      "effects": [{"kind": "status", "status": "burn"}]
     },
     {
       "id": "frost_veil",
@@ -594,7 +569,7 @@
       "cooldown_ticks": 28,
       "power": 24.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "shield", "frac": 0.14}, {"kind": "dispel"}]
     },
     {
       "id": "snow_arc",
@@ -605,7 +580,7 @@
       "cooldown_ticks": 26,
       "power": 29.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "sunder"}]
     },
     {
       "id": "sentinel_slam",
@@ -616,18 +591,18 @@
       "cooldown_ticks": 36,
       "power": 32.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "stagger"}]
     },
     {
       "id": "ice_needle",
       "name_key": "technique.ice_needle",
       "realm_id": "nascent_soul",
-      "element": "water",
+      "element": "wood",
       "qi_cost": 15.0,
       "cooldown_ticks": 22,
       "power": 27.0,
       "targeting": "single",
-      "effects": []
+      "effects": [{"kind": "status", "status": "entangle"}]
     }
   ]
 }

@@ -16,6 +16,7 @@ var _selected: String = ""
 var _wander: Button
 var _meta: Label
 var _node_buttons: Dictionary = {}
+var _journey: JourneyPanel
 
 
 func _ready() -> void:
@@ -35,6 +36,15 @@ func _ready() -> void:
 	var realm: Button = InkTheme.button(tr("ui.secret_realm"))
 	realm.pressed.connect(func() -> void: realm_requested.emit())
 	_column.add_child(realm)
+	_journey = JourneyPanel.new()
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	_column.add_child(row)
+	for pair: Array in [["ui.techniques", "loadout"], ["ui.puppet", "puppet"]]:
+		var open: Button = InkTheme.button(tr(str(pair[0])))
+		open.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		open.pressed.connect(_journey.open.bind(str(pair[1])))
+		row.add_child(open)
 	_build_map()
 	_sheet = PanelContainer.new()
 	_sheet.visible = false
@@ -67,6 +77,7 @@ func _attach_sheet() -> void:
 		host = host.get_parent()
 	if _sheet.get_parent() == null:
 		host.add_child(_sheet)
+		host.add_child(_journey)
 
 
 func refresh() -> void:
@@ -108,12 +119,13 @@ func _build_map() -> void:
 
 
 func sheet_open() -> bool:
-	return _sheet != null and _sheet.visible
+	return _sheet != null and (_sheet.visible or _journey.visible)
 
 
 func close_sheet() -> void:
 	if _sheet != null:
 		_sheet.visible = false
+		_journey.visible = false
 
 
 func _open_sheet(node_id: String) -> void:
@@ -122,6 +134,9 @@ func _open_sheet(node_id: String) -> void:
 	_sheet_title.text = tr(str(node.get("name_key", node_id)))
 	var block: String = WorldMath.block_key(Game.sim.state, Game.content, node_id)
 	_sheet_body.text = tr(block) if block != "" else tr("ui.node_ready")
+	var detail: String = JourneyText.node(node_id)
+	if detail != "":
+		_sheet_body.text += "\n\n" + detail
 	_explore.disabled = block != ""
 	_sheet.visible = true
 
@@ -138,7 +153,8 @@ func _on_explore() -> void:
 	elif action == "event":
 		event_requested.emit(str(result.data.get("event_id", "")), str(result.data.get("file", "")))
 	else:
-		toast_requested.emit(tr("ui.toast_loot"))
+		var found: PackedStringArray = JourneyText.loot(result.data)
+		toast_requested.emit(tr("ui.toast_loot") if found.is_empty() else "\n".join(found))
 	refresh()
 
 

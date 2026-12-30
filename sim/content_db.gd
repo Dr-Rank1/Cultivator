@@ -36,6 +36,7 @@ var achievements: Dictionary = {}
 var mandates: Dictionary = {}
 var tutorial_steps: Array = []
 var tutorial_hints: Array = []
+var drops: Dictionary = {}
 var load_errors: Array[String] = []
 
 
@@ -56,6 +57,7 @@ func load_from_dir(root: String = "res://data") -> void:
 	var loot_file: Dictionary = _read_json(root.path_join("loot.json"))
 	loot_tables = _index_by_id(loot_file.get("tables", []), "loot")
 	world_tuning = _read_json(root.path_join("tuning/world.json"))
+	drops = _read_json(root.path_join("drops.json"))
 	var world_file: Dictionary = _read_json(root.path_join("world.json"))
 	_load_world(world_file)
 	var event_file: Dictionary = _read_json(root.path_join("events/index.json"))

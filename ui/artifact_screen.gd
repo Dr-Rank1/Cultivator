@@ -7,6 +7,11 @@ signal closed
 var _body: RichTextLabel
 var _list: VBoxContainer
 var _selected: String = ""
+var _element: String = "wood"
+var _equip_btn: Button
+var _refine_btn: Button
+var _element_btn: Button
+var _error_key: String = ""
 
 
 func _ready() -> void:
@@ -55,10 +60,17 @@ func _ready() -> void:
 	_body.custom_minimum_size = Vector2(0, 200)
 	_body.fit_content = true
 	column.add_child(_body)
-	_add_action(column, tr("ui.equip"), _equip)
-	_add_action(column, tr("ui.refine"), _refine)
-	_add_action(column, tr("ui.upgrade"), _upgrade)
-	_add_action(column, tr("ui.dismantle"), _dismantle)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	column.add_child(grid)
+	_equip_btn = _add_action(grid, tr("ui.equip"), _equip)
+	_add_action(grid, tr("ui.dismantle"), _dismantle)
+	_element_btn = _add_action(grid, "", _next_element)
+	_refine_btn = _add_action(grid, tr("ui.refine"), _refine)
+	var cost: String = NumberFormat.format(Game.content.item_float("upgrade_stones", 25.0))
+	_add_action(column, tr("ui.upgrade_cost") % cost, _upgrade)
 	var close_btn: Button = InkTheme.button(tr("ui.close"))
 	close_btn.pressed.connect(_close)
 	column.add_child(close_btn)
@@ -79,10 +91,28 @@ func refresh() -> void:
 			continue
 		var row: Dictionary = row_raw
 		var def: Dictionary = Game.content.artifacts.get(str(row.get("def_id", "")), {})
-		var button: Button = InkTheme.button(tr(str(def.get("name_key", row.get("def_id", "")))))
-		button.pressed.connect(_select.bind(str(row.get("uid", ""))))
+		var uid: String = str(row.get("uid", ""))
+		var text: String = (
+			"%s · %s"
+			% [tr(str(def.get("name_key", ""))), tr("rarity.%s" % str(row.get("rarity", "mortal")))]
+		)
+		if Game.sim.state.equipped.values().has(uid):
+			text += " · " + tr("ui.equipped")
+		var button: Button = InkTheme.button(("● " if uid == _selected else "") + text)
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.mouse_filter = Control.MOUSE_FILTER_PASS
+		button.pressed.connect(_select.bind(uid))
 		_list.add_child(button)
+	if Game.sim.state.owned_artifacts.is_empty():
+		_list.add_child(InkTheme.label(tr("ui.no_artifacts"), 32, InkTheme.INK_SOFT))
+	var worn: bool = _selected != "" and Game.sim.state.equipped.values().has(_selected)
+	_equip_btn.text = tr("ui.unequip" if worn else "ui.equip")
+	var element: String = "%s %s" % [InkTheme.element_glyph(_element), tr("element.%s" % _element)]
+	_element_btn.text = tr("ui.inlay_element") % element
+	_refine_btn.text = tr("ui.refine_with") % tr("element.%s" % _element)
 	_body.text = _compare_text()
+	if _error_key != "":
+		_body.text = "[color=#B23A2F]%s[/color]\n%s" % [tr(_error_key), _body.text]
 
 
 func _compare_text() -> String:
@@ -93,16 +123,32 @@ func _compare_text() -> String:
 		return "\n".join(lines)
 	var inst: Dictionary = ArtifactFlow.find(Game.sim.state, _selected)
 	var def: Dictionary = Game.content.artifacts.get(str(inst.get("def_id", "")), {})
-	lines.append(tr(str(def.get("name_key", ""))))
-	lines.append(tr("rarity.%s" % str(inst.get("rarity", "mortal"))))
+	(
+		lines
+		. append(
+			(
+				"%s · %s · %s"
+				% [
+					tr(str(def.get("name_key", ""))),
+					tr("ui.slot_%s" % str(def.get("slot", ""))),
+					tr("rarity.%s" % str(inst.get("rarity", "mortal"))),
+				]
+			)
+		)
+	)
+	var inlays: Array = inst.get("inlays", [])
+	if not inlays.is_empty():
+		var marks: PackedStringArray = PackedStringArray()
+		for raw: Variant in inlays:
+			marks.append(InkTheme.element_glyph(str(raw)))
+		lines.append(tr("ui.inlays") % " ".join(marks))
+		var bonus: String = JourneyText.pct(Game.content.item_float("inlay_elem_bonus", 0.08))
+		lines.append(tr("ui.inlay_hint") % [tr("element.%s" % str(def.get("element", ""))), bonus])
 	var next: Dictionary = _totals_if_equipped(_selected)
 	lines.append(_delta_line(tr("ui.qi_per_second"), now, next, "qi", false))
 	lines.append(_delta_line(tr("ui.atk"), now, next, "atk", false))
 	lines.append(_delta_line(tr("ui.hp"), now, next, "hp", false))
 	lines.append(_delta_line(tr("ui.cooldown"), now, next, "cooldown", true))
-	var slot: String = str(def.get("slot", ""))
-	if str(Game.sim.state.equipped.get(slot, "")) == _selected:
-		lines.append(tr("ui.unequip"))
 	return "\n".join(lines)
 
 
@@ -143,47 +189,63 @@ func _totals_if_equipped(uid: String) -> Dictionary:
 	return totals
 
 
-func _add_action(column: VBoxContainer, text: String, handler: Callable) -> void:
+func _add_action(box: Control, text: String, handler: Callable) -> Button:
 	var button: Button = InkTheme.button(text)
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.set_meta("base_font", 32)
+	button.add_theme_font_size_override("font_size", Settings.font_size(32))
 	button.pressed.connect(handler)
-	column.add_child(button)
+	box.add_child(button)
+	return button
+
+
+func _def() -> Dictionary:
+	var inst: Dictionary = ArtifactFlow.find(Game.sim.state, _selected)
+	return Game.content.artifacts.get(str(inst.get("def_id", "")), {})
 
 
 func _select(uid: String) -> void:
 	_selected = uid
+	_error_key = ""
+	_element = str(_def().get("element", Game.sim.state.root_primary))
+	refresh()
+
+
+func _next_element() -> void:
+	var at: int = CombatMath.ELEMENTS.find(_element)
+	_element = CombatMath.ELEMENTS[(at + 1) % CombatMath.ELEMENTS.size()]
+	refresh()
+
+
+func _send(kind: String, payload: Dictionary) -> void:
+	if _selected == "":
+		return
+	payload["uid"] = _selected
+	var result: SimResult = Game.send(SimCommand.new(kind, payload))
+	_error_key = "" if result.ok else result.error_key
 	refresh()
 
 
 func _equip() -> void:
-	if _selected == "":
-		return
-	Game.send(SimCommand.new("equip_artifact", {"uid": _selected}))
-	refresh()
+	if _selected != "" and Game.sim.state.equipped.values().has(_selected):
+		_send("unequip_artifact", {"slot": str(_def().get("slot", ""))})
+	else:
+		_send("equip_artifact", {})
 
 
 func _refine() -> void:
-	if _selected == "":
-		return
-	Game.send(
-		SimCommand.new(
-			"refine_artifact",
-			{"uid": _selected, "index": 0, "element": Game.sim.state.root_primary}
-		)
+	var inst: Dictionary = ArtifactFlow.find(Game.sim.state, _selected)
+	_send(
+		"refine_artifact", {"index": ArtifactFlow.free_inlay(inst, _element), "element": _element}
 	)
-	refresh()
 
 
 func _upgrade() -> void:
-	if _selected == "":
-		return
-	Game.send(SimCommand.new("upgrade_artifact", {"uid": _selected}))
-	refresh()
+	_send("upgrade_artifact", {})
 
 
 func _dismantle() -> void:
-	if _selected == "":
-		return
-	Game.send(SimCommand.new("dismantle_artifact", {"uid": _selected}))
+	_send("dismantle_artifact", {})
 	_selected = ""
 	refresh()
 

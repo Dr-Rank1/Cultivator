@@ -20,6 +20,7 @@ static func from_state(state: GameState, content: ContentDB) -> ModifierStack:
 	_add_artifacts(stack, state, content)
 	_add_sect(stack, state, content)
 	_add_mastery(stack, state, content)
+	Consumables.add_mods(stack, state)
 	return stack
 
 
@@ -28,6 +29,7 @@ static func apply_combat(combat: CombatSim, state: GameState, content: ContentDB
 		return
 	var stack: ModifierStack = from_state(state, content)
 	var hp: float = stack.total("hp", content.combat_float("player_hp", 120.0))
+	hp *= combat.state.player.realm_stat
 	var atk: float = stack.total("atk", content.combat_float("player_atk", 18.0))
 	combat.state.player.max_hp = hp
 	combat.state.player.hp = hp
@@ -70,17 +72,16 @@ static func _add_artifacts(stack: ModifierStack, state: GameState, content: Cont
 		var def: Dictionary = content.artifacts.get(str(inst.get("def_id", "")), {})
 		var source: String = "artifact.%s" % str(inst.get("def_id", uid))
 		var affixes: Variant = def.get("affixes", [])
+		var lift: float = ArtifactFlow.upgrade_lift(inst, def, content)
 		if typeof(affixes) == TYPE_ARRAY:
 			for affix_raw: Variant in affixes:
 				if typeof(affix_raw) != TYPE_DICTIONARY:
 					continue
 				var affix: Dictionary = affix_raw
-				stack.add_mod(
-					source,
-					str(affix.get("stat", "")),
-					str(affix.get("kind", "add")),
-					float(affix.get("amount", 0.0))
-				)
+				var kind: String = str(affix.get("kind", "add"))
+				var amount: float = float(affix.get("amount", 0.0))
+				amount = 1.0 + (amount - 1.0) * lift if kind == "mult" else amount * lift
+				stack.add_mod(source, str(affix.get("stat", "")), kind, amount)
 		_add_inlays(stack, inst, def, content, source)
 
 

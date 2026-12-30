@@ -85,31 +85,36 @@ static func hurt(
 		sim_state.damage_taken += left
 
 
+## Damage and statuses hit the target. Heal, shield, dispel, and resource help the caster.
 static func apply_effects(
 	sim_state: CombatState, content: ContentDB, target: CombatActor, effects: Variant
 ) -> void:
 	if typeof(effects) != TYPE_ARRAY or (effects as Array).is_empty():
 		return
+	var caster: CombatActor = sim_state.enemy if target == sim_state.player else sim_state.player
 	for row: Variant in effects:
 		if typeof(row) != TYPE_DICTIONARY:
 			continue
 		var effect: Dictionary = row
+		var amount: float = float(effect.get("amount", 0.0))
+		var frac: float = float(effect.get("frac", 0.0))
 		match str(effect.get("kind", "")):
 			"damage":
-				hurt(
-					sim_state, target, float(effect.get("amount", 0.0)), target == sim_state.player
-				)
+				hurt(sim_state, target, amount + target.max_hp * frac, target == sim_state.player)
 			"heal":
-				target.hp = minf(target.max_hp, target.hp + float(effect.get("amount", 0.0)))
+				caster.hp = minf(caster.max_hp, caster.hp + amount + caster.max_hp * frac)
 			"shield":
-				target.shield += float(effect.get("amount", 0.0))
+				var cap: float = caster.max_hp * content.combat_float("shield_cap_frac", 0.5)
+				caster.shield = minf(caster.shield + amount + caster.max_hp * frac, cap)
 			"status":
 				var status_id: String = str(effect.get("status", ""))
 				target.apply_status(status_id, status_ticks(content, status_id))
 			"dispel":
-				target.dispel()
+				caster.dispel()
 			"resource":
-				target.qi = clampf(target.qi + float(effect.get("amount", 0.0)), 0.0, target.max_qi)
+				caster.qi = clampf(caster.qi + amount, 0.0, caster.max_qi)
+				var drain: float = float(effect.get("drain", 0.0))
+				target.qi = maxf(target.qi - drain, 0.0)
 
 
 static func status_ticks(content: ContentDB, status_id: String) -> int:
@@ -177,6 +182,11 @@ static func intent_by_id(enemy_record: Dictionary, intent_id: String) -> Diction
 		if typeof(row) == TYPE_DICTIONARY and str((row as Dictionary).get("id", "")) == intent_id:
 			return row
 	return {}
+
+
+static func has_phases(enemy_record: Dictionary) -> bool:
+	var phases: Variant = enemy_record.get("phases", [])
+	return typeof(phases) == TYPE_ARRAY and not (phases as Array).is_empty()
 
 
 static func update_phase(sim_state: CombatState, enemy_record: Dictionary) -> void:

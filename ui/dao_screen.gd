@@ -49,6 +49,7 @@ func refresh() -> void:
 		_add_button(_lists, tr("ui.reincarnate"), _on_reincarnate)
 	if not state.dao_nodes.is_empty():
 		_add_button(_lists, tr("ui.dao_respec"), _on_respec)
+	_add_heavens()
 	_add_list(tr("ui.achievements"), Game.content.achievements, state.achievements)
 	_add_bestiary(state)
 	_add_codex(state)
@@ -143,6 +144,14 @@ func _add_mandates(state: GameState) -> void:
 			_lists, "%s  ·  %s" % [line, tail], _on_claim.bind(mandate_id)
 		)
 		claim.disabled = not bool(info["ready"])
+
+
+func _add_heavens() -> void:
+	_lists.add_child(InkTheme.label(tr("ui.heavens"), 36, InkTheme.INK, true))
+	_lists.add_child(InkTheme.label(tr("ui.heavens_hint"), 32, InkTheme.INK_SOFT))
+	for row: Dictionary in Game.content.drops.get("heavens", []):
+		var line: String = "○ %s" % tr(str(row.get("name_key", "")))
+		_lists.add_child(InkTheme.label(line, 32, InkTheme.INK_SOFT))
 
 
 func _add_list(title: String, rows: Dictionary, owned: Dictionary) -> void:

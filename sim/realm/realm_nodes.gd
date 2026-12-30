@@ -76,6 +76,15 @@ static func buy(state: GameState, content: ContentDB, rng: SimRng) -> SimResult:
 	return SimResult.success()
 
 
+## Walks past a merchant without buying.
+static func leave(state: GameState, content: ContentDB, rng: SimRng) -> SimResult:
+	var node: Dictionary = current(state)
+	if str(node.get("kind", "")) != "merchant" or str(state.realm_run.get("phase", "")) != "map":
+		return SimResult.fail("error.unknown_command")
+	_finish_floor(state, content, rng)
+	return SimResult.success()
+
+
 static func finish_floor(state: GameState, content: ContentDB, rng: SimRng) -> void:
 	_finish_floor(state, content, rng)
 
@@ -120,3 +129,8 @@ static func _heal(state: GameState, content: ContentDB, extra: float = 0.0) -> v
 static func _marks(state: GameState, amount: float) -> void:
 	var marks: float = float(state.realm_run.get("marks", 0.0)) + amount
 	state.realm_run["marks"] = maxf(marks, 0.0)
+
+
+static func can_buy(state: GameState, content: ContentDB) -> bool:
+	var cost: float = float(content.secret_tuning.get("merchant_cost", 8))
+	return float(state.realm_run.get("marks", 0.0)) + 0.0001 >= cost

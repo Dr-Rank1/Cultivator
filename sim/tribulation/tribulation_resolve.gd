@@ -28,6 +28,7 @@ static func _ascend(state: GameState, content: ContentDB) -> void:
 	state.injured = false
 	state.lifespan_years += content.lifespan_add(next_id)
 	state.qi = 0.0
+	Loadout.grant_realm(state, content)
 
 
 static func _wound(state: GameState) -> void:

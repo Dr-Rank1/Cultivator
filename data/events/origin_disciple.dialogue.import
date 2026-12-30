@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bck22r3xt8104"
+path="res://.godot/imported/origin_disciple.dialogue-d7c4aeb21fd32bb040d7f9f0b1ced9ef.tres"
+
+[deps]
+
+source_file="res://data/events/origin_disciple.dialogue"
+dest_files=["res://.godot/imported/origin_disciple.dialogue-d7c4aeb21fd32bb040d7f9f0b1ced9ef.tres"]
+
+[params]
+
+defaults=true

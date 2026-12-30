@@ -11,8 +11,8 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 		errors.append("expected 5 regions")
 	for region_id: String in db.region_order:
 		_validate_region(db, region_id, i18n_keys, errors)
-	if db.event_order.size() != 60:
-		errors.append("expected 60 events")
+	if db.event_order.size() != 66:
+		errors.append("expected 66 events")
 	for event_id: String in db.event_order:
 		_validate_event(db, event_id, i18n_keys, errors)
 	return errors
@@ -70,3 +70,6 @@ func _validate_event(
 	var region_id: String = str(event.get("region_id", ""))
 	if not db.regions.has(region_id):
 		errors.append("event %s bad region" % event_id)
+	var origin: String = str(event.get("origin", ""))
+	if origin != "" and not db.origins.has(origin):
+		errors.append("event %s bad origin" % event_id)

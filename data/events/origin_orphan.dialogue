@@ -1,0 +1,13 @@
+~ start
+narrator: The old bowl you once begged with still sits by the village shrine. Someone has left rice in it. [ID:event.origin_orphan.1]
+- Share it with the children nearby [ID:event.origin_orphan.choice_a]
+	$> add_karma(2)
+	$> add_insight(2)
+	$> set_flag("origin_orphan_done")
+	narrator: They eat fast and watch you the whole time. You remember eating that way. [ID:event.origin_orphan.2]
+	=> END
+- Eat it and remember who fed you [ID:event.origin_orphan.choice_b]
+	$> add_insight(3)
+	$> set_flag("origin_orphan_done")
+	narrator: Cold rice. You finally understand how much patience went into every bowl you were given. [ID:event.origin_orphan.3]
+	=> END

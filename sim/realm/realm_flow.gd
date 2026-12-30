@@ -27,6 +27,7 @@ static func owns(kind: String) -> bool:
 			"realm_treasure",
 			"realm_event",
 			"realm_buy",
+			"realm_leave",
 			"realm_abandon",
 			"realm_close",
 		]
@@ -40,12 +41,12 @@ static func handle(
 	var result: SimResult = SimResult.fail("error.unknown_command")
 	match command.kind:
 		"realm_start":
-			result = start(
-				state,
-				content,
-				int(command.payload.get("tier", 1)),
-				int(command.payload.get("seed", 0))
-			)
+			var run_seed: int = int(command.payload.get("seed", 0))
+			if run_seed <= 0:
+				run_seed = rng.randi_range(1, int(content.secret_tuning.get("seed_max", 999999)))
+			result = start(state, content, int(command.payload.get("tier", 1)), run_seed)
+		"realm_leave":
+			result = RealmNodes.leave(state, content, rng)
 		"realm_enter":
 			result = enter(state, content)
 		"realm_pick":
@@ -170,3 +171,6 @@ static func _grant(state: GameState, content: ContentDB, cleared: bool) -> void:
 	)
 	if cleared:
 		state.stones += float(content.secret_tuning.get("clear_stones", 18))
+		state.realm_run["bonus"] = WorldDrops.after_secret(
+			state, content, int(state.realm_run.get("tier", 1)), int(state.realm_run.get("seed", 1))
+		)

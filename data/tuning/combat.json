@@ -38,5 +38,6 @@
   "auto_guard_telegraph_ticks": 6,
   "auto_battle_efficiency": 0.7,
   "timing_assist_parry_bonus": 2,
-  "timing_assist_dodge_bonus": 2
+  "timing_assist_dodge_bonus": 2,
+  "shield_cap_frac": 0.5
 }

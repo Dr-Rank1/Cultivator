@@ -1,0 +1,14 @@
+~ start
+narrator: Smoke rises from the cliff hut you abandoned. A frightened woodcutter has moved in. [ID:event.origin_hermit.1]
+- Let him keep it [ID:event.origin_hermit.choice_a]
+	$> add_karma(2)
+	$> give_item("herbs", 4)
+	$> set_flag("origin_hermit_done")
+	narrator: He offers dried herbs from your own rafters. You accept the gift of your own garden. [ID:event.origin_hermit.2]
+	=> END
+- Send him down the mountain [ID:event.origin_hermit.choice_b]
+	$> add_karma(-2)
+	$> add_dao_heart(2)
+	$> set_flag("origin_hermit_done")
+	narrator: Silence returns. It is exactly as you left it and slightly less kind. [ID:event.origin_hermit.3]
+	=> END

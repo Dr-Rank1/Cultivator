@@ -9,7 +9,8 @@
       "qi_mult": 1.0,
       "lifespan_add": 40,
       "gate_qi": 80,
-      "starter_technique": "basic_strike"
+      "starter_technique": "basic_strike",
+      "technique_slots": 4
     },
     {
       "id": "qi_condensation",
@@ -20,7 +21,8 @@
       "qi_mult": 1.4,
       "lifespan_add": 80,
       "gate_qi": 2400,
-      "starter_technique": ""
+      "starter_technique": "cloud_slash",
+      "technique_slots": 5
     },
     {
       "id": "foundation",
@@ -31,18 +33,20 @@
       "qi_mult": 2.0,
       "lifespan_add": 120,
       "gate_qi": 22000,
-      "starter_technique": ""
+      "starter_technique": "",
+      "technique_slots": 6
     },
     {
       "id": "core_formation",
       "name_key": "realm.core_formation",
       "order": 3,
       "stages": 4,
-      "qi_needed": [40000, 50000, 60000, 70000],
+      "qi_needed": [46000, 58000, 69000, 80000],
       "qi_mult": 3.0,
       "lifespan_add": 200,
       "gate_qi": 80000,
-      "starter_technique": ""
+      "starter_technique": "jade_tide",
+      "technique_slots": 7
     },
     {
       "id": "nascent_soul",
@@ -53,7 +57,8 @@
       "qi_mult": 4.5,
       "lifespan_add": 300,
       "gate_qi": 160000,
-      "starter_technique": ""
+      "starter_technique": "rime_spear",
+      "technique_slots": 8
     }
   ]
 }

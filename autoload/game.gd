@@ -13,8 +13,6 @@ class SystemClock:
 		return float(Time.get_ticks_msec()) / 1000.0
 
 
-const DEFAULT_LOADOUT: Array[String] = ["basic_strike", "cinder_palm", "stone_fist", "iron_needle"]
-
 var sim: GameSim
 var content: ContentDB
 var catalog: I18nCatalog
@@ -28,6 +26,7 @@ var combat: CombatSim
 var combat_paused: bool = false
 var combat_auto: bool = false
 var combat_seed: int = 1
+var duel_loot: Dictionary = {}
 var hit_stop_frames: int = 0
 var tribulation: TribulationSim
 var tribulation_seed: int = 1
@@ -82,6 +81,7 @@ func dismiss_offline() -> void:
 	show_offline = false
 	if sim != null:
 		sim.state.cave_notice = ""
+		SpiritPuppet.clear_report(sim.state)
 
 
 func send(command: SimCommand) -> SimResult:
@@ -111,6 +111,7 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 	if sim != null:
 		ItemMods.apply_combat(combat, sim.state, content)
 		RealmCombat.apply(combat, sim.state, content)
+	duel_loot = {}
 	combat_paused = false
 	combat_auto = false
 	hit_stop_frames = 0
@@ -119,13 +120,7 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 
 
 func combat_loadout() -> Array[String]:
-	var loadout: Array[String] = DEFAULT_LOADOUT.duplicate()
-	if sim == null:
-		return loadout
-	for technique_id: String in sim.state.known_techniques:
-		if not loadout.has(technique_id):
-			loadout.append(technique_id)
-	return loadout
+	return Loadout.starters(content) if sim == null else Loadout.active(sim.state, content)
 
 
 func send_combat(kind: String, payload: Dictionary = {}) -> SimResult:
@@ -205,14 +200,25 @@ func _tick_tribulation(delta: float) -> void:
 		sim.state.tribulation = tribulation.state.to_dict()
 
 
-func end_duel() -> void:
-	if sim != null and sim.state.pending_fight != "":
-		var victory: bool = combat != null and combat.state.outcome == "victory"
-		if combat != null and RealmFlow.in_fight(sim.state) and combat.state.player.max_hp > 0.0:
+## Grants the outcome once, so the result panel shows what was received.
+func settle_duel() -> void:
+	if combat == null or sim == null or not duel_loot.is_empty():
+		return
+	var victory: bool = combat.state.outcome == "victory"
+	if sim.state.pending_fight != "":
+		if RealmFlow.in_fight(sim.state) and combat.state.player.max_hp > 0.0:
 			sim.state.realm_run["hp_ratio"] = combat.state.player.hp / combat.state.player.max_hp
-		send(SimCommand.new("finish_fight", {"victory": victory}))
-	elif combat != null and combat.state.outcome == "victory" and sim != null:
-		_grant_loot(combat.state.loot_item, combat.state.loot_amount)
+		duel_loot = send(SimCommand.new("finish_fight", {"victory": victory})).data
+		Save.write_state(snapshot())
+	elif victory and combat.state.loot_amount > 0.0:
+		LootRoll.grant(sim.state, combat.state.loot_item, combat.state.loot_amount)
+		duel_loot = {"item": combat.state.loot_item, "amount": combat.state.loot_amount}
+	if duel_loot.is_empty():
+		duel_loot = {"action": "fight_end"}
+
+
+func end_duel() -> void:
+	settle_duel()
 	combat = null
 	combat_paused = false
 	combat_auto = false
@@ -238,12 +244,6 @@ func _tick_combat(delta: float) -> void:
 		if combat_auto:
 			CombatPolicy.act(combat, "auto")
 		combat.tick()
-
-
-func _grant_loot(item_id: String, amount: float) -> void:
-	if amount <= 0.0:
-		return
-	LootRoll.grant(sim.state, item_id, amount)
 
 
 func _drain_events() -> void:

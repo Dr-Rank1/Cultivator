@@ -74,19 +74,22 @@ static func spend(state: GameState, content: ContentDB, loadout: Dictionary) -> 
 	if bool(loadout.get("use_pill", false)):
 		_spend_pill(state)
 	if bool(loadout.get("use_talisman", false)) and state.talismans > 0:
-		state.talismans -= 1
+		if not ItemBag.remove(state, "talisman", 1.0):
+			if not ItemBag.remove(state, "ward_talisman", 1.0):
+				state.talismans -= 1
 	if bool(loadout.get("use_artifact", false)) and state.artifact_charges > 0:
 		state.artifact_charges -= 1
 
 
 static func _spend_pill(state: GameState) -> void:
-	match state.realm_id:
-		"qi_condensation":
-			if state.foundation_pills > 0:
-				state.foundation_pills -= 1
-		"foundation":
-			if state.core_pills > 0:
-				state.core_pills -= 1
-		"core_formation":
-			if state.nascent_pills > 0:
-				state.nascent_pills -= 1
+	var gates: Dictionary = {
+		"qi_condensation": ["foundation_pill", "foundation_pills"],
+		"foundation": ["core_pill", "core_pills"],
+		"core_formation": ["nascent_pill", "nascent_pills"],
+	}
+	if not gates.has(state.realm_id):
+		return
+	var item_id: String = gates[state.realm_id][0]
+	var field: String = gates[state.realm_id][1]
+	if not ItemBag.remove(state, item_id, 1.0) and int(state.get(field)) > 0:
+		state.set(field, int(state.get(field)) - 1)

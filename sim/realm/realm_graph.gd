@@ -14,7 +14,7 @@ static func build(content: ContentDB, seed_value: int, tier: int) -> Dictionary:
 	var weights: Array[float] = [42.0, 10.0, 14.0, 10.0, 12.0, 12.0]
 	var enemies: Array[String] = _enemies(content, false)
 	var elites: Array[String] = _enemies(content, true)
-	var bosses: Array[String] = ["mist_sovereign", "peak_tyrant", "azure_rival"]
+	var bosses: Array[String] = boss_pool(content)
 	for i: int in floors:
 		var kind: String = "boss" if i == floors - 1 else kinds[rng.weighted_pick(weights)]
 		if i == 2:
@@ -58,18 +58,20 @@ static func fingerprint(run: Dictionary) -> String:
 	return ",".join(PackedStringArray(parts))
 
 
+static func boss_pool(content: ContentDB) -> Array[String]:
+	var ids: Array[String] = []
+	for raw: Variant in content.secret_tuning.get("bosses", []):
+		ids.append(str(raw))
+	return ids
+
+
 static func _enemies(content: ContentDB, elite: bool) -> Array[String]:
 	var ids: Array[String] = []
+	var realms: Array = content.secret_tuning.get("elite_realms" if elite else "enemy_realms", [])
 	for enemy_id: String in content.enemies.keys():
 		var row: Dictionary = content.enemies[enemy_id]
-		if bool(row.get("boss", false)):
-			continue
-		var realm_id: String = str(row.get("realm_id", ""))
-		if realm_id != "foundation" and realm_id != "qi_condensation":
-			continue
-		if elite and float(row.get("hp", 0.0)) < 120.0:
-			continue
-		ids.append(enemy_id)
+		if not bool(row.get("boss", false)) and realms.has(str(row.get("realm_id", ""))):
+			ids.append(enemy_id)
 	if ids.is_empty():
 		ids.append("dust_jackal")
 	ids.sort()

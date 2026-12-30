@@ -73,7 +73,7 @@ static func sync_legacy(state: GameState) -> void:
 	state.foundation_pills = int(count(state, "foundation_pill"))
 	state.core_pills = int(count(state, "core_pill"))
 	state.nascent_pills = int(count(state, "nascent_pill"))
-	state.talismans = int(count(state, "talisman"))
+	state.talismans = int(count(state, "talisman") + count(state, "ward_talisman"))
 	state.artifact_charges = state.owned_artifacts.size()
 
 

@@ -14,9 +14,20 @@ static func handle(
 				state, content, str(command.payload.get("recipe_id", ""))
 			)
 		"use_pill":
-			result = AlchemyFlow.use_pill(
-				state, content, rng, str(command.payload.get("item_id", ""))
-			)
+			var item_id: String = str(command.payload.get("item_id", ""))
+			var item: Dictionary = content.items.get(item_id, {})
+			if str(item.get("kind", "pill")) == "pill":
+				result = AlchemyFlow.use_pill(state, content, rng, item_id)
+			else:
+				result = Consumables.use(state, content, item_id)
+		"sell_item":
+			result = Consumables.sell(state, content, str(command.payload.get("item_id", "")))
+		"toggle_technique":
+			result = Loadout.toggle(state, content, str(command.payload.get("technique_id", "")))
+		"auto_loadout":
+			result = Loadout.reset(state)
+		"set_puppet":
+			result = SpiritPuppet.configure(state, content, command.payload)
 		"equip_artifact":
 			result = ArtifactFlow.equip(state, content, str(command.payload.get("uid", "")))
 		"unequip_artifact":
@@ -49,6 +60,10 @@ static func owns(kind: String) -> bool:
 			"dismantle_artifact",
 			"upgrade_artifact",
 			"upgrade_bag",
+			"sell_item",
+			"toggle_technique",
+			"auto_loadout",
+			"set_puppet",
 		]
 		. has(kind)
 	)

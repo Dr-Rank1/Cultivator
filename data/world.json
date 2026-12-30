@@ -83,7 +83,8 @@
       "kind": "hunt",
       "name_key": "node.woods_hare",
       "enemy_id": "dew_hare",
-      "loot_id": "tier1"
+      "loot_id": "tier1",
+      "pool": ["dew_hare", "reed_serpent", "pine_marten"]
     },
     {
       "id": "woods_fox",
@@ -91,7 +92,8 @@
       "kind": "hunt",
       "name_key": "node.woods_fox",
       "enemy_id": "mist_fox",
-      "loot_id": "tier1"
+      "loot_id": "tier1",
+      "pool": ["mist_fox", "rain_vole", "willow_wisp"]
     },
     {
       "id": "woods_toad",
@@ -99,7 +101,8 @@
       "kind": "hunt",
       "name_key": "node.woods_toad",
       "enemy_id": "moss_toad",
-      "loot_id": "tier1"
+      "loot_id": "tier1",
+      "pool": ["moss_toad", "brook_crab", "stone_frog"]
     },
     {
       "id": "woods_herbs",
@@ -108,12 +111,7 @@
       "name_key": "node.woods_herbs",
       "gather_item": "bitterleaf"
     },
-    {
-      "id": "woods_event",
-      "region_id": "misty_woods",
-      "kind": "event",
-      "name_key": "node.woods_event"
-    },
+    {"id": "woods_event", "region_id": "misty_woods", "kind": "event", "name_key": "node.woods_event"},
     {
       "id": "woods_cache",
       "region_id": "misty_woods",
@@ -127,7 +125,8 @@
       "kind": "hunt",
       "name_key": "node.woods_hawk",
       "enemy_id": "thorn_hawk",
-      "loot_id": "tier1"
+      "loot_id": "tier1",
+      "pool": ["thorn_hawk", "lantern_moth", "qing_beetle"]
     },
     {
       "id": "woods_boss",
@@ -135,7 +134,8 @@
       "kind": "boss",
       "name_key": "node.woods_boss",
       "enemy_id": "mist_sovereign",
-      "loot_id": "boss1"
+      "loot_id": "boss1",
+      "pool": ["mist_sovereign", "mistveil_matriarch"]
     },
     {
       "id": "peaks_wolf",
@@ -143,7 +143,8 @@
       "kind": "hunt",
       "name_key": "node.peaks_wolf",
       "enemy_id": "terrace_wolf",
-      "loot_id": "tier2"
+      "loot_id": "tier2",
+      "pool": ["terrace_wolf", "stair_fox", "terrace_mantis"]
     },
     {
       "id": "peaks_goat",
@@ -151,7 +152,8 @@
       "kind": "hunt",
       "name_key": "node.peaks_goat",
       "enemy_id": "peak_goat",
-      "loot_id": "tier2"
+      "loot_id": "tier2",
+      "pool": ["peak_goat", "cloud_yak", "stone_macaque"]
     },
     {
       "id": "peaks_crane",
@@ -159,7 +161,8 @@
       "kind": "hunt",
       "name_key": "node.peaks_crane",
       "enemy_id": "cloud_crane",
-      "loot_id": "tier2"
+      "loot_id": "tier2",
+      "pool": ["cloud_crane", "well_serpent", "mist_ibis"]
     },
     {
       "id": "peaks_herbs",
@@ -168,12 +171,7 @@
       "name_key": "node.peaks_herbs",
       "gather_item": "cloudmoss"
     },
-    {
-      "id": "peaks_event",
-      "region_id": "azure_peaks",
-      "kind": "event",
-      "name_key": "node.peaks_event"
-    },
+    {"id": "peaks_event", "region_id": "azure_peaks", "kind": "event", "name_key": "node.peaks_event"},
     {
       "id": "peaks_cache",
       "region_id": "azure_peaks",
@@ -187,7 +185,8 @@
       "kind": "hunt",
       "name_key": "node.peaks_moth",
       "enemy_id": "sword_moth",
-      "loot_id": "tier2"
+      "loot_id": "tier2",
+      "pool": ["sword_moth", "peak_hare", "wind_kite"]
     },
     {
       "id": "peaks_boss",
@@ -195,7 +194,8 @@
       "kind": "boss",
       "name_key": "node.peaks_boss",
       "enemy_id": "peak_tyrant",
-      "loot_id": "boss2"
+      "loot_id": "boss2",
+      "pool": ["peak_tyrant", "gale_roc"]
     },
     {
       "id": "canyon_jackal",
@@ -203,7 +203,8 @@
       "kind": "hunt",
       "name_key": "node.canyon_jackal",
       "enemy_id": "dust_jackal",
-      "loot_id": "tier3"
+      "loot_id": "tier3",
+      "pool": ["dust_jackal", "wind_hyena", "canyon_bat"]
     },
     {
       "id": "canyon_scorpion",
@@ -211,7 +212,8 @@
       "kind": "hunt",
       "name_key": "node.canyon_scorpion",
       "enemy_id": "canyon_scorpion",
-      "loot_id": "tier3"
+      "loot_id": "tier3",
+      "pool": ["canyon_scorpion", "stone_ram", "dust_adder"]
     },
     {
       "id": "canyon_kite",
@@ -219,7 +221,8 @@
       "kind": "hunt",
       "name_key": "node.canyon_kite",
       "enemy_id": "ash_kite",
-      "loot_id": "tier3"
+      "loot_id": "tier3",
+      "pool": ["ash_kite", "ridge_vulture", "iron_beetle"]
     },
     {
       "id": "canyon_herbs",
@@ -228,12 +231,7 @@
       "name_key": "node.canyon_herbs",
       "gather_item": "canyon_resin"
     },
-    {
-      "id": "canyon_event",
-      "region_id": "blackwind_canyon",
-      "kind": "event",
-      "name_key": "node.canyon_event"
-    },
+    {"id": "canyon_event", "region_id": "blackwind_canyon", "kind": "event", "name_key": "node.canyon_event"},
     {
       "id": "canyon_cache",
       "region_id": "blackwind_canyon",
@@ -247,7 +245,8 @@
       "kind": "hunt",
       "name_key": "node.canyon_lizard",
       "enemy_id": "cinder_lizard",
-      "loot_id": "tier3"
+      "loot_id": "tier3",
+      "pool": ["cinder_lizard", "slag_toad", "ember_scarab"]
     },
     {
       "id": "canyon_boss",
@@ -255,15 +254,17 @@
       "kind": "boss",
       "name_key": "node.canyon_boss",
       "enemy_id": "canyon_iron_tyrant",
-      "loot_id": "boss3"
+      "loot_id": "boss3",
+      "pool": ["canyon_iron_tyrant", "blackwind_reaver"]
     },
     {
       "id": "jade_hunt",
       "region_id": "sunken_jade",
       "kind": "hunt",
       "name_key": "node.jade_hunt",
-      "enemy_id": "jade_koi",
-      "loot_id": "tier4"
+      "enemy_id": "lotus_sprite",
+      "loot_id": "tier4",
+      "pool": ["lotus_sprite", "jade_crab", "moss_turtle"]
     },
     {
       "id": "jade_herbs",
@@ -272,12 +273,7 @@
       "name_key": "node.jade_herbs",
       "gather_item": "jade_leaf"
     },
-    {
-      "id": "jade_event",
-      "region_id": "sunken_jade",
-      "kind": "event",
-      "name_key": "node.jade_event"
-    },
+    {"id": "jade_event", "region_id": "sunken_jade", "kind": "event", "name_key": "node.jade_event"},
     {
       "id": "jade_cache",
       "region_id": "sunken_jade",
@@ -291,15 +287,17 @@
       "kind": "boss",
       "name_key": "node.jade_boss",
       "enemy_id": "jade_abyss_warden",
-      "loot_id": "boss4"
+      "loot_id": "boss4",
+      "pool": ["jade_abyss_warden", "sunken_choir"]
     },
     {
       "id": "frost_hunt",
       "region_id": "frostpeak_ruins",
       "kind": "hunt",
       "name_key": "node.frost_hunt",
-      "enemy_id": "rime_ape",
-      "loot_id": "tier5"
+      "enemy_id": "snow_crane",
+      "loot_id": "tier5",
+      "pool": ["snow_crane", "rime_goat", "ruin_bat"]
     },
     {
       "id": "frost_herbs",
@@ -308,12 +306,7 @@
       "name_key": "node.frost_herbs",
       "gather_item": "frost_petal"
     },
-    {
-      "id": "frost_event",
-      "region_id": "frostpeak_ruins",
-      "kind": "event",
-      "name_key": "node.frost_event"
-    },
+    {"id": "frost_event", "region_id": "frostpeak_ruins", "kind": "event", "name_key": "node.frost_event"},
     {
       "id": "frost_cache",
       "region_id": "frostpeak_ruins",
@@ -327,7 +320,8 @@
       "kind": "boss",
       "name_key": "node.frost_boss",
       "enemy_id": "frostpeak_remnant",
-      "loot_id": "boss5"
+      "loot_id": "boss5",
+      "pool": ["frostpeak_remnant", "rime_regent"]
     },
     {
       "id": "jade_koi_hunt",
@@ -335,7 +329,8 @@
       "kind": "hunt",
       "name_key": "node.jade_koi_hunt",
       "enemy_id": "jade_koi",
-      "loot_id": "tier4"
+      "loot_id": "tier4",
+      "pool": ["jade_koi", "ruin_carp", "jade_newt"]
     },
     {
       "id": "jade_guard_hunt",
@@ -343,7 +338,8 @@
       "kind": "hunt",
       "name_key": "node.jade_guard_hunt",
       "enemy_id": "drowned_guard",
-      "loot_id": "tier4"
+      "loot_id": "tier4",
+      "pool": ["drowned_guard", "drowned_monk", "silt_eel"]
     },
     {
       "id": "jade_lantern_hunt",
@@ -351,7 +347,8 @@
       "kind": "hunt",
       "name_key": "node.jade_lantern_hunt",
       "enemy_id": "lake_lantern",
-      "loot_id": "tier4"
+      "loot_id": "tier4",
+      "pool": ["lake_lantern", "lantern_jelly", "lake_heron"]
     },
     {
       "id": "frost_ape_hunt",
@@ -359,7 +356,8 @@
       "kind": "hunt",
       "name_key": "node.frost_ape_hunt",
       "enemy_id": "rime_ape",
-      "loot_id": "tier5"
+      "loot_id": "tier5",
+      "pool": ["rime_ape", "frost_serpent", "snow_hare"]
     },
     {
       "id": "frost_sentinel_hunt",
@@ -367,7 +365,8 @@
       "kind": "hunt",
       "name_key": "node.frost_sentinel_hunt",
       "enemy_id": "ruin_sentinel",
-      "loot_id": "tier5"
+      "loot_id": "tier5",
+      "pool": ["ruin_sentinel", "ice_beetle", "ice_moth"]
     },
     {
       "id": "frost_wolf_hunt",
@@ -375,7 +374,8 @@
       "kind": "hunt",
       "name_key": "node.frost_wolf_hunt",
       "enemy_id": "frost_wolf",
-      "loot_id": "tier5"
+      "loot_id": "tier5",
+      "pool": ["frost_wolf", "rime_fox", "peak_owl"]
     }
   ]
 }

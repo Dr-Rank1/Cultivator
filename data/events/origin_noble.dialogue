@@ -1,0 +1,14 @@
+~ start
+narrator: A scrap of your house banner hangs from a hunter's snare. The hunter asks what it is worth to you. [ID:event.origin_noble.1]
+- Buy it back with dignity [ID:event.origin_noble.choice_a]
+	$> give_item("stones", -5)
+	$> add_dao_heart(3)
+	$> set_flag("origin_noble_done")
+	narrator: You fold the cloth away. A fallen house can still choose how it stands. [ID:event.origin_noble.2]
+	=> END
+- Take it by force [ID:event.origin_noble.choice_b]
+	$> add_karma(-4)
+	$> give_item("stones", 10)
+	$> set_flag("origin_noble_done")
+	narrator: The hunter flees and leaves his purse behind. Your ancestors would have called that tribute. [ID:event.origin_noble.3]
+	=> END

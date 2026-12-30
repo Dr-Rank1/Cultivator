@@ -155,7 +155,7 @@ static func learn(state: GameState, content: ContentDB, technique_id: String) ->
 	if state.contribution + 0.0001 < cost:
 		return SimResult.fail("error.need_contribution")
 	state.contribution = maxf(state.contribution - cost, 0.0)
-	state.known_techniques.append(technique_id)
+	Loadout.learn(state, content, technique_id)
 	return SimResult.success_data({"technique_id": technique_id})
 
 

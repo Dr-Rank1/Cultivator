@@ -8,9 +8,79 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "mei_herbs_done"
-      ],
+      "flags_none": ["mei_herbs_done"],
+      "repeatable": false
+    },
+    {
+      "id": "origin_orphan",
+      "file": "res://data/events/origin_orphan.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "origin": "orphan",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["origin_orphan_done"],
+      "repeatable": false
+    },
+    {
+      "id": "origin_disciple",
+      "file": "res://data/events/origin_disciple.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "origin": "sect_disciple",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["origin_disciple_done"],
+      "repeatable": false
+    },
+    {
+      "id": "origin_merchant",
+      "file": "res://data/events/origin_merchant.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "origin": "merchant_heir",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["origin_merchant_done"],
+      "repeatable": false
+    },
+    {
+      "id": "origin_noble",
+      "file": "res://data/events/origin_noble.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "origin": "fallen_noble",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["origin_noble_done"],
+      "repeatable": false
+    },
+    {
+      "id": "origin_wanderer",
+      "file": "res://data/events/origin_wanderer.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "origin": "wanderer",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["origin_wanderer_done"],
+      "repeatable": false
+    },
+    {
+      "id": "origin_hermit",
+      "file": "res://data/events/origin_hermit.dialogue",
+      "region_id": "misty_woods",
+      "realm_min": "body_tempering",
+      "origin": "hermit",
+      "karma_min": -100,
+      "karma_max": 100,
+      "flags_all": [],
+      "flags_none": ["origin_hermit_done"],
       "repeatable": false
     },
     {
@@ -21,9 +91,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "rain_shrine_done"
-      ],
+      "flags_none": ["rain_shrine_done"],
       "repeatable": false
     },
     {
@@ -34,9 +102,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "hungry_hare_done"
-      ],
+      "flags_none": ["hungry_hare_done"],
       "repeatable": false
     },
     {
@@ -47,9 +113,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "village_tax_done"
-      ],
+      "flags_none": ["village_tax_done"],
       "repeatable": false
     },
     {
@@ -60,9 +124,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "mist_lantern_done"
-      ],
+      "flags_none": ["mist_lantern_done"],
       "repeatable": false
     },
     {
@@ -73,9 +135,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "shen_met"
-      ],
+      "flags_none": ["shen_met"],
       "repeatable": false
     },
     {
@@ -86,9 +146,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "sword_terrace_done"
-      ],
+      "flags_none": ["sword_terrace_done"],
       "repeatable": false
     },
     {
@@ -99,9 +157,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "cloud_well_done"
-      ],
+      "flags_none": ["cloud_well_done"],
       "repeatable": false
     },
     {
@@ -112,9 +168,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "wounded_disciple_done"
-      ],
+      "flags_none": ["wounded_disciple_done"],
       "repeatable": false
     },
     {
@@ -125,9 +179,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "peak_toll_done"
-      ],
+      "flags_none": ["peak_toll_done"],
       "repeatable": false
     },
     {
@@ -138,9 +190,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "crane_omen_done"
-      ],
+      "flags_none": ["crane_omen_done"],
       "repeatable": false
     },
     {
@@ -150,12 +200,8 @@
       "realm_min": "qi_condensation",
       "karma_min": -100,
       "karma_max": 100,
-      "flags_all": [
-        "shen_met"
-      ],
-      "flags_none": [
-        "shen_peaks_done"
-      ],
+      "flags_all": ["shen_met"],
+      "flags_none": ["shen_peaks_done"],
       "repeatable": false
     },
     {
@@ -165,9 +211,7 @@
       "realm_min": "qi_condensation",
       "karma_min": -100,
       "karma_max": 100,
-      "flags_all": [
-        "shen_peaks_done"
-      ],
+      "flags_all": ["shen_peaks_done"],
       "flags_none": [],
       "repeatable": true
     },
@@ -179,9 +223,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "hungry_fox_done"
-      ],
+      "flags_none": ["hungry_fox_done"],
       "repeatable": false
     },
     {
@@ -192,9 +234,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "wet_boots_done"
-      ],
+      "flags_none": ["wet_boots_done"],
       "repeatable": false
     },
     {
@@ -205,9 +245,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "lost_ladle_done"
-      ],
+      "flags_none": ["lost_ladle_done"],
       "repeatable": false
     },
     {
@@ -218,9 +256,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "goat_stare_done"
-      ],
+      "flags_none": ["goat_stare_done"],
       "repeatable": false
     },
     {
@@ -231,9 +267,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "wrong_tea_done"
-      ],
+      "flags_none": ["wrong_tea_done"],
       "repeatable": false
     },
     {
@@ -244,9 +278,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "echo_prank_done"
-      ],
+      "flags_none": ["echo_prank_done"],
       "repeatable": false
     },
     {
@@ -257,9 +289,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "koi_bargain_done"
-      ],
+      "flags_none": ["koi_bargain_done"],
       "repeatable": false
     },
     {
@@ -270,9 +300,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "snow_hat_done"
-      ],
+      "flags_none": ["snow_hat_done"],
       "repeatable": false
     },
     {
@@ -283,9 +311,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "empty_village_done"
-      ],
+      "flags_none": ["empty_village_done"],
       "repeatable": false
     },
     {
@@ -296,9 +322,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "night_well_done"
-      ],
+      "flags_none": ["night_well_done"],
       "repeatable": false
     },
     {
@@ -309,9 +333,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "fallen_disciple_done"
-      ],
+      "flags_none": ["fallen_disciple_done"],
       "repeatable": false
     },
     {
@@ -322,9 +344,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "canyon_bones_done"
-      ],
+      "flags_none": ["canyon_bones_done"],
       "repeatable": false
     },
     {
@@ -335,9 +355,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "drowned_bell_done"
-      ],
+      "flags_none": ["drowned_bell_done"],
       "repeatable": false
     },
     {
@@ -348,9 +366,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "frozen_choir_done"
-      ],
+      "flags_none": ["frozen_choir_done"],
       "repeatable": false
     },
     {
@@ -361,9 +377,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "black_lantern_done"
-      ],
+      "flags_none": ["black_lantern_done"],
       "repeatable": false
     },
     {
@@ -374,9 +388,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "quiet_grave_done"
-      ],
+      "flags_none": ["quiet_grave_done"],
       "repeatable": false
     },
     {
@@ -387,9 +399,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "tax_or_mercy_done"
-      ],
+      "flags_none": ["tax_or_mercy_done"],
       "repeatable": false
     },
     {
@@ -400,9 +410,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "stolen_manual_done"
-      ],
+      "flags_none": ["stolen_manual_done"],
       "repeatable": false
     },
     {
@@ -413,9 +421,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "rival_debt_done"
-      ],
+      "flags_none": ["rival_debt_done"],
       "repeatable": false
     },
     {
@@ -426,9 +432,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "sect_bribe_done"
-      ],
+      "flags_none": ["sect_bribe_done"],
       "repeatable": false
     },
     {
@@ -439,9 +443,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "wounded_rival_done"
-      ],
+      "flags_none": ["wounded_rival_done"],
       "repeatable": false
     },
     {
@@ -452,9 +454,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "lake_tithe_done"
-      ],
+      "flags_none": ["lake_tithe_done"],
       "repeatable": false
     },
     {
@@ -465,9 +465,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "ruin_oath_done"
-      ],
+      "flags_none": ["ruin_oath_done"],
       "repeatable": false
     },
     {
@@ -478,9 +476,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "child_core_done"
-      ],
+      "flags_none": ["child_core_done"],
       "repeatable": false
     },
     {
@@ -491,9 +487,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "last_boat_done"
-      ],
+      "flags_none": ["last_boat_done"],
       "repeatable": false
     },
     {
@@ -504,9 +498,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "herb_thief_done"
-      ],
+      "flags_none": ["herb_thief_done"],
       "repeatable": false
     },
     {
@@ -517,9 +509,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "mist_market_done"
-      ],
+      "flags_none": ["mist_market_done"],
       "repeatable": false
     },
     {
@@ -530,9 +520,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "rain_race_done"
-      ],
+      "flags_none": ["rain_race_done"],
       "repeatable": false
     },
     {
@@ -543,9 +531,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "peak_bell_done"
-      ],
+      "flags_none": ["peak_bell_done"],
       "repeatable": false
     },
     {
@@ -556,9 +542,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "sword_dust_done"
-      ],
+      "flags_none": ["sword_dust_done"],
       "repeatable": false
     },
     {
@@ -569,9 +553,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "canyon_echo_done"
-      ],
+      "flags_none": ["canyon_echo_done"],
       "repeatable": false
     },
     {
@@ -582,9 +564,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "iron_rain_done"
-      ],
+      "flags_none": ["iron_rain_done"],
       "repeatable": false
     },
     {
@@ -595,9 +575,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "ram_path_done"
-      ],
+      "flags_none": ["ram_path_done"],
       "repeatable": false
     },
     {
@@ -608,9 +586,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "jade_market_done"
-      ],
+      "flags_none": ["jade_market_done"],
       "repeatable": false
     },
     {
@@ -621,9 +597,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "lotus_lamp_done"
-      ],
+      "flags_none": ["lotus_lamp_done"],
       "repeatable": false
     },
     {
@@ -634,9 +608,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "drowned_stair_done"
-      ],
+      "flags_none": ["drowned_stair_done"],
       "repeatable": false
     },
     {
@@ -647,9 +619,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "frost_gate_done"
-      ],
+      "flags_none": ["frost_gate_done"],
       "repeatable": false
     },
     {
@@ -660,9 +630,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "ruin_script_done"
-      ],
+      "flags_none": ["ruin_script_done"],
       "repeatable": false
     },
     {
@@ -673,9 +641,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "snow_bridge_done"
-      ],
+      "flags_none": ["snow_bridge_done"],
       "repeatable": false
     },
     {
@@ -686,9 +652,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "mei_again_done"
-      ],
+      "flags_none": ["mei_again_done"],
       "repeatable": false
     },
     {
@@ -699,9 +663,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "lin_letter_done"
-      ],
+      "flags_none": ["lin_letter_done"],
       "repeatable": false
     },
     {
@@ -712,9 +674,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "furnace_smoke_done"
-      ],
+      "flags_none": ["furnace_smoke_done"],
       "repeatable": false
     },
     {
@@ -725,9 +685,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "iron_drum_done"
-      ],
+      "flags_none": ["iron_drum_done"],
       "repeatable": false
     },
     {
@@ -738,9 +696,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "first_snow_done"
-      ],
+      "flags_none": ["first_snow_done"],
       "repeatable": false
     },
     {
@@ -751,9 +707,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "river_stone_done"
-      ],
+      "flags_none": ["river_stone_done"],
       "repeatable": false
     },
     {
@@ -764,9 +718,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "last_step_done"
-      ],
+      "flags_none": ["last_step_done"],
       "repeatable": false
     },
     {
@@ -777,9 +729,7 @@
       "karma_min": -100,
       "karma_max": 100,
       "flags_all": [],
-      "flags_none": [
-        "still_lake_done"
-      ],
+      "flags_none": ["still_lake_done"],
       "repeatable": false
     }
   ]

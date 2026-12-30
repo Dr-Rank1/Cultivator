@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b380p0jocmat0"
+path="res://.godot/imported/origin_wanderer.dialogue-dcbc7ce6a24efc87cd716fd129bc23ef.tres"
+
+[deps]
+
+source_file="res://data/events/origin_wanderer.dialogue"
+dest_files=["res://.godot/imported/origin_wanderer.dialogue-dcbc7ce6a24efc87cd716fd129bc23ef.tres"]
+
+[params]
+
+defaults=true

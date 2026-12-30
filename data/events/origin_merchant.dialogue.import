@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cjbeoqf32anb8"
+path="res://.godot/imported/origin_merchant.dialogue-418f7c625b8f9d13b8c87a3e8f1f656b.tres"
+
+[deps]
+
+source_file="res://data/events/origin_merchant.dialogue"
+dest_files=["res://.godot/imported/origin_merchant.dialogue-418f7c625b8f9d13b8c87a3e8f1f656b.tres"]
+
+[params]
+
+defaults=true

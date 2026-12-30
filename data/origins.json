@@ -1,34 +1,21 @@
 {
   "origins": [
-    {
-      "id": "orphan",
-      "name_key": "origin.orphan",
-      "blurb_key": "origin.orphan_blurb"
-    },
+    {"id": "orphan", "name_key": "origin.orphan", "blurb_key": "origin.orphan_blurb"},
     {
       "id": "sect_disciple",
       "name_key": "origin.sect_disciple",
-      "blurb_key": "origin.sect_disciple_blurb"
+      "blurb_key": "origin.sect_disciple_blurb",
+      "techniques": {
+        "wood": "reed_bind",
+        "fire": "ember_lash",
+        "earth": "ridge_slam",
+        "metal": "sunder_edge",
+        "water": "mist_needle"
+      }
     },
-    {
-      "id": "merchant_heir",
-      "name_key": "origin.merchant_heir",
-      "blurb_key": "origin.merchant_heir_blurb"
-    },
-    {
-      "id": "fallen_noble",
-      "name_key": "origin.fallen_noble",
-      "blurb_key": "origin.fallen_noble_blurb"
-    },
-    {
-      "id": "wanderer",
-      "name_key": "origin.wanderer",
-      "blurb_key": "origin.wanderer_blurb"
-    },
-    {
-      "id": "hermit",
-      "name_key": "origin.hermit",
-      "blurb_key": "origin.hermit_blurb"
-    }
+    {"id": "merchant_heir", "name_key": "origin.merchant_heir", "blurb_key": "origin.merchant_heir_blurb"},
+    {"id": "fallen_noble", "name_key": "origin.fallen_noble", "blurb_key": "origin.fallen_noble_blurb"},
+    {"id": "wanderer", "name_key": "origin.wanderer", "blurb_key": "origin.wanderer_blurb"},
+    {"id": "hermit", "name_key": "origin.hermit", "blurb_key": "origin.hermit_blurb"}
   ]
 }

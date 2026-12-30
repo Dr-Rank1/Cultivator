@@ -1,0 +1,14 @@
+~ start
+narrator: A peddler at the ford recognizes your family seal. He owes your house for a cart of salt. [ID:event.origin_merchant.1]
+- Forgive the debt [ID:event.origin_merchant.choice_a]
+	$> add_karma(2)
+	$> give_item("spirit_rice", 2)
+	$> set_flag("origin_merchant_done")
+	narrator: He presses a sack of rice into your hands anyway. Some accounts close themselves. [ID:event.origin_merchant.2]
+	=> END
+- Collect in full [ID:event.origin_merchant.choice_b]
+	$> give_item("stones", 25)
+	$> add_karma(-1)
+	$> set_flag("origin_merchant_done")
+	narrator: He counts out every stone. The road feels a little narrower afterward. [ID:event.origin_merchant.3]
+	=> END

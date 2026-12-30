@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Typed, serializable snapshot of a life.
 
-const SAVE_VERSION: int = 5
+const SAVE_VERSION: int = 6
 
 var save_version: int = SAVE_VERSION
 var seed: int = 1
@@ -61,7 +61,7 @@ var known_techniques: Array[String] = ["basic_strike"]
 var pending_fight: String = ""
 var pending_node: String = ""
 var inventory: Dictionary = {}
-var bag_capacity: int = 24
+var bag_capacity: int = 160
 var toxicity: float = 0.0
 var alchemy_unlocked: bool = false
 var alchemy_skill: float = 0.0
@@ -106,6 +106,8 @@ var mandate_tz: int = 0
 var breath_count: int = 0
 var break_count: int = 0
 var unlocked_origins: Array[String] = []
+var loadout: Array[String] = []
+var journey: Dictionary = {}
 
 
 func to_dict() -> Dictionary:
@@ -148,11 +150,6 @@ func to_dict() -> Dictionary:
 		"dao_heart": dao_heart,
 		"tribulation_insight": tribulation_insight,
 		"injured": injured,
-		"foundation_pills": foundation_pills,
-		"core_pills": core_pills,
-		"nascent_pills": nascent_pills,
-		"talismans": talismans,
-		"artifact_charges": artifact_charges,
 		"tribulation": tribulation.duplicate(true),
 		"flags": flags.duplicate(true),
 		"bestiary": bestiary.duplicate(true),
@@ -180,6 +177,7 @@ func to_dict() -> Dictionary:
 	payload.merge(CavePersist.write(self))
 	payload.merge(RealmPersist.write(self))
 	payload.merge(MetaPersist.write(self))
+	payload.merge(JourneyPersist.write(self))
 	return payload
 
 
@@ -223,11 +221,6 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.dao_heart = float(data.get("dao_heart", 50.0))
 	state.tribulation_insight = int(data.get("tribulation_insight", 0))
 	state.injured = bool(data.get("injured", false))
-	state.foundation_pills = int(data.get("foundation_pills", 0))
-	state.core_pills = int(data.get("core_pills", 0))
-	state.nascent_pills = int(data.get("nascent_pills", 0))
-	state.talismans = int(data.get("talismans", 0))
-	state.artifact_charges = int(data.get("artifact_charges", 0))
 	var trib_raw: Variant = data.get("tribulation", {})
 	if typeof(trib_raw) == TYPE_DICTIONARY:
 		state.tribulation = (trib_raw as Dictionary).duplicate(true)
@@ -242,7 +235,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.pending_fight = str(data.get("pending_fight", ""))
 	state.pending_node = str(data.get("pending_node", ""))
 	state.inventory = _read_dict(data.get("inventory", {}))
-	state.bag_capacity = int(data.get("bag_capacity", 24))
+	state.bag_capacity = int(data.get("bag_capacity", 160))
 	state.toxicity = float(data.get("toxicity", 0.0))
 	state.alchemy_unlocked = bool(data.get("alchemy_unlocked", false))
 	state.alchemy_skill = float(data.get("alchemy_skill", 0.0))
@@ -256,6 +249,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	CavePersist.read(state, data)
 	RealmPersist.read(state, data)
 	MetaPersist.read(state, data)
+	JourneyPersist.read(state, data)
 	ItemBag.migrate_legacy(state)
 	return state
 

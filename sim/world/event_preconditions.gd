@@ -22,19 +22,28 @@ static func eligible(state: GameState, content: ContentDB, event: Dictionary) ->
 	var karma_min: float = float(event.get("karma_min", content.world_float("karma_min", -100.0)))
 	var karma_max: float = float(event.get("karma_max", content.world_float("karma_max", 100.0)))
 	ok = ok and state.karma >= karma_min and state.karma <= karma_max
+	var origin: String = str(event.get("origin", ""))
+	ok = ok and (origin == "" or origin == state.origin_id)
 	ok = ok and _flags_ok(state, event.get("flags_all", []), true)
 	ok = ok and _flags_ok(state, event.get("flags_none", []), false)
 	return ok
 
 
 static func pick_for_region(state: GameState, content: ContentDB, region_id: String) -> Dictionary:
+	var again: Dictionary = {}
 	for event_id: String in content.event_order:
 		var event: Dictionary = content.events.get(event_id, {})
 		if str(event.get("region_id", "")) != region_id:
 			continue
-		if eligible(state, content, event):
-			return event
-	return {}
+		if not eligible(state, content, event):
+			continue
+		# A repeatable event already seen waits until fresh ones run out.
+		if bool(state.completed_events.get(event_id, false)):
+			if again.is_empty():
+				again = event
+			continue
+		return event
+	return again
 
 
 static func _flags_ok(state: GameState, raw: Variant, want_present: bool) -> bool:

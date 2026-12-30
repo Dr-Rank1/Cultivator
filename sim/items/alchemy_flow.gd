@@ -31,6 +31,7 @@ static func start_brew(state: GameState, content: ContentDB, recipe_id: String) 
 
 
 static func tick(state: GameState, content: ContentDB, seconds: float) -> void:
+	Consumables.tick(state, seconds)
 	if state.toxicity > 0.0:
 		var extra: float = DaoTree.bonus(state, content, "tox_decay")
 		state.toxicity = AlchemyMath.decay(state.toxicity, seconds, content, extra)
@@ -44,8 +45,8 @@ static func tick(state: GameState, content: ContentDB, seconds: float) -> void:
 
 static func preview_use(state: GameState, content: ContentDB, item_id: String) -> Dictionary:
 	var item: Dictionary = content.items.get(item_id, {})
-	var quality: String = str(item.get("quality", "common"))
-	var predicted: float = AlchemyMath.predicted_effect(state, item, content, quality)
+	var predicted: float = AlchemyMath.predicted_effect(state, item, content, "common")
+	predicted *= Consumables.quality_mult(state, content, item)
 	var next_tox: float = state.toxicity + _pill_toxicity(state, content, item)
 	return {
 		"toxicity": state.toxicity,
@@ -66,6 +67,8 @@ static func use_pill(
 	if not ItemBag.remove(state, item_id, 1.0):
 		return SimResult.fail("ui.need_pill")
 	var preview: Dictionary = preview_use_before(state, content, item)
+	if ItemBag.count(state, item_id) <= 0.0:
+		JourneyPersist.part(state, "quality").erase(item_id)
 	_apply_effect(state, content, item, float(preview.get("predicted", 0.0)))
 	state.toxicity = float(preview.get("next_toxicity", state.toxicity))
 	var injured: bool = false
@@ -84,8 +87,8 @@ static func use_pill(
 static func preview_use_before(
 	state: GameState, content: ContentDB, item: Dictionary
 ) -> Dictionary:
-	var quality: String = str(item.get("quality", "common"))
-	var predicted: float = AlchemyMath.predicted_effect(state, item, content, quality)
+	var predicted: float = AlchemyMath.predicted_effect(state, item, content, "common")
+	predicted *= Consumables.quality_mult(state, content, item)
 	var next_tox: float = clampf(state.toxicity + _pill_toxicity(state, content, item), 0.0, 100.0)
 	return {
 		"predicted": predicted,
@@ -131,7 +134,11 @@ static func _finish(state: GameState, content: ContentDB, slot_b: bool = false) 
 	var recipe_id: String = state.furnace_recipe_b if slot_b else state.furnace_recipe
 	var recipe: Dictionary = content.recipes.get(recipe_id, {})
 	var output: String = str(recipe.get("output", ""))
-	ItemBag.add(state, content, output, 1.0)
+	Consumables.record_quality(
+		state, content, output, state.furnace_quality_b if slot_b else state.furnace_quality
+	)
+	# Paid-for brews are never lost to a full bag.
+	LootRoll.grant(state, output, 1.0)
 	Achievements.mark(state, "brewed")
 	if slot_b:
 		state.furnace_recipe_b = ""
@@ -163,3 +170,11 @@ static func _apply_effect(
 			state.injured = false
 		_:
 			pass
+
+
+static func can_afford(state: GameState, recipe: Dictionary) -> bool:
+	var cost: Dictionary = recipe.get("cost", {})
+	for item_id: String in cost.keys():
+		if ItemBag.count(state, item_id) + 0.0001 < float(cost[item_id]):
+			return false
+	return true

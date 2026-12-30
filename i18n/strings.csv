@@ -47,7 +47,7 @@ ui.prep_insight,Tribulation Insight
 ui.dao_heart,Dao Heart
 ui.karma,Karma
 ui.lane,Lane
-ui.shield,Qi shield
+ui.shield,Shield %s
 ui.wave,Wave
 ui.act_thunder,Thunder
 ui.act_heart,Heart Demon
@@ -191,7 +191,7 @@ realm.nascent_soul,Nascent Soul
 origin.orphan,Orphan
 origin.orphan_blurb,Starts with Insight and a few stones.
 origin.sect_disciple,Sect Disciple
-origin.sect_disciple_blurb,Starts with a sect contact and contribution.
+origin.sect_disciple_blurb,Starts with contribution and a technique of your element.
 origin.merchant_heir,Merchant Heir
 origin.merchant_heir_blurb,Starts with stones and herbs.
 origin.fallen_noble,Fallen Noble
@@ -271,7 +271,7 @@ node.woods_herbs,Herb Stand
 node.woods_event,Woods Encounter
 node.woods_cache,Root Cache
 node.woods_hawk,Hawk Ridge
-node.woods_boss,Mist Sovereign
+node.woods_boss,Mist Sovereign's Hollow
 node.peaks_wolf,Wolf Stair
 node.peaks_goat,Goat Terrace
 node.peaks_crane,Crane Ledge
@@ -279,7 +279,7 @@ node.peaks_herbs,Cloud Herbs
 node.peaks_event,Peak Encounter
 node.peaks_cache,Well Cache
 node.peaks_moth,Moth Terrace
-node.peaks_boss,Peak Tyrant
+node.peaks_boss,Tyrant's Summit
 node.canyon_jackal,Jackal Cut
 node.canyon_scorpion,Scorpion Shelf
 node.canyon_kite,Kite Rim
@@ -287,17 +287,17 @@ node.canyon_herbs,Dust Herbs
 node.canyon_event,Canyon Encounter
 node.canyon_cache,Wind Cache
 node.canyon_lizard,Lizard Shelf
-node.canyon_boss,Canyon Tyrant
-node.jade_hunt,Drowned Hunt
+node.canyon_boss,Iron Tyrant's Pit
+node.jade_hunt,Lotus Shallows
 node.jade_herbs,Jade Herbs
 node.jade_event,City Encounter
 node.jade_cache,Lake Cache
-node.jade_boss,Jade Warden
-node.frost_hunt,Snow Hunt
+node.jade_boss,Abyss Gate
+node.frost_hunt,Crane Snowfield
 node.frost_herbs,Frost Herbs
 node.frost_event,Ruin Encounter
 node.frost_cache,Ice Cache
-node.frost_boss,Frost Remnant
+node.frost_boss,Remnant Throne
 speaker.mei,Mei
 speaker.shen_wuya,Shen Wuya
 speaker.narrator,Narrator
@@ -956,8 +956,8 @@ enemy.frost_wolf,Frost Wolf
 enemy.frost_wolf_blurb,White on white. You see the breath before you see the teeth.
 enemy.snow_hare,Snow Hare
 enemy.snow_hare_blurb,Nearly invisible and fully aware of it.
-enemy.ice_moth,Ice Moth
-enemy.ice_moth_blurb,Sheds a glittering dust that freezes where it lands.
+enemy.ice_moth,Hearth Moth
+enemy.ice_moth_blurb,Feeds on the last warm coals of the ruins. Its dust burns where it lands.
 enemy.rime_goat,Rime Goat
 enemy.rime_goat_blurb,Climbs sheer ice to pick a fight at the top.
 enemy.peak_owl,Peak Owl
@@ -1013,11 +1013,11 @@ technique.drowned_chain,Drowned Chain
 technique.lantern_burst,Lantern Burst
 technique.silt_grasp,Silt Grasp
 technique.rime_spear,Rime Spear
-technique.ruin_bell,Ruin Bell
+technique.ruin_bell,Ember Bell
 technique.frost_veil,Frost Veil
 technique.snow_arc,Snow Arc
 technique.sentinel_slam,Sentinel Slam
-technique.ice_needle,Ice Needle
+technique.ice_needle,Pine Needle Volley
 item.reed_fiber,Reed Fiber
 item.fox_brush,Fox Brush
 item.toad_oil,Toad Oil
@@ -1508,3 +1508,140 @@ dao_fx.seclusion_age,Age %s%% slower in seclusion
 dao_fx.breath_good,Good breath window +%s s
 dao_fx.karma_loss,Karma losses %s%% smaller
 dao_fx.event_insight,+%s%% Insight from encounters
+intent.brace,Brace
+intent.mend,Mend
+intent.pulse,Pulse
+intent.ambush,Ambush
+intent.frenzy,Frenzy
+intent.snare,Veil Snare
+intent.veil_bloom,Veil Bloom
+intent.skyfall,Skyfall
+intent.iron_hide,Iron Hide
+intent.quake,Quake
+intent.drain_cut,Draining Cut
+intent.thousand_cuts,Thousand Cuts
+intent.tide_wall,Tide Wall
+intent.abyss_pull,Abyss Pull
+intent.chorus,Chorus
+intent.drowning_hymn,Drowning Hymn
+intent.remnant_ward,Remnant Ward
+intent.last_decree,Last Decree
+intent.winter_crown,Winter Crown
+heaven.soul_projection,Sixth Heaven: Soul Projection
+heaven.void_refining,Seventh Heaven: Void Refining
+heaven.body_integration,Eighth Heaven: Body Integration
+heaven.tribulation_heaven,Ninth Heaven: Tribulation Crossing
+event.origin_orphan,The Bowl by the Shrine
+event.origin_orphan.1,The old bowl you once begged with still sits by the village shrine. Someone has left rice in it.
+event.origin_orphan.choice_a,Share it with the children nearby
+event.origin_orphan.choice_b,Eat it and remember who fed you
+event.origin_orphan.2,They eat fast and watch you the whole time. You remember eating that way.
+event.origin_orphan.3,Cold rice. You finally understand how much patience went into every bowl you were given.
+event.origin_disciple,A Token from the Peaks
+event.origin_disciple.1,A courier in sect grey waits at the Qingshi well. He knows your name and your old chore rota.
+event.origin_disciple.choice_a,Carry his message up the road
+event.origin_disciple.choice_b,Ask what the sect wants from you
+event.origin_disciple.2,He teaches you the breathing drill juniors use on long stairs. It still works.
+event.origin_disciple.3,Nothing yet. He says the word yet twice. You decide to be ready when it changes.
+event.origin_merchant,An Unpaid Ledger
+event.origin_merchant.1,A peddler at the ford recognizes your family seal. He owes your house for a cart of salt.
+event.origin_merchant.choice_a,Forgive the debt
+event.origin_merchant.choice_b,Collect in full
+event.origin_merchant.2,He presses a sack of rice into your hands anyway. Some accounts close themselves.
+event.origin_merchant.3,He counts out every stone. The road feels a little narrower afterward.
+event.origin_noble,The Burned Banner
+event.origin_noble.1,A scrap of your house banner hangs from a hunter's snare. The hunter asks what it is worth to you.
+event.origin_noble.choice_a,Buy it back with dignity
+event.origin_noble.choice_b,Take it by force
+event.origin_noble.2,You fold the cloth away. A fallen house can still choose how it stands.
+event.origin_noble.3,The hunter flees and leaves his purse behind. Your ancestors would have called that tribute.
+event.origin_wanderer,A Cairn You Built
+event.origin_wanderer.1,At the fork stands a cairn you stacked years ago. A stranger has added three stones.
+event.origin_wanderer.choice_a,Add one more for the next traveler
+event.origin_wanderer.choice_b,Follow the stranger's trail
+event.origin_wanderer.2,The road keeps a record after all. It simply never signs it.
+event.origin_wanderer.3,The trail ends at a fine view and an empty camp. Whoever it was walked like you.
+event.origin_hermit,Smoke from the Old Hut
+event.origin_hermit.1,Smoke rises from the cliff hut you abandoned. A frightened woodcutter has moved in.
+event.origin_hermit.choice_a,Let him keep it
+event.origin_hermit.choice_b,Send him down the mountain
+event.origin_hermit.2,He offers dried herbs from your own rafters. You accept the gift of your own garden.
+event.origin_hermit.3,Silence returns. It is exactly as you left it and slightly less kind.
+error.loadout_last,Keep at least one technique.
+error.loadout_full,Every slot is filled. Remove a technique first.
+error.not_usable,That cannot be used here.
+error.puppet_locked,The Spirit Puppet awakens at Nascent Soul.
+ui.loot_learned,Learned %s
+ui.loot_artifact,Artifact: %s
+ui.node_foe,Next foe: %s
+ui.node_finds,May yield: %s
+ui.node_teach,Victory teaches %s
+ui.techniques,Techniques
+ui.loadout_slots,Slots filled: %s of %s
+ui.loadout_auto,Fill slots automatically
+ui.loadout_hint,Tap a technique to carry or set it aside. Each realm opens another slot.
+ui.loadout_unlearned,Still to learn
+ui.tech_stats,Power %s · Qi %s · Cooldown %s
+fx.heal,Heals %s%% HP
+fx.shield,Shield %s%% HP
+fx.damage,Extra %s%% damage
+fx.dispel,Cleanses you
+fx.resource,Restores %s Qi
+fx.status,Inflicts %s
+src.start,Known from the start
+src.sect,Taught by %s
+src.realm,Gained at %s
+src.enemy,Defeat %s
+ui.puppet,Spirit Puppet
+ui.puppet_hint,Your puppet works while you cultivate or are away. Each errand costs a little lifespan.
+ui.puppet_order,Order
+ui.puppet_region,Region
+ui.puppet_reserve,Stop when lifespan left reaches
+ui.puppet_years,%s years
+ui.puppet_report,Spirit Puppet errands done: %s
+puppet.rest,Rest
+puppet.hunt,Hunt
+puppet.gather,Gather
+puppet.treasure,Seek treasure
+ui.filter_use,Usable
+ui.filter_mat,Materials
+ui.bag_slots,Slots %s / %s
+ui.bag_expand,Expand (%s stones)
+ui.bag_empty,Nothing of this kind in the bag.
+ui.use,Use
+ui.sell,Sell all for %s
+ui.sell_confirm,Tap again to sell
+ui.sold,Sold for %s stones.
+ui.used,Used %s.
+ui.potency,Brew potency %s%%
+ui.buff_left,Active: %s left
+ui.seek_left,Active: %s finds left
+use.qi,Qi gain +%s%% for a while
+use.heal,Cures injury. In a duel restores %s%% HP.
+use.gate,Spent when preparing for a tribulation.
+use.years,Adds %s years of lifespan
+use.atk,Attack +%s%% for this life
+use.heart,Dao Heart +%s
+use.tribulation,Spent when preparing for a tribulation.
+use.shield,In a duel: shield worth %s%% HP
+use.swift,In a duel: resets cooldowns and restores %s%% Qi
+use.seek,Doubles bonus finds on your next %s outings
+use.qi_gain,Qi gain +%s%% for %s
+use.buff_atk,Attack +%s%% for %s
+use.hp,HP +%s%% for %s
+use.cleanse,Removes %s toxicity
+use.none,Used in alchemy or sold for stones.
+ui.equipped,Equipped
+ui.refine_with,Refine with %s
+ui.inlay_element,Inlay: %s
+ui.inlays,Inlays: %s
+ui.inlay_hint,%s inlays raise attack by %s%% each.
+ui.upgrade_cost,Upgrade (%s stones + 1 Spirit Ore)
+ui.no_artifacts,No artifacts yet. Bosses and caches hold them.
+ui.secret_replay,Replay this seed
+ui.secret_seed_hint,Seed to replay (optional)
+ui.secret_leave,Walk on
+ui.secret_buy,Buy a relic (%s marks)
+ui.heavens,The Higher Heavens
+ui.heavens_hint,These Heavens lie beyond Nascent Soul and remain sealed.
+ui.furnace_quality,%s · %s

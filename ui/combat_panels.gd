@@ -19,12 +19,10 @@ func show_result(state: CombatState) -> void:
 	var title: String = tr("ui.victory" if state.outcome == "victory" else "ui.defeat")
 	if state.outcome == "fled":
 		title = tr("ui.fled")
-	result_body.text = title
-	if state.outcome == "victory" and state.loot_item != "":
-		result_body.text = (
-			"%s\n%s %s"
-			% [title, tr("item.%s" % state.loot_item), NumberFormat.format(state.loot_amount)]
-		)
+	Game.settle_duel()
+	var lines: PackedStringArray = PackedStringArray([title])
+	lines.append_array(JourneyText.loot(Game.duel_loot))
+	result_body.text = "\n".join(lines)
 	result.visible = true
 
 

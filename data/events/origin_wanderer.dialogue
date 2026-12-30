@@ -1,0 +1,13 @@
+~ start
+narrator: At the fork stands a cairn you stacked years ago. A stranger has added three stones. [ID:event.origin_wanderer.1]
+- Add one more for the next traveler [ID:event.origin_wanderer.choice_a]
+	$> add_karma(1)
+	$> add_dao_heart(2)
+	$> set_flag("origin_wanderer_done")
+	narrator: The road keeps a record after all. It simply never signs it. [ID:event.origin_wanderer.2]
+	=> END
+- Follow the stranger's trail [ID:event.origin_wanderer.choice_b]
+	$> add_insight(3)
+	$> set_flag("origin_wanderer_done")
+	narrator: The trail ends at a fine view and an empty camp. Whoever it was walked like you. [ID:event.origin_wanderer.3]
+	=> END

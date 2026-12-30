@@ -1,125 +1,25 @@
 {
   "items": [
-    {
-      "id": "herbs",
-      "name_key": "item.herbs",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "bitterleaf",
-      "name_key": "item.bitterleaf",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "cloudmoss",
-      "name_key": "item.cloudmoss",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "dew_root",
-      "name_key": "item.dew_root",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "frost_petal",
-      "name_key": "item.frost_petal",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "ember_seed",
-      "name_key": "item.ember_seed",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "jade_leaf",
-      "name_key": "item.jade_leaf",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "thunder_moss",
-      "name_key": "item.thunder_moss",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "canyon_resin",
-      "name_key": "item.canyon_resin",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "iron_ore",
-      "name_key": "item.iron_ore",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "spirit_ore",
-      "name_key": "item.spirit_ore",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "night_iron",
-      "name_key": "item.night_iron",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "beast_core",
-      "name_key": "item.beast_core",
-      "kind": "core",
-      "stack": 99
-    },
-    {
-      "id": "mist_core",
-      "name_key": "item.mist_core",
-      "kind": "core",
-      "stack": 99
-    },
-    {
-      "id": "mist_silk",
-      "name_key": "item.mist_silk",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "wolf_hide",
-      "name_key": "item.wolf_hide",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "crane_feather",
-      "name_key": "item.crane_feather",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "spirit_dust",
-      "name_key": "item.spirit_dust",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "refine_stone",
-      "name_key": "item.refine_stone",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "soul_sand",
-      "name_key": "item.soul_sand",
-      "kind": "mat",
-      "stack": 99
-    },
+    {"id": "herbs", "name_key": "item.herbs", "kind": "herb", "stack": 99},
+    {"id": "bitterleaf", "name_key": "item.bitterleaf", "kind": "herb", "stack": 99},
+    {"id": "cloudmoss", "name_key": "item.cloudmoss", "kind": "herb", "stack": 99},
+    {"id": "dew_root", "name_key": "item.dew_root", "kind": "herb", "stack": 99},
+    {"id": "frost_petal", "name_key": "item.frost_petal", "kind": "herb", "stack": 99},
+    {"id": "ember_seed", "name_key": "item.ember_seed", "kind": "herb", "stack": 99},
+    {"id": "jade_leaf", "name_key": "item.jade_leaf", "kind": "herb", "stack": 99},
+    {"id": "thunder_moss", "name_key": "item.thunder_moss", "kind": "herb", "stack": 99},
+    {"id": "canyon_resin", "name_key": "item.canyon_resin", "kind": "herb", "stack": 99},
+    {"id": "iron_ore", "name_key": "item.iron_ore", "kind": "ore", "stack": 99},
+    {"id": "spirit_ore", "name_key": "item.spirit_ore", "kind": "ore", "stack": 99},
+    {"id": "night_iron", "name_key": "item.night_iron", "kind": "ore", "stack": 99},
+    {"id": "beast_core", "name_key": "item.beast_core", "kind": "core", "stack": 99},
+    {"id": "mist_core", "name_key": "item.mist_core", "kind": "core", "stack": 99},
+    {"id": "mist_silk", "name_key": "item.mist_silk", "kind": "mat", "stack": 99},
+    {"id": "wolf_hide", "name_key": "item.wolf_hide", "kind": "mat", "stack": 99},
+    {"id": "crane_feather", "name_key": "item.crane_feather", "kind": "mat", "stack": 99},
+    {"id": "spirit_dust", "name_key": "item.spirit_dust", "kind": "mat", "stack": 99},
+    {"id": "refine_stone", "name_key": "item.refine_stone", "kind": "mat", "stack": 99},
+    {"id": "soul_sand", "name_key": "item.soul_sand", "kind": "mat", "stack": 99},
     {
       "id": "qi_pill",
       "name_key": "item.qi_pill",
@@ -200,426 +100,82 @@
       "grade": 0.8,
       "quality": "common"
     },
-    {
-      "id": "talisman",
-      "name_key": "item.talisman",
-      "kind": "talisman",
-      "stack": 20
-    },
+    {"id": "talisman", "name_key": "item.talisman", "kind": "talisman", "stack": 20, "use": "tribulation"},
     {
       "id": "ward_talisman",
       "name_key": "item.ward_talisman",
       "kind": "talisman",
-      "stack": 20
-    },
-    {
-      "id": "reed_fiber",
-      "name_key": "item.reed_fiber",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "fox_brush",
-      "name_key": "item.fox_brush",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "toad_oil",
-      "name_key": "item.toad_oil",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "hawk_quill",
-      "name_key": "item.hawk_quill",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "serpent_scale",
-      "name_key": "item.serpent_scale",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "vole_pelt",
-      "name_key": "item.vole_pelt",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "moth_dust",
-      "name_key": "item.moth_dust",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "crab_shell",
-      "name_key": "item.crab_shell",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "marten_fur",
-      "name_key": "item.marten_fur",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "wisp_ash",
-      "name_key": "item.wisp_ash",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "frog_amber",
-      "name_key": "item.frog_amber",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "beetle_horn",
-      "name_key": "item.beetle_horn",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "wolf_fang",
-      "name_key": "item.wolf_fang",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "goat_horn",
-      "name_key": "item.goat_horn",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "crane_plume",
-      "name_key": "item.crane_plume",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "well_pearl",
-      "name_key": "item.well_pearl",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "yak_wool",
-      "name_key": "item.yak_wool",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "mantis_blade",
-      "name_key": "item.mantis_blade",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "kite_ribbon",
-      "name_key": "item.kite_ribbon",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "ibis_crest",
-      "name_key": "item.ibis_crest",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "jackal_tooth",
-      "name_key": "item.jackal_tooth",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "scorpion_sting",
-      "name_key": "item.scorpion_sting",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "ash_plume",
-      "name_key": "item.ash_plume",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "lizard_scale",
-      "name_key": "item.lizard_scale",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "ram_plate",
-      "name_key": "item.ram_plate",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "adder_skin",
-      "name_key": "item.adder_skin",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "bat_wing",
-      "name_key": "item.bat_wing",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "scarab_shell",
-      "name_key": "item.scarab_shell",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "vulture_quill",
-      "name_key": "item.vulture_quill",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "koi_scale",
-      "name_key": "item.koi_scale",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "guard_badge",
-      "name_key": "item.guard_badge",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "lantern_wick",
-      "name_key": "item.lantern_wick",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "eel_skin",
-      "name_key": "item.eel_skin",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "lotus_silk",
-      "name_key": "item.lotus_silk",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "heron_plume",
-      "name_key": "item.heron_plume",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "turtle_plate",
-      "name_key": "item.turtle_plate",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "jelly_film",
-      "name_key": "item.jelly_film",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "ape_fur",
-      "name_key": "item.ape_fur",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "sentinel_shard",
-      "name_key": "item.sentinel_shard",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "rime_crystal",
-      "name_key": "item.rime_crystal",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "snow_down",
-      "name_key": "item.snow_down",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "owl_tuft",
-      "name_key": "item.owl_tuft",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "ruin_dust",
-      "name_key": "item.ruin_dust",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "mist_leaf",
-      "name_key": "item.mist_leaf",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "rain_stem",
-      "name_key": "item.rain_stem",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "pine_needle",
-      "name_key": "item.pine_needle",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "willow_bark",
-      "name_key": "item.willow_bark",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "peak_moss",
-      "name_key": "item.peak_moss",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "cloud_bud",
-      "name_key": "item.cloud_bud",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "terrace_tea",
-      "name_key": "item.terrace_tea",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "well_cress",
-      "name_key": "item.well_cress",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "canyon_sage",
-      "name_key": "item.canyon_sage",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "ash_bloom",
-      "name_key": "item.ash_bloom",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "iron_lichen",
-      "name_key": "item.iron_lichen",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "jade_lotus",
-      "name_key": "item.jade_lotus",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "lake_reed",
-      "name_key": "item.lake_reed",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "silt_root",
-      "name_key": "item.silt_root",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "frost_lichen",
-      "name_key": "item.frost_lichen",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "snow_lotus",
-      "name_key": "item.snow_lotus",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "ruin_moss",
-      "name_key": "item.ruin_moss",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "copper_ore",
-      "name_key": "item.copper_ore",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "cloud_ore",
-      "name_key": "item.cloud_ore",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "jade_ore",
-      "name_key": "item.jade_ore",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "rime_ore",
-      "name_key": "item.rime_ore",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "peak_core",
-      "name_key": "item.peak_core",
-      "kind": "core",
-      "stack": 99
-    },
-    {
-      "id": "canyon_core",
-      "name_key": "item.canyon_core",
-      "kind": "core",
-      "stack": 99
-    },
-    {
-      "id": "jade_core",
-      "name_key": "item.jade_core",
-      "kind": "core",
-      "stack": 99
-    },
-    {
-      "id": "rime_core",
-      "name_key": "item.rime_core",
-      "kind": "core",
-      "stack": 99
-    },
+      "stack": 20,
+      "use": "tribulation"
+    },
+    {"id": "reed_fiber", "name_key": "item.reed_fiber", "kind": "mat", "stack": 99},
+    {"id": "fox_brush", "name_key": "item.fox_brush", "kind": "mat", "stack": 99},
+    {"id": "toad_oil", "name_key": "item.toad_oil", "kind": "mat", "stack": 99},
+    {"id": "hawk_quill", "name_key": "item.hawk_quill", "kind": "mat", "stack": 99},
+    {"id": "serpent_scale", "name_key": "item.serpent_scale", "kind": "mat", "stack": 99},
+    {"id": "vole_pelt", "name_key": "item.vole_pelt", "kind": "mat", "stack": 99},
+    {"id": "moth_dust", "name_key": "item.moth_dust", "kind": "mat", "stack": 99},
+    {"id": "crab_shell", "name_key": "item.crab_shell", "kind": "mat", "stack": 99},
+    {"id": "marten_fur", "name_key": "item.marten_fur", "kind": "mat", "stack": 99},
+    {"id": "wisp_ash", "name_key": "item.wisp_ash", "kind": "mat", "stack": 99},
+    {"id": "frog_amber", "name_key": "item.frog_amber", "kind": "mat", "stack": 99},
+    {"id": "beetle_horn", "name_key": "item.beetle_horn", "kind": "mat", "stack": 99},
+    {"id": "wolf_fang", "name_key": "item.wolf_fang", "kind": "mat", "stack": 99},
+    {"id": "goat_horn", "name_key": "item.goat_horn", "kind": "mat", "stack": 99},
+    {"id": "crane_plume", "name_key": "item.crane_plume", "kind": "mat", "stack": 99},
+    {"id": "well_pearl", "name_key": "item.well_pearl", "kind": "mat", "stack": 99},
+    {"id": "yak_wool", "name_key": "item.yak_wool", "kind": "mat", "stack": 99},
+    {"id": "mantis_blade", "name_key": "item.mantis_blade", "kind": "mat", "stack": 99},
+    {"id": "kite_ribbon", "name_key": "item.kite_ribbon", "kind": "mat", "stack": 99},
+    {"id": "ibis_crest", "name_key": "item.ibis_crest", "kind": "mat", "stack": 99},
+    {"id": "jackal_tooth", "name_key": "item.jackal_tooth", "kind": "mat", "stack": 99},
+    {"id": "scorpion_sting", "name_key": "item.scorpion_sting", "kind": "mat", "stack": 99},
+    {"id": "ash_plume", "name_key": "item.ash_plume", "kind": "mat", "stack": 99},
+    {"id": "lizard_scale", "name_key": "item.lizard_scale", "kind": "mat", "stack": 99},
+    {"id": "ram_plate", "name_key": "item.ram_plate", "kind": "mat", "stack": 99},
+    {"id": "adder_skin", "name_key": "item.adder_skin", "kind": "mat", "stack": 99},
+    {"id": "bat_wing", "name_key": "item.bat_wing", "kind": "mat", "stack": 99},
+    {"id": "scarab_shell", "name_key": "item.scarab_shell", "kind": "mat", "stack": 99},
+    {"id": "vulture_quill", "name_key": "item.vulture_quill", "kind": "mat", "stack": 99},
+    {"id": "koi_scale", "name_key": "item.koi_scale", "kind": "mat", "stack": 99},
+    {"id": "guard_badge", "name_key": "item.guard_badge", "kind": "mat", "stack": 99},
+    {"id": "lantern_wick", "name_key": "item.lantern_wick", "kind": "mat", "stack": 99},
+    {"id": "eel_skin", "name_key": "item.eel_skin", "kind": "mat", "stack": 99},
+    {"id": "lotus_silk", "name_key": "item.lotus_silk", "kind": "mat", "stack": 99},
+    {"id": "heron_plume", "name_key": "item.heron_plume", "kind": "mat", "stack": 99},
+    {"id": "turtle_plate", "name_key": "item.turtle_plate", "kind": "mat", "stack": 99},
+    {"id": "jelly_film", "name_key": "item.jelly_film", "kind": "mat", "stack": 99},
+    {"id": "ape_fur", "name_key": "item.ape_fur", "kind": "mat", "stack": 99},
+    {"id": "sentinel_shard", "name_key": "item.sentinel_shard", "kind": "mat", "stack": 99},
+    {"id": "rime_crystal", "name_key": "item.rime_crystal", "kind": "mat", "stack": 99},
+    {"id": "snow_down", "name_key": "item.snow_down", "kind": "mat", "stack": 99},
+    {"id": "owl_tuft", "name_key": "item.owl_tuft", "kind": "mat", "stack": 99},
+    {"id": "ruin_dust", "name_key": "item.ruin_dust", "kind": "mat", "stack": 99},
+    {"id": "mist_leaf", "name_key": "item.mist_leaf", "kind": "herb", "stack": 99},
+    {"id": "rain_stem", "name_key": "item.rain_stem", "kind": "herb", "stack": 99},
+    {"id": "pine_needle", "name_key": "item.pine_needle", "kind": "herb", "stack": 99},
+    {"id": "willow_bark", "name_key": "item.willow_bark", "kind": "herb", "stack": 99},
+    {"id": "peak_moss", "name_key": "item.peak_moss", "kind": "herb", "stack": 99},
+    {"id": "cloud_bud", "name_key": "item.cloud_bud", "kind": "herb", "stack": 99},
+    {"id": "terrace_tea", "name_key": "item.terrace_tea", "kind": "herb", "stack": 99},
+    {"id": "well_cress", "name_key": "item.well_cress", "kind": "herb", "stack": 99},
+    {"id": "canyon_sage", "name_key": "item.canyon_sage", "kind": "herb", "stack": 99},
+    {"id": "ash_bloom", "name_key": "item.ash_bloom", "kind": "herb", "stack": 99},
+    {"id": "iron_lichen", "name_key": "item.iron_lichen", "kind": "herb", "stack": 99},
+    {"id": "jade_lotus", "name_key": "item.jade_lotus", "kind": "herb", "stack": 99},
+    {"id": "lake_reed", "name_key": "item.lake_reed", "kind": "herb", "stack": 99},
+    {"id": "silt_root", "name_key": "item.silt_root", "kind": "herb", "stack": 99},
+    {"id": "frost_lichen", "name_key": "item.frost_lichen", "kind": "herb", "stack": 99},
+    {"id": "snow_lotus", "name_key": "item.snow_lotus", "kind": "herb", "stack": 99},
+    {"id": "ruin_moss", "name_key": "item.ruin_moss", "kind": "herb", "stack": 99},
+    {"id": "copper_ore", "name_key": "item.copper_ore", "kind": "ore", "stack": 99},
+    {"id": "cloud_ore", "name_key": "item.cloud_ore", "kind": "ore", "stack": 99},
+    {"id": "jade_ore", "name_key": "item.jade_ore", "kind": "ore", "stack": 99},
+    {"id": "rime_ore", "name_key": "item.rime_ore", "kind": "ore", "stack": 99},
+    {"id": "peak_core", "name_key": "item.peak_core", "kind": "core", "stack": 99},
+    {"id": "canyon_core", "name_key": "item.canyon_core", "kind": "core", "stack": 99},
+    {"id": "jade_core", "name_key": "item.jade_core", "kind": "core", "stack": 99},
+    {"id": "rime_core", "name_key": "item.rime_core", "kind": "core", "stack": 99},
     {
       "id": "qi_pill_2",
       "name_key": "item.qi_pill_2",
@@ -666,7 +222,7 @@
       "kind": "pill",
       "stack": 20,
       "use": "qi",
-      "power": 0.28,
+      "power": 0.4,
       "grade": 1.1,
       "quality": "common"
     },
@@ -694,91 +250,68 @@
       "id": "guard_talisman",
       "name_key": "item.guard_talisman",
       "kind": "talisman",
-      "stack": 20
+      "stack": 20,
+      "use": "shield",
+      "power": 0.25
     },
     {
       "id": "swift_talisman",
       "name_key": "item.swift_talisman",
       "kind": "talisman",
-      "stack": 20
+      "stack": 20,
+      "use": "swift",
+      "power": 0.4
     },
     {
       "id": "seek_talisman",
       "name_key": "item.seek_talisman",
       "kind": "talisman",
-      "stack": 20
+      "stack": 20,
+      "use": "seek",
+      "power": 5
     },
     {
       "id": "mist_incense",
       "name_key": "item.mist_incense",
-      "kind": "mat",
-      "stack": 99
+      "kind": "incense",
+      "stack": 99,
+      "use": "qi_gain",
+      "power": 0.1,
+      "seconds": 600
     },
     {
       "id": "peak_incense",
       "name_key": "item.peak_incense",
-      "kind": "mat",
-      "stack": 99
+      "kind": "incense",
+      "stack": 99,
+      "use": "atk",
+      "power": 0.1,
+      "seconds": 600
     },
     {
       "id": "jade_incense",
       "name_key": "item.jade_incense",
-      "kind": "mat",
-      "stack": 99
+      "kind": "incense",
+      "stack": 99,
+      "use": "cleanse",
+      "power": 20
     },
     {
       "id": "rime_incense",
       "name_key": "item.rime_incense",
-      "kind": "mat",
-      "stack": 99
+      "kind": "incense",
+      "stack": 99,
+      "use": "hp",
+      "power": 0.15,
+      "seconds": 600
     },
-    {
-      "id": "spirit_rice",
-      "name_key": "item.spirit_rice",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "moon_dew",
-      "name_key": "item.moon_dew",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "sun_resin",
-      "name_key": "item.sun_resin",
-      "kind": "herb",
-      "stack": 99
-    },
-    {
-      "id": "star_sand",
-      "name_key": "item.star_sand",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "void_silk",
-      "name_key": "item.void_silk",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "heaven_dust",
-      "name_key": "item.heaven_dust",
-      "kind": "mat",
-      "stack": 99
-    },
-    {
-      "id": "river_stone",
-      "name_key": "item.river_stone",
-      "kind": "ore",
-      "stack": 99
-    },
-    {
-      "id": "echo_core",
-      "name_key": "item.echo_core",
-      "kind": "core",
-      "stack": 99
-    }
+    {"id": "spirit_rice", "name_key": "item.spirit_rice", "kind": "herb", "stack": 99},
+    {"id": "moon_dew", "name_key": "item.moon_dew", "kind": "herb", "stack": 99},
+    {"id": "sun_resin", "name_key": "item.sun_resin", "kind": "herb", "stack": 99},
+    {"id": "star_sand", "name_key": "item.star_sand", "kind": "mat", "stack": 99, "value": 60},
+    {"id": "void_silk", "name_key": "item.void_silk", "kind": "mat", "stack": 99, "value": 60},
+    {"id": "heaven_dust", "name_key": "item.heaven_dust", "kind": "mat", "stack": 99, "value": 60},
+    {"id": "river_stone", "name_key": "item.river_stone", "kind": "ore", "stack": 99},
+    {"id": "echo_core", "name_key": "item.echo_core", "kind": "core", "stack": 99}
   ]
 }

@@ -159,6 +159,13 @@ func load_state(loaded: GameState) -> void:
 	_rng = SimRng.new(state.seed)
 	if state.rng_state != 0:
 		_rng.set_state(state.rng_state)
+	if state.life_started:
+		Loadout.grant_realm(state, _content)
+
+
+## Uses a consumable inside a live duel.
+func use_in_combat(combat: CombatSim, item_id: String) -> SimResult:
+	return Consumables.use_in_combat(state, _content, _rng, combat, item_id)
 
 
 func qi_per_second() -> float:

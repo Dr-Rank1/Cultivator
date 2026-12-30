@@ -163,6 +163,9 @@ static func offline_text() -> String:
 				TranslationServer.translate(name_key),
 			]
 		)
+	if Game.sim != null and SpiritPuppet.report(Game.sim.state) > 0:
+		var done: String = NumberFormat.format(float(SpiritPuppet.report(Game.sim.state)))
+		text += "\n" + TranslationServer.translate("ui.puppet_report") % done
 	return text
 
 

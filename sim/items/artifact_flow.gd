@@ -112,6 +112,16 @@ static func upgrade(state: GameState, content: ContentDB, uid: String) -> SimRes
 	return SimResult.success_data({"rarity": next})
 
 
+## Each rarity gained through upgrades strengthens the affixes.
+static func upgrade_lift(inst: Dictionary, def: Dictionary, content: ContentDB) -> float:
+	var ladder: Array[String] = ["mortal", "spirit", "earth", "heaven"]
+	var steps: int = (
+		ladder.find(str(inst.get("rarity", "mortal")))
+		- ladder.find(str(def.get("rarity", "mortal")))
+	)
+	return 1.0 + float(maxi(steps, 0)) * content.item_float("upgrade_affix_bonus", 0.2)
+
+
 static func _next_rarity(rarity: String) -> String:
 	match rarity:
 		"mortal":
@@ -151,3 +161,12 @@ static func _unequip_uid(state: GameState, uid: String) -> void:
 			drop.append(slot)
 	for slot: String in drop:
 		state.equipped.erase(slot)
+
+
+## First inlay slot that does not already hold this element, or -1.
+static func free_inlay(inst: Dictionary, element: String) -> int:
+	var inlays: Array = inst.get("inlays", [])
+	for i: int in inlays.size():
+		if str(inlays[i]) != element:
+			return i
+	return -1

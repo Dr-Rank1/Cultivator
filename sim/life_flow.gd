@@ -97,6 +97,8 @@ static func _apply_origin(state: GameState, content: ContentDB, origin_id: Strin
 			state.insight += content.tuning_float("origin_orphan_insight", 8.0)
 			state.stones += content.tuning_float("origin_orphan_stones", 20.0)
 		"sect_disciple":
+			var gifts: Dictionary = (content.origins[origin_id] as Dictionary).get("techniques", {})
+			Loadout.learn(state, content, str(gifts.get(state.root_primary, "")))
 			state.contribution += content.tuning_float("origin_disciple_contribution", 10.0)
 		"merchant_heir":
 			state.stones += content.tuning_float("origin_merchant_stones", 80.0)

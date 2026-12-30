@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://celp4x0io5vfp"
+path="res://.godot/imported/origin_hermit.dialogue-9b256140112743b8c80282595fcc0dc7.tres"
+
+[deps]
+
+source_file="res://data/events/origin_hermit.dialogue"
+dest_files=["res://.godot/imported/origin_hermit.dialogue-9b256140112743b8c80282595fcc0dc7.tres"]
+
+[params]
+
+defaults=true

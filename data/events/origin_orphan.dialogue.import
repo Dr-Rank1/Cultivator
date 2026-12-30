@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bu1teem3n30j0"
+path="res://.godot/imported/origin_orphan.dialogue-308deb0391c3eabd641f88300995b5c1.tres"
+
+[deps]
+
+source_file="res://data/events/origin_orphan.dialogue"
+dest_files=["res://.godot/imported/origin_orphan.dialogue-308deb0391c3eabd641f88300995b5c1.tres"]
+
+[params]
+
+defaults=true

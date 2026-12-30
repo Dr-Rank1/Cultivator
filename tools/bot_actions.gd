@@ -46,13 +46,7 @@ static func fight(
 	var enemy_id: String = sim.state.pending_fight
 	if enemy_id == "":
 		return false
-	var loadout: Array[String] = []
-	for tech_id: String in sim.state.known_techniques:
-		loadout.append(tech_id)
-		if loadout.size() >= 4:
-			break
-	if loadout.is_empty():
-		loadout.append("basic_strike")
+	var loadout: Array[String] = Loadout.active(sim.state, content)
 	var rng: SimRng = SimRng.new(seed_value)
 	var combat: CombatSim = CombatSim.new(rng, content)
 	combat.start(enemy_id, loadout, sim.state.realm_id, assist)

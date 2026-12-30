@@ -70,11 +70,7 @@ func start_fight(enemy_id: String) -> void:
 
 
 func teach_technique(technique_id: String) -> void:
-	if not content.techniques.has(technique_id):
-		return
-	if state.known_techniques.has(technique_id):
-		return
-	state.known_techniques.append(technique_id)
+	Loadout.learn(state, content, technique_id)
 
 
 func add_years(years: float) -> void:

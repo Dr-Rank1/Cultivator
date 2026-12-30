@@ -7,6 +7,7 @@ signal fight_requested(enemy_id: String)
 
 var _body: VBoxContainer
 var _stamp: String = ""
+var _seed_field: LineEdit
 
 
 func _ready() -> void:
@@ -74,6 +75,12 @@ func _lobby() -> void:
 			InkTheme.INK
 		)
 	)
+	_seed_field = LineEdit.new()
+	_seed_field.placeholder_text = tr("ui.secret_seed_hint")
+	_seed_field.custom_minimum_size = Vector2(0, 96)
+	_seed_field.max_length = 9
+	_seed_field.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
+	_body.add_child(_seed_field)
 	for tier: int in [1, 2, 3]:
 		var button: Button = InkTheme.button(
 			"%s %s" % [tr("ui.secret_start"), NumberFormat.format(float(tier))]
@@ -108,63 +115,58 @@ func _map() -> void:
 			)
 	var node: Dictionary = RealmNodes.current(Game.sim.state)
 	_floor_actions(str(node.get("kind", "")))
-	var abandon: Button = InkTheme.button(tr("ui.secret_abandon"))
-	abandon.pressed.connect(_abandon)
-	_body.add_child(abandon)
+	_action(tr("ui.secret_abandon"), _cmd.bind("realm_abandon", {}))
 
 
 func _floor_actions(kind: String) -> void:
 	if kind == "combat" or kind == "elite" or kind == "boss" or kind == "fight":
-		var enter: Button = InkTheme.button(tr("ui.secret_enter"))
-		enter.pressed.connect(_enter)
-		_body.add_child(enter)
+		_action(tr("ui.secret_enter"), _enter)
 	elif kind == "rest":
-		var rest: Button = InkTheme.button(tr("ui.secret_rest"))
-		rest.pressed.connect(_cmd.bind("realm_rest", {}))
-		_body.add_child(rest)
+		_action(tr("ui.secret_rest"), _cmd.bind("realm_rest", {}))
 	elif kind == "treasure":
-		var cache: Button = InkTheme.button(tr("ui.secret_treasure"))
-		cache.pressed.connect(_cmd.bind("realm_treasure", {}))
-		_body.add_child(cache)
+		_action(tr("ui.secret_treasure"), _cmd.bind("realm_treasure", {}))
 	elif kind == "merchant":
-		var buy: Button = InkTheme.button(tr("ui.secret_merchant"))
-		buy.pressed.connect(_cmd.bind("realm_buy", {}))
-		_body.add_child(buy)
+		var cost: String = NumberFormat.format(float(Game.content.secret_tuning["merchant_cost"]))
+		var buy: Button = _action(tr("ui.secret_buy") % cost, _cmd.bind("realm_buy", {}))
+		buy.disabled = not RealmNodes.can_buy(Game.sim.state, Game.content)
+		_action(tr("ui.secret_leave"), _cmd.bind("realm_leave", {}))
 	elif kind == "event":
-		var insight: Button = InkTheme.button(tr("ui.secret_event_insight"))
-		insight.pressed.connect(_cmd.bind("realm_event", {"choice": "insight"}))
-		_body.add_child(insight)
-		var risk: Button = InkTheme.button(tr("ui.secret_event_risk"))
-		risk.pressed.connect(_cmd.bind("realm_event", {"choice": "risk"}))
-		_body.add_child(risk)
+		_action(tr("ui.secret_event_insight"), _cmd.bind("realm_event", {"choice": "insight"}))
+		_action(tr("ui.secret_event_risk"), _cmd.bind("realm_event", {"choice": "risk"}))
+
+
+func _action(text: String, handler: Callable) -> Button:
+	var button: Button = InkTheme.button(text)
+	button.pressed.connect(handler)
+	_body.add_child(button)
+	return button
+
+
+func _line(text: String, size: int = 32, color: Color = InkTheme.INK) -> void:
+	_body.add_child(InkTheme.label(text, size, color))
+
+
+func _stats(atk: float, hp: float, cd: float) -> void:
+	var parts: PackedStringArray = PackedStringArray()
+	parts.append("%s %s" % [tr("ui.realm_atk"), NumberFormat.format(atk)])
+	parts.append("%s %s" % [tr("ui.realm_hp"), NumberFormat.format(hp)])
+	parts.append("%s %s" % [tr("ui.realm_cd"), NumberFormat.format(cd)])
+	_line("  ".join(parts), 28, InkTheme.INK_SOFT)
+
+
+## Seeds are identifiers, so they keep every digit.
+func _seed_line(run: Dictionary, size: int) -> void:
+	_line("%s %d" % [tr("ui.secret_seed"), int(run.get("seed", 0))], size)
 
 
 func _offers() -> void:
 	_hud(Game.sim.state.realm_run)
 	_body.add_child(InkTheme.label(tr("ui.secret_pick"), 36, InkTheme.INK, true))
 	var totals: Dictionary = RelicStack.totals(Game.sim.state, Game.content)
-	(
-		_body
-		. add_child(
-			(
-				InkTheme
-				. label(
-					(
-						"%s %s  %s %s  %s %s"
-						% [
-							tr("ui.realm_atk"),
-							NumberFormat.format(float(totals.get("atk", 1.0))),
-							tr("ui.realm_hp"),
-							NumberFormat.format(float(totals.get("hp", 1.0))),
-							tr("ui.realm_cd"),
-							NumberFormat.format(float(totals.get("cooldown", 1.0))),
-						]
-					),
-					28,
-					InkTheme.INK_SOFT
-				)
-			)
-		)
+	_stats(
+		float(totals.get("atk", 1.0)),
+		float(totals.get("hp", 1.0)),
+		float(totals.get("cooldown", 1.0))
 	)
 	var offers: Variant = Game.sim.state.realm_run.get("offers", [])
 	if typeof(offers) != TYPE_ARRAY:
@@ -172,95 +174,53 @@ func _offers() -> void:
 	for item: Variant in offers:
 		var relic_id: String = str(item)
 		var row: Dictionary = Game.content.relics.get(relic_id, {})
-		_body.add_child(InkTheme.label(tr(str(row.get("name_key", relic_id))), 32, InkTheme.INK))
-		(
-			_body
-			. add_child(
-				(
-					InkTheme
-					. label(
-						(
-							"%s %s  %s %s  %s %s"
-							% [
-								tr("ui.realm_atk"),
-								NumberFormat.format(float(row.get("atk_mult", 1.0))),
-								tr("ui.realm_hp"),
-								NumberFormat.format(float(row.get("hp_mult", 1.0))),
-								tr("ui.realm_cd"),
-								NumberFormat.format(float(row.get("cooldown_mult", 1.0))),
-							]
-						),
-						28,
-						InkTheme.INK_SOFT
-					)
-				)
-			)
+		_line(tr(str(row.get("name_key", relic_id))))
+		_stats(
+			float(row.get("atk_mult", 1.0)),
+			float(row.get("hp_mult", 1.0)),
+			float(row.get("cooldown_mult", 1.0))
 		)
-		var pick: Button = InkTheme.button(tr(str(row.get("name_key", relic_id))))
-		pick.pressed.connect(_cmd.bind("realm_pick", {"relic_id": relic_id}))
-		_body.add_child(pick)
+		_action(
+			tr(str(row.get("name_key", relic_id))), _cmd.bind("realm_pick", {"relic_id": relic_id})
+		)
 
 
 func _summary() -> void:
 	var run: Dictionary = Game.sim.state.realm_run
 	_body.add_child(InkTheme.label(tr("ui.secret_summary"), 40, InkTheme.INK, true))
-	var key: String = "ui.secret_cleared" if bool(run.get("cleared", false)) else "ui.secret_failed"
-	_body.add_child(InkTheme.label(tr(key), 32, InkTheme.INK))
-	_body.add_child(
-		InkTheme.label(
-			"%s %s" % [tr("ui.secret_seed"), NumberFormat.format(float(run.get("seed", 0)))],
-			32,
-			InkTheme.INK
-		)
-	)
-	var close_run: Button = InkTheme.button(tr("ui.close"))
-	close_run.pressed.connect(_close_run)
-	_body.add_child(close_run)
+	_line(tr("ui.secret_cleared" if bool(run.get("cleared", false)) else "ui.secret_failed"))
+	_seed_line(run, 32)
+	for found: String in JourneyText.bonus_lines(run.get("bonus", [])):
+		_line(found, 32, InkTheme.INK)
+	_action(tr("ui.secret_replay"), _replay.bind(int(run.get("tier", 1)), int(run.get("seed", 0))))
+	_action(tr("ui.close"), _close_run)
 
 
 func _hud(run: Dictionary) -> void:
-	(
-		_body
-		. add_child(
-			(
-				InkTheme
-				. label(
-					(
-						"%s %s  %s %s  %s %s"
-						% [
-							tr("ui.secret_tier"),
-							NumberFormat.format(float(run.get("tier", 1))),
-							tr("ui.secret_floor"),
-							NumberFormat.format(float(int(run.get("index", 0)) + 1)),
-							tr("ui.secret_currency"),
-							NumberFormat.format(float(run.get("marks", 0.0))),
-						]
-					),
-					28,
-					InkTheme.INK_SOFT
-				)
-			)
-		)
+	var parts: PackedStringArray = PackedStringArray()
+	parts.append("%s %s" % [tr("ui.secret_tier"), NumberFormat.format(float(run.get("tier", 1)))])
+	parts.append(
+		"%s %s" % [tr("ui.secret_floor"), NumberFormat.format(float(int(run.get("index", 0)) + 1))]
 	)
-	_body.add_child(
-		InkTheme.label(
-			"%s %s" % [tr("ui.secret_seed"), NumberFormat.format(float(run.get("seed", 0)))],
-			28,
-			InkTheme.INK_SOFT
-		)
+	parts.append(
+		"%s %s" % [tr("ui.secret_currency"), NumberFormat.format(float(run.get("marks", 0.0)))]
 	)
+	_line("  ".join(parts), 28, InkTheme.INK_SOFT)
+	_seed_line(run, 28)
 
 
 func _close_button() -> void:
-	var close: Button = InkTheme.button(tr("ui.close"))
-	close.pressed.connect(_hide)
-	_body.add_child(close)
+	_action(tr("ui.close"), _hide)
 
 
 func _start(tier: int) -> void:
-	Game.send(SimCommand.new("realm_start", {"tier": tier}))
-	_stamp = ""
-	refresh()
+	var typed: String = _seed_field.text.strip_edges()
+	_cmd("realm_start", {"tier": tier, "seed": int(typed) if typed.is_valid_int() else 0})
+
+
+func _replay(tier: int, run_seed: int) -> void:
+	Game.send(SimCommand.new("realm_close"))
+	_cmd("realm_start", {"tier": tier, "seed": run_seed})
 
 
 func _enter() -> void:
@@ -273,12 +233,6 @@ func _enter() -> void:
 
 func _cmd(kind: String, payload: Dictionary) -> void:
 	Game.send(SimCommand.new(kind, payload))
-	_stamp = ""
-	refresh()
-
-
-func _abandon() -> void:
-	Game.send(SimCommand.new("realm_abandon"))
 	_stamp = ""
 	refresh()
 

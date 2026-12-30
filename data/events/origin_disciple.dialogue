@@ -1,0 +1,13 @@
+~ start
+narrator: A courier in sect grey waits at the Qingshi well. He knows your name and your old chore rota. [ID:event.origin_disciple.1]
+- Carry his message up the road [ID:event.origin_disciple.choice_a]
+	$> add_karma(1)
+	$> add_insight(2)
+	$> set_flag("origin_disciple_done")
+	narrator: He teaches you the breathing drill juniors use on long stairs. It still works. [ID:event.origin_disciple.2]
+	=> END
+- Ask what the sect wants from you [ID:event.origin_disciple.choice_b]
+	$> add_dao_heart(2)
+	$> set_flag("origin_disciple_done")
+	narrator: Nothing yet. He says the word yet twice. You decide to be ready when it changes. [ID:event.origin_disciple.3]
+	=> END

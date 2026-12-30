@@ -23,9 +23,6 @@ var _prev_player_hp: float = -1.0
 var _prev_enemy_hp: float = -1.0
 var _prev_stagger: bool = false
 var _guard_msec: int = 0
-var _tech_buttons: Array[Button] = []
-var _tech_sweeps: Array[ProgressBar] = []
-var _tech_ids: Array[String] = []
 var _heal: Button
 
 
@@ -74,19 +71,7 @@ func _ready() -> void:
 	_resonance = InkTheme.label("", 32, InkTheme.INK)
 	_wash_label(_resonance)
 	column.add_child(_resonance)
-	_techs = GridContainer.new()
-	_techs.columns = 2
-	_techs.add_theme_constant_override("h_separation", 10)
-	_techs.add_theme_constant_override("v_separation", 10)
-	column.add_child(_techs)
-	for _i: int in 4:
-		var button: Button = InkTheme.night_button("")
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.pressed.connect(_on_cast_slot.bind(_tech_buttons.size()))
-		_techs.add_child(button)
-		_tech_buttons.append(button)
-		_tech_sweeps.append(InkTheme.cooldown_sweep(button))
-		_tech_ids.append("")
+	_techs = CombatQuick.build_grid(column)
 	_heal = InkTheme.night_button(tr("item.heal_pill"))
 	_heal.pressed.connect(_on_heal)
 	column.add_child(_heal)
@@ -159,8 +144,8 @@ func refresh() -> void:
 		"%s %s / %s"
 		% [
 			tr("ui.hp"),
-			NumberFormat.format(state.player.hp),
-			NumberFormat.format(state.player.max_hp)
+			NumberFormat.format(ceilf(state.player.hp)),
+			NumberFormat.format(roundf(state.player.max_hp))
 		]
 	)
 	_player_qi.text = (
@@ -172,7 +157,9 @@ func refresh() -> void:
 		]
 	)
 	_resonance.text = "%s %s" % [tr("ui.resonance"), InkTheme.pips(state.player.resonance)]
-	_refresh_techs(state)
+	CombatQuick.refresh_grid(_techs, state)
+	_player_hp.text += JourneyText.actor_status(state.player)
+	_enemy_meta.text += JourneyText.actor_status(state.enemy)
 	_flee.visible = state.can_flee
 	_flee.disabled = not state.can_flee
 	_auto.text = tr("ui.auto_on" if Game.combat_auto else "ui.auto")
@@ -183,44 +170,6 @@ func refresh() -> void:
 	_prev_stagger = state.enemy.staggered
 	if state.outcome != "ongoing":
 		_panels.call("show_result", state)
-
-
-func _refresh_techs(state: CombatState) -> void:
-	var shown: Array[String] = _shown_loadout()
-	var i: int = 0
-	for technique_id: String in shown:
-		_tech_ids[i] = technique_id
-		var tech: Dictionary = Game.content.techniques.get(technique_id, {})
-		var cd: int = int(state.player.cooldowns.get(technique_id, 0))
-		_tech_buttons[i].text = (
-			"%s %s\n%s %s  %s %s"
-			% [
-				InkTheme.element_glyph(str(tech.get("element", ""))),
-				tr(str(tech.get("name_key", technique_id))),
-				tr("ui.qi"),
-				NumberFormat.format(float(tech.get("qi_cost", 0.0))),
-				tr("ui.cd"),
-				NumberFormat.format(float(cd)),
-			]
-		)
-		_tech_buttons[i].disabled = cd > 0 or state.player.qi < float(tech.get("qi_cost", 0.0))
-		var total: float = maxf(float(tech.get("cooldown_ticks", 1)), 1.0)
-		_tech_sweeps[i].visible = cd > 0
-		_tech_sweeps[i].value = 0.0 if cd <= 0 else float(cd) / total
-		i += 1
-
-
-func _shown_loadout() -> Array[String]:
-	var all: Array[String] = Game.combat_loadout()
-	if all.size() <= 4:
-		return all
-	return [all[0], all[1], all[2], all[all.size() - 1]]
-
-
-func _on_cast_slot(index: int) -> void:
-	if index < 0 or index >= _tech_ids.size() or _tech_ids[index] == "":
-		return
-	Game.send_combat("cast", {"technique_id": _tech_ids[index]})
 
 
 func _on_guard_down() -> void:

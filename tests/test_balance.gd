@@ -23,7 +23,7 @@ func test_content_counts_hold() -> void:
 	assert_eq(content.items.size(), 120)
 	assert_eq(content.recipes.size(), 30)
 	assert_eq(content.artifacts.size(), 40)
-	assert_eq(content.events.size(), 60)
+	assert_eq(content.events.size(), 66)
 	assert_eq(content.region_order.size(), 5)
 	assert_eq(content.sect_missions.size(), 36)
 	assert_eq(content.relics.size(), 40)

@@ -48,8 +48,7 @@ func start(
 	state.rng_state = _rng.get_state()
 	_fill_player(loadout, realm_id)
 	_fill_enemy()
-	_has_phases = typeof(_enemy_record.get("phases", [])) == TYPE_ARRAY
-	_has_phases = _has_phases and not (_enemy_record.get("phases", []) as Array).is_empty()
+	_has_phases = CombatHit.has_phases(_enemy_record)
 	_refresh_intent()
 
 
@@ -111,8 +110,7 @@ func restore(data: Dictionary) -> void:
 	_enemy_record = _content.enemies.get(state.enemy_id, {})
 	_intent = CombatHit.intent_by_id(_enemy_record, state.intent_id)
 	_cache_intent()
-	_has_phases = typeof(_enemy_record.get("phases", [])) == TYPE_ARRAY
-	_has_phases = _has_phases and not (_enemy_record.get("phases", []) as Array).is_empty()
+	_has_phases = CombatHit.has_phases(_enemy_record)
 
 
 func current_intent() -> Dictionary:
@@ -131,13 +129,13 @@ func _fill_player(loadout: Array[String], realm_id: String) -> void:
 	var player: CombatActor = state.player
 	player.id = "player"
 	player.element = "wood"
-	player.max_hp = _content.combat_float("player_hp", 120.0)
+	player.realm_stat = CombatMath.realm_stat_mult(realm_id, _content)
+	player.max_hp = _content.combat_float("player_hp", 120.0) * player.realm_stat
 	player.hp = player.max_hp
 	player.max_qi = _content.combat_float("player_qi", 50.0)
 	player.qi = player.max_qi
 	player.atk = _content.combat_float("player_atk", 18.0)
 	player.defense = _content.combat_float("player_def", 10.0)
-	player.realm_stat = CombatMath.realm_stat_mult(realm_id, _content)
 	player.loadout = loadout.duplicate()
 
 
@@ -177,16 +175,10 @@ func _cast(technique_id: String) -> SimResult:
 		state.player.last_element, state.player.resonance, element, _content
 	)
 	state.player.last_element = element
-	CombatHit.deal(
-		state,
-		_content,
-		state.player,
-		state.enemy,
-		float(tech.get("power", 0.0)),
-		element,
-		str(tech.get("targeting", "single")),
-		false,
-		true
+	var power: float = float(tech.get("power", 0.0))
+	var aim: String = str(tech.get("targeting", "single"))
+	CombatHit.deal_fast(
+		state, state.player, state.enemy, power, element, aim, false, true, _tune, false
 	)
 	CombatHit.apply_effects(state, _content, state.enemy, tech.get("effects", []))
 	_check_end()

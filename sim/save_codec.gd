@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Versioned JSON envelope with an integrity hash. Not anti-cheat.
 
-const CURRENT_VERSION: int = 5
+const CURRENT_VERSION: int = 6
 
 
 func encode(state: GameState) -> String:
@@ -57,6 +57,12 @@ func migrate(payload: Dictionary) -> Dictionary:
 
 
 func _migrate_step(payload: Dictionary, from_version: int) -> Dictionary:
+	if from_version == 5:
+		return JourneyPersist.migrate_v5(payload)
+	return _migrate_early(payload, from_version)
+
+
+func _migrate_early(payload: Dictionary, from_version: int) -> Dictionary:
 	if from_version == 0:
 		var next: Dictionary = payload.duplicate(true)
 		next["save_version"] = 1

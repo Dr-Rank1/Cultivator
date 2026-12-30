@@ -7,7 +7,7 @@ func test_every_event_graph_validates() -> void:
 	var db: ContentDB = ContentDB.new()
 	db.load_from_dir()
 	assert_eq(db.load_errors.size(), 0, str(db.load_errors))
-	assert_eq(db.event_order.size(), 60)
+	assert_eq(db.event_order.size(), 66)
 	var errors: Array[String] = []
 	for event_id: String in db.event_order:
 		var event: Dictionary = db.events[event_id]

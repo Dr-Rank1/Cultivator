@@ -21,5 +21,17 @@
   "gather_herbs_min": 1,
   "gather_herbs_max": 3,
   "gather_stones_min": 1,
-  "gather_stones_max": 3
+  "gather_stones_max": 3,
+  "drop_mat_chance": 0.6,
+  "drop_gather_chance": 0.8,
+  "drop_cache_chance": 1.0,
+  "drop_artifact_hunt": 0.02,
+  "drop_artifact_cache": 0.2,
+  "drop_artifact_boss": 1.0,
+  "drop_wander_mult": 0.25,
+  "drop_stack_keep": 30,
+  "puppet_interval_s": 30,
+  "puppet_loot_mult": 0.6,
+  "puppet_max_steps": 240,
+  "puppet_reserve_years": [20, 50, 100]
 }
