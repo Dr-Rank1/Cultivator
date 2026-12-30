@@ -8,12 +8,14 @@ const SIZES: Dictionary = {
 
 const Stage: GDScript = preload("res://tests/ui_stage.gd")
 const More: GDScript = preload("res://tools/ui_tour_more.gd")
+const Contrast: GDScript = preload("res://tools/ui_contrast.gd")
 
 var out: String = ""
 var only: PackedStringArray = []
 var view: SubViewport
 var shell: Control
 var tag: String = ""
+var _contrast: Dictionary = {}
 
 
 func run(args: PackedStringArray) -> void:
@@ -57,7 +59,19 @@ func _wait(t: float) -> void:
 func _shot(shot: String, wait: float = 0.7) -> void:
 	await _wait(wait)
 	await RenderingServer.frame_post_draw
-	view.get_texture().get_image().save_png("%s/%s_%s.png" % [out, shot, tag])
+	var image: Image = view.get_texture().get_image()
+	image.save_png("%s/%s_%s.png" % [out, shot, tag])
+	if tag == "1080x1920":
+		var top: Control = shell
+		if CeremonyDirector.main.busy():
+			top = CeremonyDirector.main.current
+		elif SheetHost.main.is_open():
+			top = SheetHost.main.body().get_parent().get_parent()
+		elif shell.get("overlay") != null:
+			top = shell.get("overlay")
+		_contrast[shot] = Contrast.measure(top, image)
+		var file: FileAccess = FileAccess.open(out + "/contrast.json", FileAccess.WRITE)
+		file.store_string(JSON.stringify(_contrast, " "))
 	print("saved ", shot, " ", tag)
 
 
