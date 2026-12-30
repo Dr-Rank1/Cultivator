@@ -1,6 +1,6 @@
 # Design: Ninefold Ascension
 
-Status: draft for approval. Once approved, this is the visual source of truth for all UI. `ART_BIBLE.md` still covers illustration and the style lock. Where its palette, type sizes, or transition timing differ, this file wins. All sizes are pixels on the 1080x1920 base.
+Status: approved 2026-12-30, with direction A (ink night, gold lacquer, jade glow). This is the visual source of truth for all UI. `ART_BIBLE.md` still covers illustration and the style lock. Where its palette, type sizes, or transition timing differ, this file wins. All sizes are pixels on the 1080x1920 base.
 
 ## 1. The look
 

@@ -244,3 +244,7 @@
 - `docs/DESIGN.md` takes no lessons from the Game UI Database, whose terms prohibit use for AI asset generation.
 - The first home mockups were composed in code from existing art because image generation was failing. `docs/mockups/.gdignore` keeps them out of the game.
 - The optional stopgap overhaul (UI-Q) was skipped in favor of the full overhaul.
+
+## 2026-12-30: UI direction and in-house kit
+- Direction A (ink night) was approved together with `docs/DESIGN.md`.
+- Sheets, feedback, transitions, scrolling, and effects are written in-house. gohud, Juicee, godot-fancy-scene-changes, SmoothScroll, and GDQuest VFX were declined to avoid new dependencies.

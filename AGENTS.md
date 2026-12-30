@@ -2,6 +2,7 @@
 
 ## Project
 Android-first, portrait, 2D cultivation (xianxia) RPG: idle cultivation plus hand-played breakthroughs, tribulations and duels. Godot 4.7.x, typed GDScript only (no C#). Offline-first: no accounts, no network required. Design source of truth: docs/GDD.md. Lore: docs/WORLD.md. Look: docs/ART_BIBLE.md. Targets: docs/BALANCE_TARGETS.md.
+All UI follows docs/DESIGN.md; no default Godot theme anywhere.
 
 ## Every task, in this order
 1. Read docs/STATUS.md (and the GDD sections you touch) before changing anything.

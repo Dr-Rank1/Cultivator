@@ -1,6 +1,6 @@
 # Mockups
 
-Status: waiting for a choice of direction.
+Status: direction A approved on 2026-12-30.
 
 ## Home screen directions
 
