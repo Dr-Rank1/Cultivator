@@ -38,6 +38,37 @@ func test_release_preset_excludes_dev_files() -> void:
 		assert_has(filters, pattern)
 
 
+func test_shown_art_ships_and_unused_art_does_not() -> void:
+	var shown: Array[String] = []
+	for id: String in ArtCatalog.SPEAKERS:
+		shown.append("assets/portraits/%s.webp" % id)
+	var sects: Dictionary = Look.data()["sects"]
+	for id: String in sects:
+		shown.append("assets/portraits/%s.webp" % str((sects[id] as Array)[1]))
+	for file: String in DirAccess.get_files_at("res://assets/ui/night"):
+		if file.ends_with(".webp"):
+			shown.append("assets/ui/night/" + file)
+	for preset: String in [RELEASE, DEBUG]:
+		var filters: PackedStringArray = (
+			str(_presets.get_value(_section(preset), "exclude_filter")).split(",")
+		)
+		for path: String in shown:
+			assert_true(ResourceLoader.exists("res://" + path), path)
+			assert_false(_excluded(path, filters), path)
+		for file: String in DirAccess.get_files_at("res://assets/portraits"):
+			var path: String = "assets/portraits/" + file
+			if file.ends_with(".webp") and not shown.has(path):
+				assert_true(_excluded(path, filters), path)
+		assert_true(_excluded("assets/bg/layers/any.webp", filters))
+
+
+func _excluded(path: String, filters: PackedStringArray) -> bool:
+	for pattern: String in filters:
+		if path.matchn(pattern):
+			return true
+	return false
+
+
 func test_credits_and_licenses_ship() -> void:
 	for preset: String in [RELEASE, DEBUG]:
 		var filters: PackedStringArray = (

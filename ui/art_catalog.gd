@@ -3,6 +3,11 @@ extends RefCounted
 
 ## Loads processed ink-wash art. Missing files fall back to empty textures.
 
+## The only portraits in Android builds. export_presets.cfg leaves out the rest.
+const SPEAKERS: Array[String] = [
+	"mei", "shen_wuya", "lin_qingyan", "su_wan", "tie_heng", "player", "heavenly_dao"
+]
+
 
 static func texture(path: String) -> Texture2D:
 	if path == "" or not ResourceLoader.exists(path):
@@ -45,11 +50,7 @@ static func sect_bg(sect_id: String) -> Texture2D:
 
 
 static func speaker_portrait(speaker_id: String) -> Texture2D:
-	match speaker_id:
-		"mei", "shen_wuya", "lin_qingyan", "su_wan", "tie_heng", "player", "heavenly_dao":
-			return portrait(speaker_id)
-		_:
-			return portrait("heavenly_dao")
+	return portrait(speaker_id if SPEAKERS.has(speaker_id) else "heavenly_dao")
 
 
 static func icon(icon_id: String) -> Texture2D:
