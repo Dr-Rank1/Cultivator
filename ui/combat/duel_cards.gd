@@ -37,7 +37,7 @@ static func boss(host: Control, enemy_id: String) -> void:
 	stage.add_child(Kit.pin(runes, mid, Vector2(640, 640)))
 	Ui.spin(runes, 20.0)
 	var foe: TextureRect = Kit.glyph(Look.beast(enemy_id), 0, Tokens.c("cinnabar-text"))
-	stage.add_child(Kit.pin(foe, mid, Vector2(400, 400)))
+	stage.add_child(Kit.pin(foe, mid, Vector2(460, 460)))
 	stage.add_child(Kit.pin(seal, mid, Vector2(160, 160), Vector2(240, 220)))
 	var col: VBoxContainer = Kit.col(
 		[stage, title, Kit.label(Ui.t("ui.boss_intro"), "LabelMuted", true)], 32

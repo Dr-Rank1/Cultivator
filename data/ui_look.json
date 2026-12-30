@@ -12,7 +12,7 @@
     "canyon_scorpion": "b_scorpion",
     "ash_kite": "b_hawk",
     "cinder_lizard": "b_lizard",
-    "mist_sovereign": "b_king",
+    "mist_sovereign": "b_sovereign",
     "peak_tyrant": "b_golem",
     "azure_rival": "b_rival",
     "jade_rival": "b_rival",
@@ -72,7 +72,7 @@
     "jade_abyss_warden": "b_dragon",
     "sunken_choir": "b_ghost",
     "frostpeak_remnant": "b_golem",
-    "rime_regent": "b_king"
+    "rime_regent": "b_regent"
   },
   "realms": {
     "body_tempering": {"glyph": "体", "bg": "misty_woods", "tier": "mortal"},
@@ -119,11 +119,11 @@
     "qi": ["cultivate", "jade", "spirit"]
   },
   "cave": {
-    "spirit_array": ["array", "array", 0.5, 0.17],
-    "library": ["tower", "library", 0.22, 0.47],
-    "alchemy_furnace": ["furnace", "furnace", 0.78, 0.47],
-    "forge": ["forge", "forge", 0.26, 0.82],
-    "herb_garden": ["garden", "garden", 0.74, 0.82]
+    "spirit_array": ["cave_array", "array", 0.5, 0.17],
+    "library": ["cave_library", "library", 0.22, 0.47],
+    "alchemy_furnace": ["cave_furnace", "furnace", 0.78, 0.47],
+    "forge": ["cave_forge", "forge", 0.26, 0.82],
+    "herb_garden": ["cave_garden", "garden", 0.74, 0.82]
   },
   "sects": {
     "azure_sword": ["sect_azure", "lin_qingyan", "seal_sword"],
@@ -260,7 +260,8 @@
     "rank_window": 6,
     "tips": 6,
     "type_speed": 60,
-    "rows_now": 6
+    "rows_now": 6,
+    "plot_ghost": 0.18
   },
   "status": {"burn": "el_fire", "entangle": "el_wood", "chill": "el_water", "stagger": "lightning", "sunder": "injury"},
   "kinds": {},

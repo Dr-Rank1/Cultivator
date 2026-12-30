@@ -148,3 +148,14 @@ func test_every_look_resolves() -> void:
 				icons.append(value)
 	for icon: String in icons:
 		assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.svg" % icon), icon)
+
+
+func test_cave_and_boss_art() -> void:
+	for id: String in db.cave_buildings:
+		var look: Array = Look.of("cave", id, [])
+		assert_true(ResourceLoader.exists("res://assets/ui/scene/%s.png" % look[0]), id)
+		assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.svg" % look[1]), id)
+	assert_true(ResourceLoader.exists("res://assets/ui/scene/cave_plot.png"))
+	for id: String in db.enemies:
+		if CombatInfo.is_boss(db, id):
+			assert_ne(Look.beast(id), "b_king", id)

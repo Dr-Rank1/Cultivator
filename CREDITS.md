@@ -321,6 +321,8 @@ Drawn in code on 2026-12-30 from the tokens in `docs/DESIGN.md`. No image model 
 | --- | --- | --- | --- | --- |
 | assets/ui/kit | tools/make_kit.py and tools/build_frame.py | original | Ninefold Ascension | 2026-12-30 |
 | assets/ui/scene | tools/make_scene_art.py | original | Ninefold Ascension | 2026-12-30 |
+| assets/ui/scene/cave_* | tools/make_cave_art.py | original | Ninefold Ascension | 2026-12-30 |
+| assets/ui/scene/victory, puppet, gourd and assets/ui/icons/b_sovereign, b_regent | tools/make_crest_art.py | original | Ninefold Ascension | 2026-12-30 |
 | docs/mockups | tools/make_mockups.py, composed from the kit and existing paintings | original | Ninefold Ascension | 2026-12-30 |
 | assets/ui/night | tools/make_night.py, night tones of the paintings above plus drawn stars and pine | original | Ninefold Ascension | 2026-12-30 |
 | assets/audio/cues | tools/make_cues.py | original | Ninefold Ascension | 2026-12-30 |

@@ -16,6 +16,15 @@ func build() -> void:
 	_ranks = st().cave_ranks.duplicate()
 	_field = Ui.area()
 	body.add_child(_field)
+	if not Feel.calm() and Tokens.budget("layers") > 0:
+		for i: int in 2:
+			var mist: TextureRect = Kit.picture(Kit.tex("mist"))
+			mist.stretch_mode = TextureRect.STRETCH_SCALE
+			mist.self_modulate = Tokens.c("text-light", 0.14)
+			mist.offset_transform_enabled = true
+			add_child(Kit.pin(mist, Vector2(0.5, 0.3 + 0.32 * i), Vector2(1600, 300)))
+			move_child(mist, 2)
+			Feel.loop(mist, "offset_transform_position:x", -180.0, 180.0, 18.0 + 6.0 * i)
 	_queue = Kit.label("")
 	_queue_icon = Kit.glyph("upgrade", 56, Tokens.c("gold"))
 	_bar = Ui.bar("BarGold", 0.0)
@@ -77,22 +86,28 @@ func _spot(id: String) -> void:
 	node.accessibility_name = title
 	_field.add_child(Kit.pin(node, Vector2(look[2], look[3]), Vector2(380, 340)))
 	_spots[id] = node
-	var art: TextureRect = Kit.picture(Kit.art(look[0]))
+	var bare: bool = rank == 0 and not busy
+	var art: TextureRect = Kit.picture(Kit.art("cave_plot" if bare else look[0]))
 	var ground: TextureRect = Kit.picture(Kit.tex("glow"))
 	ground.stretch_mode = TextureRect.STRETCH_SCALE
 	ground.self_modulate = Tokens.c("ink-night")
-	node.add_child(Kit.pin(ground, Vector2(0.5, 0.78), Vector2(520, 160)))
+	node.add_child(Kit.pin(ground, Vector2(0.5, 0.7), Vector2(520, 180)))
 	if rank > 0:
-		var glow: TextureRect = Kit.glow(Tokens.c("jade" if id == "spirit_array" else "gold", 0.45))
-		node.add_child(Kit.fill(glow, -60))
+		var glow: TextureRect = Kit.glow(Tokens.c("jade" if id == "spirit_array" else "gold", 0.4))
+		node.add_child(Kit.fill(glow, -40))
 		Ui.pulse(glow, 0.5, 1.0, 2.4)
-	elif not busy:
-		art.self_modulate = Tokens.c("text-muted", 0.4)
+	elif bare:
+		var ghost: TextureRect = Kit.picture(Kit.art(look[0]))
+		ghost.self_modulate = Tokens.c("text-muted", Look.tune("plot_ghost"))
+		ghost.show_behind_parent = true
+		art.add_child(Kit.fill(ghost))
 		var plus: TextureRect = Kit.picture(Kit.tex("round_on"))
-		plus.add_child(Kit.fill(Kit.glyph("upgrade", 0, Tokens.c("gold")), 24))
-		art.add_child(Kit.pin(plus, Vector2(0.5, 0.55), Vector2(104, 104)))
+		plus.add_child(Kit.fill(Kit.glyph(look[1], 0, Tokens.c("gold")), 26))
+		art.add_child(Kit.pin(plus, Vector2(0.44, 0.46), Vector2(104, 104)))
+	else:
+		art.self_modulate = Tokens.c("text-muted", 0.7)
 	art.offset_transform_enabled = true
-	node.add_child(Kit.pin(art, Vector2(0.5, 0.42), Vector2(340, 300)))
+	node.add_child(Kit.pin(art, Vector2(0.5, 0.46), Vector2(400, 366)))
 	if rank > 0 and not Feel.calm():
 		_ambient(id, art)
 	if busy:
@@ -116,16 +131,27 @@ func _ambient(id: String, art: TextureRect) -> void:
 			art.add_child(Kit.fill(runes, -20))
 			Ui.spin(runes, 40.0)
 		"herb_garden":
-			art.offset_transform_pivot_ratio = Vector2(0.5, 1.0)
-			Feel.loop(art, "offset_transform_rotation", -0.02, 0.02, 2.0)
+			for i: int in 3:
+				var mote: TextureRect = Kit.glow(Tokens.c("jade"))
+				art.add_child(Kit.pin(mote, Vector2(0.3 + 0.2 * i, 0.6), Vector2(60, 60)))
+				_rise(mote, 90.0, 2.4 + 0.5 * i)
+		"library":
+			var lamp: TextureRect = Kit.glow(Tokens.c("gold", 0.6))
+			art.add_child(Kit.pin(lamp, Vector2(0.5, 0.6), Vector2(160, 120)))
+			Ui.pulse(lamp, 0.3, 1.0, 1.8)
 		"alchemy_furnace", "forge":
 			var smoke: TextureRect = Kit.picture(Kit.tex("mist"))
 			smoke.self_modulate = Tokens.c("text-muted", 0.6)
-			art.add_child(Kit.pin(smoke, Vector2(0.5, 0.1), Vector2(160, 120)))
-			smoke.offset_transform_enabled = true
-			var loop: Tween = smoke.create_tween().set_loops()
-			loop.tween_property(smoke, "offset_transform_position:y", -120.0, 3.0).from(0.0)
-			loop.parallel().tween_property(smoke, "modulate:a", 0.0, 3.0).from(1.0)
+			var x: float = 0.66 if id == "forge" else 0.5
+			art.add_child(Kit.pin(smoke, Vector2(x, 0.14), Vector2(160, 120)))
+			_rise(smoke, 120.0, 3.0)
+
+
+func _rise(node: Control, by: float, time: float) -> void:
+	node.offset_transform_enabled = true
+	var loop: Tween = node.create_tween().set_loops()
+	loop.tween_property(node, "offset_transform_position:y", -by, time).from(0.0)
+	loop.parallel().tween_property(node, "modulate:a", 0.0, time).from(1.0)
 
 
 func _bounce(node: Control, id: String) -> void:

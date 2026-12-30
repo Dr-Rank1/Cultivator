@@ -44,7 +44,7 @@ static func _fill(sheet: LiveSheet, id: String) -> void:
 		Ui.note(Ui.t(str(db.cave_buildings[id].get("blurb_key", "")))),
 	]
 	(lines[0] as Control).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	sheet.add(Look.hero(Kit.picture(Kit.art(look[0]), Vector2(200, 200)), lines))
+	sheet.add(Look.hero(Kit.picture(Kit.art(look[0]), Vector2(240, 220)), lines))
 	var gains: VBoxContainer = Kit.col([Ui.stat(look[1], Ui.t("ui.now"), _gain(id, rank))])
 	if not cost.is_empty():
 		gains.add_child(Ui.stat("up", Ui.t("ui.next_rank"), _gain(id, rank + 1), "jade"))

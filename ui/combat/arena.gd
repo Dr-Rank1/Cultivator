@@ -8,6 +8,7 @@ var kind: String = "single"
 var _body: TextureRect
 var _rim: TextureRect
 var _aura: TextureRect
+var _crown: TextureRect
 var _over: Control
 var _badge: Control
 var _icon: TextureRect
@@ -28,6 +29,12 @@ func _init(duel: CombatSim = null) -> void:
 	var tex: Texture2D = Kit.icon(Look.beast(sim.state.enemy_id))
 	var tone: Color = Tokens.element(sim.state.enemy.element)
 	_aura = Kit.glow(Tokens.element(sim.state.enemy.element, 0.55))
+	if CombatInfo.is_boss(Game.content, sim.state.enemy_id):
+		_aura.self_modulate = Tokens.c("cinnabar", 0.6)
+		_crown = Kit.picture(Kit.tex("runes"))
+		_crown.self_modulate = Tokens.c("cinnabar-text", 0.45)
+		add_child(_crown)
+		Ui.spin(_crown, 30.0)
 	_rim = Kit.picture(tex)
 	_rim.self_modulate = tone
 	_body = Kit.picture(tex)
@@ -49,6 +56,8 @@ func _fit() -> void:
 	_side = minf(minf(size.x * 0.62, (size.y - 80.0) * 0.78), 620.0)
 	var mid: Vector2 = center()
 	_place(_aura, mid, _side * 1.9)
+	if _crown != null:
+		_place(_crown, mid, _side * 1.3)
 	_place(_rim, mid, _side * 1.06)
 	_place(_body, mid, _side)
 	_place(_badge, mid + Vector2(0, -_side * 0.6), 128)
@@ -221,7 +230,9 @@ func number(at: Vector2, text: String, c: Color, share: float, strong: bool) -> 
 
 
 func enrage() -> void:
-	_aura.self_modulate = Tokens.c("cinnabar", 0.8)
+	_aura.self_modulate = Tokens.c("cinnabar", 0.95)
+	if _crown != null:
+		_crown.self_modulate = Tokens.c("cinnabar-text", 0.9)
 
 
 func _swipe(event: InputEvent) -> void:
