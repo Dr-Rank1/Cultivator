@@ -157,11 +157,21 @@ func _say(text: String, tone: String) -> void:
 func _ask() -> void:
 	_seen_heart = sim.state.heart_index
 	Kit.clear(_heart)
-	var seal: SealStamp = SealStamp.new(Look.glyph("demon"), "red", 240)
-	_heart.add_child(Ui.center(seal))
+	var seal: SealStamp = SealStamp.new(Look.glyph("demon"), "red", 220)
+	var stage: Control = Ui.area(520)
+	var mid: Vector2 = Vector2(0.5, 0.5)
+	stage.add_child(Kit.pin(Kit.glow(Tokens.c("cinnabar", 0.7)), mid, Vector2(900, 900)))
+	var runes: TextureRect = Kit.picture(Kit.tex("runes"))
+	runes.self_modulate = Tokens.c("cinnabar-text", 0.6)
+	stage.add_child(Kit.pin(runes, mid, Vector2(520, 520)))
+	Ui.spin(runes, -30.0)
+	stage.add_child(Kit.pin(seal, mid, Vector2(220, 220)))
+	_heart.add_child(stage)
 	seal.stamp()
 	var prompt: String = tr(str(sim.current_heart().get("prompt_key", "heart.doubt")))
-	_heart.add_child(Kit.panel("PanelScroll", Kit.label(prompt, "LabelInkHeading", true)))
+	_heart.add_child(
+		Kit.panel("PanelScroll", Kit.pad(Kit.label(prompt, "LabelInkHeading", true), 0, 32, 32))
+	)
 	for row: Dictionary in TrialInfo.choices(sim):
 		var glyph: String = "seal_sun" if int(row.get("karma_sign", 0)) > 0 else "seal_moon"
 		var pick: FeelButton = Ui.button(
@@ -196,6 +206,10 @@ func _paint_dial() -> void:
 	)
 	_dial.draw_texture_rect(
 		Kit.tex("runes"), Rect2(mid - Vector2(r, r), Vector2(r, r) * 2.0), false, Tokens.c(tone)
+	)
+	var body: float = r * 0.7
+	_dial.draw_texture_rect(
+		Kit.art("cultivator"), Rect2(mid - Vector2(body, body), Vector2(body, body) * 2.0), false
 	)
 	_dial.draw_arc(mid, r, 0, TAU, 72, Tokens.c("gold", 0.8), 8.0, true)
 	var now: float = maxf(r * (2.6 - 1.6 * _fill), 10.0)

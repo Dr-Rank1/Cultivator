@@ -71,12 +71,30 @@ func _draw() -> void:
 	var now: bool = struck and TrialInfo.in_window(s)
 	var tone: String = "jade" if guarded else ("gold" if now else "cinnabar-text")
 	var box: Rect2 = Rect2(Vector2.ZERO, size)
-	draw_rect(box, Tokens.c(tone, 0.16) if struck else Tokens.c("ink-night", 0.35))
-	draw_rect(box, Tokens.c(tone, 0.7) if struck else Tokens.c("ink-slate", 0.8), false, 4.0)
-	if _flash > 0.0:
-		draw_rect(box, Tokens.c("jade" if _ok else "cinnabar", 0.5 * _flash))
+	var beam: Texture2D = Kit.tex("fade")
 	var at: Vector2 = _ward()
-	var r: float = minf(size.x * 0.28, 90.0)
+	var r: float = minf(size.x * 0.3, 100.0)
+	var column: Rect2 = Rect2(0, 0, size.x, at.y)
+	draw_texture_rect(beam, column, false, Tokens.c("ink-night", 0.6))
+	if struck:
+		draw_texture_rect(beam, column, false, Tokens.c(tone, 0.35))
+		draw_texture_rect(
+			beam,
+			column.grow_individual(-size.x * 0.3, 0, -size.x * 0.3, 0),
+			false,
+			Tokens.c(tone, 0.3)
+		)
+	else:
+		draw_line(Vector2(at.x, size.y * 0.2), at, Tokens.c("text-muted", 0.15), 4.0)
+	if _flash > 0.0:
+		draw_texture_rect(beam, box, false, Tokens.c("jade" if _ok else "cinnabar", 0.7 * _flash))
+	var halo: float = r * 2.2
+	draw_texture_rect(
+		Kit.tex("glow"),
+		Rect2(at - Vector2(halo, halo), Vector2(halo, halo) * 2.0),
+		false,
+		Tokens.c(tone, 0.6) if struck or guarded else Tokens.c("ink-night", 0.8)
+	)
 	if struck:
 		var y: float = lerpf(at.y, r, _left)
 		draw_line(Vector2(at.x, 0), at, Tokens.c(tone, 0.3), 10.0)
@@ -84,14 +102,16 @@ func _draw() -> void:
 		draw_arc(
 			at, r * (1.0 + _left * 0.7), 0, TAU, 48, Tokens.c(tone), 12.0 if now else 6.0, true
 		)
-	draw_circle(at, r, Tokens.c("ink-night", 0.8))
-	draw_arc(
-		at, r, 0, TAU, 48, Tokens.c(tone if struck or guarded else "text-muted", 0.8), 5.0, true
+	draw_texture_rect(
+		Kit.tex("round_on" if now else "round"),
+		Rect2(at - Vector2(r, r), Vector2(r, r) * 2.0),
+		false
 	)
 	if guarded:
 		var k: float = float(s.guard_left[lane]) / maxf(s.window, 1.0)
 		draw_arc(at, r + 14, -PI * 0.5, -PI * 0.5 + TAU * k, 48, Tokens.c("jade"), 10.0, true)
-	_icon("guard", at, r * 0.6, Tokens.c("jade") if guarded else Tokens.c("text-muted", 0.6))
+	var mark: Color = Tokens.c(tone) if struck or guarded else Tokens.c("text-muted", 0.7)
+	_icon("guard", at, r * 0.55, mark)
 
 
 func _icon(glyph: String, at: Vector2, r: float, c: Color) -> void:
