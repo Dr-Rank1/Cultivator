@@ -30,6 +30,8 @@ func load_csv(path: String = "res://i18n/strings.csv") -> void:
 			continue
 		var key: String = line.substr(0, comma).strip_edges()
 		var value: String = line.substr(comma + 1).strip_edges()
+		if value.length() >= 2 and value.begins_with('"') and value.ends_with('"'):
+			value = value.substr(1, value.length() - 2).replace('""', '"')
 		keys[key] = value
 
 

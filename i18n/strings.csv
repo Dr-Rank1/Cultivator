@@ -326,12 +326,12 @@ event.mist_lantern.1,A paper lantern drifts between trunks with no hand holding 
 event.mist_lantern.choice_follow,Follow it
 event.mist_lantern.choice_snuff,Snuff it
 event.mist_lantern.2,It leads you to a dry root and a year you cannot account for.
-event.mist_lantern.3,The flame dies. The woods feel ordinary again, which is worse.
+event.mist_lantern.3,"The flame dies. The woods feel ordinary again, which is worse."
 event.shen_woods.1,You are the village root Lin Qingyan bothered to collect. How quaint.
 event.shen_woods.choice_bow,Bow and keep walking
 event.shen_woods.choice_spar,Ask him to spar
 event.shen_woods.2,Polite. The peaks will eat polite first.
-event.shen_woods.3,If you can stand after this fox, I may remember your name.
+event.shen_woods.3,"If you can stand after this fox, I may remember your name."
 event.sword_terrace.1,A junior disciple is arguing with a broom. The broom is winning.
 event.sword_terrace.choice_help,Help him finish the chore
 event.sword_terrace.choice_laugh,Laugh and leave
@@ -808,9 +808,9 @@ mandate.event_once,Finish an encounter
 mandate.guard_once,Guard in a fight
 tut.meditate,Qi gathers while you sit. Watch the number rise.
 hint.meditate,Sit and gather qi.
-tut.breath,Tap Meditate, then Breathe as the ring closes.
+tut.breath,"Tap Meditate, then Breathe as the ring closes."
 hint.breath,Time the breath with the ring.
-tut.breakthrough,When qi is full, Break Through.
+tut.breakthrough,"When qi is full, Break Through."
 hint.breakthrough,Spend full qi to break through.
 tut.fight,Open Adventure and win a hunt.
 hint.fight,A duel teaches Guard and timing.
@@ -1248,7 +1248,7 @@ event.black_lantern.choice_b,Follow it
 event.black_lantern.2,The flame dies with a sigh. Lost travelers will find the real road tonight.
 event.black_lantern.3,It leads you somewhere old and then goes out. The walk back takes all night.
 event.black_lantern,Black Lantern
-event.quiet_grave.1,A grave has your name, unfinished.
+event.quiet_grave.1,"A grave has your name, unfinished."
 event.quiet_grave.choice_a,Cover it
 event.quiet_grave.choice_b,Read the rest
 event.quiet_grave.2,You heap moss over the stone. Your name can wait its turn.
@@ -1302,7 +1302,7 @@ event.child_core.choice_b,Buy it cheap
 event.child_core.2,The hall pays the family in full. The child tells everyone you are enormous.
 event.child_core.3,You resell the core by noon. It is the easiest money you have made.
 event.child_core,The Child's Find
-event.last_boat.1,One boat, two drowning voices.
+event.last_boat.1,"One boat, two drowning voices."
 event.last_boat.choice_a,Risk the boat for both
 event.last_boat.choice_b,Save the richer one
 event.last_boat.2,You haul in one and throw the oar to the other. Both curse you from the shore.
@@ -1717,7 +1717,7 @@ ui.tech_learned,Technique Learned
 ui.welcome,Welcome Back
 ui.away_for,You were away for %s
 ui.fled_body,You live to fight another day.
-ui.defeat_body,Train, gather better gear, and return.
+ui.defeat_body,"Train, gather better gear, and return."
 ui.profile,Profile
 ui.pills,Pills
 ui.chest,Reward chest
@@ -1730,12 +1730,12 @@ ui.breath_gain,+%s · x%s
 ui.new_life_btn,New Life
 ui.begin_short,Begin
 ui.recovered,Save restored from backup
-ui.new_life_warn,This erases your current life and all Dao Insight. To keep your progress, reincarnate from the Dao tab instead.
+ui.new_life_warn,"This erases your current life and all Dao Insight. To keep your progress, reincarnate from the Dao tab instead."
 ui.reroll_n,Reroll root (%s left)
 ui.root_n,%s Spirit Root
 ui.origin_hint,Unlock this origin in the Dao Tree.
 ui.choose,Choose
-tip.1,Cast techniques in generating order to build resonance: wood, fire, earth, metal, water.
+tip.1,"Cast techniques in generating order to build resonance: wood, fire, earth, metal, water."
 tip.2,Tap Guard just before a hit lands to parry and stagger the foe.
 tip.3,Dodge slips past single strikes. Hold Guard against area attacks.
 tip.4,Some beasts teach their technique when defeated.
@@ -1765,14 +1765,14 @@ ui.learned,Learned
 ui.remove,Remove
 ui.carry,Carry
 ui.gifts,Heavenly Gifts
-ui.seclusion_body,Close the door and cultivate faster, even while away. Years pass quicker inside.
+ui.seclusion_body,"Close the door and cultivate faster, even while away. Years pass quicker inside."
 ui.seclude,Enter seclusion
 ui.injured_hint,Injured. A healing pill will mend you
 ui.no_pills,You carry nothing to use right now.
 ui.gifts_body,One chest for each realm you reach. What you see is exactly what you get.
 ui.reach,Reach %s
 ui.open_gift,Open gift
-ui.earn_stones,Hunts, gathering, and caches on the map yield spirit stones. You can also sell spare goods or finish mandates.
+ui.earn_stones,"Hunts, gathering, and caches on the map yield spirit stones. You can also sell spare goods or finish mandates."
 ui.earn_insight,Encounters on the road grant Insight. Enough of it can stand in for a gate pill.
 ui.mandates_short,Mandates
 ui.wander_body,Your cultivator hunts and gathers on their own while you sit. Each trip costs a little lifespan.
@@ -1829,12 +1829,12 @@ ui.ranks_short,Ranks
 ui.rebirth_short,Rebirth
 ui.find_star,Find a star
 ui.respec_ask,Clear every inscription and get all Dao Insight back?
-ui.dao_earn,Dao Insight comes from reincarnating, which opens at Core Formation. The higher you climb first, the more you earn.
+ui.dao_earn,"Dao Insight comes from reincarnating, which opens at Core Formation. The higher you climb first, the more you earn."
 ui.mandate_chest,Mandate Chest
 ui.mandate_hint,Each finished mandate fills the chest. Missing a day costs nothing.
 ui.open_chest,Open chest
-ui.rebirth_body,End this life and begin again. Dao Insight, inscriptions, achievements, titles, and the codex stay with you.
-ui.rebirth_ask,This life ends now. Your realm, items, and stones will be left behind.
+ui.rebirth_body,"End this life and begin again. Dao Insight, inscriptions, achievements, titles, and the codex stay with you."
+ui.rebirth_ask,"This life ends now. Your realm, items, and stones will be left behind."
 ui.realm,Realm
 ui.spar,Spar
 ui.unknown,Undiscovered
@@ -1844,7 +1844,7 @@ codex.enemies,Bestiary
 codex.herbs,Herbs
 codex.artifacts,Artifacts
 codex.events,Encounters
-codex.hint_techniques,Learn techniques from foes, sects, and new realms
+codex.hint_techniques,"Learn techniques from foes, sects, and new realms"
 codex.hint_enemies,Defeat this foe to record it
 codex.hint_herbs,Gather this herb to record it
 codex.hint_artifacts,Find this artifact to record it
@@ -1866,7 +1866,7 @@ quality_fx.medium,Medium
 quality_fx.high,High
 ui.comfort,Comfort
 ui.save_data,Save data
-ui.delete_ask,This erases your save, including every past life and inscription.
+ui.delete_ask,"This erases your save, including every past life and inscription."
 ui.import_ask,Replace your current save with the one on the clipboard?
 ui.spar_n,Spar with %s
 ui.tech_cooling,Still recovering
@@ -1895,7 +1895,7 @@ ui.struck,Struck!
 ui.wave_n,Wave %s of %s
 ui.trial_hint,Tap a lit lane when its ring turns gold.
 ui.heart_hint,Answer the Heart Demon. Faltering makes the last act harder.
-ui.absorb_hint2,Hold, then release when the rings meet.
+ui.absorb_hint2,"Hold, then release when the rings meet."
 ui.heart_ok,Your heart holds firm
 ui.heart_bad,Your heart wavers
 ui.no_retreat,There is no retreat from the sky
@@ -1905,7 +1905,7 @@ ui.ev_choose,Choose how to answer
 ui.realm_taken,Damage taken
 ui.realm_heal,Rest healing
 ui.realm_where,Tier %s · Floor %s of %s
-ui.realm_pitch,Climb floor by floor, gather relics, and defeat the guardian at the top.
+ui.realm_pitch,"Climb floor by floor, gather relics, and defeat the guardian at the top."
 ui.realm_payout,Clearing pays
 ui.realm_clear_first,Clear tier %s first
 ui.floor_combat,A guardian bars the way.
@@ -1914,7 +1914,7 @@ ui.floor_boss,The master of this realm.
 ui.floor_rest,Recover health before climbing on.
 ui.floor_treasure,Realm marks and a little rest.
 ui.floor_merchant,Trade realm marks for a relic.
-ui.floor_event,Gain Insight, or trade health for marks.
+ui.floor_event,"Gain Insight, or trade health for marks."
 ui.realm_abandon_body,You keep only part of what you found.
 ui.realm_root,Matches your root
 ui.realm_held,Relics held
