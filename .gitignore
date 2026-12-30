@@ -4,6 +4,8 @@
 
 # Builds and exports
 build/
+android/
+*.apks
 *.apk
 *.aab
 *.ipa

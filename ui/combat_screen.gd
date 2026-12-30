@@ -19,7 +19,6 @@ var _auto: Button
 var _flee: Button
 var _panels: RefCounted
 var _fx: Control
-var _debug: Control
 var _prev_player_hp: float = -1.0
 var _prev_enemy_hp: float = -1.0
 var _prev_stagger: bool = false
@@ -47,7 +46,6 @@ func _ready() -> void:
 	margin.add_child(column)
 	_enemy_name = InkTheme.label("", 44, InkTheme.INK, true)
 	_enemy_name.mouse_filter = Control.MOUSE_FILTER_STOP
-	_enemy_name.gui_input.connect(_debug_tap)
 	column.add_child(_enemy_name)
 	_enemy_meta = InkTheme.label("", 32, InkTheme.INK)
 	column.add_child(_enemy_meta)
@@ -110,9 +108,7 @@ func _ready() -> void:
 	row.add_child(_flee)
 	_panels = load("res://ui/combat_panels.gd").new()
 	_panels.call("build", self, _on_resume, _on_close)
-	_debug = PanelContainer.new()
-	_debug.set_script(load("res://ui/combat_debug.gd"))
-	add_child(_debug)
+	DebugHooks.attach("combat", self, _enemy_name)
 
 
 func _process(delta: float) -> void:
@@ -185,8 +181,6 @@ func refresh() -> void:
 	_prev_player_hp = state.player.hp
 	_prev_enemy_hp = state.enemy.hp
 	_prev_stagger = state.enemy.staggered
-	if _debug.has_method("refresh"):
-		_debug.call("refresh")
 	if state.outcome != "ongoing":
 		_panels.call("show_result", state)
 
@@ -275,11 +269,6 @@ func _on_close() -> void:
 	_panels.call("hide_all")
 	Game.end_duel()
 	closed.emit()
-
-
-func _debug_tap(event: InputEvent) -> void:
-	if _debug.has_method("on_name_tap"):
-		_debug.call("on_name_tap", event)
 
 
 func begin_fight() -> void:

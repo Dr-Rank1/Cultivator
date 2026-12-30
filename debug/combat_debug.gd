@@ -40,6 +40,10 @@ func note_tap() -> void:
 		_taps = 0
 
 
+func _process(_delta: float) -> void:
+	refresh()
+
+
 func refresh() -> void:
 	if not visible or Game.combat == null:
 		return

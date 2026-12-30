@@ -18,7 +18,7 @@ const DEFAULT_LOADOUT: Array[String] = ["basic_strike", "cinder_palm", "stone_fi
 var sim: GameSim
 var content: ContentDB
 var catalog: I18nCatalog
-var version_text: String = "0.1.0"
+var version_text: String = str(ProjectSettings.get_setting("application/config/version", ""))
 var did_load_save: bool = false
 var show_offline: bool = false
 var offline_seconds: float = 0.0
@@ -179,18 +179,6 @@ func finish_tribulation() -> void:
 	tribulation = null
 	Save.write_state(snapshot())
 	Audio.play_music("explore")
-
-
-func debug_jump_rain() -> void:
-	DebugJump.rain(sim, content)
-
-
-func debug_jump_foundation() -> void:
-	DebugJump.foundation(sim, content)
-
-
-func debug_jump_core() -> void:
-	DebugJump.core(sim, content)
 
 
 func _restore_tribulation() -> void:

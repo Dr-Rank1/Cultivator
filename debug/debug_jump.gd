@@ -1,4 +1,3 @@
-class_name DebugJump
 extends RefCounted
 
 ## Debug realm gates. No-ops outside debug builds.

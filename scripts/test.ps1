@@ -18,6 +18,7 @@ if (-not $needImport) {
         (Join-Path $RepoRoot "autoload"),
         (Join-Path $RepoRoot "tests"),
         (Join-Path $RepoRoot "tools"),
+        (Join-Path $RepoRoot "debug"),
         (Join-Path $RepoRoot "addons"),
         (Join-Path $RepoRoot "Main.gd"),
         (Join-Path $RepoRoot "project.godot")

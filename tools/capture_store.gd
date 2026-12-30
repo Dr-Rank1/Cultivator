@@ -42,7 +42,7 @@ func _run() -> void:
 
 func _early() -> void:
 	var state: GameState = _game.sim.state
-	_game.debug_jump_foundation()
+	_jump("foundation")
 	state.stage_index = 4
 	state.age_years = 23.0
 	state.stones = 2500.0
@@ -69,7 +69,7 @@ func _early() -> void:
 
 func _late() -> void:
 	var state: GameState = _game.sim.state
-	_game.debug_jump_foundation()
+	_jump("foundation")
 	_game.start_tribulation({})
 	await create_timer(0.3).timeout
 	while _game.tribulation.state.act == 1:
@@ -84,7 +84,7 @@ func _late() -> void:
 	_send("join_sect", {"sect_id": "jade_furnace"})
 	_scene.call("_on_tab", "sect")
 	await _shot("sect")
-	_game.debug_jump_core()
+	_jump("core")
 	state.stage_index = 2
 	state.age_years = 96.0
 	_scene.call("_on_tab", "adventure")
@@ -108,3 +108,7 @@ func _shot(tag: String, wait: float = 0.7) -> void:
 	image.convert(Image.FORMAT_RGB8)
 	image.save_png(_out.path_join("%s.png" % tag))
 	print("saved ", tag)
+
+
+func _jump(gate: String) -> void:
+	(load("res://debug/debug_hooks.gd") as GDScript).call("jump", gate)

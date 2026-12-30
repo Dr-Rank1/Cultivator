@@ -14,6 +14,7 @@ $targets = @(
     (Join-Path $RepoRoot "autoload"),
     (Join-Path $RepoRoot "tests"),
     (Join-Path $RepoRoot "tools"),
+    (Join-Path $RepoRoot "debug"),
     (Join-Path $RepoRoot "Main.gd")
 )
 

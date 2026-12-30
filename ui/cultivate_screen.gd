@@ -87,19 +87,7 @@ func _ready() -> void:
 	var settings: Button = InkTheme.button(tr("ui.settings"))
 	settings.pressed.connect(func() -> void: settings_requested.emit())
 	column.add_child(settings)
-	if OS.is_debug_build():
-		var rain: Button = InkTheme.button(tr("ui.debug_rain"))
-		rain.pressed.connect(_on_debug_rain)
-		column.add_child(rain)
-		var foundation: Button = InkTheme.button(tr("ui.debug_foundation"))
-		foundation.pressed.connect(_on_debug_foundation)
-		column.add_child(foundation)
-		var alchemy_debug: Button = InkTheme.button(tr("ui.debug_alchemy"))
-		alchemy_debug.pressed.connect(_on_debug_alchemy)
-		column.add_child(alchemy_debug)
-		var core_debug: Button = InkTheme.button(tr("ui.debug_core"))
-		core_debug.pressed.connect(_on_debug_core)
-		column.add_child(core_debug)
+	DebugHooks.attach("cultivate", column, self)
 	refresh()
 
 
@@ -176,26 +164,6 @@ func _on_breakthrough() -> void:
 	var result: SimResult = Game.send(SimCommand.new("breakthrough"))
 	if not result.ok:
 		_break_reason.text = tr(result.error_key)
-	refresh()
-
-
-func _on_debug_rain() -> void:
-	Game.debug_jump_rain()
-	refresh()
-
-
-func _on_debug_foundation() -> void:
-	Game.debug_jump_foundation()
-	refresh()
-
-
-func _on_debug_alchemy() -> void:
-	Game.send(SimCommand.new("unlock_alchemy"))
-	refresh()
-
-
-func _on_debug_core() -> void:
-	Game.debug_jump_core()
 	refresh()
 
 
