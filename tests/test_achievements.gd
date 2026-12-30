@@ -67,3 +67,26 @@ func test_tutorial_can_finish_and_hints_show_once() -> void:
 	assert_eq(TutorialFlow.due_hint(_sim.state, _db), "")
 	_sim.state.realm_id = "foundation"
 	assert_eq(TutorialFlow.due_hint(_sim.state, _db), "cave")
+
+
+func test_mandate_progress() -> void:
+	_sim.state.mandates = {"day": "1", "ids": ["breathe_five"], "progress": {}, "claimed": {}}
+	Mandates.note(_sim.state, "breath", 2.0)
+	var info: Dictionary = Mandates.progress(_sim.state, _db, "breathe_five")
+	assert_eq(info["done"], 2.0)
+	assert_false(info["ready"])
+	Mandates.note(_sim.state, "breath", 3.0)
+	assert_true(Mandates.progress(_sim.state, _db, "breathe_five")["ready"])
+	Mandates.claim(_sim.state, _db, "breathe_five")
+	assert_true(Mandates.progress(_sim.state, _db, "breathe_five")["claimed"])
+
+
+func test_brush_frames_and_plain_credits() -> void:
+	var theme: Theme = InkTheme.make_theme()
+	assert_true(theme.get_stylebox("normal", "Button") is StyleBoxTexture)
+	assert_true(theme.get_stylebox("fill", "ProgressBar") is StyleBoxTexture)
+	var text: String = CreditsText.plain(FileAccess.get_file_as_string("res://CREDITS.md"))
+	assert_false(text.contains("|"))
+	assert_false(text.contains("## "))
+	assert_string_contains(text, "CC BY 3.0")
+	assert_string_contains(text, "Lorc")

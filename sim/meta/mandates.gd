@@ -47,6 +47,22 @@ static func claim(state: GameState, content: ContentDB, mandate_id: String) -> S
 	return SimResult.success()
 
 
+static func progress(state: GameState, content: ContentDB, mandate_id: String) -> Dictionary:
+	var row: Dictionary = content.mandates.get(mandate_id, {})
+	var need: float = float(row.get("need", 1))
+	var counts: Dictionary = state.mandates.get("progress", {})
+	var done: float = float(counts.get(str(row.get("kind", "")), 0.0))
+	var claims: Dictionary = state.mandates.get("claimed", {})
+	var claimed: bool = bool(claims.get(mandate_id, false))
+	var met: bool = done + 0.0001 >= need
+	return {
+		"done": need if met else floorf(done),
+		"need": need,
+		"claimed": claimed,
+		"ready": met and not claimed,
+	}
+
+
 static func _pick(content: ContentDB, day: String) -> Array[String]:
 	var pool: Array[String] = []
 	for mandate_id: String in content.mandates.keys():

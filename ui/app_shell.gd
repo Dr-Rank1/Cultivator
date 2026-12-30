@@ -121,7 +121,7 @@ func _refresh_visibility() -> void:
 	_new_life.visible = not started
 	var realm_open: bool = _realm != null and _realm.visible
 	ShellChrome.show_tabs(
-		_tabs, started and not fighting and not training and not trial and not realm_open
+		_tabs, started and not fighting and not training and not trial and not realm_open, _tab
 	)
 	_cultivate.visible = (
 		started and _tab == "cultivate" and not fighting and not training and not trial

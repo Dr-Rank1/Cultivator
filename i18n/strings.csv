@@ -1471,3 +1471,40 @@ month.10,Oct
 month.11,Nov
 month.12,Dec
 ui.hint_ok,Understood
+ui.dao_pick_hint,Drag to explore the stars. Tap one to read it.
+ui.dao_cost,Cost: %s Dao Insight
+ui.dao_needs,Requires %s
+ui.dao_owned,Inscribed
+ui.dao_legend,● Inscribed    ◉ Open    ○ Sealed
+ui.mandate_done,Claimed
+ui.mandate_progress,%s / %s
+dao_fx.qi_gain,+%s%% qi gain
+dao_fx.offline_hours,Offline progress lasts up to %s hours
+dao_fx.seclusion_cap,Seclusion lasts up to %s hours
+dao_fx.start_stones,+%s Spirit Stones at the start of each life
+dao_fx.start_herbs,+%s herbs at the start of each life
+dao_fx.start_insight,+%s Insight at the start of each life
+dao_fx.rerolls,+%s spirit root reroll each life
+dao_fx.origin,Unlocks the %s origin
+dao_fx.harmony,Chaotic roots gain +%s%% qi
+dao_fx.harmony_path,Opens the Harmony path: +%s%% qi for Chaotic roots
+dao_fx.hp,+%s%% max health
+dao_fx.atk,+%s%% attack
+dao_fx.combat_qi,+%s%% qi recovery in combat
+dao_fx.guard_drain,Guarding costs %s%% less qi
+dao_fx.parry_ticks,Parry window +%s s
+dao_fx.dodge_cd,Dodge recovers %s s sooner
+dao_fx.auto_eff,Auto-battle fights at %s%% efficiency
+dao_fx.trib_insight,+%s Tribulation Insight at the start of each life
+dao_fx.dao_heart,+%s Dao Heart at the start of each life
+dao_fx.tox_decay,Toxicity fades %s faster per hour
+dao_fx.pill_tox,Each pill adds %s less toxicity
+dao_fx.grow_time,Herbs grow in %s%% less time
+dao_fx.start_contrib,+%s Contribution at the start of each life
+dao_fx.wander_loot,+%s%% Wander loot
+dao_fx.rest_heal,Resting in a Secret Realm heals %s%% more
+dao_fx.idle_age,Age %s%% slower while idle
+dao_fx.seclusion_age,Age %s%% slower in seclusion
+dao_fx.breath_good,Good breath window +%s s
+dao_fx.karma_loss,Karma losses %s%% smaller
+dao_fx.event_insight,+%s%% Insight from encounters

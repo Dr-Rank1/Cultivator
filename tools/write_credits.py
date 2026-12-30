@@ -75,6 +75,10 @@ def main() -> None:
     lines.append(
         "| assets/ui/panel_frame.png | cropped from style-board ui frame | original | Ninefold Ascension | 2026-12-23 |"
     )
+    for name in ["button_frame", "tab_frame", "bar_frame", "bar_track"]:
+        lines.append(
+            f"| assets/ui/{name}.png | tools/make_brush_frames.py | original | Ninefold Ascension | 2026-12-30 |"
+        )
     lines += [
         "",
         "## Audio",

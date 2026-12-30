@@ -56,19 +56,21 @@ static func make_theme() -> Theme:
 	theme.default_font_size = 32
 	theme.set_color("font_color", "Label", INK)
 	theme.set_color("font_color", "Button", PAPER)
+	for state: String in ["font_hover_color", "font_pressed_color", "font_focus_color"]:
+		theme.set_color(state, "Button", PAPER)
 	theme.set_color("font_disabled_color", "Button", INK_SOFT)
 	theme.set_font_size("font_size", "Button", 36)
 	theme.set_font_size("font_size", "Label", 32)
 	if display != null:
 		theme.set_font("font", "Label", ui if ui != null else display)
-	theme.set_stylebox("normal", "Button", _button_box(INK))
-	theme.set_stylebox("hover", "Button", _button_box(INK))
-	theme.set_stylebox("pressed", "Button", _button_box(CINNABAR))
-	theme.set_stylebox("disabled", "Button", _button_box(PAPER_SHADOW))
-	theme.set_stylebox("focus", "Button", _button_box(INK))
+	theme.set_stylebox("normal", "Button", BrushFrame.button(INK))
+	theme.set_stylebox("hover", "Button", BrushFrame.button(INK))
+	theme.set_stylebox("pressed", "Button", BrushFrame.button(CINNABAR))
+	theme.set_stylebox("disabled", "Button", BrushFrame.button(PAPER_SHADOW))
+	theme.set_stylebox("focus", "Button", BrushFrame.button(INK))
 	theme.set_stylebox("panel", "PanelContainer", _panel_box())
-	theme.set_stylebox("background", "ProgressBar", _bar_box(PAPER_SHADOW))
-	theme.set_stylebox("fill", "ProgressBar", _bar_box(JADE))
+	theme.set_stylebox("background", "ProgressBar", BrushFrame.track(PAPER_SHADOW))
+	theme.set_stylebox("fill", "ProgressBar", BrushFrame.bar(JADE))
 	theme.set_color("font_color", "LineEdit", INK)
 	theme.set_color("font_placeholder_color", "LineEdit", INK_SOFT)
 	theme.set_color("caret_color", "LineEdit", INK)
@@ -152,9 +154,7 @@ static func bar(fill: Color) -> ProgressBar:
 	node.custom_minimum_size = Vector2(0, 28)
 	node.show_percentage = false
 	node.max_value = 1.0
-	var fill_box: StyleBoxFlat = StyleBoxFlat.new()
-	fill_box.bg_color = fill
-	node.add_theme_stylebox_override("fill", fill_box)
+	node.add_theme_stylebox_override("fill", BrushFrame.bar(fill))
 	return node
 
 
@@ -172,9 +172,9 @@ static func button(text: String) -> Button:
 
 static func night_button(text: String) -> Button:
 	var node: Button = button(text)
-	var idle: StyleBoxFlat = _button_box(PAPER)
-	var pressed: StyleBoxFlat = _button_box(GOLD)
-	var disabled: StyleBoxFlat = _button_box(Color(MIST, 0.8))
+	var idle: StyleBox = BrushFrame.button(PAPER)
+	var pressed: StyleBox = BrushFrame.button(GOLD)
+	var disabled: StyleBox = BrushFrame.button(Color(MIST, 0.8))
 	node.add_theme_stylebox_override("normal", idle)
 	node.add_theme_stylebox_override("hover", idle)
 	node.add_theme_stylebox_override("pressed", pressed)
@@ -182,6 +182,8 @@ static func night_button(text: String) -> Button:
 	node.add_theme_stylebox_override("focus", idle)
 	node.add_theme_color_override("font_color", INK)
 	node.add_theme_color_override("font_hover_color", INK)
+	node.add_theme_color_override("font_focus_color", INK)
+	node.add_theme_color_override("font_hover_pressed_color", INK)
 	node.add_theme_color_override("font_pressed_color", INK)
 	node.add_theme_color_override("font_disabled_color", INK_SOFT)
 	return node
@@ -203,20 +205,6 @@ static func cooldown_sweep(host: Button) -> ProgressBar:
 	sweep.offset_bottom = -8.0
 	host.add_child(sweep)
 	return sweep
-
-
-static func _button_box(fill: Color) -> StyleBoxFlat:
-	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = fill
-	box.corner_radius_top_left = 18
-	box.corner_radius_top_right = 18
-	box.corner_radius_bottom_left = 18
-	box.corner_radius_bottom_right = 18
-	box.content_margin_left = 16
-	box.content_margin_right = 16
-	box.content_margin_top = 12
-	box.content_margin_bottom = 12
-	return box
 
 
 static func _panel_box() -> StyleBox:
@@ -274,14 +262,4 @@ static func _line_box() -> StyleBoxFlat:
 	box.content_margin_right = 16
 	box.content_margin_top = 12
 	box.content_margin_bottom = 12
-	return box
-
-
-static func _bar_box(fill: Color) -> StyleBoxFlat:
-	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = fill
-	box.corner_radius_top_left = 8
-	box.corner_radius_top_right = 8
-	box.corner_radius_bottom_left = 8
-	box.corner_radius_bottom_right = 8
 	return box

@@ -65,12 +65,15 @@ static func add_tabs(column: VBoxContainer, handler: Callable) -> HBoxContainer:
 	panel.add_child(tabs)
 	for tab_id: String in ["cultivate", "adventure", "cave", "sect", "dao"]:
 		var button: Button = InkTheme.button(TranslationServer.translate("ui.%s" % tab_id))
+		button.name = tab_id
 		button.pressed.connect(handler.bind(tab_id))
 		tabs.add_child(button)
 	return tabs
 
 
-static func show_tabs(tabs: HBoxContainer, shown: bool) -> void:
+static func show_tabs(tabs: HBoxContainer, shown: bool, active: String = "") -> void:
+	for tab: Button in tabs.get_children():
+		BrushFrame.style_tab(tab, str(tab.name) == active)
 	tabs.visible = shown
 	tabs.get_parent().visible = shown
 

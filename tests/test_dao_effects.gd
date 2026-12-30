@@ -111,3 +111,18 @@ func test_event_and_reroll_nodes() -> void:
 		boosted, SimRng.new(1), _db, ManualClock.new(), EventLog.new()
 	)
 	assert_eq(next.rerolls_left, int(_db.tuning_float("root_free_rerolls", 3.0)) + 1)
+
+
+func test_node_info_and_layout() -> void:
+	var state: GameState = _state(["qi_1"])
+	assert_eq(DaoInfo.status(state, _db, "qi_1"), "owned")
+	assert_eq(DaoInfo.status(state, _db, "qi_2"), "open")
+	assert_eq(DaoInfo.status(state, _db, "qi_3"), "sealed")
+	assert_eq(DaoInfo.effects(_db, "guard_1")[0]["value"], 10.0)
+	assert_almost_eq(float(DaoInfo.effects(_db, "parry_1")[0]["value"]), 0.1, 0.0001)
+	assert_eq(DaoInfo.effects(_db, "origin_hermit")[0]["arg_key"], "origin.hermit")
+	var ids: Array = _db.dao_nodes.keys()
+	for i: int in ids.size():
+		for j: int in range(i + 1, ids.size()):
+			var gap: Vector2 = (DaoInfo.position(_db, ids[i]) - DaoInfo.position(_db, ids[j])).abs()
+			assert_true(gap.x >= 230.0 or gap.y >= 180.0, "%s overlaps %s" % [ids[i], ids[j]])

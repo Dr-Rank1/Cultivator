@@ -162,7 +162,7 @@ func _on_credits() -> void:
 	if not _credits.visible:
 		return
 	var file: FileAccess = FileAccess.open("res://CREDITS.md", FileAccess.READ)
-	_credits.text = file.get_as_text() if file != null else tr("ui.credits")
+	_credits.text = (CreditsText.plain(file.get_as_text()) if file != null else tr("ui.credits"))
 	for path: String in LICENSES:
 		if FileAccess.file_exists(path):
 			_credits.text += "\n\n" + FileAccess.get_file_as_string(path)

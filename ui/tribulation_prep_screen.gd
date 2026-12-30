@@ -108,14 +108,7 @@ func refresh() -> void:
 
 func _style_disabled(button: Button) -> void:
 	button.add_theme_color_override("font_disabled_color", InkTheme.INK)
-	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = InkTheme.PAPER_SHADOW
-	box.set_corner_radius_all(18)
-	box.content_margin_left = 16
-	box.content_margin_right = 16
-	box.content_margin_top = 12
-	box.content_margin_bottom = 12
-	button.add_theme_stylebox_override("disabled", box)
+	button.add_theme_stylebox_override("disabled", BrushFrame.button(InkTheme.PAPER_SHADOW))
 
 
 func _loadout() -> Dictionary:

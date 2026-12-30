@@ -19,6 +19,11 @@ func validate(db: ContentDB, i18n_keys: Dictionary) -> Array[String]:
 		var name_key: String = str(row.get("name_key", ""))
 		if name_key.is_empty() or not i18n_keys.has(name_key):
 			errors.append("dao %s missing i18n" % node_id)
+		if not row.has("pos"):
+			errors.append("dao %s missing pos" % node_id)
+		for effect: Dictionary in DaoInfo.effects(db, node_id):
+			if not i18n_keys.has(str(effect["key"])):
+				errors.append("dao %s missing %s" % [node_id, effect["key"]])
 	for ach_id: String in db.achievements.keys():
 		var ach: Dictionary = db.achievements[ach_id]
 		var ach_key: String = str(ach.get("name_key", ""))

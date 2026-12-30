@@ -86,6 +86,10 @@ Style lock from `docs/ART_BIBLE.md`.
 | assets/ui/icon_fg.png | adapted from style-board seal | original | Ninefold Ascension | 2026-12-23 |
 | assets/ui/icon_mono.png | adapted from style-board seal | original | Ninefold Ascension | 2026-12-23 |
 | assets/ui/panel_frame.png | cropped from style-board ui frame | original | Ninefold Ascension | 2026-12-23 |
+| assets/ui/button_frame.png | tools/make_brush_frames.py | original | Ninefold Ascension | 2026-12-30 |
+| assets/ui/tab_frame.png | tools/make_brush_frames.py | original | Ninefold Ascension | 2026-12-30 |
+| assets/ui/bar_frame.png | tools/make_brush_frames.py | original | Ninefold Ascension | 2026-12-30 |
+| assets/ui/bar_track.png | tools/make_brush_frames.py | original | Ninefold Ascension | 2026-12-30 |
 
 ## Audio
 

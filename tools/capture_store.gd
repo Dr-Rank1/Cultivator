@@ -31,6 +31,8 @@ func _run() -> void:
 	_send("set_name", {"name": "Wen"})
 	_send("begin_life")
 	_send("tutorial_skip")
+	for hint: Dictionary in _game.content.tutorial_hints:
+		_game.sim.state.hints_seen[str(hint["id"])] = true
 	_scene.call("_refresh_visibility")
 	for button: Node in _scene.get("_cultivate").find_children("*", "Button", true, false):
 		if (button as Button).text.begins_with("Debug"):
