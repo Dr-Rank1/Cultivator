@@ -141,8 +141,8 @@ func set_glow(on: bool) -> void:
 		_halo.patch_margin_bottom = 60
 		_halo.show_behind_parent = true
 		_halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_halo.self_modulate = Tokens.c("gold")
-		Kit.fill(_halo, -48)
+		_halo.self_modulate = Tokens.c("gold", 0.8)
+		Kit.fill(_halo, -42)
 		add_child(_halo)
 	if _halo == null:
 		return

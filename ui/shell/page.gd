@@ -113,7 +113,9 @@ func header(title: String, extra: Control = null) -> HBoxContainer:
 
 func scroller() -> VBoxContainer:
 	list = Kit.col([], 16)
-	body.add_child(Kit.scroll(Kit.pad(list, 0, 8, 24)))
+	var area: KineticScroll = Kit.scroll(Kit.pad(list, 0, 8, 40))
+	area.soften()
+	body.add_child(area)
 	footer()
 	return list
 

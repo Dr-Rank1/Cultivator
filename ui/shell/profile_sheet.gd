@@ -103,7 +103,7 @@ static func _profile(sheet: LiveSheet) -> void:
 		)
 	(
 		sheet
-		. add(
+		. act(
 			(
 				Kit
 				. row(

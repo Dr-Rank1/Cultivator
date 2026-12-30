@@ -19,6 +19,28 @@ func _ready() -> void:
 	set_process(false)
 
 
+## Fades the lower edge while more content waits below.
+func soften() -> void:
+	var edge: TextureRect = TextureRect.new()
+	edge.texture = Kit.tex("fade")
+	edge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	edge.stretch_mode = TextureRect.STRETCH_SCALE
+	edge.self_modulate = Tokens.c("ink-night", 0.9)
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var holder: Node2D = Node2D.new()
+	holder.z_index = 1
+	holder.add_child(edge)
+	add_child(holder)
+	var bar: VScrollBar = get_v_scroll_bar()
+	var follow: Callable = func() -> void:
+		edge.visible = bar.value < bar.max_value - bar.page - 8.0
+		edge.position = Vector2(0, size.y - 64.0)
+		edge.size = Vector2(size.x, 64.0)
+	bar.changed.connect(follow)
+	bar.value_changed.connect(func(_v: float) -> void: follow.call())
+	resized.connect(follow)
+
+
 func glide(to: float) -> void:
 	_at = scroll_vertical
 	_goal = _clamp(to)

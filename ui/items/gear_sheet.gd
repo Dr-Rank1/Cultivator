@@ -166,7 +166,8 @@ static func _forge(sheet: LiveSheet, uid: String) -> void:
 		sheet.add(Kit.chip(price, "refine"))
 		sheet.add(refine)
 	var up: Dictionary = {"stones": BagInfo.upgrade_cost(db), "spirit_ore": 1}
-	sheet.act(Kit.row([Kit.label(Ui.t("ui.upgrade_hint"), "LabelMuted"), Look.rewards(up, 96)]))
+	sheet.act(Ui.note(Ui.t("ui.upgrade_hint"), true))
+	sheet.act(Look.rewards(up, 96))
 	sheet.act(
 		Ui.primary(Ui.t("ui.upgrade"), _upgrade.bind(uid), Ui.t(BagInfo.upgrade_block(s, db, inst)))
 	)

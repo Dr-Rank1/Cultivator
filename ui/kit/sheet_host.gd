@@ -57,7 +57,7 @@ func open(title: String, tag: String = "") -> VBoxContainer:
 	var body: VBoxContainer = Kit.col()
 	var scroller: ScrollContainer = Kit.scroll(body)
 	var actions: VBoxContainer = Kit.col()
-	var frame: VBoxContainer = Kit.col([handle, head, scroller, actions], 16)
+	var frame: VBoxContainer = Kit.col([handle, head, scroller, Kit.spacer(8), actions], 16)
 	sheet.add_child(frame)
 	_stack.append({"layer": layer, "body": body, "actions": actions, "tag": tag, "head": heading})
 	body.minimum_size_changed.connect(_fit.bind(scroller, body, frame))
