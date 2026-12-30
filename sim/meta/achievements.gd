@@ -17,6 +17,12 @@ static func evaluate(state: GameState, content: ContentDB) -> Array[String]:
 	return unlocked
 
 
+## Records a deed that current state alone cannot show.
+static func mark(state: GameState, flag: String) -> void:
+	state.flags[flag] = true
+	state.flags[flag + "_count"] = int(state.flags.get(flag + "_count", 0)) + 1
+
+
 static func _met(state: GameState, content: ContentDB, row: Dictionary) -> bool:
 	var kind: String = str(row.get("kind", ""))
 	var need: String = str(row.get("need", ""))
@@ -76,7 +82,7 @@ static func _met_more(state: GameState, content: ContentDB, kind: String, need: 
 		"dao_heart":
 			met = state.dao_heart >= float(need)
 		"alchemy":
-			met = state.alchemy_unlocked
+			met = AlchemyMath.unlocked(state, content)
 		"artifacts":
 			met = state.owned_artifacts.size() >= int(need)
 		"techniques":

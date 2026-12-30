@@ -19,6 +19,11 @@ static func current_key(state: GameState, content: ContentDB) -> String:
 static func advance(state: GameState, content: ContentDB, step_id: String) -> void:
 	if state.tutorial_done:
 		return
+	if step_id == "rain":
+		# Facing the storm ends the lesson even if an earlier beat was missed.
+		state.tutorial_step = content.tutorial_steps.size()
+		state.tutorial_done = true
+		return
 	var steps: Array = content.tutorial_steps
 	if state.tutorial_step >= steps.size():
 		state.tutorial_done = true
@@ -50,4 +55,20 @@ static func hint(state: GameState, content: ContentDB, hint_id: String) -> Strin
 		if str(row.get("id", "")) == hint_id:
 			state.hints_seen[hint_id] = true
 			return str(row.get("text_key", ""))
+	return ""
+
+
+## First unseen hint whose unlock condition holds.
+static func due_hint(state: GameState, content: ContentDB) -> String:
+	if not state.tutorial_done or not state.life_started or state.dead:
+		return ""
+	for row: Dictionary in content.tutorial_hints:
+		var hint_id: String = str(row.get("id", ""))
+		if bool(state.hints_seen.get(hint_id, false)):
+			continue
+		if content.realm_order(state.realm_id) < int(row.get("realm_order", 0)):
+			continue
+		if state.dao_insight < float(row.get("dao_insight", 0.0)):
+			continue
+		return hint_id
 	return ""

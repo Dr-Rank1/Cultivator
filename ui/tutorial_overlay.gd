@@ -4,6 +4,7 @@ extends PanelContainer
 
 var _label: Label
 var _skip: Button
+var _hint_key: String = ""
 
 
 func _ready() -> void:
@@ -33,13 +34,28 @@ func refresh() -> void:
 	if state.qi > 0.0 and state.tutorial_step == 0 and not state.tutorial_done:
 		Game.send(SimCommand.new("tutorial_advance", {"step_id": "meditate"}))
 	var key: String = TutorialFlow.current_key(state, Game.content)
+	if key == "" and (get_parent().get("_margin") as Control).visible:
+		key = _take_hint(state)
 	if key == "":
 		visible = false
 		return
 	_label.text = tr(key)
+	_skip.text = tr("ui.hint_ok" if _hint_key != "" else "ui.tutorial_skip")
 	visible = true
 
 
+func _take_hint(state: GameState) -> String:
+	if _hint_key == "" and Game.combat == null and Game.tribulation == null:
+		var hint_id: String = TutorialFlow.due_hint(state, Game.content)
+		if hint_id != "":
+			var result: SimResult = Game.send(SimCommand.new("hint_take", {"hint_id": hint_id}))
+			_hint_key = str(result.data.get("text_key", ""))
+	return _hint_key
+
+
 func _on_skip() -> void:
-	Game.send(SimCommand.new("tutorial_skip"))
+	if _hint_key != "":
+		_hint_key = ""
+	else:
+		Game.send(SimCommand.new("tutorial_skip"))
 	visible = false

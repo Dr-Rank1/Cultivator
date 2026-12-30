@@ -23,6 +23,8 @@ static func _ascend(state: GameState, content: ContentDB) -> void:
 		return
 	state.realm_id = next_id
 	state.stage_index = 0
+	if state.injured:
+		Achievements.mark(state, "healed")
 	state.injured = false
 	state.lifespan_years += content.lifespan_add(next_id)
 	state.qi = 0.0

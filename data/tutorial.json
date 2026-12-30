@@ -9,10 +9,10 @@
     {"id": "rain", "text_key": "tut.rain", "hint_key": "hint.rain"}
   ],
   "hints": [
-    {"id": "wander", "text_key": "hint.wander"},
-    {"id": "cave", "text_key": "hint.cave"},
-    {"id": "sect", "text_key": "hint.sect"},
-    {"id": "secret", "text_key": "hint.secret"},
-    {"id": "dao", "text_key": "hint.dao"}
+    {"id": "wander", "text_key": "hint.wander", "realm_order": 0},
+    {"id": "cave", "text_key": "hint.cave", "realm_order": 2},
+    {"id": "sect", "text_key": "hint.sect", "realm_order": 2},
+    {"id": "secret", "text_key": "hint.secret", "realm_order": 3},
+    {"id": "dao", "text_key": "hint.dao", "dao_insight": 4}
   ]
 }

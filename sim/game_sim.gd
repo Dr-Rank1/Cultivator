@@ -219,6 +219,7 @@ func _apply_seconds(seconds: float, mode: String) -> void:
 	if state.seclusion_remaining > 0.0:
 		state.seclusion_remaining = maxf(state.seclusion_remaining - seconds, 0.0)
 		if state.seclusion_remaining <= 0.0:
+			Achievements.mark(state, "secluded")
 			events.push(SimEvent.new("seclusion_complete", {}))
 	if state.age_years >= state.lifespan_years:
 		state.dead = true
@@ -241,6 +242,8 @@ func _finish_fight(victory: bool) -> SimResult:
 	if realm_fight:
 		RealmFlow.on_fight_end(state, _content, _rng, victory)
 	if victory:
+		if rival:
+			Achievements.mark(state, "rival")
 		MetaFlow.track(state, _content, "hunt")
 		TutorialFlow.advance(state, _content, "fight")
 	return result

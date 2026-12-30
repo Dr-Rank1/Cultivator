@@ -75,6 +75,7 @@ static func use_pill(
 			state.injured = true
 			injured = true
 	state.alchemy_skill = minf(state.alchemy_skill + 0.05, 3.0)
+	TutorialFlow.advance(state, content, "loot_pill")
 	return SimResult.success_data(
 		{"predicted": preview.get("predicted", 0.0), "toxicity": state.toxicity, "injured": injured}
 	)
@@ -131,6 +132,7 @@ static func _finish(state: GameState, content: ContentDB, slot_b: bool = false) 
 	var recipe: Dictionary = content.recipes.get(recipe_id, {})
 	var output: String = str(recipe.get("output", ""))
 	ItemBag.add(state, content, output, 1.0)
+	Achievements.mark(state, "brewed")
 	if slot_b:
 		state.furnace_recipe_b = ""
 		state.furnace_left_b = 0.0
@@ -156,6 +158,8 @@ static func _apply_effect(
 		"heart":
 			state.dao_heart = clampf(state.dao_heart + predicted, 0.0, 100.0)
 		"heal":
+			if state.injured:
+				Achievements.mark(state, "healed")
 			state.injured = false
 		_:
 			pass

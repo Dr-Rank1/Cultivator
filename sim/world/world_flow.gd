@@ -54,6 +54,9 @@ static func finish_fight(
 	if enemy_id != "" and not bool(state.bestiary.get(enemy_id, false)):
 		state.bestiary[enemy_id] = true
 	var node: Dictionary = WorldMath.node_record(content, node_id)
+	if str(node.get("kind", "")) == "boss":
+		Achievements.mark(state, "boss")
+	TutorialFlow.advance(state, content, "loot_pill")
 	var loot_id: String = str(node.get("loot_id", ""))
 	var rolled: Dictionary = {"item": "", "amount": 0.0}
 	if loot_id != "" and content.loot_tables.has(loot_id):
@@ -179,6 +182,7 @@ static func _gather(
 	_add_progress(state, str(node.get("region_id", "")))
 	state.pending_node = ""
 	MetaFlow.track(state, content, "gather")
+	TutorialFlow.advance(state, content, "loot_pill")
 	return SimResult.success_data(
 		{"action": "loot", "item": "herbs", "amount": herbs, "stones": stones, "node_id": node_id}
 	)
@@ -196,6 +200,7 @@ static func _treasure(
 		state, content, rng, str(rolled.get("item", "")), float(rolled.get("amount", 0.0)) * mult
 	)
 	_grant_story_artifact(state, content, rng, node_id)
+	TutorialFlow.advance(state, content, "loot_pill")
 	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))
 	state.pending_node = ""
