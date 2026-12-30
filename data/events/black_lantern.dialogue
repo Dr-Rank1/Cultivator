@@ -3,10 +3,11 @@ narrator: A lantern burns with no oil. [ID:event.black_lantern.1]
 - Snuff it [ID:event.black_lantern.choice_a]
 	$> add_karma(1)
 	$> set_flag("black_lantern_done")
-	narrator: The choice settles. [ID:event.black_lantern.2]
+	narrator: The flame dies with a sigh. Lost travelers will find the real road tonight. [ID:event.black_lantern.2]
 	=> END
 - Follow it [ID:event.black_lantern.choice_b]
-	$> add_karma(-1)
+	$> add_insight(2)
+	$> add_dao_heart(-1)
 	$> set_flag("black_lantern_done")
-	narrator: The road keeps the rest. [ID:event.black_lantern.3]
+	narrator: It leads you somewhere old and then goes out. The walk back takes all night. [ID:event.black_lantern.3]
 	=> END

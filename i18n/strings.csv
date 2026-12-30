@@ -509,17 +509,17 @@ building.library,Library
 building.library_blurb,Raises technique mastery over time.
 sect.azure_sword,Azure Sword Pavilion
 sect.azure_master,Lin Qingyan
-sect.azure_blurb,Sword forms honor duels and metal wood cuts.
+sect.azure_blurb,Sword forms and honor duels. Their arts cut with metal and wood.
 sect.azure_perk,Attack rises while you remain a disciple.
 sect.azure_cost,Leaving spends a fifth of your stones.
 sect.jade_furnace,Jade Furnace Hall
 sect.jade_master,Elder Su Wan
-sect.jade_blurb,Furnace rites pill combat and fire wood seals.
+sect.jade_blurb,Furnace rites and careful doses. Their arts burn with fire and wood.
 sect.jade_perk,Qi gain rises while you remain a disciple.
 sect.jade_cost,Leaving spends a fifth of your stones.
 sect.iron_mountain,Iron Mountain Body Hall
 sect.iron_master,Hallmaster Tie Heng
-sect.iron_blurb,Body arts guard drills and earth metal crashes.
+sect.iron_blurb,Hard bodies and steady guards. Their arts strike with earth and metal.
 sect.iron_perk,Health rises while you remain a disciple.
 sect.iron_cost,Leaving spends a fifth of your stones.
 sect.rank_0,Outer Disciple
@@ -697,115 +697,115 @@ relic.plain_ring,Plain Ring
 relic.still_lamp,Still Lamp
 relic.open_hand,Open Hand
 relic.closed_fist,Closed Fist
-dao.qi_1,Qi 1
-dao.qi_2,Qi 2
-dao.qi_3,Qi 3
-dao.qi_4,Qi 4
-dao.off_1,Off 1
-dao.off_2,Off 2
-dao.off_3,Off 3
-dao.seclusion_cap,Seclusion Cap
-dao.start_stones,Start Stones
-dao.start_herbs,Start Herbs
-dao.start_insight,Start Insight
-dao.reroll_1,Reroll 1
-dao.reroll_2,Reroll 2
-dao.origin_wanderer,Origin Wanderer
-dao.origin_hermit,Origin Hermit
-dao.harmony_1,Harmony 1
-dao.harmony_2,Harmony 2
-dao.harmony_key,Harmony Key
-dao.combat_hp_1,Combat Hp 1
-dao.combat_hp_2,Combat Hp 2
-dao.combat_atk_1,Combat Atk 1
-dao.combat_atk_2,Combat Atk 2
-dao.combat_qi,Combat Qi
-dao.guard_1,Guard 1
-dao.parry_1,Parry 1
-dao.dodge_1,Dodge 1
-dao.auto_1,Auto 1
-dao.trib_1,Trib 1
-dao.trib_2,Trib 2
-dao.alchemy_1,Alchemy 1
-dao.alchemy_2,Alchemy 2
-dao.garden_1,Garden 1
-dao.sect_1,Sect 1
-dao.wander_1,Wander 1
-dao.secret_1,Secret 1
-dao.lifespan_1,Lifespan 1
-dao.lifespan_2,Lifespan 2
-dao.breath_1,Breath 1
-dao.karma_1,Karma 1
-dao.insight_1,Insight 1
+dao.qi_1,First Breath
+dao.qi_2,Steady Dantian
+dao.qi_3,River Meridian
+dao.qi_4,Heavenly Cycle
+dao.off_1,Lingering Incense
+dao.off_2,Night Vigil
+dao.off_3,Closed Mountain
+dao.seclusion_cap,Long Seclusion
+dao.start_stones,Hidden Purse
+dao.start_herbs,Seed Pouch
+dao.start_insight,Remembered Lesson
+dao.reroll_1,Second Glance
+dao.reroll_2,Third Glance
+dao.origin_wanderer,Wandering Reed
+dao.origin_hermit,Cliff Hermit
+dao.harmony_1,Fivefold Spark
+dao.harmony_2,Shared Channels
+dao.harmony_key,Five-Element Harmony
+dao.combat_hp_1,Tempered Flesh
+dao.combat_hp_2,Iron Marrow
+dao.combat_atk_1,Honed Edge
+dao.combat_atk_2,Severing Intent
+dao.combat_qi,Battle Breath
+dao.guard_1,Rooted Stance
+dao.parry_1,Clear Mirror
+dao.dodge_1,Reed Step
+dao.auto_1,Puppet String
+dao.trib_1,Thunder Ear
+dao.trib_2,Heart Lantern
+dao.alchemy_1,Warm Furnace
+dao.alchemy_2,Clean Flame
+dao.garden_1,Early Sprout
+dao.sect_1,Guest Token
+dao.wander_1,Keen Eye
+dao.secret_1,Realm Key
+dao.lifespan_1,Slow Hourglass
+dao.lifespan_2,Quiet Years
+dao.breath_1,Even Ring
+dao.karma_1,Soft Heart
+dao.insight_1,Open Codex
 ach.first_breath,First Breath
-ach.breath_twenty,Breath Twenty
-ach.first_break,First Break
-ach.five_breaks,Five Breaks
-ach.qi_realm,Qi Realm
-ach.foundation_realm,Foundation Realm
-ach.core_realm,Core Realm
-ach.nascent_realm,Nascent Realm
-ach.first_hunt,First Hunt
-ach.five_hunts,Five Hunts
-ach.ten_hunts,Ten Hunts
-ach.twenty_hunts,Twenty Hunts
-ach.first_event,First Event
-ach.five_events,Five Events
-ach.ten_events,Ten Events
-ach.first_pill,First Pill
-ach.five_pills,Five Pills
-ach.first_cave,First Cave
-ach.three_caves,Three Caves
-ach.five_caves,Five Caves
-ach.first_sect,First Sect
-ach.sect_rank,Sect Rank
-ach.first_realm_run,First Realm Run
-ach.realm_tier_two,Realm Tier Two
-ach.realm_tier_three,Realm Tier Three
-ach.first_rebirth,First Rebirth
-ach.third_life,Third Life
-ach.dao_spend,Dao Spend
-ach.dao_ten,Dao Ten
-ach.dao_twenty,Dao Twenty
-ach.mandate_day,Mandate Day
-ach.insight_fifty,Insight Fifty
-ach.stones_hundred,Stones Hundred
-ach.herbs_twenty,Herbs Twenty
-ach.karma_good,Karma Good
-ach.dao_heart_high,Dao Heart High
-ach.alchemy_unlock,Alchemy Unlock
-ach.artifact_own,Artifact Own
-ach.artifact_three,Artifact Three
-ach.technique_four,Technique Four
-ach.technique_eight,Technique Eight
-ach.age_thirty,Age Thirty
-ach.age_eighty,Age Eighty
-ach.garden_plot,Garden Plot
-ach.library_rank,Library Rank
-ach.furnace_rank,Furnace Rank
-ach.forge_rank,Forge Rank
-ach.array_rank,Array Rank
-ach.wander_on,Wander On
-ach.seclusion_done,Seclusion Done
-ach.injury_healed,Injury Healed
-ach.rival_win,Rival Win
-ach.boss_kill,Boss Kill
-ach.region_two,Region Two
-ach.codex_five,Codex Five
-ach.codex_fifteen,Codex Fifteen
-ach.tutorial_done,Tutorial Done
-ach.hint_seen,Hint Seen
-ach.origin_unlock,Origin Unlock
-ach.full_tree,Full Tree
-mandate.breathe_five,Breathe Five
-mandate.hunt_once,Hunt Once
-mandate.gather_once,Gather Once
-mandate.breakthrough_once,Breakthrough Once
-mandate.brew_once,Brew Once
-mandate.wander_once,Wander Once
-mandate.meditate_minute,Meditate Minute
-mandate.event_once,Event Once
-mandate.guard_once,Guard Once
+ach.breath_twenty,Twenty Breaths
+ach.first_break,First Breakthrough
+ach.five_breaks,Five Breakthroughs
+ach.qi_realm,Qi Condenses
+ach.foundation_realm,Foundation Laid
+ach.core_realm,Core Formed
+ach.nascent_realm,Nascent Soul Wakes
+ach.first_hunt,First Beast Recorded
+ach.five_hunts,Five Beasts Recorded
+ach.ten_hunts,Ten Beasts Recorded
+ach.twenty_hunts,Twenty Beasts Recorded
+ach.first_event,A Chance Meeting
+ach.five_events,Five Encounters
+ach.ten_events,Ten Encounters
+ach.first_pill,First Pill Brewed
+ach.five_pills,Five Pills Brewed
+ach.first_cave,A Cave of Your Own
+ach.three_caves,Three Cave Works
+ach.five_caves,Five Cave Works
+ach.first_sect,Sworn Disciple
+ach.sect_rank,Core Disciple
+ach.first_realm_run,Secret Realm Cleared
+ach.realm_tier_two,Secret Realm Tier 2
+ach.realm_tier_three,Secret Realm Tier 3
+ach.first_rebirth,A Second Life
+ach.third_life,A Third Life
+ach.dao_spend,First Inscription
+ach.dao_ten,Ten Inscriptions
+ach.dao_twenty,Twenty Inscriptions
+ach.mandate_day,Heaven's Errand
+ach.insight_fifty,Fifty Insight
+ach.stones_hundred,A Hundred Spirit Stones
+ach.herbs_twenty,Twenty Herbs
+ach.karma_good,Good Karma
+ach.dao_heart_high,Steadfast Dao Heart
+ach.alchemy_unlock,The Furnace Opens
+ach.artifact_own,First Artifact
+ach.artifact_three,Three Artifacts
+ach.technique_four,Four Techniques
+ach.technique_eight,Eight Techniques
+ach.age_thirty,Thirty Years
+ach.age_eighty,Eighty Years
+ach.garden_plot,First Garden Plot
+ach.library_rank,Library Built
+ach.furnace_rank,Furnace Built
+ach.forge_rank,Forge Built
+ach.array_rank,Spirit Array Laid
+ach.wander_on,Wandering Feet
+ach.seclusion_done,Out of Seclusion
+ach.injury_healed,Mended
+ach.rival_win,Rival Defeated
+ach.boss_kill,Gatekeeper Felled
+ach.region_two,Into the Azure Peaks
+ach.codex_five,Five Codex Pages
+ach.codex_fifteen,Fifteen Codex Pages
+ach.tutorial_done,First Lessons Done
+ach.hint_seen,A Word to the Wise
+ach.origin_unlock,A New Beginning
+ach.full_tree,The Whole Dao Tree
+mandate.breathe_five,Take 5 timed breaths
+mandate.hunt_once,Win a fight
+mandate.gather_once,Gather once
+mandate.breakthrough_once,Break through once
+mandate.brew_once,Brew one pill
+mandate.wander_once,Turn on Wander
+mandate.meditate_minute,Gather 20 qi
+mandate.event_once,Finish an encounter
+mandate.guard_once,Guard in a fight
 tut.meditate,Qi gathers while you sit. Watch the number rise.
 hint.meditate,Sit and gather qi.
 tut.breath,Tap Breathe when the ring is bright.
@@ -816,7 +816,7 @@ tut.fight,Open Training Grounds and win a duel.
 hint.fight,A duel teaches Guard and timing.
 tut.guard,Hold Guard when the foe winds up.
 hint.guard,Guard cuts the coming hit.
-tut.loot_pill,Take loot, then brew or use a pill.
+tut.loot_pill,Gather herbs or win a hunt on the map to collect your first loot.
 hint.loot_pill,Loot fills the bag. Pills change the path.
 tut.rain,Face the Awakening Rain when the gate opens.
 hint.rain,The first storm is a skill check.
@@ -828,7 +828,7 @@ hint.dao,Spend Dao Insight in the Dao Tree.
 origin.wanderer,Wandering Reed
 origin.wanderer_blurb,Starts with Wander and twenty stones.
 origin.hermit,Cliff Hermit
-origin.hermit_blurb,Seclusion is stronger. Starting karma is worse.
+origin.hermit_blurb,Seclusion is 15% stronger. Starts with worse karma.
 ui.dao_tree,Dao Tree
 ui.dao_insight,Dao Insight
 ui.dao_buy,Inscribe
@@ -864,132 +864,132 @@ error.origin_locked,That origin is still sealed
 error.mandate_none,No such mandate today
 error.mandate_claimed,Already claimed
 error.mandate_progress,The mandate is not finished
-enemy.dew_hare_blurb,Dewhorn Hare hunts the body tempering wilds.
-enemy.mist_fox_blurb,Mistveil Fox hunts the body tempering wilds.
-enemy.moss_toad_blurb,Mossback Toad hunts the body tempering wilds.
-enemy.thorn_hawk_blurb,Thornquill Hawk hunts the body tempering wilds.
+enemy.dew_hare_blurb,It bolts at the first footstep. Cornered it tangles your ankles in wet grass.
+enemy.mist_fox_blurb,The first lunge is a lie. The second leaves frost in your sleeve.
+enemy.moss_toad_blurb,Slow enough to grow a garden on its back. Its landing still shakes the ground.
+enemy.thorn_hawk_blurb,Drops out of the canopy talons first and leaves armor in strips.
 enemy.reed_serpent,Reedbank Serpent
-enemy.reed_serpent_blurb,Reedbank Serpent hunts the body tempering wilds.
+enemy.reed_serpent_blurb,Looks like one more reed until it has your legs.
 enemy.rain_vole,Rainvole
-enemy.rain_vole_blurb,Rainvole hunts the body tempering wilds.
+enemy.rain_vole_blurb,Comes out only in downpours and bites with surprising conviction.
 enemy.lantern_moth,Lantern Moth
-enemy.lantern_moth_blurb,Lantern Moth hunts the body tempering wilds.
+enemy.lantern_moth_blurb,Carries a stolen ember between its wings and resents being followed.
 enemy.brook_crab,Brook Crab
-enemy.brook_crab_blurb,Brook Crab hunts the body tempering wilds.
+enemy.brook_crab_blurb,Holds one shallow crossing and charges a toll in fingers.
 enemy.pine_marten,Pine Marten
-enemy.pine_marten_blurb,Pine Marten hunts the body tempering wilds.
+enemy.pine_marten_blurb,Quick and curious. It has already checked your pack.
 enemy.willow_wisp,Willow Wisp
-enemy.willow_wisp_blurb,Willow Wisp hunts the body tempering wilds.
+enemy.willow_wisp_blurb,A pale light among the willows that always drifts toward deeper water.
 enemy.stone_frog,Stone Frog
-enemy.stone_frog_blurb,Stone Frog hunts the body tempering wilds.
+enemy.stone_frog_blurb,Travelers sit on it to rest. They do so once.
 enemy.qing_beetle,Qing Beetle
-enemy.qing_beetle_blurb,Qing Beetle hunts the body tempering wilds.
-enemy.terrace_wolf_blurb,Terrace Wolf hunts the qi condensation wilds.
-enemy.peak_goat_blurb,Galehorn Goat hunts the qi condensation wilds.
-enemy.cloud_crane_blurb,Cloudstep Crane hunts the qi condensation wilds.
-enemy.sword_moth_blurb,Terrace Swordmoth hunts the qi condensation wilds.
+enemy.qing_beetle_blurb,Its shell is the blue of Qingshi roof tiles and twice as hard.
+enemy.terrace_wolf_blurb,Hunts in pairs along the sword terraces. One opens the guard and one goes through.
+enemy.peak_goat_blurb,Owns every narrow ledge and will prove it at full speed.
+enemy.cloud_crane_blurb,Steps across open air. Strike where it was and you hit only cloud.
+enemy.sword_moth_blurb,Wings thin as filings. A swarm sounds like a drawer of knives.
 enemy.well_serpent,Cloudwell Serpent
-enemy.well_serpent_blurb,Cloudwell Serpent hunts the qi condensation wilds.
+enemy.well_serpent_blurb,Waits at the bottom of cloud wells for anyone who leans too far.
 enemy.stair_fox,Stair Fox
-enemy.stair_fox_blurb,Stair Fox hunts the qi condensation wilds.
+enemy.stair_fox_blurb,Climbs the thousand steps daily and ambushes those who stop to count.
 enemy.cloud_yak,Cloud Yak
-enemy.cloud_yak_blurb,Cloud Yak hunts the qi condensation wilds.
+enemy.cloud_yak_blurb,Placid and enormous. Weather gathers in its wool.
 enemy.terrace_mantis,Terrace Mantis
-enemy.terrace_mantis_blurb,Terrace Mantis hunts the qi condensation wilds.
+enemy.terrace_mantis_blurb,Disciples swear it learned its guard by watching morning drills.
 enemy.peak_hare,Peak Hare
-enemy.peak_hare_blurb,Peak Hare hunts the qi condensation wilds.
+enemy.peak_hare_blurb,Thumps once before it kicks. That is all the warning on offer.
 enemy.wind_kite,Wind Kite
-enemy.wind_kite_blurb,Wind Kite hunts the qi condensation wilds.
+enemy.wind_kite_blurb,Rides the updraft without moving a feather until it folds and falls.
 enemy.stone_macaque,Stone Macaque
-enemy.stone_macaque_blurb,Stone Macaque hunts the qi condensation wilds.
+enemy.stone_macaque_blurb,Steals offerings from the shrines and throws back the ones it dislikes.
 enemy.mist_ibis,Mist Ibis
-enemy.mist_ibis_blurb,Mist Ibis hunts the qi condensation wilds.
-enemy.dust_jackal_blurb,Blackwind Jackal hunts the foundation wilds.
-enemy.canyon_scorpion_blurb,Canyon Scorpion hunts the foundation wilds.
-enemy.ash_kite_blurb,Ashwing Kite hunts the foundation wilds.
-enemy.cinder_lizard_blurb,Cinderback Lizard hunts the foundation wilds.
+enemy.mist_ibis_blurb,Wades through fog as if it were a pond and strikes just as neatly.
+enemy.dust_jackal_blurb,Darts in with the black wind and is gone before the cut stings.
+enemy.canyon_scorpion_blurb,The sand shifts once. Then the sting arrives.
+enemy.ash_kite_blurb,Leaves a trail of cinders across the canyon and dives through it.
+enemy.cinder_lizard_blurb,Spits fire from sun-baked rock. A splash of water ruins its day.
 enemy.stone_ram,Ironhide Ram
-enemy.stone_ram_blurb,Ironhide Ram hunts the foundation wilds.
+enemy.stone_ram_blurb,Its brow has stopped carts. Meet it from the side or not at all.
 enemy.dust_adder,Dust Adder
-enemy.dust_adder_blurb,Dust Adder hunts the foundation wilds.
+enemy.dust_adder_blurb,The color of the canyon floor and patient as thirst.
 enemy.canyon_bat,Canyon Bat
-enemy.canyon_bat_blurb,Canyon Bat hunts the foundation wilds.
+enemy.canyon_bat_blurb,Hangs in the deep cut by day and hunts by the sound of breathing.
 enemy.iron_beetle,Iron Beetle
-enemy.iron_beetle_blurb,Iron Beetle hunts the foundation wilds.
+enemy.iron_beetle_blurb,Eats ore straight from the seam. Smiths hate it and prize its shell.
 enemy.slag_toad,Slag Toad
-enemy.slag_toad_blurb,Slag Toad hunts the foundation wilds.
+enemy.slag_toad_blurb,Squats in old forge runoff and sweats hot metal.
 enemy.wind_hyena,Wind Hyena
-enemy.wind_hyena_blurb,Wind Hyena hunts the foundation wilds.
+enemy.wind_hyena_blurb,Its laugh carries down the canyon long before the pack arrives.
 enemy.ember_scarab,Ember Scarab
-enemy.ember_scarab_blurb,Ember Scarab hunts the foundation wilds.
+enemy.ember_scarab_blurb,Rolls a glowing coal ahead of it and guards it fiercely.
 enemy.ridge_vulture,Ridge Vulture
-enemy.ridge_vulture_blurb,Ridge Vulture hunts the foundation wilds.
+enemy.ridge_vulture_blurb,Circles anyone who climbs too slowly. Sometimes it hurries things along.
 enemy.jade_koi,Sunken Jade Koi
-enemy.jade_koi_blurb,Sunken Jade Koi hunts the core formation wilds.
+enemy.jade_koi_blurb,Tends the drowned gardens and mends whatever swims beside it.
 enemy.drowned_guard,Drowned Guard
-enemy.drowned_guard_blurb,Drowned Guard hunts the core formation wilds.
+enemy.drowned_guard_blurb,Still holds the post it was given the night the city sank.
 enemy.lake_lantern,Lake Lantern
-enemy.lake_lantern_blurb,Lake Lantern hunts the core formation wilds.
+enemy.lake_lantern_blurb,Drifts over the water and pulses with a heat the lake cannot quench.
 enemy.silt_eel,Silt Eel
-enemy.silt_eel_blurb,Silt Eel hunts the core formation wilds.
+enemy.silt_eel_blurb,Stirs the bottom until you cannot see and then finds you easily.
 enemy.jade_crab,Jade Crab
-enemy.jade_crab_blurb,Jade Crab hunts the core formation wilds.
+enemy.jade_crab_blurb,Wears a shard of palace tile as a shell and defends it like a palace.
 enemy.lotus_sprite,Lotus Sprite
-enemy.lotus_sprite_blurb,Lotus Sprite hunts the core formation wilds.
+enemy.lotus_sprite_blurb,Small and lovely. It pulls rude visitors under by the hem.
 enemy.lake_heron,Lake Heron
-enemy.lake_heron_blurb,Lake Heron hunts the core formation wilds.
+enemy.lake_heron_blurb,Stands motionless for hours. The strike takes no time at all.
 enemy.ruin_carp,Ruin Carp
-enemy.ruin_carp_blurb,Ruin Carp hunts the core formation wilds.
+enemy.ruin_carp_blurb,Grown fat on whatever the old granaries held.
 enemy.moss_turtle,Moss Turtle
-enemy.moss_turtle_blurb,Moss Turtle hunts the core formation wilds.
+enemy.moss_turtle_blurb,Older than the flood. It remembers the streets dry.
 enemy.lantern_jelly,Lantern Jelly
-enemy.lantern_jelly_blurb,Lantern Jelly hunts the core formation wilds.
+enemy.lantern_jelly_blurb,Glows softly beneath the surface. The glow is the bait.
 enemy.jade_newt,Jade Newt
-enemy.jade_newt_blurb,Jade Newt hunts the core formation wilds.
+enemy.jade_newt_blurb,Loses a tail without concern and grows a finer one by morning.
 enemy.drowned_monk,Drowned Monkfish
-enemy.drowned_monk_blurb,Drowned Monkfish hunts the core formation wilds.
+enemy.drowned_monk_blurb,Chants through the water in a voice made mostly of bubbles.
 enemy.rime_ape,Rime Ape
-enemy.rime_ape_blurb,Rime Ape hunts the nascent soul wilds.
+enemy.rime_ape_blurb,Shaggy with frost. One blow from it numbs the whole arm.
 enemy.ruin_sentinel,Ruin Sentinel
-enemy.ruin_sentinel_blurb,Ruin Sentinel hunts the nascent soul wilds.
+enemy.ruin_sentinel_blurb,A stone warden that still walks its rounds through roofless halls.
 enemy.frost_wolf,Frost Wolf
-enemy.frost_wolf_blurb,Frost Wolf hunts the nascent soul wilds.
+enemy.frost_wolf_blurb,White on white. You see the breath before you see the teeth.
 enemy.snow_hare,Snow Hare
-enemy.snow_hare_blurb,Snow Hare hunts the nascent soul wilds.
+enemy.snow_hare_blurb,Nearly invisible and fully aware of it.
 enemy.ice_moth,Ice Moth
-enemy.ice_moth_blurb,Ice Moth hunts the nascent soul wilds.
+enemy.ice_moth_blurb,Sheds a glittering dust that freezes where it lands.
 enemy.rime_goat,Rime Goat
-enemy.rime_goat_blurb,Rime Goat hunts the nascent soul wilds.
+enemy.rime_goat_blurb,Climbs sheer ice to pick a fight at the top.
 enemy.peak_owl,Peak Owl
-enemy.peak_owl_blurb,Peak Owl hunts the nascent soul wilds.
+enemy.peak_owl_blurb,Hunts in perfect silence above the snow line.
 enemy.frost_serpent,Frost Serpent
-enemy.frost_serpent_blurb,Frost Serpent hunts the nascent soul wilds.
+enemy.frost_serpent_blurb,Leaves a track like cracked glass across the drifts.
 enemy.ruin_bat,Ruin Bat
-enemy.ruin_bat_blurb,Ruin Bat hunts the nascent soul wilds.
+enemy.ruin_bat_blurb,Nests in the old library and chews the oldest scrolls first.
 enemy.snow_crane,Snow Crane
-enemy.snow_crane_blurb,Snow Crane hunts the nascent soul wilds.
+enemy.snow_crane_blurb,Dances in blizzards. Watching too long costs toes.
 enemy.ice_beetle,Ice Beetle
-enemy.ice_beetle_blurb,Ice Beetle hunts the nascent soul wilds.
+enemy.ice_beetle_blurb,Clicks across the frozen courtyards on legs like needles.
 enemy.rime_fox,Rime Fox
-enemy.rime_fox_blurb,Rime Fox hunts the nascent soul wilds.
-enemy.mist_sovereign_blurb,Mist Sovereign holds the gate of body tempering.
+enemy.rime_fox_blurb,Its tail sweeps away its own tracks as it circles behind you.
+enemy.mist_sovereign_blurb,The fog of the woods gathers where it stands and obeys.
 enemy.mistveil_matriarch,Mistveil Matriarch
-enemy.mistveil_matriarch_blurb,Mistveil Matriarch holds the gate of body tempering.
-enemy.peak_tyrant_blurb,Peak Tyrant holds the gate of qi condensation.
+enemy.mistveil_matriarch_blurb,Mother of every fox in the Misty Woods. None of her shapes is the last.
+enemy.peak_tyrant_blurb,Claims the highest terrace and has thrown down every challenger.
 enemy.gale_roc,Peak Gale Roc
-enemy.gale_roc_blurb,Peak Gale Roc holds the gate of qi condensation.
+enemy.gale_roc_blurb,When it spreads its wings the bells on the peaks ring by themselves.
 enemy.canyon_iron_tyrant,Canyon Iron Tyrant
-enemy.canyon_iron_tyrant_blurb,Canyon Iron Tyrant holds the gate of foundation.
+enemy.canyon_iron_tyrant_blurb,Wears the ore of the whole canyon as a hide.
 enemy.blackwind_reaver,Blackwind Reaver
-enemy.blackwind_reaver_blurb,Blackwind Reaver holds the gate of foundation.
+enemy.blackwind_reaver_blurb,Rides inside the dust storm and takes what the wind loosens.
 enemy.jade_abyss_warden,Jade Abyss Warden
-enemy.jade_abyss_warden_blurb,Jade Abyss Warden holds the gate of core formation.
+enemy.jade_abyss_warden_blurb,Keeps the lowest gate of the sunken city shut from the inside.
 enemy.sunken_choir,Sunken Choir
-enemy.sunken_choir_blurb,Sunken Choir holds the gate of core formation.
+enemy.sunken_choir_blurb,A hundred drowned voices holding the same unfinished hymn.
 enemy.frostpeak_remnant,Frostpeak Remnant
-enemy.frostpeak_remnant_blurb,Frostpeak Remnant holds the gate of nascent soul.
+enemy.frostpeak_remnant_blurb,What is left of the master of these halls. It is more than enough.
 enemy.rime_regent,Rime Regent
-enemy.rime_regent_blurb,Rime Regent holds the gate of nascent soul.
+enemy.rime_regent_blurb,Rules the frozen ruins in the name of a lord nobody remembers.
 node.jade_koi_hunt,Jade Koi Hunt
 node.jade_guard_hunt,Jade Guard Hunt
 node.jade_lantern_hunt,Jade Lantern Hunt
@@ -1161,286 +1161,286 @@ artifact.snow_ring,Snow Ring
 event.hungry_fox.1,A fox sits on your lunch.
 event.hungry_fox.choice_a,Share the bun
 event.hungry_fox.choice_b,Chase it off
-event.hungry_fox.2,The choice settles.
-event.hungry_fox.3,The road keeps the rest.
+event.hungry_fox.2,The fox takes its half and leaves a paw print on yours. Fair enough.
+event.hungry_fox.3,The fox leaves at a dignified trot. The bun tastes of victory and grit.
 event.hungry_fox,Hungry Fox
 event.wet_boots.1,Your boots have opinions about the mud.
 event.wet_boots.choice_a,Laugh and wring them
 event.wet_boots.choice_b,Blame the path
-event.wet_boots.2,The choice settles.
-event.wet_boots.3,The road keeps the rest.
+event.wet_boots.2,A cup of brown water pours out. You walk on lighter in every way.
+event.wet_boots.3,The path does not apologize. It has heard worse from better boots.
 event.wet_boots,Wet Boots
 event.lost_ladle.1,Mei finds a ladle in a tree.
 event.lost_ladle.choice_a,Return it to the village
 event.lost_ladle.choice_b,Keep it as a staff
-event.lost_ladle.2,The choice settles.
-event.lost_ladle.3,The road keeps the rest.
+event.lost_ladle.2,The cook weeps with joy and asks no questions about the tree.
+event.lost_ladle.3,You carry it with great dignity until a child asks what you are cooking.
 event.lost_ladle,Lost Ladle
 event.goat_stare.1,A goat blocks the stair and judges you.
 event.goat_stare.choice_a,Bow to the goat
 event.goat_stare.choice_b,Wait it out
-event.goat_stare.2,The choice settles.
-event.goat_stare.3,The road keeps the rest.
+event.goat_stare.2,The goat considers your form and steps aside. You have passed something.
+event.goat_stare.3,You outlast the goat. The sun is lower and your knees have filed a complaint.
 event.goat_stare,Goat Stare
 event.wrong_tea.1,A disciple offers tea that tastes like rain.
 event.wrong_tea.choice_a,Drink it anyway
 event.wrong_tea.choice_b,Ask for water
-event.wrong_tea.2,The choice settles.
-event.wrong_tea.3,The road keeps the rest.
+event.wrong_tea.2,It is rain. The disciple beams and you praise its clarity.
+event.wrong_tea.3,The disciple checks the pot and goes pale. You both drink water.
 event.wrong_tea,Wrong Tea
 event.echo_prank.1,Your own shout comes back as advice.
 event.echo_prank.choice_a,Shout again
 event.echo_prank.choice_b,Walk on
-event.echo_prank.2,The choice settles.
-event.echo_prank.3,The road keeps the rest.
+event.echo_prank.2,The echo tells you to stop shouting at mountains. Sound advice.
+event.echo_prank.3,You leave the echo to advise the next traveler.
 event.echo_prank,Echo Prank
 event.koi_bargain.1,A koi offers a scale for a crumb.
 event.koi_bargain.choice_a,Trade the crumb
 event.koi_bargain.choice_b,Refuse politely
-event.koi_bargain.2,The choice settles.
-event.koi_bargain.3,The road keeps the rest.
+event.koi_bargain.2,The koi eats and flicks a scale onto the bank. It dissolves into green light.
+event.koi_bargain.3,The koi bows back. It seems to respect a firm refusal.
 event.koi_bargain,Koi Bargain
 event.snow_hat.1,Snow builds a hat on your head.
 event.snow_hat.choice_a,Wear it
 event.snow_hat.choice_b,Shake it off
-event.snow_hat.2,The choice settles.
-event.snow_hat.3,The road keeps the rest.
+event.snow_hat.2,A passing crow salutes. You decide that was what it did.
+event.snow_hat.3,The snow falls in the shape of a small pagoda. You study it a moment.
 event.snow_hat,Snow Hat
 event.empty_village.1,A side path ends at cold hearths.
 event.empty_village.choice_a,Leave an offering
 event.empty_village.choice_b,Search the houses
-event.empty_village.2,The choice settles.
-event.empty_village.3,The road keeps the rest.
+event.empty_village.2,You leave rice on the coldest hearth. The wind through the doorways softens.
+event.empty_village.3,You find a few stones under a floorboard. The silence follows you out.
 event.empty_village,Empty Village
 event.night_well.1,The well answers with a second voice.
 event.night_well.choice_a,Seal the well
 event.night_well.choice_b,Listen longer
-event.night_well.2,The choice settles.
-event.night_well.3,The road keeps the rest.
+event.night_well.2,You roll a slab over the mouth. Something below knocks twice and gives up.
+event.night_well.3,By dawn the second voice has taught you a great deal in your own tone.
 event.night_well,Night Well
 event.fallen_disciple.1,A disciple lies still on the terrace.
 event.fallen_disciple.choice_a,Carry them down
 event.fallen_disciple.choice_b,Take their token
-event.fallen_disciple.2,The choice settles.
-event.fallen_disciple.3,The road keeps the rest.
+event.fallen_disciple.2,Halfway down they wake and ask if they won. You tell them yes.
+event.fallen_disciple.3,The token is still warm. You keep it in your deepest pocket.
 event.fallen_disciple,Fallen Disciple
 event.canyon_bones.1,Wind uncovers old bones.
 event.canyon_bones.choice_a,Bury them
 event.canyon_bones.choice_b,Take the ring
-event.canyon_bones.2,The choice settles.
-event.canyon_bones.3,The road keeps the rest.
+event.canyon_bones.2,You pile stones until the wind cannot reach them.
+event.canyon_bones.3,The ring fits. That is the part you like least.
 event.canyon_bones,Canyon Bones
 event.drowned_bell.1,A bell rings under the lake.
 event.drowned_bell.choice_a,Dive for it
 event.drowned_bell.choice_b,Leave the shore
-event.drowned_bell.2,The choice settles.
-event.drowned_bell.3,The road keeps the rest.
+event.drowned_bell.2,You touch the bronze and the ringing stops. Whoever was calling has been heard.
+event.drowned_bell.3,From the hill you count the strokes. There are nine and then silence.
 event.drowned_bell,Drowned Bell
 event.frozen_choir.1,Statues still hold a last note.
 event.frozen_choir.choice_a,Finish the song
 event.frozen_choir.choice_b,Break the circle
-event.frozen_choir.2,The choice settles.
-event.frozen_choir.3,The road keeps the rest.
+event.frozen_choir.2,Your voice cracks on the high note. The statues seem grateful anyway.
+event.frozen_choir.3,Ice scatters across the floor. The note ends in the middle of a word.
 event.frozen_choir,Frozen Choir
 event.black_lantern.1,A lantern burns with no oil.
 event.black_lantern.choice_a,Snuff it
 event.black_lantern.choice_b,Follow it
-event.black_lantern.2,The choice settles.
-event.black_lantern.3,The road keeps the rest.
+event.black_lantern.2,The flame dies with a sigh. Lost travelers will find the real road tonight.
+event.black_lantern.3,It leads you somewhere old and then goes out. The walk back takes all night.
 event.black_lantern,Black Lantern
 event.quiet_grave.1,A grave has your name, unfinished.
 event.quiet_grave.choice_a,Cover it
 event.quiet_grave.choice_b,Read the rest
-event.quiet_grave.2,The choice settles.
-event.quiet_grave.3,The road keeps the rest.
+event.quiet_grave.2,You heap moss over the stone. Your name can wait its turn.
+event.quiet_grave.3,The date is blurred. You spend the evening trying not to guess it.
 event.quiet_grave,Quiet Grave
 event.tax_or_mercy.1,A collector wants Mei's herbs.
 event.tax_or_mercy.choice_a,Pay the tax
 event.tax_or_mercy.choice_b,Hide the basket
-event.tax_or_mercy.2,The choice settles.
-event.tax_or_mercy.3,The road keeps the rest.
-event.tax_or_mercy,Tax Or Mercy
+event.tax_or_mercy.2,The collector counts your stones. Mei pretends she has something in her eye.
+event.tax_or_mercy.3,You tuck the basket under your robe. The collector searches her house twice.
+event.tax_or_mercy,The Herb Tax
 event.stolen_manual.1,A junior stole a page to feed a sibling.
-event.stolen_manual.choice_a,Report them
-event.stolen_manual.choice_b,Share a meal
-event.stolen_manual.2,The choice settles.
-event.stolen_manual.3,The road keeps the rest.
+event.stolen_manual.choice_a,Return the page and feed them
+event.stolen_manual.choice_b,Sell the page yourself
+event.stolen_manual.2,The page goes back to the library and the junior's sibling eats well tonight.
+event.stolen_manual.3,The page fetches a good price. The junior watches you count it.
 event.stolen_manual,Stolen Manual
 event.rival_debt.1,Shen Wuya asks you to look away.
 event.rival_debt.choice_a,Keep the watch
 event.rival_debt.choice_b,Look away
-event.rival_debt.2,The choice settles.
-event.rival_debt.3,The road keeps the rest.
-event.rival_debt,Rival Debt
+event.rival_debt.2,You stay at your post. Shen Wuya smiles as though that was the plan.
+event.rival_debt.3,A purse lands at your feet. You never learn what left the storehouse.
+event.rival_debt,A Favor for Shen
 event.sect_bribe.1,A clerk offers rank for silence.
 event.sect_bribe.choice_a,Refuse
 event.sect_bribe.choice_b,Take the stones
-event.sect_bribe.2,The choice settles.
-event.sect_bribe.3,The road keeps the rest.
+event.sect_bribe.2,The clerk writes something beside your name. You find you do not mind.
+event.sect_bribe.3,The stones are heavy and the clerk now knows exactly what you cost.
 event.sect_bribe,Sect Bribe
 event.wounded_rival.1,A rival bleeds on the canyon road.
 event.wounded_rival.choice_a,Bind the wound
 event.wounded_rival.choice_b,Walk past
-event.wounded_rival.2,The choice settles.
-event.wounded_rival.3,The road keeps the rest.
+event.wounded_rival.2,They grip your wrist and promise a fair rematch.
+event.wounded_rival.3,Their breathing follows you further down the road than it should.
 event.wounded_rival,Wounded Rival
 event.lake_tithe.1,Fishers ask you to hide their catch.
 event.lake_tithe.choice_a,Help them hide it
 event.lake_tithe.choice_b,Call the wardens
-event.lake_tithe.2,The choice settles.
-event.lake_tithe.3,The road keeps the rest.
+event.lake_tithe.2,The catch feeds three families. The wardens inspect a great deal of empty net.
+event.lake_tithe.3,The wardens pay a finder's fee. Nobody on the shore will meet your eye.
 event.lake_tithe,Lake Tithe
 event.ruin_oath.1,A remnant asks you to keep a cruel vow.
-event.ruin_oath.choice_a,Keep the vow
-event.ruin_oath.choice_b,Break it
-event.ruin_oath.2,The choice settles.
-event.ruin_oath.3,The road keeps the rest.
+event.ruin_oath.choice_a,Break the vow
+event.ruin_oath.choice_b,Swear it for a price
+event.ruin_oath.2,The old binding snaps. The remnant looks surprised and then relieved.
+event.ruin_oath.3,You speak the words. Somewhere down the mountain a door locks itself.
 event.ruin_oath,Ruin Oath
 event.child_core.1,A child found a beast core.
-event.child_core.choice_a,Return it to the hall
+event.child_core.choice_a,Get them a fair price
 event.child_core.choice_b,Buy it cheap
-event.child_core.2,The choice settles.
-event.child_core.3,The road keeps the rest.
-event.child_core,Child Core
+event.child_core.2,The hall pays the family in full. The child tells everyone you are enormous.
+event.child_core.3,You resell the core by noon. It is the easiest money you have made.
+event.child_core,The Child's Find
 event.last_boat.1,One boat, two drowning voices.
-event.last_boat.choice_a,Save the nearer
-event.last_boat.choice_b,Save the farther
-event.last_boat.2,The choice settles.
-event.last_boat.3,The road keeps the rest.
+event.last_boat.choice_a,Risk the boat for both
+event.last_boat.choice_b,Save the richer one
+event.last_boat.2,You haul in one and throw the oar to the other. Both curse you from the shore.
+event.last_boat.3,You row for the richer robe. The other voice stops before you reach it.
 event.last_boat,Last Boat
-event.herb_thief.1,Someone cut Mei's bitterleaf at night.
-event.herb_thief.choice_a,Confront them
-event.herb_thief.choice_b,Replant in silence
-event.herb_thief.2,The choice settles.
-event.herb_thief.3,The road keeps the rest.
+event.herb_thief.1,You catch a thief cutting Mei's bitterleaf at night.
+event.herb_thief.choice_a,Replant in silence
+event.herb_thief.choice_b,Take a bribe to forget
+event.herb_thief.2,You set new cuttings before dawn. Mei wonders aloud why her garden grew.
+event.herb_thief.3,You pocket the thief's bribe. Mei blames the rabbits.
 event.herb_thief,Herb Thief
 event.mist_market.1,A stall sells maps that redraw themselves.
 event.mist_market.choice_a,Buy a map
 event.mist_market.choice_b,Walk on
-event.mist_market.2,The choice settles.
-event.mist_market.3,The road keeps the rest.
+event.mist_market.2,The map shows a road you have never walked. By morning it shows another.
+event.mist_market.3,No map has ever been lost on your behalf. You keep your own way.
 event.mist_market,Mist Market
 event.rain_race.1,Children race rain down the path.
 event.rain_race.choice_a,Join them
 event.rain_race.choice_b,Keep dry
-event.rain_race.2,The choice settles.
-event.rain_race.3,The road keeps the rest.
+event.rain_race.2,You come fourth. The winner is six and very gracious about it.
+event.rain_race.3,Under the eaves you notice how water always finds the easiest line.
 event.rain_race,Rain Race
 event.peak_bell.1,The noon bell is late.
 event.peak_bell.choice_a,Ring it yourself
 event.peak_bell.choice_b,Wait
-event.peak_bell.2,The choice settles.
-event.peak_bell.3,The road keeps the rest.
+event.peak_bell.2,The whole mountain looks up. The bell keeper wakes and claims it was planned.
+event.peak_bell.3,You listen to the gap where the bell should be. Silence has a shape too.
 event.peak_bell,Peak Bell
 event.sword_dust.1,Practice dust hangs in a shaft of light.
 event.sword_dust.choice_a,Sweep it
 event.sword_dust.choice_b,Watch
-event.sword_dust.2,The choice settles.
-event.sword_dust.3,The road keeps the rest.
+event.sword_dust.2,The terrace is clean for the morning drill. Nobody asks who swept it.
+event.sword_dust.3,The motes turn in the pattern of an old sword form.
 event.sword_dust,Sword Dust
 event.canyon_echo.1,The canyon repeats a stranger's name.
 event.canyon_echo.choice_a,Answer
 event.canyon_echo.choice_b,Stay quiet
-event.canyon_echo.2,The choice settles.
-event.canyon_echo.3,The road keeps the rest.
+event.canyon_echo.2,A lost porter stumbles toward your voice. It was his name all along.
+event.canyon_echo.3,The name repeats until dusk. Then it does not.
 event.canyon_echo,Canyon Echo
 event.iron_rain.1,Metal dust falls like rain.
 event.iron_rain.choice_a,Cover your mouth
 event.iron_rain.choice_b,Collect a pinch
-event.iron_rain.2,The choice settles.
-event.iron_rain.3,The road keeps the rest.
+event.iron_rain.2,You breathe through your sleeve and wait it out with clean lungs.
+event.iron_rain.3,The dust pulls toward the north. You cough for an hour and remember the trick.
 event.iron_rain,Iron Rain
 event.ram_path.1,Rams have worn a safer ledge.
 event.ram_path.choice_a,Follow it
 event.ram_path.choice_b,Take the old cut
-event.ram_path.2,The choice settles.
-event.ram_path.3,The road keeps the rest.
+event.ram_path.2,The rams know their business. You reach the top without a scratch.
+event.ram_path.3,The old cut is steep and scarred with the marks of earlier climbers.
 event.ram_path,Ram Path
 event.jade_market.1,A night market sells wet silk.
 event.jade_market.choice_a,Buy a length
 event.jade_market.choice_b,Browse
-event.jade_market.2,The choice settles.
-event.jade_market.3,The road keeps the rest.
+event.jade_market.2,The weaver thanks you twice. The silk dries into the color of deep water.
+event.jade_market.3,You watch the haggling and learn what this city truly values.
 event.jade_market,Jade Market
 event.lotus_lamp.1,Lotus lamps drift without a hand.
 event.lotus_lamp.choice_a,Follow one
 event.lotus_lamp.choice_b,Light your own
-event.lotus_lamp.2,The choice settles.
-event.lotus_lamp.3,The road keeps the rest.
+event.lotus_lamp.2,The lamp stops above a sunken doorway and waits until you have seen it.
+event.lotus_lamp.3,Your lamp drifts the other way. You like it better for that.
 event.lotus_lamp,Lotus Lamp
 event.drowned_stair.1,Stairs appear when the lake is still.
 event.drowned_stair.choice_a,Descend
 event.drowned_stair.choice_b,Mark the spot
-event.drowned_stair.2,The choice settles.
-event.drowned_stair.3,The road keeps the rest.
+event.drowned_stair.2,On the ninth step the water lets you breathe. You climb back changed.
+event.drowned_stair.3,You notch a willow and sketch the stair before the ripples return.
 event.drowned_stair,Drowned Stair
 event.frost_gate.1,A gate opens only in shadow.
 event.frost_gate.choice_a,Step through
 event.frost_gate.choice_b,Wait for dusk
-event.frost_gate.2,The choice settles.
-event.frost_gate.3,The road keeps the rest.
+event.frost_gate.2,The cold on the far side is absolute. You stand in it until your hands are still.
+event.frost_gate.3,While you wait you learn how the shadow moves across the lock.
 event.frost_gate,Frost Gate
 event.ruin_script.1,Old script names a forgotten hall.
 event.ruin_script.choice_a,Copy it
 event.ruin_script.choice_b,Leave it
-event.ruin_script.2,The choice settles.
-event.ruin_script.3,The road keeps the rest.
+event.ruin_script.2,Copying each stroke teaches you why the hall fell.
+event.ruin_script.3,Some names are resting. You leave this one to its sleep.
 event.ruin_script,Ruin Script
 event.snow_bridge.1,A snow bridge looks thinner than it is.
 event.snow_bridge.choice_a,Cross
 event.snow_bridge.choice_b,Go around
-event.snow_bridge.2,The choice settles.
-event.snow_bridge.3,The road keeps the rest.
+event.snow_bridge.2,The bridge holds. On the far side your heart is loud and steady.
+event.snow_bridge.3,The long way shows you the whole valley and where its paths meet.
 event.snow_bridge,Snow Bridge
 event.mei_again.1,Mei asks if you slept.
 event.mei_again.choice_a,Tell the truth
 event.mei_again.choice_b,Say you cultivated
-event.mei_again.2,The choice settles.
-event.mei_again.3,The road keeps the rest.
-event.mei_again,Mei Again
+event.mei_again.2,You admit you did not. Mei hands you a bitter tea and sits with you.
+event.mei_again.3,Mei sniffs and says cultivation does not usually leave straw in your hair.
+event.mei_again,Mei Asks After You
 event.lin_letter.1,A letter from Lin Qingyan is short.
 event.lin_letter.choice_a,Read it twice
 event.lin_letter.choice_b,Pocket it
-event.lin_letter.2,The choice settles.
-event.lin_letter.3,The road keeps the rest.
-event.lin_letter,Lin Letter
+event.lin_letter.2,The second reading holds one more instruction than the first.
+event.lin_letter.3,You know what it says. Walk on. You walk on.
+event.lin_letter,A Letter from Lin
 event.furnace_smoke.1,Jade Furnace smoke leans west.
 event.furnace_smoke.choice_a,Visit the hall
 event.furnace_smoke.choice_b,Note the wind
-event.furnace_smoke.2,The choice settles.
-event.furnace_smoke.3,The road keeps the rest.
+event.furnace_smoke.2,A cracked flue was choking the novices. You help clear it before dark.
+event.furnace_smoke.3,Smoke that leans against the wind means a restless flame. You note it down.
 event.furnace_smoke,Furnace Smoke
 event.iron_drum.1,Iron Mountain drums at dusk.
 event.iron_drum.choice_a,Keep time
 event.iron_drum.choice_b,Leave the beat
-event.iron_drum.2,The choice settles.
-event.iron_drum.3,The road keeps the rest.
+event.iron_drum.2,Your pulse falls in with the drum. For a while the mountain breathes with you.
+event.iron_drum.3,Between two beats you hear the gap where a strike belongs.
 event.iron_drum,Iron Drum
 event.first_snow.1,The first snow of the climb arrives.
 event.first_snow.choice_a,Stand in it
 event.first_snow.choice_b,Find shelter
-event.first_snow.2,The choice settles.
-event.first_snow.3,The road keeps the rest.
+event.first_snow.2,Flakes settle on your sleeves and do not melt. You feel very awake.
+event.first_snow.3,From under the rock you watch the path vanish and learn it by heart.
 event.first_snow,First Snow
 event.river_stone.1,A river stone is warm for no reason.
 event.river_stone.choice_a,Keep it
 event.river_stone.choice_b,Put it back
-event.river_stone.2,The choice settles.
-event.river_stone.3,The road keeps the rest.
+event.river_stone.2,It stays warm in your pocket all night like a small coal.
+event.river_stone.3,A turtle surfaces where the stone sank and regards you with approval.
 event.river_stone,River Stone
 event.last_step.1,The last step is missing.
 event.last_step.choice_a,Jump
 event.last_step.choice_b,Build a step
-event.last_step.2,The choice settles.
-event.last_step.3,The road keeps the rest.
+event.last_step.2,You land badly and laugh. The top is the top.
+event.last_step.3,You wedge a flat rock into the gap. The next climber will never know.
 event.last_step,Last Step
 event.still_lake.1,The lake holds a second sky.
 event.still_lake.choice_a,Watch until it moves
 event.still_lake.choice_b,Toss a stone
-event.still_lake.2,The choice settles.
-event.still_lake.3,The road keeps the rest.
+event.still_lake.2,Near dusk a cloud in the lake moves first. You understand a little more.
+event.still_lake.3,Both skies break. It is briefly satisfying.
 event.still_lake,Still Lake
-event.mei_herbs,Mei Herbs
+event.mei_herbs,Mei's Herbs
 event.rain_shrine,Rain Shrine
 event.hungry_hare,Hungry Hare
 event.village_tax,Village Tax

@@ -1,12 +1,12 @@
 ~ start
 narrator: The noon bell is late. [ID:event.peak_bell.1]
 - Ring it yourself [ID:event.peak_bell.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("peak_bell_done")
-	narrator: The choice settles. [ID:event.peak_bell.2]
+	narrator: The whole mountain looks up. The bell keeper wakes and claims it was planned. [ID:event.peak_bell.2]
 	=> END
 - Wait [ID:event.peak_bell.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("peak_bell_done")
-	narrator: The road keeps the rest. [ID:event.peak_bell.3]
+	narrator: You listen to the gap where the bell should be. Silence has a shape too. [ID:event.peak_bell.3]
 	=> END

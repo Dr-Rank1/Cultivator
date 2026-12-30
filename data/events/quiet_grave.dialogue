@@ -1,12 +1,13 @@
 ~ start
 narrator: A grave has your name, unfinished. [ID:event.quiet_grave.1]
 - Cover it [ID:event.quiet_grave.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("quiet_grave_done")
-	narrator: The choice settles. [ID:event.quiet_grave.2]
+	narrator: You heap moss over the stone. Your name can wait its turn. [ID:event.quiet_grave.2]
 	=> END
 - Read the rest [ID:event.quiet_grave.choice_b]
-	$> add_karma(-1)
+	$> add_insight(2)
+	$> add_dao_heart(-1)
 	$> set_flag("quiet_grave_done")
-	narrator: The road keeps the rest. [ID:event.quiet_grave.3]
+	narrator: The date is blurred. You spend the evening trying not to guess it. [ID:event.quiet_grave.3]
 	=> END

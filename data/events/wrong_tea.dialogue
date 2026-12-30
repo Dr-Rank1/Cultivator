@@ -3,10 +3,10 @@ narrator: A disciple offers tea that tastes like rain. [ID:event.wrong_tea.1]
 - Drink it anyway [ID:event.wrong_tea.choice_a]
 	$> add_karma(1)
 	$> set_flag("wrong_tea_done")
-	narrator: The choice settles. [ID:event.wrong_tea.2]
+	narrator: It is rain. The disciple beams and you praise its clarity. [ID:event.wrong_tea.2]
 	=> END
 - Ask for water [ID:event.wrong_tea.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("wrong_tea_done")
-	narrator: The road keeps the rest. [ID:event.wrong_tea.3]
+	narrator: The disciple checks the pot and goes pale. You both drink water. [ID:event.wrong_tea.3]
 	=> END

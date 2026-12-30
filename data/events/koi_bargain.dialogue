@@ -3,10 +3,10 @@ narrator: A koi offers a scale for a crumb. [ID:event.koi_bargain.1]
 - Trade the crumb [ID:event.koi_bargain.choice_a]
 	$> add_karma(1)
 	$> set_flag("koi_bargain_done")
-	narrator: The choice settles. [ID:event.koi_bargain.2]
+	narrator: The koi eats and flicks a scale onto the bank. It dissolves into green light. [ID:event.koi_bargain.2]
 	=> END
 - Refuse politely [ID:event.koi_bargain.choice_b]
-	$> add_karma(-1)
+	$> add_dao_heart(1)
 	$> set_flag("koi_bargain_done")
-	narrator: The road keeps the rest. [ID:event.koi_bargain.3]
+	narrator: The koi bows back. It seems to respect a firm refusal. [ID:event.koi_bargain.3]
 	=> END

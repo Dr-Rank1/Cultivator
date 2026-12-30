@@ -1,12 +1,12 @@
 ~ start
 narrator: A bell rings under the lake. [ID:event.drowned_bell.1]
 - Dive for it [ID:event.drowned_bell.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("drowned_bell_done")
-	narrator: The choice settles. [ID:event.drowned_bell.2]
+	narrator: You touch the bronze and the ringing stops. Whoever was calling has been heard. [ID:event.drowned_bell.2]
 	=> END
 - Leave the shore [ID:event.drowned_bell.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("drowned_bell_done")
-	narrator: The road keeps the rest. [ID:event.drowned_bell.3]
+	narrator: From the hill you count the strokes. There are nine and then silence. [ID:event.drowned_bell.3]
 	=> END

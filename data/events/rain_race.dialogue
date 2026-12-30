@@ -1,12 +1,12 @@
 ~ start
 narrator: Children race rain down the path. [ID:event.rain_race.1]
 - Join them [ID:event.rain_race.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("rain_race_done")
-	narrator: The choice settles. [ID:event.rain_race.2]
+	narrator: You come fourth. The winner is six and very gracious about it. [ID:event.rain_race.2]
 	=> END
 - Keep dry [ID:event.rain_race.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("rain_race_done")
-	narrator: The road keeps the rest. [ID:event.rain_race.3]
+	narrator: Under the eaves you notice how water always finds the easiest line. [ID:event.rain_race.3]
 	=> END

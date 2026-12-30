@@ -1,12 +1,12 @@
 ~ start
 narrator: The first snow of the climb arrives. [ID:event.first_snow.1]
 - Stand in it [ID:event.first_snow.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("first_snow_done")
-	narrator: The choice settles. [ID:event.first_snow.2]
+	narrator: Flakes settle on your sleeves and do not melt. You feel very awake. [ID:event.first_snow.2]
 	=> END
 - Find shelter [ID:event.first_snow.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("first_snow_done")
-	narrator: The road keeps the rest. [ID:event.first_snow.3]
+	narrator: From under the rock you watch the path vanish and learn it by heart. [ID:event.first_snow.3]
 	=> END

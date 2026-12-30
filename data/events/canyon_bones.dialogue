@@ -3,10 +3,11 @@ narrator: Wind uncovers old bones. [ID:event.canyon_bones.1]
 - Bury them [ID:event.canyon_bones.choice_a]
 	$> add_karma(1)
 	$> set_flag("canyon_bones_done")
-	narrator: The choice settles. [ID:event.canyon_bones.2]
+	narrator: You pile stones until the wind cannot reach them. [ID:event.canyon_bones.2]
 	=> END
 - Take the ring [ID:event.canyon_bones.choice_b]
+	$> give_item("stones", 4)
 	$> add_karma(-1)
 	$> set_flag("canyon_bones_done")
-	narrator: The road keeps the rest. [ID:event.canyon_bones.3]
+	narrator: The ring fits. That is the part you like least. [ID:event.canyon_bones.3]
 	=> END

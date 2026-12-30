@@ -1,12 +1,12 @@
 ~ start
 narrator: Snow builds a hat on your head. [ID:event.snow_hat.1]
 - Wear it [ID:event.snow_hat.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("snow_hat_done")
-	narrator: The choice settles. [ID:event.snow_hat.2]
+	narrator: A passing crow salutes. You decide that was what it did. [ID:event.snow_hat.2]
 	=> END
 - Shake it off [ID:event.snow_hat.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("snow_hat_done")
-	narrator: The road keeps the rest. [ID:event.snow_hat.3]
+	narrator: The snow falls in the shape of a small pagoda. You study it a moment. [ID:event.snow_hat.3]
 	=> END

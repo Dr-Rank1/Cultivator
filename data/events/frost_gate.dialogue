@@ -1,12 +1,12 @@
 ~ start
 narrator: A gate opens only in shadow. [ID:event.frost_gate.1]
 - Step through [ID:event.frost_gate.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("frost_gate_done")
-	narrator: The choice settles. [ID:event.frost_gate.2]
+	narrator: The cold on the far side is absolute. You stand in it until your hands are still. [ID:event.frost_gate.2]
 	=> END
 - Wait for dusk [ID:event.frost_gate.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("frost_gate_done")
-	narrator: The road keeps the rest. [ID:event.frost_gate.3]
+	narrator: While you wait you learn how the shadow moves across the lock. [ID:event.frost_gate.3]
 	=> END

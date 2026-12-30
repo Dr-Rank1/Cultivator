@@ -1,12 +1,13 @@
 ~ start
 narrator: Metal dust falls like rain. [ID:event.iron_rain.1]
 - Cover your mouth [ID:event.iron_rain.choice_a]
-	$> add_karma(1)
+	$> add_dao_heart(1)
 	$> set_flag("iron_rain_done")
-	narrator: The choice settles. [ID:event.iron_rain.2]
+	narrator: You breathe through your sleeve and wait it out with clean lungs. [ID:event.iron_rain.2]
 	=> END
 - Collect a pinch [ID:event.iron_rain.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
+	$> add_dao_heart(-1)
 	$> set_flag("iron_rain_done")
-	narrator: The road keeps the rest. [ID:event.iron_rain.3]
+	narrator: The dust pulls toward the north. You cough for an hour and remember the trick. [ID:event.iron_rain.3]
 	=> END

@@ -1,12 +1,12 @@
 ~ start
 narrator: One boat, two drowning voices. [ID:event.last_boat.1]
-- Save the nearer [ID:event.last_boat.choice_a]
-	$> add_karma(1)
+- Risk the boat for both [ID:event.last_boat.choice_a]
+	$> add_karma(2)
 	$> set_flag("last_boat_done")
-	narrator: The choice settles. [ID:event.last_boat.2]
+	narrator: You haul in one and throw the oar to the other. Both curse you from the shore. [ID:event.last_boat.2]
 	=> END
-- Save the farther [ID:event.last_boat.choice_b]
-	$> add_karma(-1)
+- Save the richer one [ID:event.last_boat.choice_b]
+	$> add_karma(-2)
 	$> set_flag("last_boat_done")
-	narrator: The road keeps the rest. [ID:event.last_boat.3]
+	narrator: You row for the richer robe. The other voice stops before you reach it. [ID:event.last_boat.3]
 	=> END

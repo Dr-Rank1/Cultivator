@@ -3,10 +3,10 @@ narrator: Jade Furnace smoke leans west. [ID:event.furnace_smoke.1]
 - Visit the hall [ID:event.furnace_smoke.choice_a]
 	$> add_karma(1)
 	$> set_flag("furnace_smoke_done")
-	narrator: The choice settles. [ID:event.furnace_smoke.2]
+	narrator: A cracked flue was choking the novices. You help clear it before dark. [ID:event.furnace_smoke.2]
 	=> END
 - Note the wind [ID:event.furnace_smoke.choice_b]
-	$> add_karma(-1)
+	$> add_insight(1)
 	$> set_flag("furnace_smoke_done")
-	narrator: The road keeps the rest. [ID:event.furnace_smoke.3]
+	narrator: Smoke that leans against the wind means a restless flame. You note it down. [ID:event.furnace_smoke.3]
 	=> END
