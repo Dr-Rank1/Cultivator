@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | Source Sans 3 | UI | SIL Open Font License 1.1 | Adobe, via Google Fonts |
 | Cormorant Garamond | Display | SIL Open Font License 1.1 | Catharsis Fonts, via Google Fonts |
+| Ma Shan Zheng | Decorative glyphs (subset of 30) | SIL Open Font License 1.1 | The Ma Shan Zheng Project Authors, via Google Fonts |
 
 License texts live beside the font files in `assets/fonts/`.
 The Reserved Font Name for Source Sans 3 is `Source`. The files are used unmodified.
@@ -311,3 +312,152 @@ https://game-icons.net
 | assets/icons/realm_foundation.svg | https://game-icons.net/1x1/lorc/stone-tower.html | CC BY 3.0 | Lorc | 2026-12-23 |
 | assets/icons/realm_core_formation.svg | https://game-icons.net/1x1/lorc/crystal-ball.html | CC BY 3.0 | Lorc | 2026-12-23 |
 | assets/icons/realm_nascent_soul.svg | https://game-icons.net/1x1/lorc/ghost.html | CC BY 3.0 | Lorc | 2026-12-23 |
+
+## Interface kit
+
+Drawn in code on 2026-12-30 from the tokens in `docs/DESIGN.md`. No image model or prompt was used.
+
+| Asset | Source | License | Author | Date |
+| --- | --- | --- | --- | --- |
+| assets/ui/kit | tools/make_kit.py and tools/build_frame.py | original | Ninefold Ascension | 2026-12-30 |
+| assets/ui/scene | tools/make_scene_art.py | original | Ninefold Ascension | 2026-12-30 |
+| docs/mockups | tools/make_mockups.py, composed from the kit and existing paintings | original | Ninefold Ascension | 2026-12-30 |
+
+## Interface icons
+
+| Asset | Source | License | Author | Date |
+| --- | --- | --- | --- | --- |
+| assets/ui/icons/cultivate.svg | https://game-icons.net/1x1/lorc/meditation.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/adventure.svg | https://game-icons.net/1x1/lorc/peaks.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/cave.svg | https://game-icons.net/1x1/delapouite/cave-entrance.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/sect.svg | https://game-icons.net/1x1/delapouite/pagoda.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/dao.svg | https://game-icons.net/1x1/lorc/star-swirl.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seclusion.svg | https://game-icons.net/1x1/lorc/moon.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/pills.svg | https://game-icons.net/1x1/lorc/concentration-orb.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/techniques.svg | https://game-icons.net/1x1/lorc/tied-scroll.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/wander.svg | https://game-icons.net/1x1/lorc/walking-boot.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/bag.svg | https://game-icons.net/1x1/lorc/swap-bag.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/settings.svg | https://game-icons.net/1x1/lorc/cog.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/lock.svg | https://game-icons.net/1x1/lorc/padlock.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/goal.svg | https://game-icons.net/1x1/delapouite/flag-objective.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/next.svg | https://game-icons.net/1x1/delapouite/next-button.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/prev.svg | https://game-icons.net/1x1/delapouite/previous-button.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/close.svg | https://game-icons.net/1x1/lorc/cross-mark.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/check.svg | https://game-icons.net/1x1/delapouite/check-mark.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/info.svg | https://game-icons.net/1x1/delapouite/info.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/stones.svg | https://game-icons.net/1x1/lorc/crystal-growth.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/insight.svg | https://game-icons.net/1x1/lorc/enlightenment.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/coins.svg | https://game-icons.net/1x1/delapouite/two-coins.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/hourglass.svg | https://game-icons.net/1x1/lorc/hourglass.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/chest.svg | https://game-icons.net/1x1/lorc/locked-chest.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/chest_open.svg | https://game-icons.net/1x1/skoll/open-treasure-chest.html | CC BY 3.0 | Skoll | 2026-12-30 |
+| assets/ui/icons/gift.svg | https://game-icons.net/1x1/delapouite/present.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/hunt.svg | https://game-icons.net/1x1/lorc/claw-slashes.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/gather.svg | https://game-icons.net/1x1/delapouite/herbs-bundle.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/treasure.svg | https://game-icons.net/1x1/delapouite/chest.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/event.svg | https://game-icons.net/1x1/lorc/conversation.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/boss.svg | https://game-icons.net/1x1/lorc/crowned-skull.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/realm.svg | https://game-icons.net/1x1/lorc/magic-portal.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/puppet.svg | https://game-icons.net/1x1/lorc/puppet.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/rest.svg | https://game-icons.net/1x1/lorc/campfire.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/merchant.svg | https://game-icons.net/1x1/delapouite/shop.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/weapon.svg | https://game-icons.net/1x1/lorc/broadsword.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/robe.svg | https://game-icons.net/1x1/delapouite/kimono.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/ring.svg | https://game-icons.net/1x1/delapouite/diamond-ring.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/talisman.svg | https://game-icons.net/1x1/lorc/charm.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/herb.svg | https://game-icons.net/1x1/lorc/vine-leaf.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/ore.svg | https://game-icons.net/1x1/delapouite/stone-pile.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/core.svg | https://game-icons.net/1x1/lorc/crystal-shine.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/mat.svg | https://game-icons.net/1x1/delapouite/animal-hide.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/pill.svg | https://game-icons.net/1x1/lorc/double-ringed-orb.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/incense.svg | https://game-icons.net/1x1/lorc/incense.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/furnace.svg | https://game-icons.net/1x1/lorc/cauldron.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/forge.svg | https://game-icons.net/1x1/lorc/anvil-impact.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/library.svg | https://game-icons.net/1x1/delapouite/bookshelf.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/array.svg | https://game-icons.net/1x1/lorc/swirl-ring.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/garden.svg | https://game-icons.net/1x1/lorc/ground-sprout.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/upgrade.svg | https://game-icons.net/1x1/delapouite/upgrade.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/sell.svg | https://game-icons.net/1x1/delapouite/price-tag.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/dismantle.svg | https://game-icons.net/1x1/lorc/shattered-sword.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/refine.svg | https://game-icons.net/1x1/lorc/rune-stone.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/sort.svg | https://game-icons.net/1x1/delapouite/funnel.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/guard.svg | https://game-icons.net/1x1/lorc/edged-shield.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/parry.svg | https://game-icons.net/1x1/lorc/sword-clash.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/dodge.svg | https://game-icons.net/1x1/delapouite/evasion.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/auto.svg | https://game-icons.net/1x1/lorc/cycle.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/pause.svg | https://game-icons.net/1x1/guard13007/pause-button.html | CC BY 3.0 | Guard13007 | 2026-12-30 |
+| assets/ui/icons/flee.svg | https://game-icons.net/1x1/lorc/run.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/attack.svg | https://game-icons.net/1x1/lorc/broadsword.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/area.svg | https://game-icons.net/1x1/lorc/crowned-explosion.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/debuff.svg | https://game-icons.net/1x1/lorc/cracked-shield.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/heart.svg | https://game-icons.net/1x1/lorc/glass-heart.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/injury.svg | https://game-icons.net/1x1/lorc/broken-heart.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/training.svg | https://game-icons.net/1x1/lorc/crossed-swords.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/mandate.svg | https://game-icons.net/1x1/delapouite/checklist.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/achievement.svg | https://game-icons.net/1x1/lorc/laurel-crown.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/codex.svg | https://game-icons.net/1x1/lorc/open-book.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/ranking.svg | https://game-icons.net/1x1/delapouite/podium-winner.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/rebirth.svg | https://game-icons.net/1x1/lorc/star-cycle.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/heavens.svg | https://game-icons.net/1x1/delapouite/temple-gate.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/mission.svg | https://game-icons.net/1x1/delapouite/scroll-quill.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/rank.svg | https://game-icons.net/1x1/delapouite/imperial-crown.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/lightning.svg | https://game-icons.net/1x1/lorc/focused-lightning.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/sparkle.svg | https://game-icons.net/1x1/delapouite/sparkles.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/up.svg | https://game-icons.net/1x1/badges/arrow-up.html | CC BY 3.0 | badges | 2026-12-30 |
+| assets/ui/icons/down.svg | https://game-icons.net/1x1/badges/arrow-down.html | CC BY 3.0 | badges | 2026-12-30 |
+| assets/ui/icons/el_wood.svg | https://game-icons.net/1x1/delapouite/solid-leaf.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/el_fire.svg | https://game-icons.net/1x1/lorc/small-fire.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/el_earth.svg | https://game-icons.net/1x1/lorc/mountaintop.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/el_metal.svg | https://game-icons.net/1x1/lorc/plain-dagger.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/el_water.svg | https://game-icons.net/1x1/lorc/drop.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_lotus.svg | https://game-icons.net/1x1/lorc/lotus.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_peak.svg | https://game-icons.net/1x1/lorc/peaks.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_moon.svg | https://game-icons.net/1x1/lorc/moon.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_sun.svg | https://game-icons.net/1x1/lorc/sun.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_crane.svg | https://game-icons.net/1x1/delapouite/crane.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/seal_dragon.svg | https://game-icons.net/1x1/lorc/dragon-head.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_tiger.svg | https://game-icons.net/1x1/delapouite/tiger-head.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/seal_bamboo.svg | https://game-icons.net/1x1/delapouite/bamboo.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/seal_flame.svg | https://game-icons.net/1x1/lorc/small-fire.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_wave.svg | https://game-icons.net/1x1/lorc/big-wave.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_sword.svg | https://game-icons.net/1x1/lorc/sword-in-stone.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/seal_yinyang.svg | https://game-icons.net/1x1/delapouite/yin-yang.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_hare.svg | https://game-icons.net/1x1/delapouite/rabbit.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_fox.svg | https://game-icons.net/1x1/lorc/fox-head.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_toad.svg | https://game-icons.net/1x1/lorc/frog.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_hawk.svg | https://game-icons.net/1x1/lorc/hawk-emblem.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_wolf.svg | https://game-icons.net/1x1/lorc/wolf-head.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_goat.svg | https://game-icons.net/1x1/skoll/goat.html | CC BY 3.0 | Skoll | 2026-12-30 |
+| assets/ui/icons/b_crane.svg | https://game-icons.net/1x1/delapouite/crane.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_moth.svg | https://game-icons.net/1x1/lorc/butterfly.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_scorpion.svg | https://game-icons.net/1x1/lorc/scorpion.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_lizard.svg | https://game-icons.net/1x1/lorc/gecko.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_serpent.svg | https://game-icons.net/1x1/lorc/snake.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_vole.svg | https://game-icons.net/1x1/delapouite/rat.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_crab.svg | https://game-icons.net/1x1/lorc/crab.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_wisp.svg | https://game-icons.net/1x1/lorc/candlebright.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_beetle.svg | https://game-icons.net/1x1/lorc/scarab-beetle.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_yak.svg | https://game-icons.net/1x1/lorc/bull.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_mantis.svg | https://game-icons.net/1x1/delapouite/praying-mantis.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_ape.svg | https://game-icons.net/1x1/delapouite/gorilla.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_monkey.svg | https://game-icons.net/1x1/lorc/monkey.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_ram.svg | https://game-icons.net/1x1/lorc/ram.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_bat.svg | https://game-icons.net/1x1/lorc/evil-bat.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_vulture.svg | https://game-icons.net/1x1/lorc/vulture.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_fish.svg | https://game-icons.net/1x1/delapouite/circling-fish.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_guard.svg | https://game-icons.net/1x1/lorc/visored-helm.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_lantern.svg | https://game-icons.net/1x1/delapouite/asian-lantern.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_eel.svg | https://game-icons.net/1x1/delapouite/eel.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_sprite.svg | https://game-icons.net/1x1/lorc/fairy.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_turtle.svg | https://game-icons.net/1x1/lorc/turtle.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_jelly.svg | https://game-icons.net/1x1/lorc/jellyfish.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_monk.svg | https://game-icons.net/1x1/delapouite/monk-face.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_golem.svg | https://game-icons.net/1x1/delapouite/rock-golem.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_owl.svg | https://game-icons.net/1x1/lorc/owl.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_rival.svg | https://game-icons.net/1x1/delapouite/sword-brandish.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_dragon.svg | https://game-icons.net/1x1/lorc/sea-dragon.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_roc.svg | https://game-icons.net/1x1/lorc/eagle-emblem.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_demon.svg | https://game-icons.net/1x1/lorc/daemon-skull.html | CC BY 3.0 | Lorc | 2026-12-30 |
+| assets/ui/icons/b_ghost.svg | https://game-icons.net/1x1/delapouite/floating-ghost.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_king.svg | https://game-icons.net/1x1/delapouite/imperial-crown.html | CC BY 3.0 | Delapouite | 2026-12-30 |
+| assets/ui/icons/b_spider.svg | https://game-icons.net/1x1/lorc/masked-spider.html | CC BY 3.0 | Lorc | 2026-12-30 |
