@@ -5,6 +5,7 @@ const GLYPHS: Dictionary = {"hunt": "hunt", "deliver": "bag", "escort": "guard"}
 
 var _tab: String = "board"
 var _pick: String = ""
+var _offer: String = ""
 var _art: TextureRect
 var _head: VBoxContainer
 var _timer: Label
@@ -31,7 +32,8 @@ func signature() -> String:
 			s.known_techniques.size(),
 			HallInfo.first_mission(s, db()),
 			_tab,
-			_pick
+			_pick,
+			_offer
 		]
 	)
 
@@ -75,6 +77,16 @@ func _face(id: String, extent: float) -> Control:
 
 func _preview() -> void:
 	_head.add_child(Kit.label(tr("ui.sect_preview"), "LabelTitle", true))
+	var crest: Control = Ui.area(240)
+	var mid: Vector2 = Vector2(0.5, 0.5)
+	crest.add_child(Kit.pin(Kit.glow(Tokens.c("gold", 0.5)), mid, Vector2(520, 420)))
+	var runes: TextureRect = Kit.picture(Kit.tex("runes"))
+	runes.self_modulate = Tokens.c("gold", 0.6)
+	crest.add_child(Kit.pin(runes, mid, Vector2(240, 240)))
+	Ui.spin(runes, 30.0)
+	var mark: SealStamp = SealStamp.new(Look.of("sects", _pick, [])[2], "red", 120)
+	crest.add_child(Kit.pin(mark, mid, Vector2(120, 120)))
+	list.add_child(crest)
 	for id: String in db().sects:
 		var sect: Dictionary = db().sects[id]
 		var row: RewardRow = RewardRow.new(
@@ -245,13 +257,16 @@ func _shop() -> void:
 	var s: GameState = st()
 	var grid: GridContainer = Kit.grid(2)
 	list.add_child(grid)
+	var offer: String = ""
 	for id: String in HallInfo.of_sect(s, db().sect_shop):
 		var row: Dictionary = db().sect_shop[id]
 		var need: int = int(row.get("rank", 0))
 		var block: String = HallInfo.price_block(s, need, float(row.get("cost", 0)))
 		var item: String = str(row.get("item_id", ""))
+		if block == "" and (offer == "" or id == _offer):
+			offer = id
 		var art: RarityFrame = Look.slot(item, float(row.get("amount", 1)), 144)
-		art.acted.connect(func() -> void: Feel.toast(JourneyText.item_use(item), "info"))
+		art.acted.connect(_choose_offer.bind(id, item))
 		art.set_locked(block == "error.sect_rank")
 		var price: String = Kit.num(row.get("cost", 0))
 		if block == "error.sect_rank":
@@ -265,7 +280,19 @@ func _shop() -> void:
 		)
 		card.custom_minimum_size.x = 480
 		grid.add_child(card)
-	foot.add_child(Kit.pad(Ui.primary(tr("ui.sect_board"), _set_tab.bind("board")), 100))
+	if offer == "":
+		foot.add_child(Kit.pad(Ui.primary(tr("ui.sect_board"), _set_tab.bind("board")), 100))
+		return
+	var at: int = HallInfo.of_sect(s, db().sect_shop).find(offer)
+	(grid.get_child(at) as Control).theme_type_variation = "RowCardOn"
+	var buy_it: String = Kit.tr_f("ui.buy_n", Look.named(db().sect_shop, offer))
+	foot.add_child(Kit.pad(Ui.primary(buy_it, SectActs.buy.bind(offer)), 60))
+
+
+func _choose_offer(id: String, item: String) -> void:
+	Feel.toast(JourneyText.item_use(item), "info")
+	_offer = id
+	refresh()
 
 
 func tick() -> void:

@@ -1919,3 +1919,4 @@ ui.realm_abandon_body,You keep only part of what you found.
 ui.realm_root,Matches your root
 ui.realm_held,Relics held
 ui.realm_take,Take relic
+ui.buy_n,Buy %s
