@@ -58,11 +58,7 @@ static func _fill(sheet: LiveSheet) -> void:
 									"seal_lotus", Ui.t("ui.dao_heart"), Kit.num(roundf(s.dao_heart))
 								),
 								Ui.stat("seal_yinyang", Ui.t("ui.karma"), Kit.num(roundf(s.karma))),
-								Ui.stat(
-									"insight",
-									Ui.t("ui.prep_insight"),
-									Kit.num(s.tribulation_insight)
-								),
+								Ui.stat("insight", Ui.t("ui.prep_insight"), _insight(s, db)),
 							],
 							8
 						)
@@ -78,7 +74,9 @@ static func _fill(sheet: LiveSheet) -> void:
 		var n: int = int(aids[key])
 		var on: bool = bool(_use.get(key, false))
 		var row: RewardRow = RewardRow.of(
-			AIDS[key][0], Ui.t(AIDS[key][1]), Ui.t("ui.held_n", Kit.num(n))
+			AIDS[key][0],
+			Ui.t(AIDS[key][1]),
+			Ui.t("ui.prep_aid", [Kit.num(n), _effect(TrialInfo.aid_effect(key, db))])
 		)
 		if n <= 0:
 			row.locked(Ui.t("ui.held_none"))
@@ -91,6 +89,19 @@ static func _fill(sheet: LiveSheet) -> void:
 			row.action.cue = "toggle"
 		sheet.add(row)
 	sheet.act(Ui.primary(Ui.t("ui.prep_begin"), _begin, Ui.t(TribulationPrep.block_key(s, db))))
+
+
+static func _insight(s: GameState, db: ContentDB) -> String:
+	if s.tribulation_insight <= 0:
+		return Kit.num(0)
+	var gain: String = _effect(TrialInfo.insight_effect(s, db))
+	return Ui.t("ui.prep_insight_gain", [Kit.num(s.tribulation_insight), gain])
+
+
+static func _effect(effect: Dictionary) -> String:
+	if effect.has("lift"):
+		return Ui.t("ui.prep_lift", JourneyText.pct(float(effect["lift"])))
+	return Ui.t("ui.prep_guard", Kit.num(float(effect["seconds"])))
 
 
 static func _flip(key: String) -> void:

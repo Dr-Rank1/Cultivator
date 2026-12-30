@@ -31,24 +31,13 @@ static func can_use_pill(state: GameState) -> bool:
 
 
 static func preview(state: GameState, content: ContentDB, loadout: Dictionary) -> Dictionary:
-	var estimate: float = content.trib_float("preview_base", 0.42)
-	estimate += state.dao_heart * content.trib_float("preview_dao_scale", 0.004)
-	estimate += state.karma * content.trib_float("karma_check_scale", 0.002)
-	estimate += float(state.tribulation_insight) * 0.01
-	if bool(loadout.get("use_pill", false)) and can_use_pill(state):
-		estimate += content.trib_float("preview_pill_bonus", 0.08)
-	if bool(loadout.get("use_talisman", false)) and state.talismans > 0:
-		estimate += content.trib_float("preview_talisman_bonus", 0.05)
-	if bool(loadout.get("use_artifact", false)) and state.artifact_charges > 0:
-		estimate += content.trib_float("preview_artifact_bonus", 0.05)
-	if state.injured:
-		estimate -= content.trib_float("injury_stat_penalty", 0.15)
-	estimate = clampf(estimate, 0.15, 0.95)
-	var band: float = content.trib_float("preview_band", 0.08)
+	var odds: Dictionary = TribulationOdds.band(
+		state.realm_id, build_prep(state, loadout, false), content
+	)
 	return {
-		"estimate": estimate,
-		"low": clampf(estimate - band, 0.05, 0.95),
-		"high": clampf(estimate + band, 0.05, 0.99),
+		"estimate": odds["estimate"],
+		"low": odds["low"],
+		"high": odds["high"],
 		"insight": state.tribulation_insight,
 		"dao_heart": state.dao_heart,
 		"karma": state.karma,

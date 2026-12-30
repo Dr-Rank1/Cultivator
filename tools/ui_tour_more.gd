@@ -135,9 +135,11 @@ func trial() -> void:
 	shell.call("go", "cultivate")
 	calm()
 	if want("prep"):
+		s.tribulation_insight = 5
 		Nav.sheet("prep")
 		await shot("prep")
 		Nav.close_all()
+		s.tribulation_insight = 0
 	if not want("trial"):
 		return
 	Game.start_tribulation({})

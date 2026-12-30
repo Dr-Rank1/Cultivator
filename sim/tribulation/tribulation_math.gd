@@ -13,6 +13,8 @@ static func guard_window(prep: Dictionary, content: ContentDB) -> int:
 		window += content.trib_int("guard_window_talisman", 2)
 	if bool(prep.get("use_artifact", false)):
 		window += content.trib_int("guard_window_artifact", 2)
+	var insight: int = int(prep.get("tribulation_insight", 0))
+	window += floori(float(insight) / maxf(content.trib_float("guard_window_insight_step", 5), 1))
 	if bool(prep.get("timing_assist", false)):
 		window += content.trib_int("tribulation_assist_bonus", 2)
 	return maxi(window, 1)

@@ -186,7 +186,10 @@ func _choose(id: String) -> void:
 	if result.ok:
 		var ok: bool = bool(result.data.get("ok", false))
 		Feel.cue("claim" if ok else "deny")
-		_say(tr("ui.heart_ok" if ok else "ui.heart_bad"), "jade" if ok else "cinnabar-text")
+		var said: String = "ui.heart_ok" if ok else "ui.heart_bad"
+		if bool(result.data.get("steadied", false)):
+			said = "ui.heart_steadied"
+		_say(tr(said), "jade" if ok else "cinnabar-text")
 
 
 func _release() -> void:

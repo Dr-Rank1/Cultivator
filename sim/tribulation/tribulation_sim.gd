@@ -21,6 +21,7 @@ func start(realm_id: String, prep: Dictionary) -> void:
 	state.dao_heart = float(prep.get("dao_heart", 50.0))
 	state.karma = float(prep.get("karma", 0.0))
 	state.window = TribulationMath.guard_window(prep, _content)
+	state.rescue = TribulationOdds.rescue(prep, _content)
 	var record: Dictionary = _content.tribulation_realm(realm_id)
 	state.acts = int(record.get("acts", 1))
 	state.waves_total = int(record.get("waves", 3))
@@ -171,6 +172,8 @@ func _heart_choice(choice_id: String) -> SimResult:
 	var bonus: float = TribulationMath.choice_bonus(choice, state.karma)
 	var chance: float = TribulationMath.heart_chance(state.dao_heart, state.karma, bonus, _content)
 	var ok: bool = _rng.randf() < chance
+	var steadied: bool = not ok and state.rescue > 0.0 and _rng.randf() < state.rescue
+	ok = ok or steadied
 	state.last_heart_ok = ok
 	if ok:
 		state.heart_passed += 1
@@ -179,7 +182,7 @@ func _heart_choice(choice_id: String) -> SimResult:
 	state.heart_index += 1
 	if state.heart_index >= 3:
 		_begin_absorb()
-	return SimResult.success_data({"ok": ok, "chance": chance})
+	return SimResult.success_data({"ok": ok, "chance": chance, "steadied": steadied})
 
 
 func _find_choice(node: Dictionary, choice_id: String) -> Dictionary:

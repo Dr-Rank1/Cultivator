@@ -1946,3 +1946,8 @@ ui.puppet_cost,%s per errand
 ui.realm_span,%s to %s floors
 ui.realm_best,Best cleared: tier %s
 ui.realm_floors,Floors cleared
+ui.prep_aid,Held: %s · %s
+ui.prep_insight_gain,%s (%s)
+ui.prep_lift,+%s%% chance
+ui.prep_guard,+%s s guard
+ui.heart_steadied,Your resolve holds firm

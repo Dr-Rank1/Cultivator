@@ -263,6 +263,8 @@ Score 0-100 from waves guarded, Heart Demon checks, and absorption timing.
 
 Every failure grants `[T] tribulation_insight_per_fail = 5` Tribulation Insight, cap `[T] tribulation_insight_cap = 25`. Each point adds 1% to the next attempt's success estimate. Retries get easier, never trivial.
 
+A breakthrough pill adds `[T] resolve_pill = 0.06` to the chance to ascend. The pill and Tribulation Insight together can steady a faltering Heart Demon check, and cannot lift that chance past `[T] resolve_cap = 0.95`. Every `[T] guard_window_insight_step = 5` points also lengthen a guard by one tick. The top of the shown band assumes clean play.
+
 ## 9. World systems
 
 Five regions, unlocked by realm. Each region has about 8 nodes: Hunt, Gather, Event, Treasure, Boss. Wander auto-explores when idle.

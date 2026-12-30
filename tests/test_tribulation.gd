@@ -185,10 +185,10 @@ func test_preview_rises_with_insight_and_pill() -> void:
 	var content: ContentDB = _content()
 	var state: GameState = GameState.new()
 	state.dao_heart = 50.0
+	state.realm_id = "qi_condensation"
 	var bare: Dictionary = TribulationPrep.preview(state, content, {})
 	state.tribulation_insight = 10
 	state.foundation_pills = 1
-	state.realm_id = "qi_condensation"
 	var ready: Dictionary = TribulationPrep.preview(state, content, {"use_pill": true})
 	assert_true(float(ready.get("estimate", 0.0)) > float(bare.get("estimate", 0.0)))
 	assert_true(float(ready.get("low", 0.0)) < float(ready.get("high", 0.0)))

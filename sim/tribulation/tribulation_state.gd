@@ -30,6 +30,7 @@ var rng_state: int = 0
 var dao_heart: float = 50.0
 var karma: float = 0.0
 var window: int = 8
+var rescue: float = 0.0
 var near_miss: bool = false
 var last_wave_ok: bool = false
 var patterns: Array = []
@@ -64,6 +65,7 @@ func to_dict() -> Dictionary:
 		"dao_heart": dao_heart,
 		"karma": karma,
 		"window": window,
+		"rescue": rescue,
 		"near_miss": near_miss,
 		"last_wave_ok": last_wave_ok,
 		"patterns": patterns.duplicate(true),
@@ -98,6 +100,7 @@ func from_dict(data: Dictionary) -> void:
 	dao_heart = float(data.get("dao_heart", 50.0))
 	karma = float(data.get("karma", 0.0))
 	window = int(data.get("window", 8))
+	rescue = float(data.get("rescue", 0.0))
 	near_miss = bool(data.get("near_miss", false))
 	last_wave_ok = bool(data.get("last_wave_ok", false))
 	var raw_patterns: Variant = data.get("patterns", [])

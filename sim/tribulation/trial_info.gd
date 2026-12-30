@@ -42,3 +42,22 @@ static func choices(sim: TribulationSim) -> Array[Dictionary]:
 	for row: Dictionary in sim.current_heart().get("choices", []):
 		out.append(row)
 	return out
+
+
+## What an aid does: {"lift": share} or {"seconds": extra guard time}.
+static func aid_effect(key: String, content: ContentDB) -> Dictionary:
+	if key == "use_pill":
+		return {"lift": content.trib_float("resolve_pill", 0.06)}
+	var ticks: float = content.trib_float("guard_window_" + key.trim_prefix("use_"), 2.0)
+	return {"seconds": ticks / 10.0}
+
+
+## What Tribulation Insight adds at this gate, in the same shape as aid_effect.
+static func insight_effect(state: GameState, content: ContentDB) -> Dictionary:
+	if int(content.tribulation_realm(state.realm_id).get("acts", 1)) > 1:
+		return {"lift": TribulationOdds.insight_lift(state.tribulation_insight, content)}
+	var bare: int = TribulationMath.guard_window({"dao_heart": state.dao_heart}, content)
+	var prep: Dictionary = {
+		"dao_heart": state.dao_heart, "tribulation_insight": state.tribulation_insight
+	}
+	return {"seconds": float(TribulationMath.guard_window(prep, content) - bare) / 10.0}
