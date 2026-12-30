@@ -47,7 +47,7 @@ func _want(shot: String) -> bool:
 	if only.is_empty():
 		return true
 	for f: String in only:
-		if shot.begins_with(f):
+		if shot.begins_with(f) or f.begins_with(shot + "_"):
 			return true
 	return false
 
@@ -80,9 +80,13 @@ func _send(kind: String, payload: Dictionary = {}) -> SimResult:
 
 
 func _tour() -> void:
+	var title: Control = shell.get("overlay")
 	if _want("loading"):
+		# A slow first frame can outlast the stroke, so keep the menu back.
+		title.set("_ready_now", true)
 		await _shot("loading", 0.3)
-	(shell.get("overlay") as Control).call("show_menu")
+		title.set("_ready_now", false)
+	title.call("show_menu")
 	if _want("title"):
 		await _shot("title")
 	_send("choose_origin", {"origin_id": "orphan"})
