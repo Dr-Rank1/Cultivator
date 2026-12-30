@@ -206,8 +206,8 @@ def main():
 
     digest = hashlib.sha256(open(args.aab, "rb").read()).hexdigest()
     _, commit = run("git", "-c", "safe.directory=*", "-C", ROOT, "rev-parse", "--short", "HEAD")
-    _, dirty = run("git", "-c", "safe.directory=*", "-C", ROOT, "status", "--porcelain",
-                   "--untracked-files=no", "--", ".", ":!docs/RELEASE_EVIDENCE.md")
+    _, dirty = run("git", "-c", "safe.directory=*", "-C", ROOT, "-c", "core.safecrlf=false",
+                   "diff", "--name-only", "HEAD", "--", ".", ":!docs/RELEASE_EVIDENCE.md")
     passed = all(ok for _, ok, _ in checks)
     keep = ""
     if os.path.exists(args.out):

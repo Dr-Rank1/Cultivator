@@ -194,5 +194,17 @@
 - Store screenshots come from `tools/capture_store.gd` because the Godot MCP was unavailable. `docs/launch/.gdignore` keeps them out of the game.
 - The feedback link is a marked placeholder. GitHub issues need an account, and no form or support address exists yet.
 
-
-
+## 2026-12-30: Prompt 17 release engineering
+- The release package id is `io.github.drrank1.ninefold`. The debug preset keeps `com.example.ninefold` and the non-Gradle export, so phone testing is unchanged and both builds can be installed together.
+- Versioning starts at 0.2.0 (code 2). 1.0.0 is kept for the public launch. Both presets share one version.
+- Debug tools live in `debug/` without `class_name`, so they leave no entry in the exported class cache. `ui/debug_hooks.gd` is the one shipped file that knows the path, and it loads them only in a debug build where the file exists.
+- The `unlock_alchemy` and `grant_artifact` sim commands were removed. Only the debug button used the first and nothing used the second.
+- `CREDITS.md` and the license texts were missing from exported builds. Both presets now include them, because the CC BY icons require attribution. The credits view appends the font, Dialogue Manager, and Godot licenses.
+- arm64-v8a only. Google Play requires 64-bit, and a 32-bit slice would add size for very few devices.
+- Native libraries ship uncompressed with `PAGE_ALIGNMENT_16K`, which is what Godot 4.7.2's Gradle export produces.
+- `tools/verify_release.py` is Python so the same checks run on Windows and in CI. It reads ELF headers itself and adds `llvm-readelf` output when an NDK is installed.
+- The upload key password sits in a user-only file beside the keystore and is loaded into Godot's environment variables per build. CI takes the same values from GitHub secrets.
+- CI downloads the plain Godot binary for tests and uses the larger `barichello/godot-ci:4.7.2` image, pinned by digest, only for tag builds. The signed bundle is not uploaded as an artifact because artifacts of a public repo are public.
+- In CI the combat tick test allows 3.0 s instead of 1.0 s, and the 20 s suite limit does not apply.
+- Gradle caches and build-tools 36.1.0 live in `D:\ninefold-build` to spare C:. The Gradle daemon is off so exports exit cleanly.
+- The target audience is 13 and over, which keeps the game outside the Families policy.
