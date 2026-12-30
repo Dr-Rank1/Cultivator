@@ -307,3 +307,12 @@
 - `Crest.count` waits for a ceremony to end before counting. Totals that grow between visits, such as the codex and achievements, are remembered on the running `GameSim` and are not saved.
 - On tall screens the cave buildings grow by up to 25% and move inward, and the sect crest grows to fill spare height.
 - The balance check after the tribulation change used 200 lives per style, the sample size in `docs/BALANCE_TARGETS.md`. Medians moved by less than 0.2 h between 60 and 200 lives. The release checklist's 500 per style and 2000-life soft-lock sweep were left for the release build, since they take about two hours on four cores.
+
+## 2026-12-30: Resumed duels, chain holding, and a smaller APK
+- A Secret Realm duel in progress is stored under `realm_run.duel`. The key is optional, so the save version stays 7 and older saves start the duel over. The generator state is stored as text because JSON numbers drop its low bits.
+- A resumed duel opens on the pause sheet, skips the boss intro, releases Guard, and keeps auto-battle as it was. A result reached just before the app closed still counts. A stored duel that no longer matches the content is ignored.
+- Only Secret Realm duels are kept. Ordinary hunts are short and can be fled.
+- Auto-battle holds the resonance chain only with five or more techniques, which is what auto-battle's unlock at Qi Condensation provides. Holding it with the four starters dropped `blackwind_reaver` from 0.87 to 0.13 and would have moved `mist_sovereign`.
+- `manual_optimal` keeps its old casting. It is a measuring stick for the boss contracts, so auto-battle can now edge past it against `frostpeak_remnant`.
+- The Secret Realm bot fights with the techniques every Core Formation player owns. Players with extra techniques or artifacts will clear more often than the bot.
+- Android builds leave out `assets/bg/` and the 31 enemy portraits, which only the old screens show. The files stay in the repo. `ArtCatalog.SPEAKERS` lists the portraits that ship, and `tests/test_release.gd` fails if a shown portrait is excluded.
