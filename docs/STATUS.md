@@ -1,36 +1,37 @@
 # Status
 
 ## Phase
-Prompt 15 is still open: 42 portraits remain, and the phone look still needs approval. Prompt 16 now has a 720x1280 emulator. The second-size monkey is not finished.
+Prompt 16 is complete except the 30-minute battery measurement. Prompt 15 is still open: 42 portraits remain, and the phone look needs approval. The Prompt 17 plan in `docs/RELEASE_PLAN.md` awaits approval. The Prompt 18 launch kit is in `docs/launch/`.
 
 ## What changed
-- Combat portraits are larger and sit side by side, so the crab and the cultivator read on the phone.
-- Five combat intents that printed their raw keys now have English strings. HP, Qi, and Resonance use a paper outline on the wash.
-- The phone had been uninstalled. The debug APK was reinstalled, and the previous phone life was gone. A new life was started for the look check.
-- After that reinstall, the first launch was 4.67 s. Four later cold starts were 2.67, 2.70, 2.66, and 2.70 s. After the combat build, four cold starts were 2.80, 2.75, 2.75, and 2.67 s.
-- Home and return kept the same process. A posted notification left the game in the foreground.
-- The installed debug APK is 99,025,925 bytes.
-- A 720x1280 emulator with the host GPU showed the new-life screen and Cultivate. Cultivate was also captured at 360x640, 412x915, 1080x1920, 1080x2400, 1200x1920, and 1768x2208.
-- TalkBack on that emulator did not receive control names. Godot 4.7.2 is from August 2026, before Android AccessKit landed.
-- Disk saves now fail when the write does not finish, instead of reporting success.
+- Fonts now render at their intended weights. Both variable fonts had defaulted to their thinnest weight.
+- Large text was applied twice in combat, training, preparation, and tribulation. It now applies once, and every combat button stays on screen.
+- Combat stats and tribulation text sit on a paper backing. Struck lanes carry a shape as well as a color.
+- Reduced Motion covers the orb pulse, fades, and combat effects. Ink effects return after it is turned off. Hit sound and haptics still play.
+- Plurals, number style, and dates come from `data/locales.json`. Timers show "seconds" and Dao shows the mandate date.
+- Alchemy no longer rebuilds its buttons every frame, and brew errors stay visible.
+- `tools/sim_assist.gd`: 15 of 15 lives reached Nascent Soul with timing assist on.
+- The 720x1280 emulator passed a 30-minute guarded monkey, a call interruption, and nearly full storage.
+- `docs/launch/` holds the store listing, 8 screenshots, feature graphic, icon, trailer storyboard, test plan, post-launch plan, and changelog.
 
 ## Next 3 tasks
-1. Finish the remaining 42 enemy and boss portraits when image generation works, then get a phone look approval.
-2. Finish Prompt 16 device checks: the 30-minute emulator monkey, battery, the TalkBack gap, a call interruption, and the cold starts over 3 s.
-3. Prompt 17: signed AAB, target SDK 36, and release evidence.
+1. Approve `docs/RELEASE_PLAN.md` and the package id, then build the signed AAB.
+2. Finish the remaining 42 enemy and boss portraits when image generation works, then get a phone look approval.
+3. Measure 30 minutes of idle battery drain with the cable unplugged, and give the build to 3 to 5 friends.
 
 ## Known issues
-- Image generation is failing, so later-region enemies and bosses still show the mist fox portrait. Mist Sovereign on CPH2375 showed that fox.
-- The first launch after the 30 Dec reinstall was 4.67 s. Later samples stayed under 3 s.
+- Image generation is failing, so later-region enemies and bosses still show the mist fox portrait.
+- Lossless textures use 66 MB of the 99 MB APK. The remaining portraits need lossy import or smaller sizes to stay under 120 MB.
+- The first launch after an install takes over 3 s (3.43 s on the latest build). Later launches take 2.6 to 3.0 s.
+- Godot 4.7.2 cannot expose controls to TalkBack.
 - `dumpsys gfxinfo` reported no frames after a reset on this Oppo. SurfaceFlinger frame times are the combat evidence.
 - Cave and sect banners are darker and more photographic than the mountain wash behind them.
-- CPH2375 refuses `wm size`. The 720x1280 emulator is up, and its 30-minute monkey has not finished.
-- TalkBack on the emulator saw the game window and no named controls.
 - Buttons, tabs, and bars still use flat ink fills. Only panels use the brush 9-slice.
-- The Dao Tree is a two-column list of nodes. A pannable ink constellation waits for the art pass.
+- The Dao Tree is a two-column list of nodes with terse names such as "Off 1".
+- The launch kit needs a real feedback link and support email.
 - Windowed boots on this Intel HD 630 PC print Godot's ANGLE fallback warning. Headless boot is clean.
 - Auto-battle is available from Training Grounds before Qi Condensation so duels can be checked.
 - A killed Secret Realm fight resumes the same floor and saved HP ratio. The duel itself restarts from the opening telegraph.
 - At 720x1280, Settings still needs a scroll to reach Copy save. Continue stays pinned at the bottom.
 - The balance bot forces a mixed spirit root when three rerolls miss, matching the BALANCE_TARGETS default profile.
-- The combat tick budget test can miss 1.0 s when the PC is busy. A rerun passed.
+- The combat tick budget test can miss 1.0 s when the PC is busy, for example while the emulator runs.

@@ -175,5 +175,24 @@
 - Godot 4.7.2 shipped on 18 August 2026. Android AccessKit support merged on 26 September 2026. TalkBack on the emulator did not see named controls, so screen-reader support stays unclaimed on this pinned engine.
 - `DiskSaveFs.write_text` now returns false when `store_string` or the following flush fails. A full disk must not look like a successful save.
 
+## 2026-12-30: Prompt 16 close-out
+- Cold start: later samples on CPH2375 on 30 Dec were 2.6 to 3.0 s. The first launch after an install is slower (3.24, 3.43, and 4.67 s), likely from one-time install and cache work. This is accepted for the debug build and should be remeasured on the release build.
+- Battery: the 30-minute idle drain is not measured. The only phone charges over USB while attached, and the emulator battery is simulated. It needs wireless adb or a manual 30-minute session with the cable out.
+- The monkey runs on the device under `tools/monkey_guard.sh`, which survives adb restarts and brings the game back if it exits. Its default is now 34000 events because 28000 took only 29 minutes.
+- Call interruption and nearly full storage were tested on the emulator so the user's phone was neither called nor filled.
+- Textures stay lossless. VRAM compression can blur fine ink lines and often makes the download larger. Lossless costs 66 MB today, and 42 more portraits would pass 120 MB, so those portraits need lossy import or smaller sizes first.
+- `SourceSans3-Regular.ttf` and `CormorantGaramond-SemiBold.ttf` are variable fonts that default to weights 200 and 300. `InkTheme` sets 400 and 600 through `FontVariation`.
+- Dark labels get a thin paper outline. Combat stats and tribulation text get an 88% paper backing, because ink alone failed on the storm sky.
+- Combat and tribulation now use the same safe-area margins as the shell. Combat portraits shrink when large text needs the room.
+- Reduced Motion removes movement only. Hit sound and haptics keep their own settings.
+- Locale rules live in `data/locales.json`, and plural forms are `.one` and `.other` keys in `strings.csv`. Dates are computed in the sim without the engine clock. Other screens still call `NumberFormat.format` directly, so a future locale with another separator must route those calls through `LocaleFormat`.
+- The timing-assist playthrough lives in `tools/sim_assist.gd` because `tools/sim_balance.gd` is near the 300-line limit. It checks completion only. Balance bands apply to unassisted play.
+
+## 2026-12-30: Prompt 18 launch kit
+- The launch kit was written before Prompt 17 was built, because Prompt 17 waits on approval of `docs/RELEASE_PLAN.md` and a permanent package id.
+- Google Play allows staged rollouts only for updates. The first release goes to a few countries, and 10/50/100 percent applies from the first update.
+- Store screenshots come from `tools/capture_store.gd` because the Godot MCP was unavailable. `docs/launch/.gdignore` keeps them out of the game.
+- The feedback link is a marked placeholder. GitHub issues need an account, and no form or support address exists yet.
+
 
 
