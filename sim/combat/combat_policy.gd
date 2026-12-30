@@ -28,7 +28,35 @@ static func _auto(sim: CombatSim) -> void:
 		sim.apply_command("guard_off")
 	if sim.state.player.guarding and sim.state.player.qi < 8.0:
 		return
-	_cast_resonance(sim)
+	if sim.state.player.loadout.size() >= sim.content().combat_int("auto_chain_min_loadout", 5):
+		_hold_chain(sim)
+	else:
+		_cast_resonance(sim)
+
+
+## Large loadouts drain qi fast, so wait briefly for the next link of the chain.
+static func _hold_chain(sim: CombatSim) -> void:
+	var player: CombatActor = sim.state.player
+	var want: String = str(CombatMath.GENERATES.get(player.last_element, ""))
+	var patience: int = sim.content().combat_int("auto_chain_wait_ticks", 20)
+	var best: String = ""
+	var best_power: float = -1.0
+	var hold: bool = false
+	for technique_id: String in player.loadout:
+		var tech: Dictionary = sim.content().techniques.get(technique_id, {})
+		if want == "" or str(tech.get("element", "")) != want:
+			continue
+		if _ready(sim, technique_id):
+			var power: float = float(tech.get("power", 0.0))
+			if power > best_power:
+				best = technique_id
+				best_power = power
+		elif int(player.cooldowns.get(technique_id, 0)) <= patience:
+			hold = true
+	if best != "":
+		sim.apply_command("cast", {"technique_id": best})
+	elif not hold:
+		_cast_first_ready(sim)
 
 
 static func _manual(sim: CombatSim) -> void:

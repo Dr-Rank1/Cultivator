@@ -229,7 +229,7 @@ Enemies telegraph the next action with a wind-up bar and an icon. Wind-up durati
 | Sunder | Metal | `status_sunder_ticks = 40` | `status_sunder_def = 0.20` defense down |
 
 ### Auto-battle
-Unlocks at Qi Condensation. Casts ready techniques from a priority list and may Guard. Never Parries or Dodges. Target efficiency `[T] auto_battle_efficiency = 0.70` of skilled manual play.
+Unlocks at Qi Condensation. Casts ready techniques from a priority list and may Guard. With `[T] auto_chain_min_loadout = 5` or more techniques it casts the strongest next link of the resonance chain, and waits up to `[T] auto_chain_wait_ticks = 20` for that link. Never Parries or Dodges. Target efficiency `[T] auto_battle_efficiency = 0.70` of skilled manual play.
 
 Bosses have phases and unique mechanics. Median-power player beats regular enemies of that realm at least 90% of the time, and the realm boss 40-60% on the first attempt, 85% after reasonable preparation.
 
