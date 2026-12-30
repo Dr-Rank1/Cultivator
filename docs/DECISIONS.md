@@ -159,7 +159,7 @@
 - The Android export excludes `*.jpg` and `assets/style_board/*`. Runtime art already loads the matching webp, and the duplicate jpg imports had pushed the debug APK to about 161 MB.
 - Cold start on the debug build was 6.4 s because the shell built every tab and sheet at boot. Those screens now open on first use. Five later samples had a 2.77 s median, and one sample was still 3.17 s.
 - Bag, Alchemy, and Artifacts use a 140 px bottom margin so Close stays above the tab bar on the phone.
-- The second monkey screen size stays open. CPH2375 rejects `wm size` without WRITE_SECURE_SETTINGS, and this PC has no emulator image.
+- The second monkey screen size stays open until the 720x1280 emulator finishes a 30-minute run. CPH2375 still rejects `wm size` without WRITE_SECURE_SETTINGS.
 - `ui/app_shell.gd` stays under 300 lines by handing first-time screen creation to `ShellBoot`. Boot still builds new life, Cultivate, the tab bar, death, the offline sheet, the toast, and the tutorial.
 - TalkBack stays unchecked. CPH2375 has TalkBack installed, but adb cannot enable it without WRITE_SECURE_SETTINGS. Controls now set `accessibility_name`, and the dump without TalkBack still showed no control names. Screen-reader support is not claimed.
 - Game audio already pauses when Android backgrounds the app and resumes on return. That was measured on CPH2375. A real call interruption is still open.
@@ -170,7 +170,10 @@
 - Combat portraits were 160 px and stacked, so the cultivator painting read as a hall crop. They are now 280x360 and side by side, with the full painting kept in frame.
 - Brook Crab and the other early hunts used intent ids with no English string, so the telegraph printed `intent.strike`. The content validator now requires an `intent.*` key for every enemy intent.
 - The phone package was missing on 30 Dec. Reinstalling the debug APK did not restore the earlier life. Look checks after that used a new life.
-- A Google APIs x86_64 system image was downloaded to D: for a second screen size. It is not on C:, and the emulator has not finished a boot yet.
+- A Google APIs x86_64 system image was downloaded to D: for a second screen size. It is not on C:.
+- The emulator needs `-gpu host`. SwiftShader could not link Godot's canvas shaders. With the host GPU, the 720x1280 new-life screen and Cultivate rendered.
+- Godot 4.7.2 shipped on 18 August 2026. Android AccessKit support merged on 26 September 2026. TalkBack on the emulator did not see named controls, so screen-reader support stays unclaimed on this pinned engine.
+- `DiskSaveFs.write_text` now returns false when `store_string` or the following flush fails. A full disk must not look like a successful save.
 
 
 

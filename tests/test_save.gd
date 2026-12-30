@@ -11,6 +11,14 @@ func _state() -> GameState:
 	return state
 
 
+func test_disk_write_round_trip() -> void:
+	var fs: DiskSaveFs = DiskSaveFs.new()
+	var path: String = "user://test_disk_save_round.txt"
+	assert_true(fs.write_text(path, "qi 12.5"))
+	assert_eq(fs.read_text(path), "qi 12.5")
+	assert_true(fs.remove_file(path))
+
+
 func test_round_trip() -> void:
 	var fs: MemorySaveFs = MemorySaveFs.new()
 	var store: SaveStore = SaveStore.new(fs, "user://test_saves_round")

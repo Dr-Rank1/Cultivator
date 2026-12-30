@@ -8,8 +8,10 @@ func write_text(path: String, text: String) -> bool:
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(text)
-	return true
+	if not file.store_string(text):
+		return false
+	file.flush()
+	return file.get_error() == OK
 
 
 func read_text(path: String) -> String:
