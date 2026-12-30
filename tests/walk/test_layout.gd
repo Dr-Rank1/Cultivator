@@ -64,3 +64,16 @@ func test_whole_route_is_visible() -> void:
 		var box: Rect2 = (nodes[id] as Control).get_global_rect()
 		assert_true(seen.encloses(box), "%s at %s is outside %s" % [id, box, seen])
 	Nav.go("cultivate")
+
+
+func test_own_rank_is_on_screen() -> void:
+	Nav.go("rankings")
+	await wait_process_frames(4)
+	var page: Page = shell.get("page")
+	var seen: Rect2 = (page.list.get_parent().get_parent() as Control).get_global_rect()
+	var found: bool = false
+	for node: Node in page.list.get_children():
+		if node is RewardRow and (node as RewardRow).theme_type_variation == &"RowCardOn":
+			found = seen.encloses((node as Control).get_global_rect())
+	assert_true(found, "the player's row is below the fold")
+	Nav.go("cultivate")
