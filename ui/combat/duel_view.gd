@@ -64,6 +64,11 @@ func _build_foe(col: VBoxContainer, s: CombatState) -> void:
 		)
 	)
 	_intent = Kit.chip("", "attack", "Red")
+	_intent.custom_minimum_size.y = 72
+	var words: Label = Ui.text_of(_intent)
+	words.set_meta("base_font", Tokens.font("body"))
+	words.add_theme_font_size_override("font_size", Settings.font_size(Tokens.font("body")))
+	(_intent.get_child(0).get_child(0) as Control).custom_minimum_size = Vector2(44, 44)
 	col.add_child(_intent)
 
 
@@ -114,7 +119,7 @@ func _build_controls(col: VBoxContainer, s: CombatState) -> void:
 	_flee = DuelCards.round_btn("flee", "ui.flee", Game.send_combat.bind("flee", {}))
 	_flee.visible = s.can_flee
 	var pause: FeelButton = DuelCards.round_btn("pause", "ui.pause", back)
-	col.add_child(Kit.row([_dodge, _quick, guard, _auto, pause], 12))
+	col.add_child(Kit.pad(Kit.row([_dodge, _quick, guard, _auto, pause], 12), 0, 16, 8))
 	col.add_child(Kit.label(tr("ui.combat_hint"), "LabelCaption", true))
 	arena.add_child(Kit.pin(_flee, Vector2(1, 1), Vector2(104, 104), Vector2(-52, -52)))
 

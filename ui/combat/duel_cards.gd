@@ -25,12 +25,22 @@ static func boss(host: Control, enemy_id: String) -> void:
 	var card: FeelButton = Kit.button("", Callable(), "ButtonBare")
 	card.accessibility_name = Ui.t("enemy." + enemy_id)
 	host.add_child(Kit.fill(card))
-	card.add_child(Ui.veil(Tokens.c("ink-night", 0.85)))
-	var seal: SealStamp = SealStamp.new(Look.glyph("demon"), "red", 240)
+	card.add_child(Ui.veil(Tokens.c("ink-night", 0.97)))
+	var seal: SealStamp = SealStamp.new(Look.glyph("demon"), "red", 160)
 	var title: Label = Kit.label(Ui.t("enemy." + enemy_id), "LabelCeremony", true)
 	title.add_theme_color_override("font_color", Tokens.c("cinnabar-text"))
+	var stage: Control = Ui.area(640)
+	var mid: Vector2 = Vector2(0.5, 0.5)
+	stage.add_child(Kit.pin(Kit.glow(Tokens.c("cinnabar", 0.8)), mid, Vector2(1000, 1000)))
+	var runes: TextureRect = Kit.picture(Kit.tex("runes"))
+	runes.self_modulate = Tokens.c("cinnabar-text", 0.6)
+	stage.add_child(Kit.pin(runes, mid, Vector2(640, 640)))
+	Ui.spin(runes, 20.0)
+	var foe: TextureRect = Kit.glyph(Look.beast(enemy_id), 0, Tokens.c("cinnabar-text"))
+	stage.add_child(Kit.pin(foe, mid, Vector2(400, 400)))
+	stage.add_child(Kit.pin(seal, mid, Vector2(160, 160), Vector2(240, 220)))
 	var col: VBoxContainer = Kit.col(
-		[Ui.center(seal), title, Kit.label(Ui.t("ui.boss_intro"), "LabelMuted", true)], 32
+		[stage, title, Kit.label(Ui.t("ui.boss_intro"), "LabelMuted", true)], 32
 	)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	card.add_child(Kit.fill(Kit.pad(col, 64)))

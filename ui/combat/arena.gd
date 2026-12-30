@@ -16,6 +16,7 @@ var _time: float = 0.0
 var _marks: Array[Dictionary] = []
 var _from: Vector2 = Vector2.ZERO
 var _side: float = 400.0
+var _slot: int = 0
 
 
 func _init(duel: CombatSim = null) -> void:
@@ -45,16 +46,16 @@ func _init(duel: CombatSim = null) -> void:
 
 
 func _fit() -> void:
-	_side = minf(minf(size.x * 0.62, size.y * 0.72), 620.0)
+	_side = minf(minf(size.x * 0.62, (size.y - 80.0) * 0.78), 620.0)
 	var mid: Vector2 = center()
 	_place(_aura, mid, _side * 1.9)
 	_place(_rim, mid, _side * 1.06)
 	_place(_body, mid, _side)
-	_place(_badge, mid + Vector2(0, -_side * 0.62), 128)
+	_place(_badge, mid + Vector2(0, -_side * 0.6), 128)
 
 
 func center() -> Vector2:
-	return Vector2(size.x * 0.5, size.y * 0.56)
+	return Vector2(size.x * 0.5, size.y * 0.5 + 40.0)
 
 
 func _place(node: Control, at: Vector2, side: float) -> void:
@@ -100,7 +101,7 @@ func _paint() -> void:
 		var open: bool = CombatInfo.parry_open(sim) and CombatInfo.harms(kind)
 		var tone: Color = Tokens.c("gold") if open else _tone()
 		_over.draw_arc(mid, inner, 0, TAU, 72, Color(tone, 0.35), 4.0, true)
-		var r: float = inner + _side * 0.3 * _left
+		var r: float = inner + _side * 0.2 * _left
 		_over.draw_arc(mid, r, 0, TAU, 72, Tokens.c("ink-night", 0.6), 18.0, true)
 		_over.draw_arc(mid, r, 0, TAU, 72, tone, 16.0 if open else 9.0, true)
 		if kind == "area":
@@ -143,8 +144,10 @@ func strike(element: String, amount: float, share: float, strong: bool) -> void:
 	var c: Color = Tokens.element(element)
 	var mid: Vector2 = center()
 	Audio.play_ui("hit")
+	_slot = (_slot + 1) % 4
+	var lane: Vector2 = Vector2(-1.0 if _slot % 2 == 0 else 1.0, floorf(_slot / 2.0) - 0.8)
 	number(
-		mid + Vector2(randf_range(-120, 120), -40),
+		mid + lane * Vector2(minf(_side * 0.5, 300.0), 160.0) + Vector2(0, 80),
 		Kit.num(maxf(roundf(amount), 1)),
 		c,
 		share,
@@ -194,17 +197,17 @@ func number(at: Vector2, text: String, c: Color, share: float, strong: bool) -> 
 		return
 	var label: Label = Kit.line(text, "LabelTitle")
 	label.add_theme_font_size_override(
-		"font_size", int(clampf(44 + share * 400, 44, 96)) + (24 if strong else 0)
+		"font_size", int(clampf(48 + share * 300, 48, 88)) + (16 if strong else 0)
 	)
-	label.add_theme_color_override("font_color", c)
+	label.add_theme_color_override("font_color", c.lerp(Tokens.c("text-light"), 0.45))
 	label.add_theme_color_override("font_outline_color", Tokens.c("ink-night"))
-	label.add_theme_constant_override("outline_size", 14)
+	label.add_theme_constant_override("outline_size", 20)
 	label.size = Vector2(600, 140)
 	label.position = at - label.size * 0.5
 	add_child(label)
 	var tw: Tween = label.create_tween().set_parallel()
 	if not Feel.calm():
-		var drift: float = randf_range(-90, 90)
+		var drift: float = signf(at.x - size.x * 0.5) * 40.0
 		tw.tween_property(label, "position:x", label.position.x + drift, 0.8)
 		(
 			tw
