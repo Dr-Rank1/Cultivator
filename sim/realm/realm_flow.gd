@@ -122,6 +122,7 @@ static func pick(
 static func on_fight_end(state: GameState, content: ContentDB, rng: SimRng, victory: bool) -> void:
 	if not in_fight(state):
 		return
+	state.realm_run.erase("duel")
 	if not victory:
 		state.realm_run["hp_ratio"] = 0.0
 		state.realm_run["phase"] = "summary"
@@ -137,6 +138,7 @@ static func on_fight_end(state: GameState, content: ContentDB, rng: SimRng, vict
 static func abandon(state: GameState, content: ContentDB) -> SimResult:
 	if not active(state):
 		return SimResult.fail("error.realm_none")
+	state.realm_run.erase("duel")
 	state.realm_run["abandoned"] = true
 	state.realm_run["cleared"] = false
 	state.realm_run["phase"] = "summary"

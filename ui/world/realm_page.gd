@@ -172,7 +172,8 @@ func _glyph(kind: String) -> String:
 
 func _actions(kind: String) -> void:
 	if RealmInfo.is_fight(kind):
-		foot.add_child(Ui.primary(tr("ui.secret_enter"), _enter))
+		var label: String = "ui.resume" if RealmFlow.in_fight(st()) else "ui.secret_enter"
+		foot.add_child(Ui.primary(tr(label), _enter))
 	elif ACTS.has(kind):
 		foot.add_child(Ui.primary(tr(ACTS[kind][0]), _do.bind(ACTS[kind][1], {})))
 	elif kind == "merchant":

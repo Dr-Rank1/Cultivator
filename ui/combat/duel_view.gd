@@ -47,8 +47,20 @@ func _ready() -> void:
 	_remember()
 	_announce()
 	_refresh()
-	if CombatInfo.is_boss(Game.content, s.enemy_id):
+	if s.tick > 0:
+		_resume(s)
+	elif CombatInfo.is_boss(Game.content, s.enemy_id):
 		DuelCards.boss(self, s.enemy_id)
+
+
+## A duel kept from an earlier session waits on the pause sheet.
+func _resume(s: CombatState) -> void:
+	_auto.select(Game.combat_auto)
+	if s.phase > 1:
+		arena.enrage()
+		_tint.color.a = minf(0.2 * (s.phase - 1), 0.5)
+	if s.outcome == "ongoing":
+		back.call_deferred()
 
 
 func _build_foe(col: VBoxContainer, s: CombatState) -> void:

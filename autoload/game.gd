@@ -108,12 +108,13 @@ func start_duel(enemy_id: String, seed_value: int = 0) -> void:
 	if sim != null and sim.state.life_started:
 		realm_id = sim.state.realm_id
 	combat.start(enemy_id, combat_loadout(), realm_id, Settings.timing_assist)
+	combat_auto = false
 	if sim != null:
 		ItemMods.apply_combat(combat, sim.state, content)
 		RealmCombat.apply(combat, sim.state, content)
+		combat_auto = RealmCombat.resume(combat, sim.state, content)
 	duel_loot = {}
 	combat_paused = false
-	combat_auto = false
 	hit_stop_frames = 0
 	_combat_pipeline = TickPipeline.new()
 	Audio.play_music("combat")
@@ -131,6 +132,7 @@ func send_combat(kind: String, payload: Dictionary = {}) -> SimResult:
 
 func snapshot() -> GameState:
 	var state: GameState = sim.snapshot()
+	RealmCombat.keep(combat, state, combat_auto)
 	if tribulation != null and tribulation.state.outcome == "ongoing":
 		state.tribulation = tribulation.state.to_dict()
 	else:

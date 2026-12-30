@@ -83,3 +83,88 @@ func test_bot_runs_and_records_seed() -> void:
 	var row: Dictionary = RealmBot.run_one(content, 1, 21)
 	assert_eq(int(row.get("seed", 0)), 21)
 	assert_gt(float(row.get("seconds", 0.0)), 0.0)
+
+
+func _duel(state: GameState, content: ContentDB, seed_value: int) -> CombatSim:
+	var combat: CombatSim = CombatSim.new(SimRng.new(seed_value), content)
+	combat.start(state.pending_fight, Loadout.active(state, content), state.realm_id)
+	ItemMods.apply_combat(combat, state, content)
+	RealmCombat.apply(combat, state, content)
+	return combat
+
+
+func _fighting(content: ContentDB) -> GameState:
+	var state: GameState = _state(content)
+	RealmFlow.start(state, content, 1, 7)
+	state.realm_run["nodes"][0] = {"kind": "boss", "enemy_id": "jade_abyss_warden", "done": false}
+	RealmFlow.enter(state, content)
+	return state
+
+
+func _reload(state: GameState) -> GameState:
+	var codec: SaveCodec = SaveCodec.new()
+	return codec.decode(codec.encode(state))
+
+
+func test_kept_duel_resumes_mid_fight() -> void:
+	var content: ContentDB = _content()
+	var state: GameState = _fighting(content)
+	var first: CombatSim = _duel(state, content, 5)
+	for _i: int in 45:
+		CombatPolicy.act(first, "manual_optimal")
+		first.tick()
+	first.apply_command("guard_on")
+	RealmCombat.keep(first, state, false)
+	var loaded: GameState = _reload(state)
+	var again: CombatSim = _duel(loaded, content, 99)
+	assert_false(RealmCombat.resume(again, loaded, content))
+	assert_eq(again.state.tick, 45)
+	assert_eq(again.state.intent_id, first.state.intent_id)
+	assert_eq(again.state.telegraph_left, first.state.telegraph_left)
+	assert_almost_eq(again.state.enemy.hp, first.state.enemy.hp, 0.001)
+	assert_almost_eq(again.state.player.hp, first.state.player.hp, 0.001)
+	assert_eq(again.state.player.cooldowns, first.state.player.cooldowns)
+	assert_eq(again.state.rng_state, first.state.rng_state)
+	assert_false(again.state.player.guarding)
+	first.apply_command("guard_off")
+	for _i: int in 60:
+		CombatPolicy.act(first, "manual_optimal")
+		CombatPolicy.act(again, "manual_optimal")
+		first.tick()
+		again.tick()
+	assert_eq(again.state.intent_id, first.state.intent_id)
+	assert_almost_eq(again.state.player.hp, first.state.player.hp, 0.01)
+
+
+func test_kept_duel_does_not_stack_auto_boost() -> void:
+	var content: ContentDB = _content()
+	var state: GameState = _fighting(content)
+	var first: CombatSim = _duel(state, content, 5)
+	var atk: float = first.state.player.atk
+	first.tune().auto_boost = 1.5
+	first.tune().set_auto(first.state.player, true)
+	first.tick()
+	RealmCombat.keep(first, state, true)
+	var again: CombatSim = _duel(state, content, 6)
+	assert_true(RealmCombat.resume(again, state, content))
+	assert_almost_eq(again.state.player.atk, atk, 0.0001)
+
+
+func test_kept_duel_is_dropped_when_stale_or_over() -> void:
+	var content: ContentDB = _content()
+	var state: GameState = _fighting(content)
+	var first: CombatSim = _duel(state, content, 5)
+	first.tick()
+	first.state.outcome = "defeat"
+	RealmCombat.keep(first, state, false)
+	var again: CombatSim = _duel(state, content, 6)
+	RealmCombat.resume(again, state, content)
+	assert_eq(again.state.outcome, "defeat")
+	(state.realm_run["duel"] as Dictionary)["intent_id"] = "gone"
+	var fresh: CombatSim = _duel(state, content, 6)
+	RealmCombat.resume(fresh, state, content)
+	assert_eq(fresh.state.tick, 0)
+	RealmFlow.on_fight_end(state, content, SimRng.new(1), true)
+	assert_false(state.realm_run.has("duel"))
+	RealmCombat.keep(first, state, false)
+	assert_false(state.realm_run.has("duel"))

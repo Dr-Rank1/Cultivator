@@ -48,3 +48,54 @@ static func _normalize(combat: CombatSim, state: GameState, content: ContentDB, 
 	enemy.atk = lerpf(float(tune.get(prefix + "atk", 12.0)), enemy.atk, keep)
 	enemy.defense = lerpf(float(tune.get(prefix + "def", 8.0)), enemy.defense, keep)
 	enemy.realm_stat = scale
+
+
+## Keeps the live duel inside the run, so a closed app resumes it mid-fight.
+static func keep(combat: CombatSim, state: GameState, auto: bool) -> void:
+	if combat == null or not RealmFlow.in_fight(state):
+		return
+	if combat.state.enemy_id != state.pending_fight:
+		return
+	var snap: Dictionary = combat.snapshot()
+	# JSON numbers lose the low bits of a 64-bit generator state.
+	snap["rng_state"] = str(snap["rng_state"])
+	(snap["player"] as Dictionary)["atk"] = combat.state.player.atk / combat.tune().auto_applied
+	snap["auto"] = auto
+	state.realm_run["duel"] = snap
+
+
+## Puts a kept duel back into a freshly started one. Returns whether auto-battle was on.
+static func resume(combat: CombatSim, state: GameState, content: ContentDB) -> bool:
+	if not RealmFlow.in_fight(state):
+		return false
+	var raw: Variant = state.realm_run.get("duel", {})
+	if typeof(raw) != TYPE_DICTIONARY or not _fits(raw, combat, content):
+		return false
+	var snap: Dictionary = (raw as Dictionary).duplicate(true)
+	snap["rng_state"] = str(snap.get("rng_state", "0")).to_int()
+	combat.restore(snap)
+	combat.state.player.guarding = false
+	return bool(snap.get("auto", false))
+
+
+static func _fits(snap: Dictionary, combat: CombatSim, content: ContentDB) -> bool:
+	if str(snap.get("enemy_id", "")) != combat.state.enemy_id:
+		return false
+	if str(snap.get("outcome", "")) not in ["ongoing", "victory", "defeat", "fled"]:
+		return false
+	var record: Dictionary = content.enemies.get(combat.state.enemy_id, {})
+	if CombatHit.intent_by_id(record, str(snap.get("intent_id", ""))).is_empty():
+		return false
+	for side: String in ["player", "enemy"]:
+		var actor: Variant = snap.get(side, {})
+		if (
+			typeof(actor) != TYPE_DICTIONARY
+			or float((actor as Dictionary).get("max_hp", 0.0)) <= 0.0
+		):
+			return false
+	var loadout: Variant = (snap["player"] as Dictionary).get("loadout", [])
+	if typeof(loadout) != TYPE_ARRAY or (loadout as Array).is_empty():
+		return false
+	return (loadout as Array).all(
+		func(tech_id: Variant) -> bool: return content.techniques.has(str(tech_id))
+	)

@@ -254,3 +254,35 @@ func test_realm_run_pages() -> void:
 	Stage.send("realm_abandon")
 	shell.call("refresh")
 	_lint(shell.get("page"), "realm summary")
+
+
+func test_interrupted_realm_duel_resumes_paused() -> void:
+	_enter()
+	Stage.late(s)
+	Nav.go("realm")
+	Stage.send("realm_start", {"tier": 1, "seed": 42})
+	s.realm_run["nodes"][0] = {"kind": "boss", "enemy_id": "jade_abyss_warden", "done": false}
+	Stage.send("realm_enter")
+	Nav.fight(s.pending_fight)
+	for _i: int in 20:
+		Game.combat.tick()
+	Game.combat_auto = true
+	assert_true(Save.write_state(Game.snapshot()))
+	Game.combat = null
+	Game.sim.load_state(Save.load_state())
+	s = Game.sim.state
+	shell.call("enter")
+	CeremonyDirector.main.clear()
+	assert_eq(_page(), "realm")
+	(shell.get("page") as Control).call("_enter")
+	await wait_process_frames(2)
+	assert_eq(Game.combat.state.tick, 20)
+	assert_true(Game.combat_auto)
+	assert_true(Game.combat_paused)
+	assert_eq(SheetHost.main.top_tag(), "pause")
+	_back()
+	assert_false(Game.combat_paused)
+	Game.combat.state.outcome = "victory"
+	await wait_process_frames(2)
+	assert_false(s.realm_run.has("duel"))
+	Game.combat_auto = false
