@@ -35,7 +35,7 @@ func signature() -> String:
 func fill() -> void:
 	var s: GameState = st()
 	Kit.clear(_tox)
-	_tox.add_child(Look.toxicity(s.toxicity))
+	_tox.add_child(Look.toxicity(s.toxicity, -1.0, self))
 	var order: Array[String] = BagInfo.recipes(s, db())
 	if _pick == "" and not order.is_empty():
 		_pick = order[0]

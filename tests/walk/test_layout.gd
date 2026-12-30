@@ -151,3 +151,58 @@ func test_puppet_crest_follows_the_order() -> void:
 	assert_string_contains(said, Look.named(Game.content.regions, "misty_woods"))
 	Nav.close_all()
 	s.realm_id = keep
+
+
+func _counting(root: Node) -> Label:
+	for node: Node in root.find_children("*", "Label", true, false):
+		if node.has_meta("count"):
+			return node
+	return null
+
+
+func test_forge_stats_count_after_the_ceremony() -> void:
+	var uid: String = Stage.sheet_arg("forge")
+	var inst: Dictionary = ArtifactFlow.find(s, uid)
+	var sheet: LiveSheet = Nav.sheet("forge", uid)
+	var stats: Dictionary = GearAdvice.stats(Game.content, inst)
+	var stat: String = stats.keys()[0]
+	var old: String = Look.stat_text(stat, stats[stat])
+	assert_true(Nav.send("upgrade_artifact", {"uid": uid}).ok)
+	CeremonyDirector.main.clear()
+	CeremonyDirector.main.hold(false)
+	Nav.celebrate({"kind": "loot", "title": "x", "items": {"herbs": 1}, "tier": "mortal"})
+	await wait_process_frames(4)
+	assert_null(_counting(sheet.body), "counted behind the ceremony")
+	var texts: Array = []
+	for node: Node in sheet.body.find_children("*", "Label", true, false):
+		texts.append((node as Label).text)
+	assert_has(texts, old)
+	CeremonyDirector.main.hold(true)
+	CeremonyDirector.main.call("_end")
+	await wait_process_frames(2)
+	var moving: Label = _counting(sheet.body)
+	assert_not_null(moving)
+	await wait_seconds(Tokens.t("count") + 0.3)
+	stats = GearAdvice.stats(Game.content, inst)
+	if moving != null:
+		assert_eq(moving.text, Look.stat_text(stat, stats[stat]))
+	Nav.close_all()
+	CeremonyDirector.main.clear()
+
+
+func test_codex_total_counts_between_visits() -> void:
+	Nav.go("codex", "enemies")
+	await wait_process_frames(2)
+	assert_null(_counting(shell.get("page")))
+	Nav.go("cultivate")
+	var ids: Array = Codex.entries(Game.content, "enemies")
+	for i: int in 5:
+		s.bestiary[str(ids[ids.size() - 1 - i])] = true
+	Nav.go("codex", "enemies")
+	await wait_process_frames(3)
+	var moving: Label = _counting(shell.get("page"))
+	assert_not_null(moving)
+	await wait_seconds(Tokens.t("count") + 0.3)
+	if moving != null:
+		assert_eq(moving.text, Crest.of(Codex.count(s, Game.content, "enemies"), ids.size()))
+	Nav.go("cultivate")

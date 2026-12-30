@@ -37,6 +37,7 @@ func fill() -> void:
 		)
 		mark.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mark.set_dot(1 if status == "ready" else 0)
+		Crest.notice(self, "%s_%d" % [cat, n], mark, status)
 		marks.add_child(mark)
 	(
 		list
@@ -49,12 +50,20 @@ func fill() -> void:
 						Kit
 						. col(
 							[
-								Ui.stat(
+								Crest.stat(
+									Crest.memory(),
+									"codex_" + cat,
 									"codex",
 									tr("codex." + cat),
-									Kit.tr_f("ui.mandate_progress", [Kit.num(have), Kit.num(total)])
+									have,
+									Crest.pattern("ui.mandate_progress", Kit.num(total))
 								),
-								Ui.bar("BarGold", float(have) / maxf(total, 1.0)),
+								Crest.bar(
+									Crest.memory(),
+									"codex_bar_" + cat,
+									"BarGold",
+									float(have) / maxf(total, 1.0)
+								),
 								marks,
 							],
 							12

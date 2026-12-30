@@ -37,7 +37,7 @@ static func _fill(sheet: LiveSheet) -> void:
 					[
 						Kit.label(Ui.t("ui.toward", Look.realm_name(next)), "LabelHeading"),
 						Kit.label("%s: %s" % [Ui.t("ui.prep_estimate"), band], "LabelGold"),
-						Ui.bar("BarGold", odds["estimate"]),
+						Crest.bar(sheet, "odds", "BarGold", odds["estimate"]),
 					]
 				)
 			)

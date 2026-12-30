@@ -26,7 +26,8 @@ static func _fill(sheet: LiveSheet, id: String) -> void:
 	var usable: bool = Consumables.usable(db, id)
 	if usable and str(item.get("kind", "")) == "pill":
 		var pre: Dictionary = AlchemyFlow.preview_use(s, db, id)
-		sheet.add(Kit.panel("RowCard", Look.toxicity(pre["toxicity"], pre["next_toxicity"])))
+		var tox: Control = Look.toxicity(pre["toxicity"], pre["next_toxicity"], sheet)
+		sheet.add(Kit.panel("RowCard", tox))
 		if bool(pre["injury_risk"]):
 			sheet.add(Kit.label(Ui.t("ui.injury_risk"), "LabelBad"))
 		elif bool(pre["warn"]):

@@ -44,8 +44,14 @@ static func _fill(sheet: LiveSheet, id: String) -> void:
 		Ui.note(Ui.t(str(db.cave_buildings[id].get("blurb_key", "")))),
 	]
 	(lines[0] as Control).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	Crest.notice(sheet, "rank", lines[0], str(rank))
 	sheet.add(Look.hero(Kit.picture(Kit.art(look[0]), Vector2(240, 220)), lines))
-	var gains: VBoxContainer = Kit.col([Ui.stat(look[1], Ui.t("ui.now"), _gain(id, rank))])
+	var gain: Array = HallInfo.gain(db, id, rank)
+	var value: float = roundf(gain[1] * 100.0) if gain[0] == "pct" else float(gain[1])
+	var shape: String = Ui.t("gain." + str(gain[0]))
+	var gains: VBoxContainer = Kit.col(
+		[Crest.stat(sheet, "gain", look[1], Ui.t("ui.now"), value, shape)]
+	)
 	if not cost.is_empty():
 		gains.add_child(Ui.stat("up", Ui.t("ui.next_rank"), _gain(id, rank + 1), "jade"))
 	sheet.add(Kit.panel("RowCard", gains))

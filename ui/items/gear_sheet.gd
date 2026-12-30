@@ -34,9 +34,19 @@ static func _head(sheet: LiveSheet, inst: Dictionary) -> void:
 		)
 	)
 	chips.alignment = FlowContainer.ALIGNMENT_BEGIN
+	Crest.notice(sheet, "tier", chips.get_child(0), str(inst["rarity"]))
 	var lines: Array = [chips]
 	var stats: Dictionary = GearAdvice.stats(Nav.db(), inst)
 	for stat: String in stats:
+		var value: float = stats[stat]
+		var shown: Label = Kit.label("")
+		Crest.count(
+			sheet,
+			"stat_" + stat,
+			shown,
+			Look.stat_number(stat, value),
+			Look.stat_shape(stat, value)
+		)
 		(
 			lines
 			. append(
@@ -45,7 +55,7 @@ static func _head(sheet: LiveSheet, inst: Dictionary) -> void:
 					. row(
 						[
 							Kit.glyph(str(Look.of("stats", stat, "sparkle")), 36, Tokens.c("gold")),
-							Kit.label(Look.stat_text(stat, stats[stat])),
+							shown,
 						],
 						8
 					)
@@ -139,11 +149,15 @@ static func _forge(sheet: LiveSheet, uid: String) -> void:
 		sheet.add(Ui.note(Ui.t("ui.no_inlays")))
 	else:
 		var held: HBoxContainer = Kit.row([], 12, true)
-		for raw: Variant in inlays:
-			if str(raw) == "":
-				held.add_child(Kit.glyph("ring", 56, Tokens.c("text-muted", 0.5)))
-			else:
-				held.add_child(ElementGlyph.new(str(raw), 64))
+		for i: int in inlays.size():
+			var el: String = str(inlays[i])
+			var socket: Control = (
+				Kit.glyph("ring", 56, Tokens.c("text-muted", 0.5))
+				if el == ""
+				else ElementGlyph.new(el, 64)
+			)
+			Crest.notice(sheet, "inlay_%d" % i, socket, el)
+			held.add_child(socket)
 		sheet.add(held)
 		var bonus: String = JourneyText.pct(db.item_float("inlay_elem_bonus", 0.08))
 		sheet.add(

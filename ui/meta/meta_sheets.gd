@@ -97,6 +97,9 @@ static func _mandates(sheet: LiveSheet) -> void:
 	var marks: int = Honors.chest_marks(s)
 	var need: int = int(chest.get("need", 9))
 	var chips: HFlowContainer = Look.reward_chips(chest["items"])
+	var tally: Label = Kit.label("", "LabelGold")
+	var shape: String = Crest.pattern("ui.mandate_progress", Kit.num(need))
+	Crest.count(sheet, "marks", tally, marks, "%s  %s" % [Ui.t("ui.mandate_chest"), shape])
 	(
 		sheet
 		. add(
@@ -109,20 +112,8 @@ static func _mandates(sheet: LiveSheet) -> void:
 						. hero(
 							Kit.picture(Kit.art("chest"), Vector2(160, 160)),
 							[
-								Kit.label(
-									(
-										"%s  %s"
-										% [
-											Ui.t("ui.mandate_chest"),
-											Ui.t(
-												"ui.mandate_progress",
-												[Kit.num(marks), Kit.num(need)]
-											)
-										]
-									),
-									"LabelGold"
-								),
-								Ui.bar("BarGold", float(marks) / need),
+								tally,
+								Crest.bar(sheet, "bar", "BarGold", float(marks) / need),
 								chips,
 							]
 						)
@@ -142,7 +133,8 @@ static func _mandates(sheet: LiveSheet) -> void:
 			Ui.t(str(m["name_key"])),
 			Ui.t("ui.mandate_progress", [Kit.num(info["done"]), Kit.num(info["need"])])
 		)
-		row.text_box.add_child(Ui.bar("BarQi", float(info["done"]) / float(info["need"]), 16))
+		var share: float = float(info["done"]) / float(info["need"])
+		row.text_box.add_child(Crest.bar(sheet, id, "BarQi", share, 16))
 		var chip: PanelContainer = Kit.chip(Kit.num(m.get("stones", 0)), "stones", "Gold")
 		chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		row.text_box.add_child(chip)
@@ -200,8 +192,11 @@ static func _feats(sheet: LiveSheet) -> void:
 	if next != "":
 		aim = Ui.t("ui.feat_next", Look.named(db.achievements, next))
 	var ratio: float = float(got) / maxf(total, 1.0)
+	var tally: Label = Kit.label("", "LabelTitle")
+	var shape: String = Crest.pattern("ui.mandate_progress", Kit.num(total))
+	Crest.count(Crest.memory(), "feats", tally, got, shape)
 	var lines: Array = [
-		Kit.label(Crest.of(got, total), "LabelTitle"),
+		tally,
 		Kit.label(Ui.t("ui.feats_n"), "LabelGold"),
 		Kit.label(aim, "LabelCaption"),
 	]

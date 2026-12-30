@@ -128,12 +128,44 @@ static func count(
 	label.accessibility_name = label.text
 	if is_equal_approx(before, value):
 		return
-	label.ready.connect(
-		func() -> void:
-			Feel.count_up(label, before, value, pattern)
-			Feel.punch(label),
-		CONNECT_ONE_SHOT
-	)
+	label.ready.connect(_after_ceremony.bind(label, before, value, pattern), CONNECT_ONE_SHOT)
+
+
+## Holds the old number while a ceremony covers it, so the count is seen.
+static func _after_ceremony(label: Label, before: float, value: float, pattern: String) -> void:
+	await label.get_tree().process_frame
+	while is_instance_valid(label) and CeremonyDirector.main != null:
+		if not CeremonyDirector.main.busy():
+			break
+		label.text = pattern % Kit.num(before)
+		await CeremonyDirector.main.finished
+	if is_instance_valid(label) and label.is_inside_tree():
+		Feel.count_up(label, before, value, pattern)
+		Feel.punch(label)
+
+
+## A Ui.stat row whose number counts across rebuilds.
+static func stat(
+	owner: Object, key: String, mark: String, title: String, value: float, shape: String = "%s"
+) -> HBoxContainer:
+	var row: HBoxContainer = Ui.stat(mark, title, "")
+	count(owner, key, Ui.text_of(row), value, shape)
+	return row
+
+
+## Remembers numbers for as long as this game runs, for totals that grow between visits.
+static func memory() -> Object:
+	return Game.sim
+
+
+## Punches `node` when `mark` differs from what it showed before the rebuild.
+static func notice(owner: Object, key: String, node: Control, mark: String) -> void:
+	var seen: Dictionary = owner.get_meta("marks", {})
+	var before: String = str(seen.get(key, mark))
+	seen[key] = mark
+	owner.set_meta("marks", seen)
+	if before != mark:
+		node.ready.connect(func() -> void: Feel.punch(node, 1.3, 0.35), CONNECT_ONE_SHOT)
 
 
 ## Turns a two-slot string such as "%s of %s" into a pattern with one open slot.
@@ -142,12 +174,14 @@ static func pattern(key: String, rest: String, second: bool = false) -> String:
 
 
 ## A bar that eases from the value it showed before the rebuild.
-static func bar(owner: Object, key: String, kind: String, ratio: float) -> ProgressBarFancy:
+static func bar(
+	owner: Object, key: String, kind: String, ratio: float, height: float = 0.0
+) -> ProgressBarFancy:
 	var seen: Dictionary = owner.get_meta("counts", {})
 	var before: float = float(seen.get(key, ratio))
 	seen[key] = ratio
 	owner.set_meta("counts", seen)
-	var node: ProgressBarFancy = Ui.bar(kind, before)
+	var node: ProgressBarFancy = Ui.bar(kind, before, height)
 	node.show_ratio(ratio)
 	return node
 

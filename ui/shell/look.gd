@@ -200,9 +200,17 @@ static func my_seal(extent: float) -> SealStamp:
 
 
 static func stat_text(stat: String, value: float) -> String:
-	var shown: String = Kit.num(snappedf(absf(value), 0.1))
-	if stat in ["qi_gain", "cooldown"]:
-		shown = Ui.t("ui.pct", Kit.num(snappedf(absf(value) * 100.0, 0.1)))
+	return stat_shape(stat, value) % Kit.num(stat_number(stat, value))
+
+
+static func stat_number(stat: String, value: float) -> float:
+	return snappedf(absf(value) * (100.0 if stat in ["qi_gain", "cooldown"] else 1.0), 0.1)
+
+
+## stat_text with an open %s where the number goes.
+static func stat_shape(stat: String, value: float) -> String:
+	var shown: String = Ui.t("ui.pct", "%s") if stat in ["qi_gain", "cooldown"] else "%s"
+	shown = shown.replace("%", "%%").replace("%%s", "%s")
 	return "%s %s%s" % [Ui.t("stat." + stat), "-" if value < 0.0 else "+", shown]
 
 
@@ -225,12 +233,17 @@ static func hero(art_node: Control, lines: Array) -> HBoxContainer:
 	return Kit.row([art_node, box], 32)
 
 
-static func toxicity(now: float, next: float = -1.0) -> VBoxContainer:
-	var shown: String = Kit.num(roundf(now))
+static func toxicity(now: float, next: float = -1.0, owner: Object = null) -> VBoxContainer:
+	var shape: String = "%s"
 	if next >= 0.0:
-		shown = Ui.t("ui.from_to", [shown, Kit.num(roundf(next))])
-	var bar: ProgressBarFancy = Ui.bar("BarHP", now / 100.0)
-	return Kit.col([Ui.stat("debuff", Ui.t("ui.toxicity"), shown, "cinnabar-text"), bar], 8)
+		shape = Crest.pattern("ui.from_to", Kit.num(roundf(next)))
+	var row: HBoxContainer = Ui.stat(
+		"debuff", Ui.t("ui.toxicity"), shape % Kit.num(roundf(now)), "cinnabar-text"
+	)
+	if owner == null:
+		return Kit.col([row, Ui.bar("BarHP", now / 100.0)], 8)
+	Crest.count(owner, "tox", Ui.text_of(row), roundf(now), shape)
+	return Kit.col([row, Crest.bar(owner, "tox_bar", "BarHP", now / 100.0)], 8)
 
 
 ## Non-interactive framed glyph.
