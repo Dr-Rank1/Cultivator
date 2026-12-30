@@ -22,7 +22,17 @@ const REQUIRED: Array[String] = [
 	"SheetPanel",
 	"RowCard",
 ]
-const SCANNED: Array[String] = ["res://ui/kit", "res://ui/gallery"]
+const SCANNED: Array[String] = [
+	"res://ui/kit",
+	"res://ui/gallery",
+	"res://ui/shell",
+	"res://ui/home",
+	"res://ui/items",
+	"res://ui/world",
+	"res://ui/meta",
+	"res://ui/combat",
+	"res://ui/ceremony",
+]
 
 
 func test_project_theme_has_every_variation() -> void:
@@ -77,6 +87,19 @@ func test_only_the_kit_makes_raw_controls() -> void:
 			var text: String = FileAccess.get_file_as_string(path)
 			assert_null(raw.search(text), path + " makes a raw control")
 			assert_null(literal.search(text), path + " hard-codes a color or style")
+
+
+func test_every_literal_key_is_translated() -> void:
+	var key: RegEx = RegEx.create_from_string('"(ui\\.[a-z0-9_]*[a-z0-9])"')
+	var used: Array[String] = []
+	for folder: String in SCANNED:
+		for path: String in _files(folder, ".gd"):
+			for hit: RegExMatch in key.search_all(FileAccess.get_file_as_string(path)):
+				if not used.has(hit.get_string(1)):
+					used.append(hit.get_string(1))
+	assert_gt(used.size(), 200)
+	var missing: Array[String] = Game.catalog.missing_from(used)
+	assert_eq(missing.size(), 0, str(missing))
 
 
 func test_gallery_tree_passes_lint() -> void:

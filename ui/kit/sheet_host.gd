@@ -13,6 +13,7 @@ var _drag: float = 0.0
 
 func _ready() -> void:
 	Kit.fill(self)
+	z_index = 10
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	main = self
 

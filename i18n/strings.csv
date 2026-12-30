@@ -808,11 +808,11 @@ mandate.event_once,Finish an encounter
 mandate.guard_once,Guard in a fight
 tut.meditate,Qi gathers while you sit. Watch the number rise.
 hint.meditate,Sit and gather qi.
-tut.breath,Tap Breathe when the ring is bright.
+tut.breath,Tap Meditate, then Breathe as the ring closes.
 hint.breath,Time the breath with the ring.
 tut.breakthrough,When qi is full, Break Through.
 hint.breakthrough,Spend full qi to break through.
-tut.fight,Open Training Grounds and win a duel.
+tut.fight,Open Adventure and win a hunt.
 hint.fight,A duel teaches Guard and timing.
 tut.guard,Hold Guard when the foe winds up.
 hint.guard,Guard cuts the coming hit.
@@ -1683,3 +1683,239 @@ goal.build,Build up your %s
 goal.hunt,Hunt the %s to learn its technique
 goal.meditate,Meditate to gather qi
 error.use_sim,That action is unavailable right now.
+ui.stage_peak,Peak
+ui.stage_n,Stage %s
+ui.t_s,%ss
+ui.t_ms,%sm %ss
+ui.t_hm,%sh %sm
+ui.days_n,%s days
+ui.pct,%s%%
+stat.atk,Attack
+stat.hp,Health
+stat.qi_gain,Qi gain
+stat.cooldown,Cooldown
+item.insight,Insight
+item.contribution,Contribution
+item.dao_insight,Dao Insight
+item.qi,Qi
+ui.unlocked,Unlocked
+ui.found,Found
+ui.seclusion_done,Your seclusion is complete.
+ui.ach_earned,Achievement earned
+ui.rank_n,Rank %s
+ui.rank_passed,You overtook %s
+ui.rankings,Heavenly Rankings
+ui.ascended,The ninth step of the mortal path is yours
+ui.broke_through,The heavens yield. You have broken through
+ui.qi_rate,Qi gathering
+ui.plus_years,+%s years
+ui.wounded_body,The storm threw you back a stage and left you injured.
+ui.failed_body,The storm scattered some of your qi and Insight.
+ui.reborn,A New Turn of the Wheel
+ui.reborn_body,This life ends. What you understood remains.
+ui.tech_learned,Technique Learned
+ui.welcome,Welcome Back
+ui.away_for,You were away for %s
+ui.fled_body,You live to fight another day.
+ui.defeat_body,Train, gather better gear, and return.
+ui.profile,Profile
+ui.pills,Pills
+ui.chest,Reward chest
+ui.need_gate,Need gate pill
+ui.heavens_short,Sealed heavens
+ui.meditate,Meditate
+ui.per_s,%s / s
+ui.breath_hint,Tap as the rings meet
+ui.breath_gain,+%s · x%s
+ui.new_life_btn,New Life
+ui.begin_short,Begin
+ui.recovered,Save restored from backup
+ui.new_life_warn,This erases your current life and all Dao Insight. To keep your progress, reincarnate from the Dao tab instead.
+ui.reroll_n,Reroll root (%s left)
+ui.root_n,%s Spirit Root
+ui.origin_hint,Unlock this origin in the Dao Tree.
+ui.choose,Choose
+tip.1,Cast techniques in generating order to build resonance: wood, fire, earth, metal, water.
+tip.2,Tap Guard just before a hit lands to parry and stagger the foe.
+tip.3,Dodge slips past single strikes. Hold Guard against area attacks.
+tip.4,Some beasts teach their technique when defeated.
+tip.5,Pills build toxicity. Let it fade before taking more.
+tip.6,A failed tribulation still leaves Tribulation Insight for the next attempt.
+ui.from_to,%s → %s
+ui.filter_gear,Gear
+ui.to_map,Go exploring
+ui.equip_best,Equip best
+ui.sort_rarity,Sort by rarity
+ui.brew_more,Brew more
+ui.find_more,Find more
+ui.pill_hurt,The pill's poison injured you.
+ui.sell_ask,Sell the whole stack for %s stones?
+ui.sell_short,Sell
+ui.compare,Compared with what you wear
+ui.forge,Forge
+ui.dismantle_ask,This destroys the artifact and returns a little spirit dust and iron ore.
+ui.no_inlays,Upgrade this artifact to open an inlay slot.
+ui.free,Free at your forge
+ui.upgrade_hint,Raises its grade and strengthens every bonus.
+ui.upgraded,Upgraded
+ui.brew_n,Brew %s
+ui.find_n,Find %s
+ui.resonance_hint,Cast in order for resonance: Wood → Fire → Earth → Metal → Water
+ui.learned,Learned
+ui.remove,Remove
+ui.carry,Carry
+ui.gifts,Heavenly Gifts
+ui.seclusion_body,Close the door and cultivate faster, even while away. Years pass quicker inside.
+ui.seclude,Enter seclusion
+ui.injured_hint,Injured. A healing pill will mend you
+ui.no_pills,You carry nothing to use right now.
+ui.gifts_body,One chest for each realm you reach. What you see is exactly what you get.
+ui.reach,Reach %s
+ui.open_gift,Open gift
+ui.earn_stones,Hunts, gathering, and caches on the map yield spirit stones. You can also sell spare goods or finish mandates.
+ui.earn_insight,Encounters on the road grant Insight. Enough of it can stand in for a gate pill.
+ui.mandates_short,Mandates
+ui.wander_body,Your cultivator hunts and gathers on their own while you sit. Each trip costs a little lifespan.
+ui.wander_start,Start wandering
+ui.wander_stop,Stop wandering
+ui.regions,Regions
+ui.prev,Previous
+ui.next,Next
+ui.opens_at,Opens at %s
+ui.trips_n,Trips made: %s
+ui.explore_n,Explore %s
+kind.hunt,Hunt
+kind.boss,Boss
+kind.gather,Gathering
+kind.treasure,Treasure
+kind.event,Encounter
+kind.gather_body,Gather herbs and rare plants.
+kind.treasure_body,Search a hidden cache for treasure.
+kind.event_body,Meet someone on the road. Encounters grant Insight.
+ui.may_find,You may find
+ui.may_learn,Win to learn this technique
+ui.rests_for,Recovers in %s
+ui.fight,Fight
+ui.go,Go
+ui.under_way,Already under construction
+ui.max_rank,Highest rank reached
+ui.harvest_all,Harvest all
+ui.upgrade_n,Upgrade %s
+ui.build_n,Build %s
+ui.queue_idle,No construction under way. Tap a building.
+ui.queued_n,(+%s queued)
+ui.rank_of,Rank %s of %s
+ui.now,Now
+ui.next_rank,Next rank
+ui.built_in,Finished in %s
+ui.plant,Plant
+gain.pct,+%s%% qi gain
+gain.plots,%s plots
+gain.mastery,%s mastery per hour
+gain.slots,%s brew slots
+gain.refine,%s stones per refine
+ui.join_n,Join %s
+mission_kind.hunt,Hunt
+mission_kind.deliver,Delivery
+mission_kind.escort,Escort
+ui.start,Start
+ui.new_missions,New missions
+ui.take_mission,Take a mission
+ui.learn_n,Learn %s
+ui.mission_done,Mission complete
+ui.leave_ask,Leaving costs a fifth of your stones and all of your contribution and rank.
+ui.feats,Feats
+ui.ranks_short,Ranks
+ui.rebirth_short,Rebirth
+ui.find_star,Find a star
+ui.respec_ask,Clear every inscription and get all Dao Insight back?
+ui.dao_earn,Dao Insight comes from reincarnating, which opens at Core Formation. The higher you climb first, the more you earn.
+ui.mandate_chest,Mandate Chest
+ui.mandate_hint,Each finished mandate fills the chest. Missing a day costs nothing.
+ui.open_chest,Open chest
+ui.rebirth_body,End this life and begin again. Dao Insight, inscriptions, achievements, titles, and the codex stay with you.
+ui.rebirth_ask,This life ends now. Your realm, items, and stones will be left behind.
+ui.realm,Realm
+ui.spar,Spar
+ui.unknown,Undiscovered
+ui.found_in,Found in %s
+codex.techniques,Techniques
+codex.enemies,Bestiary
+codex.herbs,Herbs
+codex.artifacts,Artifacts
+codex.events,Encounters
+codex.hint_techniques,Learn techniques from foes, sects, and new realms
+codex.hint_enemies,Defeat this foe to record it
+codex.hint_herbs,Gather this herb to record it
+codex.hint_artifacts,Find this artifact to record it
+codex.hint_events,Live through this encounter to record it
+ui.near_me,Near me
+ui.the_summit,The summit
+ui.climb,Cultivate to climb
+ui.rival,Rival
+ui.titles,Titles
+ui.worn,Worn
+ui.wear,Wear
+ui.earn_feat,Earn: %s
+ui.tilt,Tilt parallax
+ui.chinese_units,Count in wan and yi
+ui.sound,Sound
+ui.quality,Effects quality
+quality_fx.low,Low
+quality_fx.medium,Medium
+quality_fx.high,High
+ui.comfort,Comfort
+ui.save_data,Save data
+ui.delete_ask,This erases your save, including every past life and inscription.
+ui.import_ask,Replace your current save with the one on the clipboard?
+ui.spar_n,Spar with %s
+ui.tech_cooling,Still recovering
+ui.tech_no_qi,Not enough qi
+ui.dodge,Dodge
+ui.perfect_parry,Perfect parry!
+ui.dodged,Dodged
+ui.guarded,Guarded
+ui.parry_now,Parry!
+ui.guarding,Guarding
+ui.auto_off,Auto off
+ui.boss_intro,A mighty foe bars the way
+move.single,Strike
+move.area,Sweep
+move.status,Hex
+move.heal,Healing
+move.shield,Shielding
+move.resource,Draining qi
+move.dispel,Cleansing
+move.damage,Strike
+ui.band,%s–%s%%
+ui.toward,Toward %s
+ui.held_n,Held: %s
+ui.held_none,None held
+ui.struck,Struck!
+ui.wave_n,Wave %s of %s
+ui.trial_hint,Tap a lit lane when its ring turns gold.
+ui.heart_hint,Answer the Heart Demon. Faltering makes the last act harder.
+ui.absorb_hint2,Hold, then release when the rings meet.
+ui.heart_ok,Your heart holds firm
+ui.heart_bad,Your heart wavers
+ui.no_retreat,There is no retreat from the sky
+ui.ev_technique,Technique
+ui.ev_item,Item
+ui.ev_choose,Choose how to answer
+ui.realm_taken,Damage taken
+ui.realm_heal,Rest healing
+ui.realm_where,Tier %s · Floor %s of %s
+ui.realm_pitch,Climb floor by floor, gather relics, and defeat the guardian at the top.
+ui.realm_payout,Clearing pays
+ui.realm_clear_first,Clear tier %s first
+ui.floor_combat,A guardian bars the way.
+ui.floor_elite,A powerful foe waits here.
+ui.floor_boss,The master of this realm.
+ui.floor_rest,Recover health before climbing on.
+ui.floor_treasure,Realm marks and a little rest.
+ui.floor_merchant,Trade realm marks for a relic.
+ui.floor_event,Gain Insight, or trade health for marks.
+ui.realm_abandon_body,You keep only part of what you found.
+ui.realm_root,Matches your root
+ui.realm_held,Relics held
+ui.realm_take,Take relic

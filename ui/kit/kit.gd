@@ -148,7 +148,7 @@ static func pad(child: Control, side: int = 32, top: int = 0, bottom: int = 0) -
 
 
 static func scroll(child: Control) -> ScrollContainer:
-	var node: ScrollContainer = ScrollContainer.new()
+	var node: ScrollContainer = KineticScroll.new()
 	node.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	node.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	node.size_flags_vertical = Control.SIZE_EXPAND_FILL

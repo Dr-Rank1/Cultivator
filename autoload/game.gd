@@ -190,7 +190,7 @@ func _restore_tribulation() -> void:
 
 
 func _tick_tribulation(delta: float) -> void:
-	if tribulation == null:
+	if tribulation == null or combat_paused:
 		return
 	var ticks: int = _tribulation_pipeline.consume(delta)
 	for _i: int in ticks:
@@ -252,6 +252,8 @@ func _drain_events() -> void:
 		return
 	var drained: Array[SimEvent] = sim.events.drain()
 	for event: SimEvent in drained:
+		if event.kind == "offline_applied" and bool(event.payload.get("show", false)):
+			GameSession.welcome = event.payload
 		EventBus.sim_event.emit(event)
 
 

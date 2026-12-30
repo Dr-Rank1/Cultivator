@@ -51,4 +51,10 @@ if ($elapsed -gt 20) {
     Write-Host "scripts/test exceeded the 20 s budget"
     if ($code -eq 0) { exit 1 }
 }
+
+# Walking every live screen compiles the whole UI, so it runs after the timed suite.
+Write-Host "scripts/test: walking every screen"
+& $GodotExe --headless --path $RepoRoot -s addons/gut/gut_cmdln.gd -gdir=res://tests/walk -gexit
+if ($LASTEXITCODE -ne 0) { $code = $LASTEXITCODE }
+Write-Host "scripts/test walk finished with exit $LASTEXITCODE"
 exit $code

@@ -3,6 +3,8 @@ extends RefCounted
 
 ## Save import, fresh start, and mandate day refresh for the Game autoload.
 
+static var welcome: Dictionary = {}
+
 
 static func import_save(text: String) -> bool:
 	var loaded: Variant = Save.import_text(text)
@@ -20,6 +22,7 @@ static func begin_fresh() -> void:
 	Game.sim = GameSim.new(rng, clock, Game.content)
 	Game.sim.prepare_new_life()
 	Game.did_load_save = false
+	welcome = {}
 	Game.combat = null
 	Game.tribulation = null
 
