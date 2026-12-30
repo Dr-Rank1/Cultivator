@@ -103,6 +103,7 @@ static func _fill(sheet: LiveSheet) -> void:
 		)
 	)
 	sheet.add(Kit.label("%s %s" % [Ui.t("ui.version"), Game.version_text], "LabelCaption", true))
+	DebugHooks.attach("sheet", sheet.body, Nav.shell)
 	sheet.act(Ui.primary(Ui.t("ui.continue"), Nav.close))
 
 
