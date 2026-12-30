@@ -17,13 +17,15 @@ Prompt 16 is in progress. CPH2375 is connected. Some device rows now have eviden
 - [x] Back order is implemented: close the top sheet, then Cultivate, then confirm exit. `quit_on_go_back` is false. Covered by `tests/test_back_nav.gd`.
 - [x] The same back order on CPH2375: Settings closed, Adventure returned to Cultivate, Cultivate asked before leaving, combat paused, and the combat result closed.
 - [x] Home and return on CPH2375 kept process 17779 and the same life: Body Tempering Stage 10, Qi 18.82K.
+- [x] On 30 Dec, Home and return kept process 13713 and the defeat screen from the Mist Sovereign fight.
 - [x] Audio focus on CPH2375: the game OpenSL player was started in the foreground, paused after Home, and started again after return. Process 19674 stayed alive.
 - [ ] Call interruption on a phone.
+- [x] A shell notification on CPH2375 left process 13713 in the foreground on Cultivate. That is not a phone call.
 
 ## Performance and battery
 - [x] Idle screens cap at 30 fps and combat at 60 fps. Idle screens also request low-processor mode.
 - [ ] A 30-minute idle drain on a phone. USB debugging keeps CPH2375 charging, so drain was not measured.
-- [x] Cold start on CPH2375 after lazy screen creation: five samples from process start to `OnGodotMainLoopStarted` were 2.78, 3.17, 2.77, 2.69, and 2.70 s. After the accessibility build, the first launch was 3.69 s, then 3.17, 2.78, 2.71, and 2.76 s. Samples over 3 s remain.
+- [x] Cold start on CPH2375 after lazy screen creation: five samples from process start to `OnGodotMainLoopStarted` were 2.78, 3.17, 2.77, 2.69, and 2.70 s. After the accessibility build, the first launch was 3.69 s, then 3.17, 2.78, 2.71, and 2.76 s. On 30 Dec the game was missing from the phone and was reinstalled. The first launch was 4.67 s, then 2.67, 2.70, 2.66, and 2.70 s. After the combat build, four cold starts were 2.80, 2.75, 2.75, and 2.67 s. Samples over 3 s remain.
 - [x] meminfo on CPH2375: TOTAL PSS 251062 KB after launch, under 350 MB. Graphics about 75 MB.
 - [x] Combat frame times on CPH2375 from SurfaceFlinger while Brook Crab was visible: p50 16.64 ms and 16.50 ms, p90 20.59 ms and 19.12 ms. A few frames exceeded 33 ms. Cultivate idle p50 was 33.36 ms.
 - [x] Installed debug APK is 99,025,925 bytes, under the 120 MB install budget. Duplicate jpg art and the style board are excluded from the Android export.

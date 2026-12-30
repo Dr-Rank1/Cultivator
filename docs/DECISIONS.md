@@ -166,5 +166,11 @@
 - `dumpsys battery unplug` made the phone report USB power off, but the battery status stayed full. That is not a drain measurement, so the 30-minute idle drain stays open.
 - Nearly full storage was not tested on the phone. Filling the user's device is not an acceptable check. Save writes already keep the previous file when a rename fails, and `tests/test_save.gd` covers that.
 
+## 2026-12-30: Combat look and phone reinstall
+- Combat portraits were 160 px and stacked, so the cultivator painting read as a hall crop. They are now 280x360 and side by side, with the full painting kept in frame.
+- Brook Crab and the other early hunts used intent ids with no English string, so the telegraph printed `intent.strike`. The content validator now requires an `intent.*` key for every enemy intent.
+- The phone package was missing on 30 Dec. Reinstalling the debug APK did not restore the earlier life. Look checks after that used a new life.
+- A Google APIs x86_64 system image was downloaded to D: for a second screen size. It is not on C:, and the emulator has not finished a boot yet.
+
 
 

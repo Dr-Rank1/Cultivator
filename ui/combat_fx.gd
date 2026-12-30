@@ -2,6 +2,9 @@ extends Control
 
 ## Hit feedback: damage numbers, ink splash, slash, and optional shake.
 
+const PORTRAIT_W: float = 280.0
+const PORTRAIT_H: float = 360.0
+
 var _slash: ColorRect
 var _slash_mat: ShaderMaterial
 var _shake_left: float = 0.0
@@ -15,8 +18,8 @@ func setup(host: Control) -> void:
 	_host = host
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_foe = _add_portrait(Vector2(0.50, 0.28))
-	_you = _add_portrait(Vector2(0.50, 0.72))
+	_foe = _add_portrait(Vector2(0.28, 0.48))
+	_you = _add_portrait(Vector2(0.72, 0.48))
 	set_fighters("mist_fox")
 	_slash = ColorRect.new()
 	_slash.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -126,17 +129,17 @@ func set_fighters(enemy_id: String) -> void:
 func _add_portrait(anchor: Vector2) -> TextureRect:
 	var body: TextureRect = TextureRect.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.custom_minimum_size = Vector2(160, 160)
+	body.custom_minimum_size = Vector2(PORTRAIT_W, PORTRAIT_H)
 	body.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	body.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	body.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	body.anchor_left = anchor.x
 	body.anchor_right = anchor.x
 	body.anchor_top = anchor.y
 	body.anchor_bottom = anchor.y
-	body.offset_left = -80
-	body.offset_right = 80
-	body.offset_top = -80
-	body.offset_bottom = 80
+	body.offset_left = -PORTRAIT_W * 0.5
+	body.offset_right = PORTRAIT_W * 0.5
+	body.offset_top = -PORTRAIT_H * 0.5
+	body.offset_bottom = PORTRAIT_H * 0.5
 	add_child(body)
 	return body
 

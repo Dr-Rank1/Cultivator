@@ -178,6 +178,11 @@ intent.drown,Drown
 intent.cleave,Cleave
 intent.sunder_roar,Sunder Roar
 intent.execute,Execute
+intent.strike,Strike
+intent.stagger,Stagger
+intent.burn,Burn
+intent.chill,Chill
+intent.entangle,Entangle
 realm.body_tempering,Body Tempering
 realm.qi_condensation,Qi Condensation
 realm.foundation,Foundation Establishment

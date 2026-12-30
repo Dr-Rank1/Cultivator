@@ -1,13 +1,14 @@
 # Status
 
 ## Phase
-Prompt 15 is still open: 42 portraits remain, and the phone look still needs approval. Prompt 16 has phone audio-pause, cold-start, frame-time, and monkey evidence. Some cold starts are still over 3 s.
+Prompt 15 is still open: 42 portraits remain, and the phone look still needs approval. Prompt 16 has more phone evidence. Some cold starts are still over 3 s.
 
 ## What changed
-- Buttons, labels, the name field, and the breath ring now publish their visible text as accessibility names.
-- On CPH2375, game audio paused when Home was pressed and started again when the game returned. A call interruption is still unchecked.
-- After the accessibility build, four later cold starts were 3.17, 2.78, 2.71, and 2.76 s. The first launch after install was 3.69 s.
-- A phone accessibility dump still showed no control names. TalkBack could not be switched on from adb.
+- Combat portraits are larger and sit side by side, so the crab and the cultivator read on the phone.
+- Five combat intents that printed their raw keys now have English strings. HP, Qi, and Resonance use a paper outline on the wash.
+- The phone had been uninstalled. The debug APK was reinstalled, and the previous phone life was gone. A new life was started for the look check.
+- After that reinstall, the first launch was 4.67 s. Four later cold starts were 2.67, 2.70, 2.66, and 2.70 s. After the combat build, four cold starts were 2.80, 2.75, 2.75, and 2.67 s.
+- Home and return kept the same process. A posted notification left the game in the foreground.
 - The installed debug APK is 99,025,925 bytes.
 
 ## Next 3 tasks
@@ -16,8 +17,8 @@ Prompt 15 is still open: 42 portraits remain, and the phone look still needs app
 3. Prompt 17: signed AAB, target SDK 36, and release evidence.
 
 ## Known issues
-- Image generation is failing, so later-region enemies and bosses still show the mist fox portrait.
-- One of five cold starts on the debug build was 3.17 s, just over the 3 s budget.
+- Image generation is failing, so later-region enemies and bosses still show the mist fox portrait. Mist Sovereign on CPH2375 showed that fox.
+- The first launch after the 30 Dec reinstall was 4.67 s. Later samples stayed under 3 s.
 - `dumpsys gfxinfo` reported no frames after a reset on this Oppo. SurfaceFlinger frame times are the combat evidence.
 - Cave and sect banners are darker and more photographic than the mountain wash behind them.
 - CPH2375 refuses `wm size`, and no emulator is installed, so the second monkey screen size is still open.

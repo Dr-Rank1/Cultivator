@@ -143,6 +143,14 @@ func _validate_enemies(db: ContentDB, i18n_keys: Dictionary, errors: Array[Strin
 		var intents: Variant = enemy.get("intents", [])
 		if typeof(intents) != TYPE_ARRAY or (intents as Array).is_empty():
 			errors.append("enemy %s missing intents" % enemy_id)
+		elif typeof(intents) == TYPE_ARRAY:
+			for item: Variant in intents as Array:
+				if typeof(item) != TYPE_DICTIONARY:
+					continue
+				var intent_id: String = str((item as Dictionary).get("id", ""))
+				var intent_key: String = "intent.%s" % intent_id
+				if intent_id.is_empty() or not i18n_keys.has(intent_key):
+					errors.append("enemy %s missing i18n %s" % [enemy_id, intent_key])
 	if regular != 60:
 		errors.append("expected 60 regular enemies")
 	if bosses != 10:

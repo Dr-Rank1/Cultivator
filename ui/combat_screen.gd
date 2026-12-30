@@ -62,7 +62,7 @@ func _ready() -> void:
 	column.add_child(_telegraph)
 	column.add_child(InkTheme.label(tr("ui.combat_hint"), Settings.font_size(28), InkTheme.INK))
 	_field = Control.new()
-	_field.custom_minimum_size = Vector2(0, 280)
+	_field.custom_minimum_size = Vector2(0, 380)
 	_field.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_field.gui_input.connect(_fx_field_input)
 	column.add_child(_field)
@@ -71,10 +71,13 @@ func _ready() -> void:
 	_field.add_child(_fx)
 	_fx.call("setup", self)
 	_player_hp = InkTheme.label("", Settings.font_size(32), InkTheme.INK)
+	_wash_label(_player_hp)
 	column.add_child(_player_hp)
 	_player_qi = InkTheme.label("", Settings.font_size(32), InkTheme.INK)
+	_wash_label(_player_qi)
 	column.add_child(_player_qi)
 	_resonance = InkTheme.label("", Settings.font_size(32), InkTheme.INK)
+	_wash_label(_resonance)
 	column.add_child(_resonance)
 	_techs = GridContainer.new()
 	_techs.columns = 2
@@ -286,3 +289,8 @@ func begin_fight() -> void:
 	_prev_enemy_hp = -1.0
 	_panels.call("hide_all")
 	refresh()
+
+
+func _wash_label(label: Label) -> void:
+	label.add_theme_color_override("font_outline_color", InkTheme.PAPER)
+	label.add_theme_constant_override("outline_size", 8)
