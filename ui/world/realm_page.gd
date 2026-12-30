@@ -4,13 +4,6 @@ const ACTS: Dictionary = {
 	"rest": ["ui.secret_rest", "realm_rest"],
 	"treasure": ["ui.secret_treasure", "realm_treasure"],
 }
-const STATS: Dictionary = {
-	"atk": "ui.realm_atk",
-	"hp": "ui.realm_hp",
-	"cooldown": "ui.realm_cd",
-	"taken": "ui.realm_taken",
-	"heal": "ui.realm_heal",
-}
 
 var _tier: int = 0
 var _relic: String = ""
@@ -83,11 +76,19 @@ func _column() -> VBoxContainer:
 
 func _lobby() -> void:
 	var col: VBoxContainer = _column()
-
-	col.add_child(Ui.center(SealStamp.new(Look.glyph("heaven"), "azure", 240)))
-	col.add_child(Kit.panel("PanelLacquer", Kit.label(tr("ui.realm_pitch"), "LabelBody", true)))
-	col.add_child(Kit.label(tr("ui.realm_payout"), "LabelHeading", true))
-	col.add_child(Look.rewards(RealmInfo.payout(db())))
+	col.add_child(RealmLook.crest("heaven", "azure", "azure-text", 280))
+	var offer: VBoxContainer = (
+		Kit
+		. col(
+			[
+				Kit.label(tr("ui.realm_pitch"), "LabelBody", true),
+				Kit.label(tr("ui.realm_payout"), "LabelHeading", true),
+				Look.rewards(RealmInfo.payout(db())),
+			],
+			16
+		)
+	)
+	col.add_child(Kit.panel("PanelLacquer", offer))
 	var tiers: HBoxContainer = Kit.row([], 16, true)
 	for tier: int in RealmInfo.TIERS:
 		var chip: FeelButton = Kit.filter(
@@ -131,7 +132,7 @@ func _map() -> void:
 	route.fog = false
 	_stage.add_child(route)
 	for i: int in floors.size():
-		route.points.append(_spot(i, floors.size()))
+		route.points.append(RealmLook.spot(i, floors.size()))
 	route.reveal(float(at) / maxf(floors.size() - 1, 1.0))
 	for i: int in floors.size():
 		var kind: String = str(floors[i]["kind"])
@@ -162,15 +163,6 @@ func _map() -> void:
 	row.body.add_child(quit)
 	foot.add_child(row)
 	_actions(now)
-
-
-## Three floors to a row, snaking upward.
-func _spot(i: int, total: int) -> Vector2:
-	var row: int = floori(i / 3.0)
-	var rows: int = ceili(total / 3.0)
-	var col: int = i % 3 if row % 2 == 0 else 2 - i % 3
-	var k: float = float(row) / maxf(rows - 1, 1.0)
-	return Vector2(0.18 + 0.32 * col, lerpf(0.88, 0.12, k) - 0.03 * (i % 3))
 
 
 func _glyph(kind: String) -> String:
@@ -225,13 +217,10 @@ func _offers() -> void:
 	var ids: Array[String] = RealmInfo.offers(st())
 	if not ids.has(_relic):
 		_relic = ids[0] if not ids.is_empty() else ""
-	col.add_child(Kit.label(tr("ui.secret_pick"), "LabelHeading", true))
-	var have: Dictionary = RealmInfo.totals(st(), db())
-	if not have.is_empty():
-		col.add_child(_chips(have))
+	col.add_child(Ui.scrim(tr("ui.secret_pick"), "LabelHeading"))
 	for id: String in ids:
-		var row: RewardRow = RewardRow.new(_relic_art(id), Look.named(db().relics, id))
-		var chips: HFlowContainer = _chips(RealmInfo.relic(db(), id))
+		var row: RewardRow = RewardRow.new(RealmLook.relic(id), Look.named(db().relics, id))
+		var chips: HFlowContainer = RealmLook.chips(RealmInfo.relic(db(), id))
 		chips.alignment = FlowContainer.ALIGNMENT_BEGIN
 		if RealmInfo.matches_root(st(), db(), id):
 			chips.add_child(Kit.chip(tr("ui.realm_root"), "sparkle", "Gold"))
@@ -242,9 +231,11 @@ func _offers() -> void:
 	if not owned.is_empty():
 		var held: HFlowContainer = Kit.flow([], 8)
 		for id: String in owned:
-			held.add_child(_relic_art(id, 96))
-		col.add_child(Ui.note(tr("ui.realm_held"), true))
-		col.add_child(held)
+			held.add_child(RealmLook.relic(id, 96))
+		var have: HFlowContainer = RealmLook.chips(RealmInfo.totals(st(), db()))
+		col.add_child(
+			Kit.panel("RowCard", Kit.col([Ui.note(tr("ui.realm_held"), true), held, have]))
+		)
 	foot.add_child(Ui.primary(tr("ui.realm_take"), _do.bind("realm_pick", {"relic_id": _relic})))
 
 
@@ -253,47 +244,25 @@ func _pick(id: String) -> void:
 	refresh()
 
 
-func _relic_art(id: String, extent: float = 128) -> RarityFrame:
-	var element: String = str(db().relics.get(id, {}).get("element", ""))
-	var art: RarityFrame = Look.emblem("el_" + element, "spirit", extent)
-	art.art_node.self_modulate = Tokens.element(element)
-	return art
-
-
-func _chips(deltas: Dictionary) -> HFlowContainer:
-	var box: HFlowContainer = Kit.flow([], 8)
-	for stat: String in deltas:
-		var v: float = deltas[stat]
-		var text: String = (
-			"%s %s%s"
-			% [
-				tr(STATS[stat]),
-				"+" if v > 0.0 else "-",
-				Kit.tr_f("ui.pct", JourneyText.pct(absf(v)))
-			]
-		)
-		box.add_child(Kit.delta(text, RealmInfo.good(stat, v)))
-	return box
-
-
 func _summary(run: Dictionary) -> void:
 	var col: VBoxContainer = _column()
 	var won: bool = bool(run.get("cleared", false))
-
 	col.add_child(
-		Ui.center(
-			SealStamp.new(Look.glyph("win" if won else "lose"), "red" if won else "azure", 280)
+		(
+			RealmLook.crest("win", "red", "gold", 400)
+			if won
+			else RealmLook.crest("lose", "azure", "text-muted", 400)
 		)
 	)
-	col.add_child(
-		Kit.label(tr("ui.secret_cleared" if won else "ui.secret_failed"), "LabelTitle", true)
-	)
+	var title: String = tr("ui.secret_cleared" if won else "ui.secret_failed")
+	var box: VBoxContainer = Kit.col([Kit.label(title, "LabelTitle", true)], 24)
 	var items: Dictionary = LifeInfo.loot_items(run)
 	for id: String in LifeInfo.loot_taught(run):
 		items[id] = 1.0
 	if not items.is_empty():
-		col.add_child(Look.rewards(items))
-	col.add_child(Ui.note("%s %d" % [tr("ui.secret_seed"), int(run.get("seed", 0))], true))
+		box.add_child(Look.rewards(items, 160))
+	box.add_child(Ui.note("%s %d" % [tr("ui.secret_seed"), int(run.get("seed", 0))], true))
+	col.add_child(Kit.panel("PanelLacquer", box))
 	foot.add_child(Ui.primary(tr("ui.continue"), _do.bind("realm_close", {})))
 	foot.add_child(
 		Ui.button(
