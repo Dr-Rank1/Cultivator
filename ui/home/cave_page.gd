@@ -15,6 +15,7 @@ func build() -> void:
 	move_child(get_child(-1), 2)
 	_ranks = st().cave_ranks.duplicate()
 	_field = Ui.area()
+	_field.resized.connect(_spread)
 	body.add_child(_field)
 	if not Feel.calm() and Tokens.budget("layers") > 0:
 		for i: int in 2:
@@ -57,6 +58,7 @@ func fill() -> void:
 		_spot(id)
 		if CaveFlow.rank_of(s, id) > int(_ranks.get(id, 0)):
 			_bounce.call_deferred(_spots[id], id)
+	_spread()
 	_ranks = s.cave_ranks.duplicate()
 	var act: FeelButton
 	var best: String = HallInfo.suggest(s, db())
@@ -75,6 +77,23 @@ func fill() -> void:
 	else:
 		act = Ui.primary(tr("ui.alchemy"), Nav.go.bind("alchemy", ""))
 	foot.add_child(Kit.pad(act, 80))
+
+
+## Grows the buildings on tall screens, where the rows would otherwise drift apart.
+func _spread() -> void:
+	var k: float = clampf(_field.size.y / Look.tune("cave_field"), 1.0, Look.tune("cave_grow"))
+	for id: String in _spots:
+		var look: Array = Look.of("cave", id, [])
+		var node: Control = _spots[id]
+		var at: Vector2 = Vector2(lerpf(look[2], 0.5, (k - 1.0) * 0.4), look[3])
+		Kit.pin(node, at, Vector2(380, 340) * k)
+		for child: Control in node.get_children():
+			var at_in: Vector2 = Vector2(child.anchor_left, child.anchor_top)
+			if child is PanelContainer or child is RedDot or child.anchor_right != at_in.x:
+				continue
+			if not child.has_meta("box"):
+				child.set_meta("box", Vector2(child.offset_right, child.offset_bottom) * 2.0)
+			Kit.pin(child, at_in, (child.get_meta("box") as Vector2) * k)
 
 
 func _spot(id: String) -> void:

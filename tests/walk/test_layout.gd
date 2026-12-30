@@ -206,3 +206,24 @@ func test_codex_total_counts_between_visits() -> void:
 	if moving != null:
 		assert_eq(moving.text, Crest.of(Codex.count(s, Game.content, "enemies"), ids.size()))
 	Nav.go("cultivate")
+
+
+func test_tall_screens_grow_the_cave_and_sect_crest() -> void:
+	var sizes: Array[float] = []
+	for height: int in [1920, 2400]:
+		_view.size = Vector2i(1080, height)
+		Nav.go("cave")
+		await wait_process_frames(6)
+		var spots: Dictionary = (shell.get("page") as Page).get("_spots")
+		var left: Rect2 = (spots["library"] as Control).get_global_rect()
+		var right: Rect2 = (spots["alchemy_furnace"] as Control).get_global_rect()
+		assert_false(left.intersects(right))
+		sizes.append(left.size.y)
+		Nav.go("sect")
+		await wait_process_frames(6)
+		var crest: Control = (shell.get("page") as Page).find_child("Crest", true, false)
+		sizes.append((crest.get_child(-1) as Control).size.y)
+		Nav.go("cultivate")
+	_view.size = Vector2i(1080, 1920)
+	assert_gt(sizes[2], sizes[0])
+	assert_gt(sizes[3], sizes[1])

@@ -271,7 +271,9 @@
     "crest_sky": 90,
     "plain_motes": 10,
     "title_logo": 760,
-    "crest_grow": 640
+    "crest_grow": 640,
+    "cave_field": 1150,
+    "cave_grow": 1.25
   },
   "status": {"burn": "el_fire", "entangle": "el_wood", "chill": "el_water", "stagger": "lightning", "sunder": "injury"},
   "kinds": {},

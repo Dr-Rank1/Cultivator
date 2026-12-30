@@ -65,6 +65,27 @@ static func stage(
 	return node
 
 
+## Lets a stage fill spare height, growing its contents up to `most` pixels.
+static func grow(node: Control, most: float) -> Control:
+	var side: float = node.custom_minimum_size.y
+	node.name = "Crest"
+	node.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var sizes: Array[Vector2] = []
+	for child: Control in node.get_children():
+		sizes.append(Vector2(child.offset_right - child.offset_left, 0.0))
+	node.resized.connect(
+		func() -> void:
+			var k: float = clampf(node.size.y, side, most) / side
+			for i: int in sizes.size():
+				var now: float = sizes[i].x * k
+				Kit.pin(node.get_child(i), MID, Vector2(now, now))
+				var seal: SealStamp = node.get_child(i) as SealStamp
+				if seal != null:
+					Kit.fill(seal.get_child(0), now * 0.2)
+	)
+	return node
+
+
 static func glyph(
 	mark: String, side_px: float, tone: String = "gold", ratio: float = -1.0
 ) -> Control:

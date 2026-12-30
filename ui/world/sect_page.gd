@@ -78,8 +78,7 @@ func _face(id: String, extent: float) -> Control:
 func _preview() -> void:
 	_head.add_child(Kit.label(tr("ui.sect_preview"), "LabelTitle", true))
 	var mark: SealStamp = SealStamp.new(Look.of("sects", _pick, [])[2], "red", 120)
-	var crest: Control = Crest.stage(mark, 240, Tokens.c("gold"), 0.5)
-	crest.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var crest: Control = Crest.grow(Crest.stage(mark, 240, Tokens.c("gold"), 0.5), 560.0)
 	list.add_child(crest)
 	(list.get_parent() as Control).size_flags_vertical = Control.SIZE_EXPAND_FILL
 	for id: String in db().sects:
