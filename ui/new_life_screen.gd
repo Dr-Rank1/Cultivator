@@ -78,10 +78,17 @@ func _ready() -> void:
 	var begin: Button = InkTheme.button(tr("ui.begin"))
 	begin.pressed.connect(_on_begin)
 	_col.add_child(begin)
-	_panel.modulate.a = 0.0
-	var tween: Tween = create_tween()
-	tween.tween_property(_panel, "modulate:a", 1.0, 0.55)
+	_fade_in(0.0, 0.55)
 	refresh()
+
+
+func _fade_in(from_alpha: float, seconds: float) -> void:
+	if Settings.reduced_motion:
+		_panel.modulate.a = 1.0
+		return
+	_panel.modulate.a = from_alpha
+	var tween: Tween = create_tween()
+	tween.tween_property(_panel, "modulate:a", 1.0, seconds)
 
 
 func refresh() -> void:
@@ -145,9 +152,7 @@ func _on_reroll() -> void:
 	var result: SimResult = Game.send(SimCommand.new("reroll_root"))
 	_error.text = "" if result.ok else tr(result.error_key)
 	refresh()
-	_panel.modulate.a = 0.2
-	var tween: Tween = create_tween()
-	tween.tween_property(_panel, "modulate:a", 1.0, 0.4)
+	_fade_in(0.2, 0.4)
 
 
 func _on_origin(origin_id: String) -> void:

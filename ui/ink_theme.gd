@@ -24,8 +24,18 @@ static var _display_font: Font
 
 static func ui_font() -> Font:
 	if _ui_font == null and ResourceLoader.exists("res://assets/fonts/SourceSans3-Regular.ttf"):
-		_ui_font = load("res://assets/fonts/SourceSans3-Regular.ttf") as Font
+		_ui_font = _weighted("res://assets/fonts/SourceSans3-Regular.ttf", 400)
 	return _ui_font
+
+
+## Both bundled fonts are variable and default to their lightest weight.
+static func _weighted(path: String, weight: int) -> Font:
+	var font: FontVariation = FontVariation.new()
+	font.base_font = load(path) as Font
+	font.variation_opentype = {
+		TextServerManager.get_primary_interface().name_to_tag("wght"): weight
+	}
+	return font
 
 
 static func display_font() -> Font:
@@ -33,7 +43,7 @@ static func display_font() -> Font:
 		_display_font == null
 		and ResourceLoader.exists("res://assets/fonts/CormorantGaramond-SemiBold.ttf")
 	):
-		_display_font = load("res://assets/fonts/CormorantGaramond-SemiBold.ttf") as Font
+		_display_font = _weighted("res://assets/fonts/CormorantGaramond-SemiBold.ttf", 600)
 	return _display_font
 
 
@@ -78,10 +88,24 @@ static func label(text: String, size: int, color: Color, display: bool = false) 
 	node.set_meta("base_font", size)
 	node.add_theme_font_size_override("font_size", Settings.font_size(size))
 	node.add_theme_color_override("font_color", color)
+	if color.get_luminance() < 0.5:
+		node.add_theme_color_override("font_outline_color", Color(PAPER, 0.85))
+		node.add_theme_constant_override("outline_size", 8)
 	var font: Font = display_font() if display else ui_font()
 	if font != null:
 		node.add_theme_font_override("font", font)
 	return node
+
+
+## Keeps ink text readable over dark or busy art.
+static func back_with_paper(node: Label) -> void:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = Color(PAPER, 0.88)
+	box.set_corner_radius_all(16)
+	box.set_content_margin_all(6)
+	box.content_margin_left = 20
+	box.content_margin_right = 20
+	node.add_theme_stylebox_override("normal", box)
 
 
 static func element_color(element: String) -> Color:
@@ -150,7 +174,7 @@ static func night_button(text: String) -> Button:
 	var node: Button = button(text)
 	var idle: StyleBoxFlat = _button_box(PAPER)
 	var pressed: StyleBoxFlat = _button_box(GOLD)
-	var disabled: StyleBoxFlat = _button_box(Color(MIST.r, MIST.g, MIST.b, 0.45))
+	var disabled: StyleBoxFlat = _button_box(Color(MIST, 0.8))
 	node.add_theme_stylebox_override("normal", idle)
 	node.add_theme_stylebox_override("hover", idle)
 	node.add_theme_stylebox_override("pressed", pressed)
@@ -236,8 +260,8 @@ static func sync_access(root: Node) -> void:
 		field.accessibility_name = field.text if field.text != "" else field.placeholder_text
 	elif root is RichTextLabel:
 		(root as RichTextLabel).accessibility_name = (root as RichTextLabel).get_parsed_text()
-	for child: Node in root.get_children():
-		sync_access(child)
+	for i: int in root.get_child_count():
+		sync_access(root.get_child(i))
 
 
 static func _line_box() -> StyleBoxFlat:

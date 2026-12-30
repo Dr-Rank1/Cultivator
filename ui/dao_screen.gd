@@ -115,6 +115,9 @@ func _add_tree(state: GameState) -> void:
 
 func _add_mandates(state: GameState) -> void:
 	_body.add_child(InkTheme.label(tr("ui.mandates"), 36, InkTheme.INK, true))
+	var today: String = LocaleText.date(str(state.mandates.get("day", "")))
+	if today != "":
+		_body.add_child(InkTheme.label(today, 32, InkTheme.INK_SOFT))
 	var ids: Variant = state.mandates.get("ids", [])
 	if typeof(ids) != TYPE_ARRAY:
 		return

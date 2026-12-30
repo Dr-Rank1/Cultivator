@@ -213,7 +213,7 @@ func _tick_tribulation(delta: float) -> void:
 		if tribulation == null or tribulation.state.outcome != "ongoing":
 			return
 		tribulation.tick()
-	if tribulation != null:
+	if tribulation != null and ticks > 0:
 		sim.state.tribulation = tribulation.state.to_dict()
 
 
@@ -258,6 +258,8 @@ func _grant_loot(item_id: String, amount: float) -> void:
 
 
 func _drain_events() -> void:
+	if sim.events.size() == 0:
+		return
 	var drained: Array[SimEvent] = sim.events.drain()
 	for event: SimEvent in drained:
 		EventBus.sim_event.emit(event)

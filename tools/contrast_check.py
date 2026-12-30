@@ -42,6 +42,12 @@ def main() -> None:
     print(f"ink_on_combat_wash {wash_ratio:.2f}:1")
     if wash_ratio < 4.5:
         failed = True
+    # 88% paper backing over pure black, the worst case behind combat and tribulation labels.
+    backing = tuple(int(part * 0.88) for part in paper)
+    backing_ratio = contrast((0x1C, 0x1A, 0x17), backing)
+    print(f"ink_on_paper_backing_worst {backing_ratio:.2f}:1")
+    if backing_ratio < 4.5:
+        failed = True
     if failed:
         raise SystemExit("contrast below 4.5:1")
 

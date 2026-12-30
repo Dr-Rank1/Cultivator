@@ -15,7 +15,7 @@ static func run_one(
 		"use_pill": bool(loadout.get("use_pill", false)),
 		"use_talisman": bool(loadout.get("use_talisman", false)),
 		"use_artifact": bool(loadout.get("use_artifact", false)),
-		"timing_assist": false,
+		"timing_assist": bool(loadout.get("timing_assist", false)),
 	}
 	sim.start(realm_id, prep)
 	var guard: int = 0

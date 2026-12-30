@@ -15,10 +15,8 @@ func _ready() -> void:
 	_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_column.add_theme_constant_override("separation", 10)
 	add_child(_column)
-	_column.add_child(InkTheme.label(tr("ui.training"), Settings.font_size(48), InkTheme.INK, true))
-	_column.add_child(
-		InkTheme.label(tr("ui.training_body"), Settings.font_size(32), InkTheme.INK_SOFT)
-	)
+	_column.add_child(InkTheme.label(tr("ui.training"), 48, InkTheme.INK, true))
+	_column.add_child(InkTheme.label(tr("ui.training_body"), 32, InkTheme.INK_SOFT))
 	var ids: Array[String] = []
 	for enemy_id: String in Game.content.enemies.keys():
 		ids.append(enemy_id)

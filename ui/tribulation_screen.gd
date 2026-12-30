@@ -41,21 +41,18 @@ func _ready() -> void:
 	add_child(_fx)
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 36)
-	margin.add_theme_constant_override("margin_bottom", 24)
 	add_child(margin)
+	ShellChrome.apply_safe_area(self, margin)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
 	margin.add_child(column)
-	_dao = InkTheme.label("", Settings.font_size(36), InkTheme.INK, true)
+	_dao = InkTheme.label("", 36, InkTheme.INK, true)
 	column.add_child(_dao)
-	_meta = InkTheme.label("", Settings.font_size(32), InkTheme.INK)
+	_meta = InkTheme.label("", 32, InkTheme.INK)
 	column.add_child(_meta)
 	_shield = InkTheme.bar(InkTheme.GOLD)
 	column.add_child(_shield)
-	_hint = InkTheme.label(tr("ui.tribulation_hint"), Settings.font_size(28), InkTheme.INK)
+	_hint = InkTheme.label(tr("ui.tribulation_hint"), 32, InkTheme.INK)
 	column.add_child(_hint)
 	var lane_row: HBoxContainer = HBoxContainer.new()
 	lane_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -65,18 +62,21 @@ func _ready() -> void:
 		var lane_label: String = "%s %s" % [tr("ui.lane"), NumberFormat.format(float(i + 1))]
 		var lane: Button = InkTheme.night_button(lane_label)
 		lane.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		lane.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lane.pressed.connect(_on_lane.bind(i))
 		lane_row.add_child(lane)
 		_lanes.append(lane)
 	_heart_box = VBoxContainer.new()
 	_heart_box.add_theme_constant_override("separation", 10)
 	column.add_child(_heart_box)
-	_heart_prompt = InkTheme.label("", Settings.font_size(32), InkTheme.INK)
+	_heart_prompt = InkTheme.label("", 32, InkTheme.INK)
 	_heart_box.add_child(_heart_prompt)
 	_choice_a = InkTheme.night_button("")
+	_choice_a.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_choice_a.pressed.connect(_on_choice.bind(0))
 	_heart_box.add_child(_choice_a)
 	_choice_b = InkTheme.night_button("")
+	_choice_b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_choice_b.pressed.connect(_on_choice.bind(1))
 	_heart_box.add_child(_choice_b)
 	_absorb_box = VBoxContainer.new()
@@ -93,13 +93,15 @@ func _ready() -> void:
 	_result = VBoxContainer.new()
 	_result.add_theme_constant_override("separation", 12)
 	column.add_child(_result)
-	_result_title = InkTheme.label("", Settings.font_size(48), InkTheme.INK, true)
+	_result_title = InkTheme.label("", 48, InkTheme.INK, true)
 	_result.add_child(_result_title)
-	_result_body = InkTheme.label("", Settings.font_size(32), InkTheme.INK)
+	_result_body = InkTheme.label("", 32, InkTheme.INK)
 	_result.add_child(_result_body)
 	var back: Button = InkTheme.night_button(tr("ui.return_prep"))
 	back.pressed.connect(_on_return)
 	_result.add_child(back)
+	for label: Label in [_dao, _meta, _hint, _heart_prompt, _result_title, _result_body]:
+		InkTheme.back_with_paper(label)
 
 
 func begin_trial() -> void:
@@ -154,6 +156,8 @@ func _refresh_lanes(state: TribulationState) -> void:
 			lane.modulate = InkTheme.GOLD if not guarded else InkTheme.JADE
 		else:
 			lane.modulate = InkTheme.MIST
+		var mark: String = ("◆ " if guarded else "▲ ") if struck else ""
+		lane.text = "%s%s %d" % [mark, tr("ui.lane"), i + 1]
 		lane.disabled = state.telegraph_left <= 0
 
 
@@ -176,14 +180,7 @@ func _refresh_absorb(state: TribulationState) -> void:
 	var beat: float = float(Game.tribulation.absorb_beat())
 	_beat.value = clampf(float(state.absorb_tick) / maxf(beat, 1.0), 0.0, 1.0)
 	_hint.visible = true
-	_hint.text = (
-		"%s  %s %s"
-		% [
-			tr("ui.absorb_hint"),
-			tr("ui.beat"),
-			NumberFormat.format(beat),
-		]
-	)
+	_hint.text = "%s  %s %s" % [tr("ui.absorb_hint"), tr("ui.beat"), NumberFormat.format(beat)]
 
 
 func _refresh_result(state: TribulationState) -> void:

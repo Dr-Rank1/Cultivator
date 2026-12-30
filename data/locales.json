@@ -1,0 +1,11 @@
+{
+  "default": "en",
+  "locales": {
+    "en": {
+      "plural_rule": "one_other",
+      "decimal_separator": ".",
+      "chinese_units": false,
+      "date_format": "{day} {month} {year}"
+    }
+  }
+}

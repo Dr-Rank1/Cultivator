@@ -12,6 +12,7 @@ var _host: Control
 var _foe: TextureRect
 var _you: TextureRect
 var _swipe_from: Vector2 = Vector2.ZERO
+var _shown_foe: String = ""
 
 
 func setup(host: Control) -> void:
@@ -21,6 +22,8 @@ func setup(host: Control) -> void:
 	_foe = _add_portrait(Vector2(0.28, 0.48))
 	_you = _add_portrait(Vector2(0.72, 0.48))
 	set_fighters("mist_fox")
+	resized.connect(_fit_portraits)
+	_fit_portraits()
 	_slash = ColorRect.new()
 	_slash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_slash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -34,6 +37,11 @@ func setup(host: Control) -> void:
 
 func burst(at: Vector2, amount: float, element: String, overcome: bool, on_player: bool) -> void:
 	_spawn_number(at, amount, element, overcome)
+	if on_player:
+		Haptics.hit()
+	Audio.play_ui("hit")
+	if Settings.reduced_motion:
+		return
 	_spawn_blots(at, element)
 	_slash.visible = true
 	_slash_mat.set_shader_parameter("ink_color", InkTheme.element_color(element))
@@ -41,13 +49,8 @@ func burst(at: Vector2, amount: float, element: String, overcome: bool, on_playe
 	var tween: Tween = create_tween()
 	tween.tween_method(_set_slash, 0.0, 1.0, 0.16)
 	tween.tween_callback(func() -> void: _slash.visible = false)
-	if Settings.reduced_motion:
-		return
 	_shake_left = 0.12 if overcome else 0.08
 	Game.hit_stop_frames = 3 if overcome else 2
-	if on_player:
-		Haptics.hit()
-	Audio.play_ui("hit")
 
 
 func note_hits(
@@ -120,6 +123,9 @@ func handle_field_input(event: InputEvent) -> void:
 
 
 func set_fighters(enemy_id: String) -> void:
+	if enemy_id == _shown_foe:
+		return
+	_shown_foe = enemy_id
 	if _foe != null:
 		_foe.texture = ArtCatalog.portrait(enemy_id)
 	if _you != null:
@@ -129,7 +135,6 @@ func set_fighters(enemy_id: String) -> void:
 func _add_portrait(anchor: Vector2) -> TextureRect:
 	var body: TextureRect = TextureRect.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.custom_minimum_size = Vector2(PORTRAIT_W, PORTRAIT_H)
 	body.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	body.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	body.anchor_left = anchor.x
@@ -138,10 +143,16 @@ func _add_portrait(anchor: Vector2) -> TextureRect:
 	body.anchor_bottom = anchor.y
 	body.offset_left = -PORTRAIT_W * 0.5
 	body.offset_right = PORTRAIT_W * 0.5
-	body.offset_top = -PORTRAIT_H * 0.5
-	body.offset_bottom = PORTRAIT_H * 0.5
 	add_child(body)
 	return body
+
+
+## Shrinks portraits with the field so large text never pushes buttons off screen.
+func _fit_portraits() -> void:
+	var height: float = minf(PORTRAIT_H, size.y * 0.95)
+	for body: TextureRect in [_foe, _you]:
+		body.offset_top = -height * 0.5
+		body.offset_bottom = height * 0.5
 
 
 func _spawn_blots(at: Vector2, element: String) -> void:
@@ -164,9 +175,13 @@ func _spawn_number(at: Vector2, amount: float, element: String, overcome: bool) 
 		InkTheme.element_color(element)
 	)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var edge: Color = InkTheme.INK if element == "metal" else InkTheme.PAPER
+	label.add_theme_color_override("font_outline_color", edge)
+	label.add_theme_constant_override("outline_size", 8)
 	label.position = at
 	add_child(label)
 	var tween: Tween = create_tween()
-	tween.tween_property(label, "position", at + Vector2(0, -48), 0.45)
+	var rise: Vector2 = Vector2.ZERO if Settings.reduced_motion else Vector2(0, -48)
+	tween.tween_property(label, "position", at + rise, 0.45)
 	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.45)
 	tween.tween_callback(label.queue_free)

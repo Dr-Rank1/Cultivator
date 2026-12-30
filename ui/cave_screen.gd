@@ -49,12 +49,16 @@ func refresh() -> void:
 
 
 func _make_stamp(state: GameState) -> String:
+	var timers: String = ""
+	for job: Dictionary in state.cave_queue:
+		timers += "%s%d|" % [str(job.get("id", "")), ceili(float(job.get("left_s", 0.0)))]
+	for plot: Dictionary in state.garden_plots:
+		timers += "%s%d|" % [str(plot.get("herb", "")), ceili(float(plot.get("left_s", 0.0)))]
 	return (
-		"%s|%s|%s|%s"
+		"%s|%s|%s"
 		% [
 			str(state.cave_ranks),
-			str(state.cave_queue),
-			str(state.garden_plots),
+			timers,
 			NumberFormat.format(state.stones),
 		]
 	)
@@ -97,7 +101,7 @@ func _add_garden(state: GameState) -> void:
 		if herb == "":
 			line += "  %s" % tr("ui.cave_idle")
 		elif left > 0.0:
-			line += "  %s" % NumberFormat.format(left)
+			line += "  %s" % LocaleText.countdown(left)
 		else:
 			line += "  %s" % tr("ui.cave_ready")
 		_body.add_child(InkTheme.label(line, 32, InkTheme.INK))
@@ -121,7 +125,7 @@ func _queue_text(state: GameState) -> String:
 		% [
 			tr("ui.cave_building"),
 			tr(str(building.get("name_key", ""))),
-			NumberFormat.format(float(job.get("left_s", 0.0))),
+			LocaleText.countdown(float(job.get("left_s", 0.0))),
 		]
 	)
 

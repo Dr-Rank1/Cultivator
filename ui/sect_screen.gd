@@ -97,7 +97,7 @@ func _make_stamp(state: GameState) -> String:
 			NumberFormat.format(state.contribution),
 			str(state.sect_board),
 			state.sect_mission,
-			NumberFormat.format(state.sect_mission_left_s),
+			str(ceili(state.sect_mission_left_s)),
 			str(state.known_techniques.size()),
 		]
 	)
@@ -112,7 +112,7 @@ func _add_board(state: GameState) -> void:
 		)
 		if str(active.get("kind", "")) == "escort":
 			_body.add_child(
-				InkTheme.label(NumberFormat.format(state.sect_mission_left_s), 32, InkTheme.INK)
+				InkTheme.label(LocaleText.countdown(state.sect_mission_left_s), 32, InkTheme.INK)
 			)
 			var claim: Button = InkTheme.button(tr("ui.mission_claim"))
 			claim.pressed.connect(_on_claim)

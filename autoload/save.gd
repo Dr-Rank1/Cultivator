@@ -11,9 +11,11 @@ var _elapsed: float = 0.0
 
 func _ready() -> void:
 	store = SaveStore.new(DiskSaveFs.new(), SAVE_DIR)
-	var content: ContentDB = ContentDB.new()
-	content.load_from_dir()
-	autosave_seconds = content.tuning_float("autosave_seconds", 30.0)
+	var tuning: Variant = JSON.parse_string(
+		FileAccess.get_file_as_string("res://data/tuning/core.json")
+	)
+	if typeof(tuning) == TYPE_DICTIONARY:
+		autosave_seconds = float((tuning as Dictionary).get("autosave_seconds", 30.0))
 
 
 func write_state(state: GameState) -> bool:

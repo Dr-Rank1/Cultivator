@@ -144,7 +144,9 @@ func refresh() -> void:
 		if sealed == "ui.seclusion_locked"
 		else (tr(sealed) if sealed != "" else tr("ui.seclusion"))
 	)
-	var pulse: float = 1.0 + 0.04 * sin(state.breath_phase * TAU)
+	var pulse: float = (
+		1.0 if Settings.reduced_motion else 1.0 + 0.04 * sin(state.breath_phase * TAU)
+	)
 	_orb.scale = Vector2(pulse, pulse)
 
 

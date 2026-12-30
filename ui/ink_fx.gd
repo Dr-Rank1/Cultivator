@@ -18,9 +18,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var lively: bool = Settings.fx_high and not Settings.reduced_motion and is_visible_in_tree()
+	var lively: bool = Settings.fx_high and not Settings.reduced_motion
 	visible = lively
-	if not lively:
+	if not lively or not is_visible_in_tree():
 		return
 	_drift = fmod(_drift + delta * 0.03, 1.0)
 	var mist_mat: ShaderMaterial = _mist.material as ShaderMaterial

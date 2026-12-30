@@ -40,7 +40,9 @@ static func explore_kind(sim: GameSim, content: ContentDB, kind: String) -> SimR
 	return sim.apply_command(SimCommand.new("explore_node", {"node_id": node_id}))
 
 
-static func fight(sim: GameSim, content: ContentDB, policy: String, seed_value: int) -> bool:
+static func fight(
+	sim: GameSim, content: ContentDB, policy: String, seed_value: int, assist: bool = false
+) -> bool:
 	var enemy_id: String = sim.state.pending_fight
 	if enemy_id == "":
 		return false
@@ -53,7 +55,7 @@ static func fight(sim: GameSim, content: ContentDB, policy: String, seed_value: 
 		loadout.append("basic_strike")
 	var rng: SimRng = SimRng.new(seed_value)
 	var combat: CombatSim = CombatSim.new(rng, content)
-	combat.start(enemy_id, loadout, sim.state.realm_id)
+	combat.start(enemy_id, loadout, sim.state.realm_id, assist)
 	ItemMods.apply_combat(combat, sim.state, content)
 	var guard: int = 0
 	while combat.state.outcome == "ongoing" and guard < 4000:
@@ -110,7 +112,12 @@ static func use_qi_pill(sim: GameSim) -> bool:
 
 
 static func tribulate(
-	sim: GameSim, content: ContentDB, policy: String, seed_value: int, prepared: bool
+	sim: GameSim,
+	content: ContentDB,
+	policy: String,
+	seed_value: int,
+	prepared: bool,
+	assist: bool = false
 ) -> String:
 	var block: String = TribulationPrep.block_key(sim.state, content)
 	if block != "":
@@ -120,7 +127,7 @@ static func tribulate(
 		"use_talisman": prepared,
 		"use_artifact": prepared,
 	}
-	var prep: Dictionary = TribulationPrep.build_prep(sim.state, loadout, false)
+	var prep: Dictionary = TribulationPrep.build_prep(sim.state, loadout, assist)
 	TribulationPrep.spend(sim.state, content, prep)
 	var rng: SimRng = SimRng.new(seed_value)
 	var trib: TribulationSim = TribulationSim.new(rng, content)

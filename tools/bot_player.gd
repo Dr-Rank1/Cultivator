@@ -25,6 +25,7 @@ var wins: int = 0
 var trib_tries: int = 0
 var trib_ascends: int = 0
 var stop_realm: String = "nascent_soul"
+var timing_assist: bool = false
 
 
 func _init(db: ContentDB, playstyle: String, seed_in: int) -> void:
@@ -196,7 +197,7 @@ func _seek_gate_pill() -> bool:
 func _attempt_tribulation() -> bool:
 	trib_tries += 1
 	var outcome: String = ACTIONS.tribulate(
-		sim, content, "manual_optimal", seed_value + int(elapsed_s), true
+		sim, content, "manual_optimal", seed_value + int(elapsed_s), true, timing_assist
 	)
 	if outcome == "ascend":
 		trib_ascends += 1
@@ -204,11 +205,7 @@ func _attempt_tribulation() -> bool:
 
 
 func _cultivate() -> void:
-	var taps: int = 1
-	if style == "efficient":
-		taps = 2
-	elif style == "casual" or style == "impatient":
-		taps = 2
+	var taps: int = 2 if style in ["efficient", "casual", "impatient"] else 1
 	for _i: int in taps:
 		sim.apply_command(SimCommand.new("breath_tap"))
 	if style == "efficient" and int(elapsed_s) % 600 == 0 and sim.seclusion_block_key() == "":
@@ -258,7 +255,7 @@ func _hunt() -> bool:
 func _resolve_fight() -> bool:
 	hunts += 1
 	var policy: String = "auto" if style != "efficient" else "manual_optimal"
-	var win: bool = ACTIONS.fight(sim, content, policy, seed_value + hunts)
+	var win: bool = ACTIONS.fight(sim, content, policy, seed_value + hunts, timing_assist)
 	if win:
 		wins += 1
 	return true

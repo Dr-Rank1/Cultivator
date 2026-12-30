@@ -2,6 +2,8 @@ extends Control
 
 ## Parallax banner. Drift stops when reduced motion or ink effects are off.
 
+const SPEEDS: Array[float] = [6.0, 12.0, 18.0]
+
 var art_id: String = "misty_woods"
 var _layers: Array[TextureRect] = []
 var _time: float = 0.0
@@ -31,6 +33,5 @@ func _process(delta: float) -> void:
 			layer.position.x = 0.0
 		return
 	_time += delta
-	var speeds: Array[float] = [6.0, 12.0, 18.0]
 	for i: int in _layers.size():
-		_layers[i].position.x = sin(_time * 0.15 * float(i + 1)) * speeds[i]
+		_layers[i].position.x = sin(_time * 0.15 * float(i + 1)) * SPEEDS[i]

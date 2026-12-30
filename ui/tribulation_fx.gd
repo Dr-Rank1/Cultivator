@@ -34,6 +34,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
 	_time += delta * _slow
 	var view: Vector2 = size
 	if view.x <= 1.0:

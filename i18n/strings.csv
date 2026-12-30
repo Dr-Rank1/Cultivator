@@ -1456,3 +1456,17 @@ event.shen_return,Shen Returns
 enemy.azure_rival_blurb,A rival disciple of Azure Sword Pavilion.
 enemy.jade_rival_blurb,A rival disciple of Jade Furnace Hall.
 enemy.iron_rival_blurb,A rival disciple of Iron Mountain Body Hall.
+unit.second.one,second
+unit.second.other,seconds
+month.1,Jan
+month.2,Feb
+month.3,Mar
+month.4,Apr
+month.5,May
+month.6,Jun
+month.7,Jul
+month.8,Aug
+month.9,Sep
+month.10,Oct
+month.11,Nov
+month.12,Dec

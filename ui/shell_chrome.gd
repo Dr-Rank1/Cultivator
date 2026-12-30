@@ -143,13 +143,7 @@ static func offline_text() -> String:
 		"%s %s\n%s %s\n%s %s"
 		% [
 			TranslationServer.translate("ui.offline_away"),
-			(
-				"%s %s"
-				% [
-					NumberFormat.format(Game.offline_seconds),
-					TranslationServer.translate("ui.seconds"),
-				]
-			),
+			LocaleText.count("unit.second", roundf(Game.offline_seconds)),
 			TranslationServer.translate("ui.offline_qi"),
 			NumberFormat.format(Game.offline_qi),
 			TranslationServer.translate("ui.offline_age"),

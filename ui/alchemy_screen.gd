@@ -6,6 +6,7 @@ signal closed
 
 var _body: Label
 var _list: VBoxContainer
+var _error_key: String = ""
 
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _ready() -> void:
 
 func open() -> void:
 	visible = true
+	_error_key = ""
 	refresh()
 
 
@@ -47,10 +49,12 @@ func refresh() -> void:
 	var state: GameState = Game.sim.state
 	var furnace: String = tr("ui.furnace_idle")
 	if state.furnace_recipe != "":
-		furnace = ("%s %s" % [tr("ui.furnace_left"), NumberFormat.format(state.furnace_left_s)])
+		furnace = "%s %s" % [tr("ui.furnace_left"), LocaleText.countdown(state.furnace_left_s)]
+	if _error_key != "":
+		furnace = tr(_error_key)
 	_body.text = ("%s %s\n%s" % [tr("ui.toxicity"), NumberFormat.format(state.toxicity), furnace])
-	for child: Node in _list.get_children():
-		child.queue_free()
+	if _list.get_child_count() > 0:
+		return
 	for recipe_id: String in Game.content.recipes.keys():
 		var recipe: Dictionary = Game.content.recipes.get(recipe_id, {})
 		var button: Button = InkTheme.button(
@@ -62,9 +66,8 @@ func refresh() -> void:
 
 func _brew(recipe_id: String) -> void:
 	var result: SimResult = Game.send(SimCommand.new("brew", {"recipe_id": recipe_id}))
-	if not result.ok:
-		_body.text = tr(result.error_key)
-	else:
+	_error_key = "" if result.ok else result.error_key
+	if result.ok:
 		Audio.play_ui("furnace")
 	refresh()
 
