@@ -52,32 +52,37 @@ func test_content_counts_hold() -> void:
 	assert_eq(bosses, 10)
 
 
-func _auto_wins(content: ContentDB, enemy_id: String, loadout: Array[String], runs: int) -> int:
-	var realm_id: String = str((content.enemies[enemy_id] as Dictionary)["realm_id"])
-	var wins: int = 0
-	for n: int in runs:
-		var combat: CombatSim = CombatSim.new(SimRng.new(1 + n), content)
-		combat.start(enemy_id, loadout, realm_id)
-		while combat.state.outcome == "ongoing":
-			CombatPolicy.act(combat, "auto")
-			combat.tick()
-		if combat.state.outcome == "victory":
-			wins += 1
-	return wins
+func _rate(content: ContentDB, enemy_id: String, policy: String, prepared: bool) -> float:
+	var carried: Array[String] = DuelRunner.realm_loadout(content, enemy_id)
+	var runs: int = 10 if prepared else 20
+	var row: Dictionary = DuelRunner.run_many(content, enemy_id, carried, policy, runs, 1, prepared)
+	return float(row["win_rate"])
 
 
-func test_auto_battle_can_beat_earth_bosses() -> void:
+func test_later_bosses_fit_the_realm_loadout() -> void:
 	var content: ContentDB = ContentDB.new()
 	content.load_from_dir()
-	var loadout: Array[String] = Loadout.starters(content)
-	for enemy_id: String in ["iron_rival", "canyon_iron_tyrant", "frostpeak_remnant"]:
-		assert_between(_auto_wins(content, enemy_id, loadout, 20), 4, 14, enemy_id)
-	for enemy_id: String in ["iron_rival", "frostpeak_remnant"]:
-		var state: GameState = GameState.new()
-		state.realm_id = str((content.enemies[enemy_id] as Dictionary)["realm_id"])
-		Loadout.grant_realm(state, content)
-		var carried: Array[String] = Loadout.active(state, content)
-		assert_gte(_auto_wins(content, enemy_id, carried, 20), 4, enemy_id + " realm loadout")
+	assert_eq(DuelRunner.realm_loadout(content, "mist_sovereign"), Loadout.starters(content))
+	assert_eq(DuelRunner.realm_loadout(content, "rime_regent").size(), 7)
+	# One boss per realm, on a small sample. docs/BALANCE_LOG.md has all eleven over 300 runs.
+	for enemy_id: String in ["peak_tyrant", "iron_rival", "sunken_choir", "rime_regent"]:
+		assert_between(_rate(content, enemy_id, "manual_optimal", false), 0.25, 0.75, enemy_id)
+		assert_gte(_rate(content, enemy_id, "manual_optimal", true), 0.8, enemy_id)
+	assert_gte(_rate(content, "iron_rival", "auto", true), 0.4, "prepared auto-battle")
+
+
+func test_skilled_play_guards_basic_attacks_in_large_loadouts() -> void:
+	var content: ContentDB = ContentDB.new()
+	content.load_from_dir()
+	var combat: CombatSim = CombatSim.new(SimRng.new(1), content)
+	combat.start("iron_rival", DuelRunner.realm_loadout(content, "iron_rival"), "foundation")
+	combat.state.telegraph_left = 5
+	combat.state.enemy.basic_cd = 1
+	CombatPolicy.act(combat, "manual_optimal")
+	assert_true(combat.state.player.guarding)
+	combat.state.enemy.basic_cd = 6
+	CombatPolicy.act(combat, "manual_optimal")
+	assert_false(combat.state.player.guarding)
 
 
 func test_auto_battle_holds_the_chain_in_large_loadouts() -> void:

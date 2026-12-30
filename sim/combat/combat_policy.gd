@@ -28,10 +28,18 @@ static func _auto(sim: CombatSim) -> void:
 		sim.apply_command("guard_off")
 	if sim.state.player.guarding and sim.state.player.qi < 8.0:
 		return
-	if sim.state.player.loadout.size() >= sim.content().combat_int("auto_chain_min_loadout", 5):
+	_cast(sim)
+
+
+static func _cast(sim: CombatSim) -> void:
+	if _large(sim):
 		_hold_chain(sim)
 	else:
 		_cast_resonance(sim)
+
+
+static func _large(sim: CombatSim) -> bool:
+	return sim.state.player.loadout.size() >= sim.content().combat_int("auto_chain_min_loadout", 5)
 
 
 ## Large loadouts drain qi fast, so wait briefly for the next link of the chain.
@@ -67,11 +75,23 @@ static func _manual(sim: CombatSim) -> void:
 		sim.apply_command("parry")
 	elif targeting == "single" and left == 1 and sim.state.player.dodge_cd <= 0:
 		sim.apply_command("dodge")
-	if targeting == "area" and left > 0 and left <= 4:
+	if _large(sim):
+		_guard_basic(sim, left)
+	elif targeting == "area" and left > 0 and left <= 4:
 		sim.apply_command("guard_on")
 	elif left == 0 or targeting != "area":
 		sim.apply_command("guard_off")
-	_cast_resonance(sim)
+	_cast(sim)
+
+
+## Parries cover telegraphed moves, so Guard only meets a basic attack late in a wind-up.
+static func _guard_basic(sim: CombatSim, left: int) -> void:
+	var enemy: CombatActor = sim.state.enemy
+	var window: int = sim.content().combat_int("auto_guard_telegraph_ticks", 4)
+	if left > 0 and left <= window and enemy.basic_cd <= 1 and not enemy.staggered:
+		sim.apply_command("guard_on")
+	else:
+		sim.apply_command("guard_off")
 
 
 static func _cast_first_ready(sim: CombatSim) -> void:
