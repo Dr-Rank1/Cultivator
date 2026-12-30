@@ -37,7 +37,7 @@ func _ready() -> void:
 	Kit.fill(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	gui_input.connect(_on_input)
-	veil = Ui.veil(Tokens.c("ink-night", 0.88 if auto_close() else 0.94))
+	veil = Ui.veil(Tokens.c("ink-night", 0.96 if auto_close() else 0.97))
 	add_child(veil)
 	hero = Ui.area()
 	glow = Kit.glow(tone(0.55))
@@ -51,24 +51,34 @@ func _ready() -> void:
 	sub.visible = sub.text != ""
 	rewards = Kit.col([], 16)
 	action = Kit.primary(str(spec.get("action", tr("ui.continue"))), closed.emit)
-	var column: VBoxContainer = Kit.col([hero, title, sub, rewards, Kit.spacer(16)], 16)
+	hero.size_flags_stretch_ratio = 100.0
+	var column: VBoxContainer = Kit.col([Kit.spacer(), hero, title, sub, rewards, Kit.spacer()], 16)
 	if auto_close():
-		column.add_child(Kit.spacer(240))
 		action.free()
 		action = null
 	else:
-		column.add_child(Kit.pad(action, 120, 0, 64))
+		column.add_child(Kit.pad(action, 120, 16, 64))
 	var frame: Control = Kit.fill(Kit.pad(column, 48, 96, 48))
 	Ui.ignore(frame)
 	if action != null:
 		action.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(frame)
 	CeremonyLooks.build(self)
+	rewards.visible = rewards.get_child_count() > 0
+	hero.resized.connect(_fit)
 	for node: CanvasItem in [title, sub, rewards]:
 		node.modulate.a = 0.0
 	if action != null:
 		action.modulate.a = 0.0
 		action.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+## Caps the hero so the title sits close beneath it and the pair stays centered.
+func _fit() -> void:
+	var cap: float = Look.tune("hero_max")
+	if hero.size.y > cap + 8.0:
+		hero.custom_minimum_size.y = cap
+		hero.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
 func auto_close() -> bool:

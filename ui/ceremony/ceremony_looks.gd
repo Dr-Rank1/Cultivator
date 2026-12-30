@@ -122,9 +122,9 @@ static func _loot(s: CeremonyStage) -> void:
 		for id: String in items:
 			if Tokens.tier_rank(Look.tier(id)) > Tokens.tier_rank(Look.tier(best)):
 				best = id
-		var art: RarityFrame = Look.badge(best, float(items[best]), 320)
+		var art: RarityFrame = Look.badge(best, float(items[best]), 360)
 		art.set_tier(s.tier)
-		s.figure = _put(s, art, Vector2(320, 320))
+		s.figure = _put(s, art, Vector2(360, 360))
 		if s.sub.text == "":
 			s.sub.text = "%s · %s" % [Look.item_name(best), Ui.t("rarity." + s.tier)]
 			s.sub.visible = true
@@ -175,7 +175,7 @@ static func _rewards(s: CeremonyStage) -> void:
 			box.add_child(line)
 		s.rewards.add_child(Kit.panel("PanelLacquer", box))
 	var items: Dictionary = s.spec.get("items", {})
-	if not items.is_empty():
+	if not items.is_empty() and not (s.kind == "loot" and items.size() == 1):
 		var grid: HFlowContainer = Look.rewards(items, 144 if items.size() <= 10 else 112)
 		grid.name = "Items"
 		s.rewards.add_child(grid)

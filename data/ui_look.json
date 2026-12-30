@@ -251,6 +251,7 @@
     "minor_hold": 1.6,
     "banner_hold": 2.4,
     "ceremony_cap": 6.0,
+    "hero_max": 920,
     "route_draw": 0.9,
     "route_min": 760,
     "kinetic": 6.0,
