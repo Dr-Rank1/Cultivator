@@ -57,11 +57,12 @@ func build() -> void:
 		)
 	)
 	_field = Ui.area()
-	_field.custom_minimum_size.y = 1300
+	_field.custom_minimum_size.y = Look.tune("route_min")
+	_field.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var scroller: ScrollContainer = Kit.scroll(_field)
 	body.add_child(scroller)
 	_go = Ui.primary(tr("ui.explore"), _explore)
-	body.add_child(Kit.pad(_go, 100))
+	body.add_child(Kit.pad(_go, 100, 8, 8))
 	_wander = FeelButton.round_icon("wander", tr("ui.wander"), Nav.sheet.bind("wander", ""))
 	var realm: FeelButton = FeelButton.round_icon(
 		"realm", tr("ui.secret_realm"), Nav.go.bind("realm", "")
@@ -120,7 +121,7 @@ func show_region(id: String) -> void:
 
 func _add_node(id: String, at: Vector2) -> void:
 	var kind: String = str(db().nodes[id].get("kind", ""))
-	var side: float = 152.0 if kind == "boss" else 120.0
+	var side: float = 136.0 if kind == "boss" else 112.0
 	var title: String = Look.named(db().nodes, id)
 	var node: FeelButton = FeelButton.round_icon(
 		str(Look.of("nodes", kind)), title, _open.bind(id), side
@@ -140,7 +141,7 @@ func _center() -> void:
 	var scroller: KineticScroll = _field.get_parent()
 	var i: int = WorldInfo.nodes(db(), region).find(pick)
 	var y: float = _route.points[i].y if i >= 0 else 1.0
-	scroller.scroll_vertical = int(y * _field.custom_minimum_size.y - scroller.size.y * 0.5)
+	scroller.scroll_vertical = int(y * _field.size.y - scroller.size.y * 0.5)
 
 
 func signature() -> String:
@@ -170,7 +171,7 @@ func fill() -> void:
 		node.select(ids[i] == pick)
 		node.modulate.a = 1.0 if block == "" else 0.6
 		if ids[i] == pick:
-			Kit.pin(_glow, _route.points[i], Vector2(340, 340))
+			Kit.pin(_glow, _route.points[i], Vector2(300, 300))
 	if not open:
 		_go.say(tr("ui.explore"))
 		_go.block(why)
