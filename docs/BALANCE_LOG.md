@@ -150,3 +150,38 @@ The Secret Realm bot fought with the four starter techniques. Every Core Formati
 | 1 | 0.85 | 0.845 | 0.825 |
 | 2 | 0.60 | 0.620 | 0.550 |
 | 3 | 0.35 | 0.360 | 0.330 |
+
+## 2026-12-30: Later bosses tuned for the real loadout
+The eleven bosses and rivals after Body Tempering were tuned against the four starter techniques. They are now tuned against the techniques every player of that realm carries: the starters plus `cloud_slash`, `jade_tide` from Core Formation, and `rime_spear` at Nascent Soul. The player wears no artifacts.
+
+With five or more techniques, `manual_optimal` now casts like auto-battle and guards an enemy basic attack that lands in the last 6 ticks of a wind-up. The old casting was weaker than auto-battle against most of these bosses. Four-technique loadouts and `mist_sovereign` are unchanged.
+
+`jade_abyss_warden` and `rime_regent` wind up 1.4 times as long. 300 runs, seed 1. "Check" repeats the first attempt on seeds 10001-10300. Prepared means 1.3x HP and attack.
+
+| Boss | HP | Attack | First attempt | Check | Prepared | Auto | Prepared auto |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `peak_tyrant` | 184 to 266 | 13 to 11 | 0.51 | 0.51 | 1.00 | 0.23 | 0.97 |
+| `gale_roc` | 183 to 266 | 13 to 11 | 0.56 | 0.54 | 1.00 | 0.33 | 0.97 |
+| `azure_rival` | 271 to 432 | 13 to 11 | 0.56 | 0.54 | 1.00 | 0.30 | 0.97 |
+| `jade_rival` | 410 to 524 | 15 to 13 | 0.52 | 0.54 | 1.00 | 0.00 | 0.61 |
+| `iron_rival` | 669 to 726 | 13 to 17 | 0.51 | 0.54 | 1.00 | 0.00 | 0.76 |
+| `canyon_iron_tyrant` | 644 to 697 | 13 to 17 | 0.51 | 0.54 | 1.00 | 0.00 | 0.78 |
+| `blackwind_reaver` | 301 to 416 | 13 to 11 | 0.56 | 0.54 | 1.00 | 0.23 | 0.89 |
+| `jade_abyss_warden` | 736 to 971 | 13 | 0.53 | 0.54 | 1.00 | 0.00 | 0.72 |
+| `sunken_choir` | 741 to 971 | 13 | 0.47 | 0.44 | 1.00 | 0.00 | 0.39 |
+| `frostpeak_remnant` | 1519 to 1745 | 16 to 18 | 0.54 | 0.57 | 1.00 | 0.00 | 0.74 |
+| `rime_regent` | 1055 to 1443 | 20 | 0.53 | 0.52 | 1.00 | 0.00 | 1.00 |
+
+Outcomes are steep. A 5% change in boss HP can move the win rate by more than 0.4, and skilled play beats bosses about 11-19% tougher than auto-battle can. Changing attack, wind-ups, or move power did not close that gap for the water, fire, and earth bosses.
+
+Simulated lives that leave Wander on reach Core Formation with enough artifacts for 1.42x HP and 2.0x attack. With that gear, skilled play wins 1.00 of later boss fights from Foundation on. Lives without Wander carried almost no artifacts.
+
+All 60 regular enemies fall to skilled play with the realm loadout. Four efficient lives passed every contract.
+
+Secret Realm `boss_hp` went from 1.0 to 0.96 and the tier 2 multiplier from 1.32 to 1.33.
+
+| Tier | Target | Seeds 1-200 | Seeds 1000-1199 |
+| --- | --- | --- | --- |
+| 1 | 0.85 | 0.850 | 0.815 |
+| 2 | 0.60 | 0.650 | 0.545 |
+| 3 | 0.35 | 0.355 | 0.325 |

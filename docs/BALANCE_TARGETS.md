@@ -57,6 +57,8 @@ p_regular(R) >= 0.90
 p_boss_prep(R) >= 0.85
 ```
 
+After Body Tempering, bosses and rivals are measured with `manual_optimal` and the techniques every player of that realm carries, without artifacts. Preparation is `[T] prepared_stat_mult = 1.3` times HP and attack. `scripts/sim_duel <boss> --policy manual_optimal [--prepared]` measures one boss. Over 300 runs on 2026-12-30, the eleven later bosses measured 0.47-0.56 on the first attempt and 1.00 prepared.
+
 Prompt 6 also requires, for the first boss:
 - naive loadout loses at least 70% of 2000 runs
 - `manual_optimal` wins 40-60%
@@ -139,9 +141,9 @@ Measured as auto win-rate or time-to-kill against the same regular enemies, with
 Median Core Formation bot, 200 runs, seed 1, auto combat with the automatic Core Formation loadout, highest attack-plus-HP relic:
 
 ```
-tier 1 win_rate = 0.8450    median_s = 348.2    target 0.85, 300-480 s
-tier 2 win_rate = 0.6200    median_s = 349.2    target 0.60, 300-480 s
-tier 3 win_rate = 0.3600    median_s = 341.9    target 0.35, 300-480 s
+tier 1 win_rate = 0.8500    median_s = 347.9    target 0.85, 300-480 s
+tier 2 win_rate = 0.6500    median_s = 349.7    target 0.60, 300-480 s
+tier 3 win_rate = 0.3550    median_s = 340.5    target 0.35, 300-480 s
 ```
 
 `scripts/sim_realm` fails if a win rate misses its target by more than 0.12, or if median duration leaves 300-480 seconds.

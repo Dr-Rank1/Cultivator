@@ -316,3 +316,9 @@
 - `manual_optimal` keeps its old casting. It is a measuring stick for the boss contracts, so auto-battle can now edge past it against `frostpeak_remnant`.
 - The Secret Realm bot fights with the techniques every Core Formation player owns. Players with extra techniques or artifacts will clear more often than the bot.
 - Android builds leave out `assets/bg/` and the 31 enemy portraits, which only the old screens show. The files stay in the repo. `ArtCatalog.SPEAKERS` lists the portraits that ship, and `tests/test_release.gd` fails if a shown portrait is excluded.
+
+## 2026-12-30: Bosses tuned for the real loadout
+- Later bosses are tuned against the techniques every player of that realm owns, with no artifacts, the same reference the Secret Realm bot uses. Gear varies too much with Wander to pick one typical set, and tuning for full gear would shut out players who skip it.
+- With five or more techniques, `manual_optimal` holds the resonance chain and guards basic attacks late in a wind-up. This replaces the earlier choice to keep its old casting, which had fallen behind auto-battle. Guarding every basic attack would be stronger still, but no person plays that way.
+- Auto-battle rarely beats the water, fire, and earth bosses without preparation. The GDD treats boss duels as hand-played, and the auto-battle efficiency target covers regular enemies. Random swings in boss HP would have narrowed the gap, but they would make outcomes depend on luck.
+- `DuelRunner` fights at the enemy's realm. It used Body Tempering stats for every enemy, so `scripts/sim_duel` misreported later foes.

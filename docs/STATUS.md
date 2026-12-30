@@ -4,12 +4,12 @@
 The UI overhaul (UI-A to UI-K) is built and has been through four visual review rounds. `docs/UI_QA.md` holds the scores, and all 76 screens now clear the bar. The new interface has not run on a phone yet. Prompt 17 is complete, Prompt 18's launch kit is in `docs/launch/`, and monetization was skipped. Prompt 16 still lacks the 30-minute battery measurement, and Prompt 15 still lacks 42 portraits.
 
 ## What changed
+- The eleven bosses and rivals after Body Tempering are tuned for the techniques players of that realm carry. Skilled play wins 47-56% on the first attempt and every attempt when prepared.
 - A Secret Realm duel interrupted by closing the app resumes where it stopped, on the pause sheet.
-- With five or more techniques, auto-battle waits briefly for the next link of the resonance chain. Against the earth bosses with the automatic loadout it now wins 43-68%, up from 0-5%.
-- Secret Realms are tuned for the techniques a Core Formation player really carries. Clear rates are 0.85, 0.62, and 0.36.
+- With five or more techniques, auto-battle waits briefly for the next link of the resonance chain.
+- Secret Realms are tuned for the techniques a Core Formation player really carries. Clear rates are 0.85, 0.65, and 0.36.
 - The debug APK shrank from 110.6 MB to 56.1 MB because art that only the old screens use is left out of the build.
 - Breakthrough pills and Tribulation Insight now raise the real chance to ascend. Before, they changed only the estimate. The prepared rate is 0.79.
-- Auto-battle wins 34-44% of fights against the three earth bosses with the starter techniques, up from about 1%. Those bosses wind up more slowly.
 - 600 simulated lives, 200 per style, passed every balance contract. `scripts/sim_balance --jobs 4` runs lives in parallel, and map lookups are faster.
 - Forge stats, codex totals, mandates, achievements, titles, cave gains, and toxicity animate. Counters wait until a ceremony ends.
 - Cave buildings and the sect crest grow on tall screens.
@@ -34,7 +34,7 @@ The UI overhaul (UI-A to UI-K) is built and has been through four visual review 
 - Nothing in the game maps to the Immortal rarity tier yet.
 - Encounter choices, heart demon answers, and thunder lanes have no glowing primary action.
 - The latest balance check used 200 lives per style. The release checklist asks for 500 per style and a 2000-life soft-lock sweep.
-- Boss win rates are tuned with the four starter techniques. With the automatic loadout for their realm, skilled play wins nearly every boss fight outside the three earth bosses.
+- Boss outcomes swing sharply with small stat changes. Without artifacts, auto-battle almost never beats seven of the later bosses, and a player with a full set of artifacts wins nearly every boss fight from Foundation on.
 - 42 enemy portraits are missing. Duels now use silhouettes, so players no longer see the stand-in fox.
 - Godot 4.7.2 cannot expose controls to TalkBack.
 - `dumpsys gfxinfo` reported no frames after a reset on this Oppo. SurfaceFlinger frame times are the combat evidence.
