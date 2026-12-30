@@ -239,3 +239,8 @@
 - Secret Realm foes come from Foundation and Core Formation and are pulled toward one strength for the runner's realm. Seeds have at most six digits and are shown in full so players can replay them.
 - Core Formation stage costs rose 15% to keep the efficient bot clear of the 22.5 h floor for Nascent Soul. Earlier realms were already mid-band.
 - `ReachValidator` fails the content test when an item, artifact, enemy, recipe, or technique cannot be reached.
+
+## 2026-12-30: UI design draft
+- `docs/DESIGN.md` takes no lessons from the Game UI Database, whose terms prohibit use for AI asset generation.
+- The first home mockups were composed in code from existing art because image generation was failing. `docs/mockups/.gdignore` keeps them out of the game.
+- The optional stopgap overhaul (UI-Q) was skipped in favor of the full overhaul.

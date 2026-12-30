@@ -1,7 +1,7 @@
 # Status
 
 ## Phase
-Prompt 17 is complete: a signed release AAB builds from a clean clone and runs on the phone. Prompt 18's launch kit is in `docs/launch/`, and monetization was skipped. Prompt 16 is complete except the 30-minute battery measurement. Prompt 15 is still open: 42 portraits remain, and the phone look needs approval.
+Prompt 17 is complete: a signed release AAB builds from a clean clone and runs on the phone. Prompt 18's launch kit is in `docs/launch/`, and monetization was skipped. Prompt 16 is complete except the 30-minute battery measurement. Prompt 15 is still open: 42 portraits remain, and the phone look needs approval. The UI overhaul has started: `docs/DESIGN.md` and three home screen directions in `docs/mockups/` await approval.
 
 ## What changed
 - Every item, artifact, enemy, recipe, and technique can now be reached in play. Map nodes rotate enemies, show possible drops, and teach techniques.
@@ -11,9 +11,9 @@ Prompt 17 is complete: a signed release AAB builds from a clean clone and runs o
 - Secret Realm foes scale to the runner's realm, and players can leave a merchant or replay a seed.
 
 ## Next 3 tasks
-1. Back up the upload key (`docs/SIGNING.md`), then fill in the developer name, support email, and feedback link.
-2. Finish the remaining 42 enemy and boss portraits when image generation works, then get a phone look approval.
-3. Measure 30 minutes of idle battery drain with the cable unplugged, and give the build to 3 to 5 friends.
+1. Approve `docs/DESIGN.md` and pick a home screen direction, then mock up the other seven hero screens.
+2. Build the shared UI kit and the feedback system, then rebuild each screen.
+3. Back up the upload key (`docs/SIGNING.md`), finish the 42 remaining portraits, and measure 30 minutes of idle battery drain.
 
 ## Known issues
 - Auto-battle rarely beats `iron_rival`, `canyon_iron_tyrant`, or `frostpeak_remnant` with the starter techniques. Balance after these changes was checked on short samples only.

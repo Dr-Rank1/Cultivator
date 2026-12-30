@@ -26,3 +26,6 @@ Desktop.ini
 
 # Local generator caches
 tools/__pycache__/
+
+# Private UI references, never shipped
+docs/reference/
