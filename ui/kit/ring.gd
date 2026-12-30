@@ -29,7 +29,10 @@ func _draw() -> void:
 	var mid: Vector2 = size * 0.5
 	var r: float = minf(size.x, size.y) * 0.5 - width * 0.5
 	if pie:
-		if ratio <= 0.001:
+		if ratio <= 0.001 or r <= 0.0:
+			return
+		if ratio >= 0.999:
+			draw_circle(mid, r + width * 0.5, color)
 			return
 		var points: PackedVector2Array = [mid]
 		var steps: int = maxi(int(40.0 * ratio), 2)
