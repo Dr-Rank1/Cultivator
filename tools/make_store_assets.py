@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "launch" / "assets"
 DISPLAY = ROOT / "assets" / "fonts" / "CormorantGaramond-SemiBold.ttf"
 UI = ROOT / "assets" / "fonts" / "SourceSans3-Regular.ttf"
-PAPER = (0xF3, 0xED, 0xE2)
-INK = (0x1C, 0x1A, 0x17)
-CINNABAR = (0xB2, 0x3A, 0x2F)
+PAPER = (0x0F, 0x15, 0x14)
+INK = (0xE6, 0xBD, 0x5A)
+CINNABAR = (0xC8, 0x40, 0x2F)
 TITLE = "Ninefold Ascension"
 TAGLINE = "Each life ends. The Dao remembers."
 
@@ -54,14 +54,14 @@ def framed(raw: Path, caption: str) -> Image.Image:
     width = round(height * 1080 / 1920)
     shot = Image.open(raw).convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
     left = (1080 - width) // 2
-    draw.rectangle((left - 3, band - 3, left + width + 2, band + height + 2), fill=INK)
+    draw.rectangle((left - 3, band - 3, left + width + 2, band + height + 2), fill=(0xB8, 0x8A, 0x2E))
     canvas.paste(shot, (left, band))
     return canvas
 
 
 def feature() -> Image.Image:
     canvas = Image.new("RGB", (1024, 500), PAPER)
-    art = Image.open(ROOT / "assets" / "bg" / "azure_peaks.jpg").convert("RGB")
+    art = Image.open(ROOT / "assets" / "ui" / "night" / "azure_peaks.webp").convert("RGB")
     art = art.resize((620, round(art.height * 620 / art.width)), Image.Resampling.LANCZOS)
     art = art.crop((0, 260, 620, 760))
     mask = Image.new("L", art.size, 255)

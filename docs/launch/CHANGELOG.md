@@ -7,6 +7,7 @@
 - Five regions, 60 encounters, 60 creatures and 10 bosses.
 - Alchemy, artifacts, a cave dwelling and three sects.
 - Secret Realms, reincarnation, the Dao Tree and 60 achievements.
+- Next Goal guidance, an offline ranking ladder, a collection codex, titles, and reward chests.
 - Large text, reduced motion, timing assist and auto guard.
 - Fully offline, with no account, ads or purchases.
 

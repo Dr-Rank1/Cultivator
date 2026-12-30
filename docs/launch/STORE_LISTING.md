@@ -43,7 +43,7 @@ DESCEND INTO SECRET REALMS
 Pick your way through shifting floors of fights, merchants and treasure, and collect relics as you go.
 
 RETURN STRONGER
-Lifespan is finite. From Core Formation onward you can choose reincarnation, carry Dao Insight into your next life and grow your Dao Tree. Fill the bestiary and earn 60 achievements.
+Lifespan is finite. From Core Formation onward you can choose reincarnation, carry Dao Insight into your next life and grow your Dao Tree. Fill the codex, climb an offline ladder of 99 rivals and earn 60 achievements.
 
 RESPECTS YOUR TIME
 - Plays fully offline
