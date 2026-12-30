@@ -10,7 +10,9 @@ var _bar: ProgressBarFancy
 
 
 func build() -> void:
-	backdrop("cave", 0.3)
+	backdrop("cave", 0.2)
+	add_child(Ui.fade(Tokens.c("ink-night", 0.9), 0.7, 1.0))
+	move_child(get_child(-1), 2)
 	_ranks = st().cave_ranks.duplicate()
 	_field = Ui.area()
 	body.add_child(_field)
@@ -73,24 +75,29 @@ func _spot(id: String) -> void:
 	var title: String = Look.named(db().cave_buildings, id)
 	var node: FeelButton = Kit.button("", Nav.sheet.bind("building", id), "ButtonBare")
 	node.accessibility_name = title
-	_field.add_child(Kit.pin(node, Vector2(look[2], look[3]), Vector2(300, 300)))
+	_field.add_child(Kit.pin(node, Vector2(look[2], look[3]), Vector2(380, 340)))
 	_spots[id] = node
 	var art: TextureRect = Kit.picture(Kit.art(look[0]))
+	var ground: TextureRect = Kit.picture(Kit.tex("glow"))
+	ground.stretch_mode = TextureRect.STRETCH_SCALE
+	ground.self_modulate = Tokens.c("ink-night")
+	node.add_child(Kit.pin(ground, Vector2(0.5, 0.78), Vector2(520, 160)))
 	if rank > 0:
-		var glow: TextureRect = Kit.glow(Tokens.c("jade" if id == "spirit_array" else "gold", 0.3))
-		node.add_child(Kit.fill(glow, -40))
-		Ui.pulse(glow, 0.4, 1.0, 2.4)
+		var glow: TextureRect = Kit.glow(Tokens.c("jade" if id == "spirit_array" else "gold", 0.45))
+		node.add_child(Kit.fill(glow, -60))
+		Ui.pulse(glow, 0.5, 1.0, 2.4)
 	elif not busy:
-		art.self_modulate = Tokens.c("ink-slate", 0.9)
-		var plus: TextureRect = Kit.glyph("upgrade", 0, Tokens.c("gold"))
-		art.add_child(Kit.pin(plus, Vector2(0.5, 0.5), Vector2(80, 80)))
+		art.self_modulate = Tokens.c("text-muted", 0.4)
+		var plus: TextureRect = Kit.picture(Kit.tex("round_on"))
+		plus.add_child(Kit.fill(Kit.glyph("upgrade", 0, Tokens.c("gold")), 24))
+		art.add_child(Kit.pin(plus, Vector2(0.5, 0.55), Vector2(104, 104)))
 	art.offset_transform_enabled = true
-	node.add_child(Kit.pin(art, Vector2(0.5, 0.45), Vector2(250, 230)))
+	node.add_child(Kit.pin(art, Vector2(0.5, 0.42), Vector2(340, 300)))
 	if rank > 0 and not Feel.calm():
 		_ambient(id, art)
 	if busy:
 		var ring: Ring = Ring.new(Tokens.c("gold"), 10)
-		node.add_child(Kit.pin(ring, Vector2(0.5, 0.45), Vector2(250, 250)))
+		node.add_child(Kit.pin(ring, Vector2(0.5, 0.42), Vector2(310, 310)))
 		_rings[id] = ring
 	var text: String = "%s · %s" % [title, Kit.num(rank)] if rank > 0 else title
 	var tag: PanelContainer = Ui.scrim(text, "LabelChipGold" if rank > 0 else "LabelChip")

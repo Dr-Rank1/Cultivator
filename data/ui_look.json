@@ -119,11 +119,11 @@
     "qi": ["cultivate", "jade", "spirit"]
   },
   "cave": {
-    "spirit_array": ["array", "array", 0.5, 0.14],
-    "library": ["tower", "library", 0.24, 0.42],
-    "alchemy_furnace": ["furnace", "furnace", 0.76, 0.42],
-    "forge": ["forge", "forge", 0.26, 0.8],
-    "herb_garden": ["garden", "garden", 0.74, 0.8]
+    "spirit_array": ["array", "array", 0.5, 0.17],
+    "library": ["tower", "library", 0.22, 0.47],
+    "alchemy_furnace": ["furnace", "furnace", 0.78, 0.47],
+    "forge": ["forge", "forge", 0.26, 0.82],
+    "herb_garden": ["garden", "garden", 0.74, 0.82]
   },
   "sects": {
     "azure_sword": ["sect_azure", "lin_qingyan", "seal_sword"],
