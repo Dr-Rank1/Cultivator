@@ -208,3 +208,14 @@
 - In CI the combat tick test allows 3.0 s instead of 1.0 s, and the 20 s suite limit does not apply.
 - Gradle caches and build-tools 36.1.0 live in `D:\ninefold-build` to spare C:. The Gradle daemon is off so exports exit cleanly.
 - The target audience is 13 and over, which keeps the game outside the Families policy.
+
+## 2026-12-30: Dao Tree, achievements, and brush frames
+- Dao effects are read through `DaoTree.bonus` where they apply, so saves need no new fields.
+- Auto-battle efficiency is a design target with no runtime multiplier. Puppet String scales attack by 0.75 / 0.70 only while auto-battle is on.
+- Slow Hourglass applies whenever aging uses the idle rate, which includes normal play. Realm Key affects rest floors only.
+- Tapping a Dao node now selects it, and only Inscribe spends Dao Insight. This replaces the earlier tap-to-buy rule. Node positions live in `data/dao_tree.json`.
+- Achievement deeds such as brewing and boss wins are stored as flags in the current life.
+- Taking loot or using a pill finishes the tutorial's loot step, because brewing opens only after the Awakening Rain. Facing a tribulation ends the tutorial even if a beat was missed.
+- Hint unlock conditions live in `data/tutorial.json`. Hints wait until no fight is on screen.
+- The 47 later encounters no longer all give +1 or -1 karma. Harmless choices give Dao Heart or Insight, and selfish ones often pay a few Spirit Stones. Five encounters had their choices reworded so the kinder option earns karma.
+- `tools/make_brush_frames.py` draws white brush masks and `BrushFrame` tints them. The center stays solid so labels remain readable. This replaces the earlier flat-button decision.
