@@ -77,7 +77,7 @@ The same seed-1 run printed median duration 41 / 67 / 61 ticks and median damage
 Prompt 8 requires a median-power prepared player to ascend 70-85% of the time, and an unprepared player 25-40%. Measured on Qi Condensation to Foundation, 2000 runs, seed 1:
 
 ```
-prepared manual_optimal ascend_rate = 0.7310
+prepared manual_optimal ascend_rate = 0.7920
 unprepared naive ascend_rate = 0.2785
 ```
 
@@ -141,7 +141,7 @@ Median Core Formation bot, 200 runs, seed 1, auto combat, highest attack-plus-HP
 ```
 tier 1 win_rate = 0.8400    median_s = 350.8    target 0.85, 300-480 s
 tier 2 win_rate = 0.6300    median_s = 341.2    target 0.60, 300-480 s
-tier 3 win_rate = 0.3850    median_s = 321.9    target 0.35, 300-480 s
+tier 3 win_rate = 0.4000    median_s = 321.9    target 0.35, 300-480 s
 ```
 
 `scripts/sim_realm` fails if a win rate misses its target by more than 0.12, or if median duration leaves 300-480 seconds.

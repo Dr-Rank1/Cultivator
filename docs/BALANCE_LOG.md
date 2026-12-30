@@ -93,3 +93,17 @@ The seed 200 sample fell below the 22.5 h floor. A further 36 efficient lives (s
 | efficient | 300-311, 400-411 | 2.54 h | 8.56 h | 26.33 h | 570 | 974 | 24/24 | 0 |
 | casual | 1-12 | 2.66 h | 8.86 h | 26.29 h | 612 | 1194 | 12/12 | 0 |
 | impatient | 1-12 | 2.65 h | 8.79 h | 25.44 h | 639 | 1202 | 12/12 | 0 |
+
+## 2026-12-30: Tribulation pills and insight
+A breakthrough pill now raises the chance to ascend by 0.06, and each point of Tribulation Insight by 0.01, up to 0.95. Every 5 insight also adds one tick to the guard window. The prepared Foundation rate rose from 0.731 to 0.792. The unprepared rate is unchanged.
+
+## 2026-12-30: Slower wind-ups for the earth bosses
+Auto-battle guards for the last 6 ticks of every wind-up. The earth bosses attacked often, so guarding drained the qi that auto-battle needed for techniques. Removing shields and stagger did not help. Each wind-up of these three bosses is now 1.4 times as long (8, 11, 12, 14, 17 ticks became 11, 15, 17, 20, 24), and HP and attack were refitted.
+
+| Boss | HP | Attack | First attempt | Prepared | Auto |
+| --- | --- | --- | --- | --- | --- |
+| `iron_rival` | 702 to 669 | 13 | 0.52 | 1.00 | 0.41 |
+| `canyon_iron_tyrant` | 683 to 644 | 13 | 0.52 | 1.00 | 0.44 |
+| `frostpeak_remnant` | 1703 to 1519 | 13 to 16 | 0.54 | 1.00 | 0.34 |
+
+Measured as before: 300 runs, seed 1, the four starter techniques. With the automatic loadout for the boss's realm, the first-attempt rate rose from 0.15, 0.12, and 0.04 to 0.57, 0.57, and 0.61. Auto-battle with that loadout still wins only 0.05, 0.05, and 0.00. `canyon_iron_tyrant` is also a Secret Realm boss. Over 200 runs, tier 3 moved from 0.385 to 0.400 and tiers 1 and 2 did not change.

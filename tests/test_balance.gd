@@ -50,3 +50,21 @@ func test_content_counts_hold() -> void:
 			regular += 1
 	assert_eq(regular, 60)
 	assert_eq(bosses, 10)
+
+
+func test_auto_battle_can_beat_earth_bosses() -> void:
+	var content: ContentDB = ContentDB.new()
+	content.load_from_dir()
+	var loadout: Array[String] = Loadout.starters(content)
+	for enemy_id: String in ["iron_rival", "canyon_iron_tyrant", "frostpeak_remnant"]:
+		var realm_id: String = str((content.enemies[enemy_id] as Dictionary)["realm_id"])
+		var wins: int = 0
+		for n: int in 30:
+			var combat: CombatSim = CombatSim.new(SimRng.new(1 + n), content)
+			combat.start(enemy_id, loadout, realm_id)
+			while combat.state.outcome == "ongoing":
+				CombatPolicy.act(combat, "auto")
+				combat.tick()
+			if combat.state.outcome == "victory":
+				wins += 1
+		assert_between(wins, 6, 20, enemy_id)
