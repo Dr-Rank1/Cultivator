@@ -163,12 +163,15 @@ static func welcome(report: Dictionary) -> Dictionary:
 	}
 
 
-static func duel(outcome: String, loot: Dictionary, done: Callable) -> Dictionary:
+static func duel(outcome: String, loot: Dictionary, done: Callable, foe: String = "") -> Dictionary:
 	if outcome == "victory":
 		var items: Dictionary = LifeInfo.loot_items(loot)
 		return {
 			"kind": "victory",
 			"title": Ui.t("ui.victory"),
+			"foe": foe,
+			"sub":
+			Ui.t("ui.won_over", Ui.t("enemy." + foe)) if items.is_empty() and foe != "" else "",
 			"items": items,
 			"tier": Look.best_tier(items),
 			"done": done,

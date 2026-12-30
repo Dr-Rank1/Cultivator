@@ -34,6 +34,35 @@ static func open(kind: String, _arg: String) -> LiveSheet:
 
 
 static func _fill(sheet: LiveSheet) -> void:
+	var side: float = Look.tune("crest_small")
+	var gear: TextureRect = Kit.picture(Kit.icon("settings"))
+	gear.self_modulate = Tokens.c("gold")
+	var art: Control = Crest.stage(gear, side, Tokens.c("jade"), 0.6)
+	var shown: String = "%s: %s" % [Ui.t("ui.quality"), Ui.t("quality_fx." + Settings.quality)]
+	var lines: Array = [
+		Kit.label(Ui.t("ui.settings_head"), "LabelHeading"),
+		(
+			Crest
+			. chips(
+				[
+					Kit.chip(shown, "sparkle", "Jade"),
+					Kit.chip("%s %s" % [Ui.t("ui.version"), Game.version_text]),
+				]
+			)
+		),
+	]
+	sheet.add(Crest.side("misty_woods", art, lines))
+	if sheet.body.has_meta("seen") and not Feel.calm():
+		gear.offset_transform_enabled = true
+		(
+			Ui
+			. tween(gear)
+			. set_trans(Tween.TRANS_BACK)
+			. set_ease(Tween.EASE_OUT)
+			. tween_property(gear, "offset_transform_rotation", 0.0, 0.5)
+			. from(-PI * 0.5)
+		)
+	sheet.body.set_meta("seen", true)
 	sheet.add(Ui.heading(Ui.t("ui.sound")))
 	var sound: VBoxContainer = Kit.col([], 0)
 	for key: String in VOLUMES:
@@ -102,7 +131,7 @@ static func _fill(sheet: LiveSheet) -> void:
 			)
 		)
 	)
-	sheet.add(Kit.label("%s %s" % [Ui.t("ui.version"), Game.version_text], "LabelCaption", true))
+
 	DebugHooks.attach("sheet", sheet.body, Nav.shell)
 	sheet.act(Ui.primary(Ui.t("ui.continue"), Nav.close))
 
@@ -164,13 +193,29 @@ static func _credits(sheet: LiveSheet) -> void:
 	var sections: PackedStringArray = FileAccess.get_file_as_string("res://CREDITS.md").split(
 		"\n## "
 	)
+	var side: float = Look.tune("crest_side")
+	var moon: TextureRect = Kit.picture(Kit.art("moon"))
+	moon.add_child(Kit.fill(Ui.brush(Look.glyph("title"), int(side * 0.5), Tokens.c("ink-night"))))
+	var lines: Array = [
+		Kit.label(Ui.t("ui.title"), "LabelTitle"),
+		Kit.label(Ui.t("ui.credits_head"), "LabelMuted"),
+	]
+	sheet.add(Crest.side("azure_peaks", Crest.stage(moon, side, Tokens.c("jade"), 0.7), lines))
 	for i: int in range(1, sections.size()):
 		var cut: int = sections[i].find("\n")
 		var card: VBoxContainer = (
 			Kit
 			. col(
 				[
-					Ui.heading(sections[i].left(cut).strip_edges()),
+					(
+						Kit
+						. row(
+							[
+								Kit.glyph(_mark(i), 48, Tokens.c("gold")),
+								Ui.heading(sections[i].left(cut).strip_edges()),
+							]
+						)
+					),
 					Kit.label(CreditsText.plain(sections[i].substr(cut)), "LabelCaption"),
 				]
 			)
@@ -184,3 +229,8 @@ static func _credits(sheet: LiveSheet) -> void:
 	for part: String in parts:
 		sheet.add(Kit.label(part, "LabelCaption"))
 	sheet.act(Ui.primary(Ui.t("ui.continue"), Nav.close))
+
+
+static func _mark(i: int) -> String:
+	var marks: Array = Look.data().get("credit_marks", ["library"])
+	return str(marks[(i - 1) % marks.size()])

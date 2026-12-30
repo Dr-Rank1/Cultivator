@@ -261,7 +261,17 @@
     "tips": 6,
     "type_speed": 60,
     "rows_now": 6,
-    "plot_ghost": 0.18
+    "plot_ghost": 0.18,
+    "crest_spin": 30.0,
+    "crest_bob": 6.0,
+    "crest_foe": 300,
+    "crest_side": 220,
+    "crest_small": 160,
+    "crest_wheel": 260,
+    "crest_sky": 90,
+    "plain_motes": 10,
+    "title_logo": 760,
+    "crest_grow": 640
   },
   "status": {"burn": "el_fire", "entangle": "el_wood", "chill": "el_water", "stagger": "lightning", "sunder": "injury"},
   "kinds": {},
@@ -280,5 +290,7 @@
     "ruin_dust": "sparkle",
     "rime_crystal": "core",
     "well_pearl": "core"
-  }
+  },
+  "puppet": {"rest": "azure-text", "hunt": "cinnabar-text", "gather": "jade", "treasure": "gold"},
+  "credit_marks": ["mission", "settings", "adventure", "incense", "sparkle", "cave", "seal_lotus"]
 }

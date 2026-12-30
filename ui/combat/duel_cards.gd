@@ -83,13 +83,13 @@ static func pause(can_flee: bool) -> void:
 	SheetHost.main.changed.connect(func() -> void: Game.combat_paused = false, CONNECT_ONE_SHOT)
 
 
-static func result(outcome: String, loot: Dictionary) -> void:
+static func result(outcome: String, loot: Dictionary, foe: String = "") -> void:
 	var director: CeremonyDirector = CeremonyDirector.main
 	var done: Callable = func() -> void: Nav.call_shell("fight_over")
 	if director == null:
 		done.call()
 		return
-	director.play_first(Moments.duel(outcome, loot, done))
+	director.play_first(Moments.duel(outcome, loot, done, foe))
 	for id: String in LifeInfo.loot_taught(loot):
 		director.play(Moments.learned(id))
 	director.hold(false)

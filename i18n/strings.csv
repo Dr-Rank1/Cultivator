@@ -1920,3 +1920,29 @@ ui.realm_root,Matches your root
 ui.realm_held,Relics held
 ui.realm_take,Take relic
 ui.buy_n,Buy %s
+ui.weak_to,Weak to %s
+ui.chain_best,Best resonance: %s of %s
+ui.chain_none,Carry elements that follow each other to build resonance.
+ui.lesson_now,Ready to learn
+ui.lesson_next,Next lesson
+ui.titles_n,%s of %s titles earned
+ui.feats_n,Achievements earned
+ui.feat_next,Next: %s
+ui.feats_all,Every achievement is yours.
+ui.pills_n,Carried: %s
+ui.pills_hint,Toxicity fades with time. Too much weakens each pill.
+ui.regions_n,%s of %s regions open
+ui.frontier,Farthest region open
+ui.settings_head,Tune your path
+ui.credits_head,Made with the work of these artists and authors
+ui.won_over,%s is defeated
+ui.puppet_now_rest,Resting
+ui.puppet_now_hunt,Hunting in %s
+ui.puppet_now_gather,Gathering in %s
+ui.puppet_now_treasure,Seeking treasure in %s
+ui.puppet_spent,Stopped to spare your lifespan
+ui.puppet_idle,Nothing like that in %s
+ui.puppet_cost,%s per errand
+ui.realm_span,%s to %s floors
+ui.realm_best,Best cleared: tier %s
+ui.realm_floors,Floors cleared

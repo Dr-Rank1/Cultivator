@@ -77,16 +77,11 @@ func _face(id: String, extent: float) -> Control:
 
 func _preview() -> void:
 	_head.add_child(Kit.label(tr("ui.sect_preview"), "LabelTitle", true))
-	var crest: Control = Ui.area(240)
-	var mid: Vector2 = Vector2(0.5, 0.5)
-	crest.add_child(Kit.pin(Kit.glow(Tokens.c("gold", 0.5)), mid, Vector2(520, 420)))
-	var runes: TextureRect = Kit.picture(Kit.tex("runes"))
-	runes.self_modulate = Tokens.c("gold", 0.6)
-	crest.add_child(Kit.pin(runes, mid, Vector2(240, 240)))
-	Ui.spin(runes, 30.0)
 	var mark: SealStamp = SealStamp.new(Look.of("sects", _pick, [])[2], "red", 120)
-	crest.add_child(Kit.pin(mark, mid, Vector2(120, 120)))
+	var crest: Control = Crest.stage(mark, 240, Tokens.c("gold"), 0.5)
+	crest.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	list.add_child(crest)
+	(list.get_parent() as Control).size_flags_vertical = Control.SIZE_EXPAND_FILL
 	for id: String in db().sects:
 		var sect: Dictionary = db().sects[id]
 		var row: RewardRow = RewardRow.new(
@@ -123,15 +118,16 @@ func _join() -> void:
 
 func _banner(id: String) -> void:
 	var s: GameState = st()
+	(list.get_parent() as Control).size_flags_vertical = Control.SIZE_FILL
 	var next: float = HallInfo.next_rank(s, db())
-	var pay: String = Kit.num(s.contribution)
-	if next > 0.0:
-		pay += " / " + Kit.num(next)
+	var pay: HBoxContainer = Ui.stat("rank", tr("ui.sect_contrib"), "")
+	var shape: String = "%s / " + Kit.num(next) if next > 0.0 else "%s"
+	Crest.count(self, "pay", Ui.text_of(pay), s.contribution, shape)
 	var lines: Array = [
 		Kit.label(Look.named(db().sects, id), "LabelHeading"),
 		Kit.label(tr("sect.rank_%d" % s.sect_rank), "LabelGold"),
-		Ui.stat("rank", tr("ui.sect_contrib"), pay),
-		Ui.bar("BarGold", s.contribution / next if next > 0.0 else 1.0, 20),
+		pay,
+		Crest.bar(self, "bar", "BarGold", s.contribution / next if next > 0.0 else 1.0),
 	]
 	_head.add_child(Kit.panel("PanelLacquer", Look.hero(_face(id, 140), lines)))
 	var chips: HFlowContainer = Kit.flow([], 8)
@@ -219,7 +215,12 @@ func _board() -> void:
 func _master() -> void:
 	var s: GameState = st()
 	var open: Array[String] = Claims.learnable(s, db())
+	var lesson: String = CrestInfo.lesson(s, db())
+	if lesson != "":
+		list.add_child(SectActs.lesson(lesson))
 	for id: String in HallInfo.of_sect(s, db().techniques):
+		if id == lesson:
+			continue
 		var tech: Dictionary = db().techniques[id]
 		var row: RewardRow = RewardRow.new(
 			Look.badge(id), Look.item_name(id), JourneyText.technique(id)
@@ -233,11 +234,7 @@ func _master() -> void:
 		else:
 			var block: String = HallInfo.price_block(s, need, cost)
 			_pay(row, cost, "Gold" if block == "" else "Red")
-			row.act(
-				tr("ui.sect_learn"),
-				SectActs.learn.bind(id),
-				"ButtonClaim" if block == "" else "ButtonSecondary"
-			)
+			row.act(tr("ui.sect_learn"), SectActs.learn.bind(id))
 			row.action.block(Ui.t(block))
 		list.add_child(row)
 	if open.is_empty():

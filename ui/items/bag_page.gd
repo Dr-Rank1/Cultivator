@@ -65,6 +65,7 @@ func fill() -> void:
 	if _filter != "gear":
 		for id: String in _sorted(BagInfo.items(s, db(), _filter)):
 			var node: RarityFrame = Look.slot(id, ItemBag.count(s, id), 176)
+			Crest.slot_count(self, id, node, ItemBag.count(s, id))
 			node.acted.connect(Nav.sheet.bind("item", id))
 			grid.add_child(node)
 	if grid.get_child_count() == 0:
@@ -81,7 +82,10 @@ func fill() -> void:
 	var grow: FeelButton = Kit.button(
 		Kit.tr_f("ui.bag_expand", cost), Nav.send.bind("upgrade_bag", {}), "ChipButton", "stones"
 	)
-	foot.add_child(Kit.row([Kit.chip(used, "bag", "Red" if full else ""), grow], 16, true))
+	var room: PanelContainer = Kit.chip(used, "bag", "Red" if full else "")
+	var shape: String = Crest.pattern("ui.bag_slots", Kit.num(ItemBag.slots_used(s)), true)
+	Crest.count(self, "room", Ui.text_of(room), s.bag_capacity, shape)
+	foot.add_child(Kit.row([room, grow], 16, true))
 	if not hints.is_empty():
 		foot.add_child(Kit.pad(Ui.primary(tr("ui.equip_best"), _best), 100))
 	else:

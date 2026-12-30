@@ -28,13 +28,13 @@ func _ready() -> void:
 		add_child(Kit.pin(band, Vector2(0.5, 0.5 + 0.12 * i), Vector2(1600, 360)))
 		_mist.append(band)
 	_crane = Kit.glyph("seal_crane", 0, Tokens.c("text-light", 0.8))
-	add_child(Kit.pin(_crane, Vector2(0.2, 0.48), Vector2(90, 90)))
+	add_child(Kit.pin(_crane, Vector2(0.2, 0.6), Vector2(90, 90)))
 	add_child(Ui.fade(Tokens.c("ink-night"), 0.5, 0.85))
 	var base: ColorRect = Ui.veil(Tokens.c("ink-night"))
 	base.anchor_top = 0.85
 	add_child(base)
-	var logo: Control = Ui.area()
-	var mid: Vector2 = Vector2(0.5, 0.45)
+	var logo: Control = Ui.area(Look.tune("title_logo"))
+	var mid: Vector2 = Vector2(0.5, 0.66)
 	logo.add_child(Kit.pin(Kit.glow(Tokens.c("jade", 0.5)), mid, Vector2(1000, 1000)))
 	var orbit: Control = Ui.area()
 	orbit.draw.connect(_draw_heavens.bind(orbit))
@@ -61,8 +61,9 @@ func _ready() -> void:
 	var version: Label = Kit.label(
 		"%s %s" % [tr("ui.version"), Game.version_text], "LabelCaption", true
 	)
+	head.name = "Head"
 	var column: VBoxContainer = Kit.col(
-		[logo, head, Kit.spacer(48), Kit.pad(Kit.col([_load, _menu]), 80), Kit.spacer(48), version]
+		[logo, head, Kit.spacer(), Kit.pad(Kit.col([_load, _menu]), 80), Kit.spacer(48), version]
 	)
 	add_child(Kit.fill(Kit.pad(column, 64, 64, 48)))
 	_warm()
@@ -114,7 +115,7 @@ func back() -> void:
 func _draw_heavens(orbit: Control) -> void:
 	var mid: Vector2 = orbit.size * 0.5
 	for i: int in 9:
-		var a: float = PI * 0.85 + PI * 1.3 * float(i) / 8.0
+		var a: float = PI * 0.9 + PI * 1.2 * float(i) / 8.0
 		var at: Vector2 = mid + Vector2.from_angle(a) * 380.0
 		orbit.draw_texture_rect(
 			Kit.tex("glow"), Rect2(at - Vector2(60, 60), Vector2(120, 120)), false, Tokens.c("gold")

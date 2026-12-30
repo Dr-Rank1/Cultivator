@@ -68,7 +68,7 @@ func fill() -> void:
 func _column() -> VBoxContainer:
 	var col: VBoxContainer = Kit.col([], 16)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	var pad: MarginContainer = Kit.pad(col, 0, 8, 24)
+	var pad: MarginContainer = Kit.pad(col, 0, 8, 0)
 	pad.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stage.add_child(Kit.fill(Kit.scroll(pad)))
 	return col
@@ -82,6 +82,7 @@ func _lobby() -> void:
 		. col(
 			[
 				Kit.label(tr("ui.realm_pitch"), "LabelBody", true),
+				RealmLook.tier_facts(),
 				Kit.label(tr("ui.realm_payout"), "LabelHeading", true),
 				Look.rewards(RealmInfo.payout(db())),
 			],
@@ -255,12 +256,14 @@ func _summary(run: Dictionary) -> void:
 		)
 	)
 	var title: String = tr("ui.secret_cleared" if won else "ui.secret_failed")
-	var box: VBoxContainer = Kit.col([Kit.label(title, "LabelTitle", true)], 24)
+	var box: VBoxContainer = Kit.col([Kit.label(title, "LabelTitle", true)], 16)
+	RealmLook.recap(box)
 	var items: Dictionary = LifeInfo.loot_items(run)
 	for id: String in LifeInfo.loot_taught(run):
 		items[id] = 1.0
 	if not items.is_empty():
 		box.add_child(Look.rewards(items, 160))
+	RealmLook.held(box)
 	box.add_child(Ui.note("%s %d" % [tr("ui.secret_seed"), int(run.get("seed", 0))], true))
 	col.add_child(Kit.panel("PanelLacquer", box))
 	foot.add_child(Ui.primary(tr("ui.continue"), _do.bind("realm_close", {})))

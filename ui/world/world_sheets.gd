@@ -85,6 +85,31 @@ static func _explore(id: String) -> void:
 static func _regions(sheet: LiveSheet) -> void:
 	var s: GameState = Nav.state()
 	var db: ContentDB = Nav.db()
+	var far: String = WorldInfo.newest(s, db)
+	var open: Array = [Kit.num(SpiritPuppet.regions(s, db).size()), Kit.num(db.region_order.size())]
+	var head: VBoxContainer = (
+		Kit
+		. col(
+			[
+				Kit.spacer(Look.tune("crest_sky")),
+				Kit.label(Ui.t("ui.frontier"), "LabelChipGold"),
+				Kit.label(Look.named(db.regions, far), "LabelTitle"),
+				(
+					Crest
+					. chips(
+						[
+							Kit.chip(Ui.t("ui.regions_n", open), "adventure", "Gold"),
+							Kit.chip(
+								Ui.t("ui.trips_n", Kit.num(WorldInfo.progress(s, far))), "wander"
+							),
+						]
+					)
+				),
+			],
+			4
+		)
+	)
+	sheet.add(Crest.banner(far, head, 0.3))
 	for id: String in db.region_order:
 		var pic: TextureRect = Kit.picture(Look.night(id), Vector2(112, 112))
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -92,6 +117,7 @@ static func _regions(sheet: LiveSheet) -> void:
 			pic, Look.named(db.regions, id), Ui.t("ui.trips_n", Kit.num(WorldInfo.progress(s, id)))
 		)
 		if WorldMath.region_unlocked(s, db, id):
+			row.text_box.add_child(Ui.bar("BarGold", WorldInfo.lit(s, db, id)))
 			row.act(Ui.t("ui.go"), Nav.go.bind("adventure", id))
 		else:
 			row.locked(Ui.t("ui.opens_at", Look.realm_name(WorldInfo.unlock_realm(db, id))))
@@ -119,7 +145,30 @@ static func _regions(sheet: LiveSheet) -> void:
 
 static func _puppet(sheet: LiveSheet) -> void:
 	var now: Dictionary = SpiritPuppet.order(Nav.state())
-	sheet.add(Ui.note(Ui.t("ui.puppet_hint")))
+	var kind: String = str(now["order"])
+	var where: String = str(now["region"])
+	var place: String = Look.named(Nav.db().regions, where)
+	var mood: String = CrestInfo.puppet_state(Nav.state(), Nav.db())
+	var tone: String = str(Look.of("puppet", kind, "gold"))
+	var art: Control = Crest.art("puppet", Look.tune("crest_foe"), Tokens.c(tone))
+	var badge: TextureRect = Kit.picture(Kit.tex("round_on"))
+	badge.add_child(Kit.fill(Kit.glyph(str(Look.of("nodes", kind)), 0, Tokens.c(tone)), 22))
+	art.add_child(Kit.pin(badge, Vector2(0.86, 0.84), Vector2(96, 96)))
+	var status: String = Ui.t("ui.puppet_now_" + kind)
+	if mood in ["spent", "idle"]:
+		status = Ui.t("ui.puppet_" + mood)
+		art.modulate.a = 0.7
+	if status.contains("%s"):
+		status = status % place
+	var lines: Array = [Kit.label(status, "LabelHeading")]
+	if kind != "rest":
+		var cost: String = Look.years(WorldMath.years_cost(Nav.db(), kind))
+		lines.append(Crest.chips([Kit.chip(Ui.t("ui.puppet_cost", cost), "hourglass")]))
+	lines.append(Kit.label(Ui.t("ui.puppet_hint"), "LabelCaption"))
+	sheet.add(Crest.side(where, art, lines, 0.7))
+	if sheet.body.has_meta("seen"):
+		Feel.punch(art, 0.75, 0.4)
+	sheet.body.set_meta("seen", true)
 	var orders: Array = []
 	for o: String in SpiritPuppet.ORDERS:
 		orders.append([o, Ui.t("puppet." + o), str(Look.of("nodes", o))])

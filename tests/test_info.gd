@@ -159,3 +159,39 @@ func test_cave_and_boss_art() -> void:
 	for id: String in db.enemies:
 		if CombatInfo.is_boss(db, id):
 			assert_ne(Look.beast(id), "b_king", id)
+
+
+func test_crest_info() -> void:
+	assert_eq(CrestInfo.weakness(db, "dew_hare"), "metal")
+	assert_gt(float(CrestInfo.foe_stats(db, "dew_hare")["hp"]), 0.0)
+	var by: Dictionary = {}
+	for id: String in db.techniques:
+		by[CombatInfo.element(db, id)] = id
+	var two: Array[String] = [by["fire"], by["wood"]]
+	assert_eq(CrestInfo.elements(db, two), ["wood", "fire"] as Array[String])
+	assert_eq(CrestInfo.best_chain(db, two), 1)
+	assert_eq(CrestInfo.best_chain(db, [by["wood"], by["earth"]] as Array[String]), 0)
+	var all: Array[String] = []
+	all.assign(by.values())
+	assert_eq(CrestInfo.best_chain(db, all), db.combat_int("resonance_max_stacks", 4))
+	assert_gte(CrestInfo.titles_earned(s, db), 1)
+	assert_false(bool(s.achievements.get(CrestInfo.next_feat(s, db), false)))
+	var before: float = CrestInfo.carried(s, db)
+	LootRoll.grant(s, "heal_pill", 2.0)
+	assert_eq(CrestInfo.carried(s, db), before + 2.0)
+	s.realm_id = "foundation"
+	SectFlow.join(s, db, "azure_sword")
+	s.contribution = 0.0
+	assert_ne(CrestInfo.lesson(s, db), "")
+	s.contribution = 5000.0
+	assert_eq(CrestInfo.lesson(s, db), Claims.learnable(s, db)[0])
+	assert_eq(CrestInfo.puppet_state(s, db), "rest")
+	s.realm_id = "nascent_soul"
+	s.lifespan_years = 2000.0
+	SpiritPuppet.configure(s, db, {"order": "hunt", "region": "misty_woods"})
+	assert_eq(CrestInfo.puppet_state(s, db), "work")
+	s.age_years = 1990.0
+	assert_eq(CrestInfo.puppet_state(s, db), "spent")
+	assert_lte(CrestInfo.realm_floors(db).x, CrestInfo.realm_floors(db).y)
+	s.realm_run = {"cleared": true, "floors": 9, "index": 8}
+	assert_eq(CrestInfo.floors_done(s), 9)

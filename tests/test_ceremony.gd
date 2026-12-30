@@ -110,3 +110,16 @@ func test_hold_and_done_and_merged_ranks() -> void:
 	assert_eq(int(director.current.spec["from"]), 9)
 	_run_out()
 	assert_eq(calls, [2] as Array[int])
+
+
+func test_plain_reveals_have_their_own_dressing() -> void:
+	director.play(Stage.ceremonies()["loot_mortal"])
+	assert_not_null(director.current.hero.get_node_or_null("InkCircle"))
+	director.clear()
+	var spec: Dictionary = Moments.duel("victory", {}, Callable(), "dew_hare")
+	spec.erase("done")
+	director.play(spec)
+	director.skip()
+	assert_eq((director.current.figure as TextureRect).texture, Kit.art("victory"))
+	assert_string_contains(director.current.sub.text, tr("enemy.dew_hare"))
+	assert_eq((UiLint.check(director.current) as Array).size(), 0)

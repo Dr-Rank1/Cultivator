@@ -25,26 +25,28 @@ func fill() -> void:
 	var slots: HFlowContainer = Kit.flow([], 12)
 	for i: int in cap:
 		if i < active.size():
-			var node: RarityFrame = Look.slot(active[i], 0, 112)
+			var node: RarityFrame = Look.slot(active[i], 0, 128)
 			node.acted.connect(_toggle.bind(active[i]))
 			slots.add_child(node)
 		else:
-			var blank: RarityFrame = Look.empty_slot("techniques", 112)
+			var blank: RarityFrame = Look.empty_slot("techniques", 128)
 			blank.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			slots.add_child(blank)
-	var count: String = Kit.tr_f("ui.loadout_slots", [Kit.num(active.size()), Kit.num(cap)])
-	list.add_child(
-		Kit.panel(
-			"PanelLacquer",
-			Kit.col(
-				[
-					Kit.label(count, "LabelGold", true),
-					slots,
-					Kit.label(tr("ui.resonance_hint"), "LabelCaption", true)
-				]
-			)
-		)
+	var count: Label = Kit.label("", "LabelGold")
+	Crest.count(
+		self, "slots", count, active.size(), Crest.pattern("ui.loadout_slots", Kit.num(cap))
 	)
+	var chain: int = CrestInfo.best_chain(db(), active)
+	var most: Label = Kit.label("", "LabelHeading")
+	var top: String = Kit.num(db().combat_int("resonance_max_stacks", 4))
+	Crest.count(self, "chain", most, chain, Crest.pattern("ui.chain_best", top))
+	var hint: String = tr("ui.resonance_hint" if chain > 0 else "ui.chain_none")
+	var wheel: ElementWheel = ElementWheel.new(
+		CrestInfo.elements(db(), active), Look.tune("crest_wheel")
+	)
+	var lines: VBoxContainer = Kit.col([most, count, Kit.label(hint, "LabelCaption")], 8)
+	lines.alignment = BoxContainer.ALIGNMENT_CENTER
+	list.add_child(Crest.banner("sect_azure", Kit.col([Kit.row([wheel, lines], 24), slots])))
 	(
 		list
 		. add_child(

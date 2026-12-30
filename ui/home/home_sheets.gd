@@ -89,10 +89,18 @@ static func _pills(sheet: LiveSheet) -> void:
 	var ids: Array[String] = BagInfo.usable(s, Nav.db())
 	if s.injured:
 		sheet.add(Kit.chip(Ui.t("ui.injured_hint"), "injury", "Red"))
-	sheet.add(Look.toxicity(s.toxicity))
+	var held: Label = Kit.label("", "LabelHeading")
+	Crest.count(sheet, "held", held, CrestInfo.carried(s, Nav.db()), Ui.t("ui.pills_n"))
+	var tox: HBoxContainer = Ui.stat("debuff", Ui.t("ui.toxicity"), "", "cinnabar-text")
+	Crest.count(sheet, "tox", Ui.text_of(tox), roundf(s.toxicity))
+	var lines: Array = [held, tox, Crest.bar(sheet, "bar", "BarHP", s.toxicity / 100.0)]
+	lines.append(Kit.label(Ui.t("ui.pills_hint"), "LabelCaption"))
+	var art: Control = Crest.art("gourd", Look.tune("crest_side"), Tokens.c("gold"))
+	sheet.add(Crest.side("sect_jade", art, lines))
 	var item_sheet: GDScript = load("res://ui/items/item_sheet.gd")
 	for id: String in ids:
 		var lead: RarityFrame = Look.slot(id, ItemBag.count(s, id), 112)
+		Crest.slot_count(sheet, id, lead, ItemBag.count(s, id))
 		lead.acted.connect(Nav.sheet.bind("item", id))
 		var row: RewardRow = RewardRow.new(lead, Look.item_name(id), JourneyText.item_status(id))
 		sheet.add(row.act(Ui.t("ui.use"), Callable(item_sheet, "use").bind(id)))

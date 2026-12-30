@@ -278,4 +278,4 @@ func _finish() -> void:
 	if outcome == "victory" and not Feel.calm():
 		Ui.tween(arena).tween_property(arena, "modulate:a", 0.0, 0.5)
 	await get_tree().create_timer(0.6, true, false, true).timeout
-	DuelCards.result(outcome, Game.duel_loot)
+	DuelCards.result(outcome, Game.duel_loot, sim.state.enemy_id)

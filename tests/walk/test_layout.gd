@@ -77,3 +77,77 @@ func test_own_rank_is_on_screen() -> void:
 			found = seen.encloses((node as Control).get_global_rect())
 	assert_true(found, "the player's row is below the fold")
 	Nav.go("cultivate")
+
+
+func test_lists_open_with_a_crest() -> void:
+	for kind: String in ["titles", "pills", "regions", "achievements", "settings", "credits"]:
+		var sheet: LiveSheet = Nav.sheet(kind, "")
+		assert_eq(str(sheet.body.get_child(0).name), "Crest", kind)
+		Nav.close_all()
+	for id: String in ["techniques", "training"]:
+		Nav.go(id)
+		await wait_process_frames(2)
+		var crest: Control = (shell.get("page") as Control).find_child("Crest", true, false)
+		assert_not_null(crest, id)
+		assert_lte(crest.get_global_rect().end.x, 1080.0, id)
+	Nav.go("cultivate")
+
+
+func test_choosing_a_foe_changes_the_spar() -> void:
+	Nav.go("training")
+	var page: Page = shell.get("page")
+	var other: String = WorldInfo.sparring(Game.content, s.realm_id)[1]
+	var row: RewardRow = page.get("_rows")[other]
+	(row.body.get_child(1) as FeelButton).acted.emit()
+	assert_eq(row.theme_type_variation, &"RowCardOn")
+	assert_string_contains((page.get("_go") as FeelButton).text, tr("enemy." + other))
+	Nav.go("cultivate")
+
+
+func test_rebuilt_numbers_count() -> void:
+	Nav.go("bag")
+	var page: Page = shell.get("page")
+	var before: float = ItemBag.count(s, "herbs")
+	ItemBag.add(s, Game.content, "herbs", 20.0)
+	page.refresh()
+	var moving: Label = null
+	for node: Node in page.find_children("*", "Label", true, false):
+		if node.has_meta("count"):
+			moving = node
+	assert_not_null(moving, "the stack of %s did not count" % before)
+	await wait_seconds(Tokens.t("count") + 0.3)
+	if moving != null:
+		assert_eq(moving.text, Kit.num(ItemBag.count(s, "herbs")))
+	Nav.go("cultivate")
+
+
+func test_realm_crest_fills_a_tall_screen() -> void:
+	var keep: String = s.realm_id
+	s.realm_id = "core_formation"
+	_view.size = Vector2i(1080, 2400)
+	Nav.go("realm")
+	await wait_process_frames(6)
+	var page: Page = shell.get("page")
+	var crest: Control = page.find_child("Crest", true, false)
+	var col: Control = crest.get_parent()
+	var last: Control = col.get_child(col.get_child_count() - 1)
+	assert_lt(page.foot.get_global_rect().position.y - last.get_global_rect().end.y, 40.0)
+	assert_gt(crest.size.y, crest.custom_minimum_size.y)
+	Nav.go("cultivate")
+	_view.size = Vector2i(1080, 1920)
+	s.realm_id = keep
+
+
+func test_puppet_crest_follows_the_order() -> void:
+	var keep: String = s.realm_id
+	s.realm_id = "nascent_soul"
+	s.lifespan_years = 3000.0
+	var sheet: LiveSheet = Nav.sheet("puppet", "")
+	assert_true(Nav.send("set_puppet", {"order": "hunt", "region": "misty_woods"}).ok)
+	var crest: Control = sheet.body.get_child(0)
+	var said: String = ""
+	for node: Node in crest.find_children("*", "Label", true, false):
+		said += (node as Label).text
+	assert_string_contains(said, Look.named(Game.content.regions, "misty_woods"))
+	Nav.close_all()
+	s.realm_id = keep

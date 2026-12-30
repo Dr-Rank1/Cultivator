@@ -195,10 +195,18 @@ static func _feats(sheet: LiveSheet) -> void:
 	var db: ContentDB = Nav.db()
 	var got: int = MetaInfo.earned(s, db)
 	var total: int = db.achievements.size()
-	sheet.add(
-		Kit.label(Ui.t("ui.mandate_progress", [Kit.num(got), Kit.num(total)]), "LabelGold", true)
-	)
-	sheet.add(Ui.bar("BarGold", float(got) / maxf(total, 1.0)))
+	var next: String = CrestInfo.next_feat(s, db)
+	var aim: String = Ui.t("ui.feats_all")
+	if next != "":
+		aim = Ui.t("ui.feat_next", Look.named(db.achievements, next))
+	var ratio: float = float(got) / maxf(total, 1.0)
+	var lines: Array = [
+		Kit.label(Crest.of(got, total), "LabelTitle"),
+		Kit.label(Ui.t("ui.feats_n"), "LabelGold"),
+		Kit.label(aim, "LabelCaption"),
+	]
+	var art: Control = Crest.glyph("achievement", Look.tune("crest_side"), "gold", ratio)
+	sheet.add(Crest.side("azure_peaks", art, lines))
 	for id: String in MetaInfo.achievements(s, db):
 		var a: Dictionary = db.achievements[id]
 		var row: RewardRow = RewardRow.of("achievement", Ui.t(str(a["name_key"])))

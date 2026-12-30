@@ -121,7 +121,22 @@ static func _profile(sheet: LiveSheet) -> void:
 static func _titles(sheet: LiveSheet) -> void:
 	var s: GameState = Nav.state()
 	var db: ContentDB = Nav.db()
-	var worn: String = str(Honors.worn(s, db).get("id", ""))
+	var now: Dictionary = Honors.worn(s, db)
+	var worn: String = str(now.get("id", ""))
+	var got: int = CrestInfo.titles_earned(s, db)
+	var total: int = Honors.titles(db).size()
+	var side: float = Look.tune("crest_side")
+	var art: Control = Crest.stage(Look.my_seal(side * 0.6), side, Tokens.c("gold"), 0.6)
+	var lines: Array = [
+		Kit.label(Ui.t("ui.worn"), "LabelChipGood"),
+		Kit.label(Ui.t(str(now.get("name_key", ""))), "LabelHeading"),
+		Kit.label(Ui.t("ui.titles_n", [Kit.num(got), Kit.num(total)]), "LabelCaption"),
+		Ui.bar("BarGold", float(got) / maxf(total, 1.0)),
+	]
+	sheet.add(Crest.side("sect_azure", art, lines))
+	if sheet.body.has_meta("worn"):
+		Feel.punch(art, 1.3, 0.35)
+	sheet.body.set_meta("worn", worn)
 	for t: Dictionary in Honors.titles(db):
 		var id: String = str(t["id"])
 		var row: RewardRow = RewardRow.new(

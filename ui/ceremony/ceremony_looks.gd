@@ -97,6 +97,13 @@ static func _loot(s: CeremonyStage) -> void:
 	mist.self_modulate = Tokens.c("text-muted", 0.5)
 	mist.stretch_mode = TextureRect.STRETCH_SCALE
 	_put(s, mist, Vector2(1100, 320), Vector2(0, 220))
+	if CeremonyExtra.is_triumph(s):
+		CeremonyExtra.triumph(s)
+		_seal(s, "win")
+		return
+	if rank == 0 and s.kind == "loot":
+		CeremonyExtra.plain(s)
+		Crest.bob(s.hero, Look.tune("crest_bob"))
 	if rank >= 1:
 		var ring: Ring = Ring.new(s.tone(), 10.0)
 		ring.track = false
@@ -115,8 +122,6 @@ static func _loot(s: CeremonyStage) -> void:
 	var items: Dictionary = s.spec.get("items", {})
 	if s.kind in ["chest", "welcome"] or items.is_empty():
 		s.figure = _put(s, Kit.picture(Kit.art("chest")), Vector2(440, 420))
-		if items.is_empty() and s.kind == "victory":
-			(s.figure as TextureRect).texture = Kit.art("cultivator")
 	else:
 		var best: String = items.keys()[0]
 		for id: String in items:
@@ -226,6 +231,8 @@ static func reveal(s: CeremonyStage, time: float) -> void:
 		Feel.burst(s.center(), s.tone(), int(Tokens.tier_value("rarity_burst", s.tier)))
 		if rank >= 4:
 			Feel.burst(s.center() + Vector2(0, -400), Tokens.tier_color("heaven"), 40)
+	if CeremonyExtra.is_triumph(s):
+		Feel.burst(s.center(), s.tone(), int(Tokens.tier_value("rarity_burst", "earth")))
 	if s.kind in ["major", "ascension"]:
 		shockwave(s, s.center())
 
