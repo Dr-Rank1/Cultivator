@@ -125,3 +125,28 @@ Shared samples:
 - Foundation tribulation prepared 0.792, naive 0.279
 - offline ratio 0.420
 - roots 0.040 / 0.175 / 0.383 / 0.403
+
+## 2026-12-30: Auto-battle holds the resonance chain
+With five or more techniques, auto-battle casts the strongest ready link of the chain and waits up to 20 ticks for the next one. Four-technique loadouts play as before, so the `mist_sovereign` contract and the starter-loadout table above are unchanged.
+
+Automatic loadout for the boss's realm, 200 runs, seed 1. Bosses not listed were already at 0.96 or higher and did not drop.
+
+| Boss | Skilled | Auto before | Auto after |
+| --- | --- | --- | --- |
+| `iron_rival` | 0.58 | 0.04 | 0.43 |
+| `canyon_iron_tyrant` | 0.58 | 0.04 | 0.43 |
+| `jade_rival` | 1.00 | 0.89 | 0.96 |
+| `jade_abyss_warden` | 1.00 | 0.31 | 0.86 |
+| `sunken_choir` | 1.00 | 0.38 | 1.00 |
+| `frostpeak_remnant` | 0.62 | 0.00 | 0.68 |
+
+Across 44 boss and loadout pairings, one lost more than 0.10 (1.00 to 0.88). Auto-battle still beats every regular enemy, about 0.1 s slower on average. Four casual and impatient lives ended in exactly the same state as before.
+
+## 2026-12-30: Secret Realms tuned for the real loadout
+The Secret Realm bot fought with the four starter techniques. Every Core Formation player also has `cloud_slash` and `jade_tide`. With those six and the old auto-battle, 80 runs cleared 1.00, 0.93, and 0.63 of tiers 1 to 3. The bot now uses the automatic Core Formation loadout, and the tier multipliers rose from 0.97, 1.09, 1.19 to 1.20, 1.32, 1.39.
+
+| Tier | Target | Seeds 1-200 | Seeds 1000-1199 |
+| --- | --- | --- | --- |
+| 1 | 0.85 | 0.845 | 0.825 |
+| 2 | 0.60 | 0.620 | 0.550 |
+| 3 | 0.35 | 0.360 | 0.330 |

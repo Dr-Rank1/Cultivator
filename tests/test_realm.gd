@@ -168,3 +168,10 @@ func test_kept_duel_is_dropped_when_stale_or_over() -> void:
 	assert_false(state.realm_run.has("duel"))
 	RealmCombat.keep(first, state, false)
 	assert_false(state.realm_run.has("duel"))
+
+
+func test_bot_carries_the_realm_loadout() -> void:
+	var content: ContentDB = _content()
+	var carried: Array[String] = Loadout.active(RealmBot._core_life(content, 1), content)
+	assert_has(carried, "cloud_slash")
+	assert_has(carried, "jade_tide")

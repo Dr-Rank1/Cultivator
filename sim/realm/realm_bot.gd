@@ -83,6 +83,7 @@ static func _core_life(content: ContentDB, seed_value: int) -> GameState:
 	sim.state.realm_id = "core_formation"
 	sim.state.stage_index = 0
 	sim.state.realm_tier_cleared = 2
+	Loadout.grant_realm(sim.state, content)
 	return sim.state
 
 
@@ -107,8 +108,7 @@ static func _pick(state: GameState, content: ContentDB, rng: SimRng) -> void:
 
 static func _fight(state: GameState, content: ContentDB, seed_value: int) -> Dictionary:
 	var combat: CombatSim = CombatSim.new(SimRng.new(seed_value), content)
-	var loadout: Array[String] = ["basic_strike", "cinder_palm", "stone_fist", "iron_needle"]
-	combat.start(state.pending_fight, loadout, state.realm_id)
+	combat.start(state.pending_fight, Loadout.active(state, content), state.realm_id)
 	ItemMods.apply_combat(combat, state, content)
 	RealmCombat.apply(combat, state, content)
 	var guard: int = 0
