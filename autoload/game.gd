@@ -234,6 +234,7 @@ func _tick_combat(delta: float) -> void:
 			combat.apply_command("guard_on")
 		elif Settings.auto_guard and combat.state.telegraph_left <= 0:
 			combat.apply_command("guard_off")
+		combat.tune().set_auto(combat.state.player, combat_auto)
 		if combat_auto:
 			CombatPolicy.act(combat, "auto")
 		combat.tick()

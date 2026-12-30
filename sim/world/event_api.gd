@@ -40,6 +40,8 @@ func give_item(item_id: String, amount: float) -> void:
 func add_karma(delta: float) -> void:
 	var low: float = content.world_float("karma_min", -100.0)
 	var high: float = content.world_float("karma_max", 100.0)
+	if delta < 0.0:
+		delta *= 1.0 + DaoTree.bonus(state, content, "karma_loss")
 	state.karma = clampf(state.karma + delta, low, high)
 
 
@@ -80,6 +82,8 @@ func add_years(years: float) -> void:
 
 
 func add_insight(amount: float) -> void:
+	if amount > 0.0:
+		amount *= 1.0 + DaoTree.bonus(state, content, "event_insight")
 	state.insight += amount
 
 

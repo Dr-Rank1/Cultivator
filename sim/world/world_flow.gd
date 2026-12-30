@@ -43,7 +43,7 @@ static func explore(
 
 
 static func finish_fight(
-	state: GameState, content: ContentDB, rng: SimRng, victory: bool
+	state: GameState, content: ContentDB, rng: SimRng, victory: bool, mult: float = 1.0
 ) -> SimResult:
 	var node_id: String = state.pending_node
 	var enemy_id: String = state.pending_fight
@@ -59,7 +59,11 @@ static func finish_fight(
 	if loot_id != "" and content.loot_tables.has(loot_id):
 		rolled = LootRoll.roll(content.loot_tables[loot_id], rng)
 		_grant_drop(
-			state, content, rng, str(rolled.get("item", "")), float(rolled.get("amount", 0.0))
+			state,
+			content,
+			rng,
+			str(rolled.get("item", "")),
+			float(rolled.get("amount", 0.0)) * mult
 		)
 	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))
@@ -114,9 +118,16 @@ static func tick_wander(state: GameState, content: ContentDB, rng: SimRng, secon
 		var kind: String = str(node.get("kind", ""))
 		if kind == "event" or kind == "boss":
 			return
+		var mult: float = 1.0 + DaoTree.bonus(state, content, "wander_loot")
+		if kind == "gather" and WorldMath.block_key(state, content, node_id) == "":
+			_gather(state, content, rng, node_id, mult)
+			continue
+		if kind == "treasure" and WorldMath.block_key(state, content, node_id) == "":
+			_treasure(state, content, rng, node_id, mult)
+			continue
 		explore(state, content, rng, node_id)
 		if kind == "hunt":
-			finish_fight(state, content, rng, true)
+			finish_fight(state, content, rng, true, mult)
 
 
 static func apply_offline_wander(
@@ -129,6 +140,7 @@ static func apply_offline_wander(
 		return
 	var steps: int = int(seconds / interval)
 	var mult: float = content.world_float("wander_offline_loot_mult", 0.35)
+	mult *= 1.0 + DaoTree.bonus(state, content, "wander_loot")
 	for _i: int in steps:
 		var herbs: float = float(
 			rng.randi_range(
@@ -158,11 +170,11 @@ static func _gather(
 		)
 	)
 	LootRoll.grant(state, "herbs", herbs)
-	LootRoll.grant(state, "stones", stones)
+	LootRoll.grant(state, "stones", stones * mult)
 	var node: Dictionary = WorldMath.node_record(content, node_id)
 	var named: String = str(node.get("gather_item", ""))
 	if named != "":
-		LootRoll.grant(state, named, 1.0)
+		LootRoll.grant(state, named, mult)
 	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))
 	state.pending_node = ""
@@ -173,14 +185,16 @@ static func _gather(
 
 
 static func _treasure(
-	state: GameState, content: ContentDB, rng: SimRng, node_id: String
+	state: GameState, content: ContentDB, rng: SimRng, node_id: String, mult: float = 1.0
 ) -> SimResult:
 	var node: Dictionary = WorldMath.node_record(content, node_id)
 	var loot_id: String = str(node.get("loot_id", "tier1"))
 	var rolled: Dictionary = {"item": "stones", "amount": 1.0}
 	if content.loot_tables.has(loot_id):
 		rolled = LootRoll.roll(content.loot_tables[loot_id], rng)
-	_grant_drop(state, content, rng, str(rolled.get("item", "")), float(rolled.get("amount", 0.0)))
+	_grant_drop(
+		state, content, rng, str(rolled.get("item", "")), float(rolled.get("amount", 0.0)) * mult
+	)
 	_grant_story_artifact(state, content, rng, node_id)
 	WorldMath.mark_cooldown(state, content, node_id)
 	_add_progress(state, str(node.get("region_id", "")))

@@ -13,8 +13,6 @@ var _intent_element: String = "wood"
 var _intent_targeting: String = "single"
 var _intent_effects: Variant = []
 var _has_phases: bool = false
-var _qi_regen: float = 0.002
-var _guard_drain: float = 0.004
 var _burn_frac: float = 0.003
 var _basic_power: float = 8.0
 var _enemy_basic_power: float = 8.0
@@ -27,8 +25,6 @@ var _tune: CombatTune = CombatTune.new()
 func _init(rng: SimRng, content: ContentDB) -> void:
 	_rng = rng
 	_content = content
-	_qi_regen = content.combat_float("combat_qi_regen_per_s", 0.02) / 10.0
-	_guard_drain = content.combat_float("guard_qi_drain_per_s", 0.04) / 10.0
 	_burn_frac = content.combat_float("status_burn_hp_per_s", 0.03) / 10.0
 	_basic_power = content.combat_float("basic_attack_power", 8.0)
 	_enemy_basic_power = content.combat_float("enemy_basic_power", 8.0)
@@ -76,7 +72,7 @@ func apply_command(kind: String, payload: Dictionary = {}) -> SimResult:
 		"dodge":
 			if state.player.dodge_cd <= 0:
 				state.player.dodge_left = _tune.dodge_window
-				state.player.dodge_cd = _content.combat_int("dodge_cooldown_ticks", 5)
+				state.player.dodge_cd = _tune.dodge_cd
 				result = SimResult.success()
 		"cast":
 			result = _cast(str(payload.get("technique_id", "")))
@@ -125,6 +121,10 @@ func current_intent() -> Dictionary:
 
 func content() -> ContentDB:
 	return _content
+
+
+func tune() -> CombatTune:
+	return _tune
 
 
 func _fill_player(loadout: Array[String], realm_id: String) -> void:
@@ -194,10 +194,12 @@ func _cast(technique_id: String) -> SimResult:
 
 
 func _regen_and_guard() -> void:
-	state.player.qi = minf(state.player.max_qi, state.player.qi + state.player.max_qi * _qi_regen)
+	state.player.qi = minf(
+		state.player.max_qi, state.player.qi + state.player.max_qi * _tune.qi_regen
+	)
 	if not state.player.guarding:
 		return
-	state.player.qi = maxf(0.0, state.player.qi - state.player.max_qi * _guard_drain)
+	state.player.qi = maxf(0.0, state.player.qi - state.player.max_qi * _tune.guard_drain)
 	if state.player.qi <= 0.0:
 		state.player.guarding = false
 

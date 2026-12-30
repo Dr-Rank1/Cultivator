@@ -31,7 +31,9 @@ static func start_brew(state: GameState, content: ContentDB, recipe_id: String) 
 
 
 static func tick(state: GameState, content: ContentDB, seconds: float) -> void:
-	state.toxicity = AlchemyMath.decay(state.toxicity, seconds, content)
+	if state.toxicity > 0.0:
+		var extra: float = DaoTree.bonus(state, content, "tox_decay")
+		state.toxicity = AlchemyMath.decay(state.toxicity, seconds, content, extra)
 	if state.pill_qi_left_s > 0.0:
 		state.pill_qi_left_s = maxf(state.pill_qi_left_s - seconds, 0.0)
 		if state.pill_qi_left_s <= 0.0:
@@ -44,9 +46,7 @@ static func preview_use(state: GameState, content: ContentDB, item_id: String) -
 	var item: Dictionary = content.items.get(item_id, {})
 	var quality: String = str(item.get("quality", "common"))
 	var predicted: float = AlchemyMath.predicted_effect(state, item, content, quality)
-	var next_tox: float = (
-		state.toxicity + AlchemyMath.pill_toxicity(content, float(item.get("grade", 1.0)))
-	)
+	var next_tox: float = state.toxicity + _pill_toxicity(state, content, item)
 	return {
 		"toxicity": state.toxicity,
 		"predicted": predicted,
@@ -85,16 +85,17 @@ static func preview_use_before(
 ) -> Dictionary:
 	var quality: String = str(item.get("quality", "common"))
 	var predicted: float = AlchemyMath.predicted_effect(state, item, content, quality)
-	var next_tox: float = clampf(
-		state.toxicity + AlchemyMath.pill_toxicity(content, float(item.get("grade", 1.0))),
-		0.0,
-		100.0
-	)
+	var next_tox: float = clampf(state.toxicity + _pill_toxicity(state, content, item), 0.0, 100.0)
 	return {
 		"predicted": predicted,
 		"next_toxicity": next_tox,
 		"injury_risk": state.toxicity > content.item_float("toxicity_injury_threshold", 70.0),
 	}
+
+
+static func _pill_toxicity(state: GameState, content: ContentDB, item: Dictionary) -> float:
+	var shift: float = DaoTree.bonus(state, content, "pill_tox")
+	return AlchemyMath.pill_toxicity(content, float(item.get("grade", 1.0)), shift)
 
 
 static func _pay(state: GameState, recipe: Dictionary) -> bool:

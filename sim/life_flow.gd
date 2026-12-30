@@ -83,6 +83,7 @@ static func karmic_return(
 	next.seed = sim_state.seed
 	next.insight = kept_insight
 	next.rerolls_left = int(content.tuning_float("root_free_rerolls", 3.0))
+	next.rerolls_left += int(DaoTree.bonus(sim_state, content, "rerolls"))
 	next.last_unix = clock.unix_seconds()
 	roll_root(next, rng, content)
 	DaoTree.apply(next, content)

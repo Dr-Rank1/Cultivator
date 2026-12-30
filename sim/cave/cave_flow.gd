@@ -75,7 +75,7 @@ static func plant_plot(state: GameState, content: ContentDB, index: int) -> SimR
 		return SimResult.fail("ui.need_herbs")
 	var minutes: float = float(content.cave_tuning.get("herb_grow_minutes", 30.0))
 	plot["herb"] = "herbs"
-	plot["left_s"] = minutes * 60.0
+	plot["left_s"] = minutes * 60.0 * (1.0 + DaoTree.bonus(state, content, "grow_time"))
 	state.garden_plots[index] = plot
 	return SimResult.success()
 

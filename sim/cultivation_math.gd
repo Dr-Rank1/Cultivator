@@ -85,8 +85,11 @@ static func age_months_per_second(state: GameState, content: ContentDB, mode: St
 	var per_min: float = content.tuning_float("age_idle_months_per_min", 0.25)
 	if mode == "seclusion":
 		per_min = content.tuning_float("age_seclusion_months_per_min", 3.0)
+		per_min *= 1.0 + DaoTree.bonus(state, content, "seclusion_age")
 	elif mode == "active" and state.realm_id != "body_tempering":
 		per_min = content.tuning_float("age_active_months_per_min", 1.0)
+	else:
+		per_min *= 1.0 + DaoTree.bonus(state, content, "idle_age")
 	return per_min / 60.0
 
 
@@ -96,11 +99,11 @@ static func breath_error(phase: float, content: ContentDB) -> float:
 	return minf(into, period - into)
 
 
-static func breath_grade(phase: float, content: ContentDB) -> String:
+static func breath_grade(phase: float, content: ContentDB, extra_good: float = 0.0) -> String:
 	var error: float = breath_error(phase, content)
 	if error <= content.tuning_float("breath_perfect_s", 0.12):
 		return "perfect"
-	if error <= content.tuning_float("breath_good_s", 0.28):
+	if error <= content.tuning_float("breath_good_s", 0.28) + extra_good:
 		return "good"
 	return "miss"
 

@@ -25,7 +25,7 @@ static func resolve_safe(
 		return SimResult.fail("error.unknown_command")
 	match kind:
 		"rest":
-			_heal(state, content)
+			_heal(state, content, DaoTree.bonus(state, content, "rest_heal"))
 		"treasure":
 			_marks(state, 6.0)
 			_heal(state, content)
@@ -46,7 +46,7 @@ static func event_choice(
 	if str(node.get("kind", "")) != "event" or str(state.realm_run.get("phase", "")) != "map":
 		return SimResult.fail("error.unknown_command")
 	if choice == "insight":
-		state.insight += 2.0
+		state.insight += 2.0 * (1.0 + DaoTree.bonus(state, content, "event_insight"))
 	elif choice == "risk":
 		var ratio: float = float(state.realm_run.get("hp_ratio", 1.0))
 		state.realm_run["hp_ratio"] = maxf(ratio - 0.12, 0.15)
@@ -108,10 +108,11 @@ static func _advance(state: GameState) -> void:
 		state.realm_run["phase"] = "map"
 
 
-static func _heal(state: GameState, content: ContentDB) -> void:
+static func _heal(state: GameState, content: ContentDB, extra: float = 0.0) -> void:
 	var totals: Dictionary = RelicStack.totals(state, content)
 	var heal: float = float(content.secret_tuning.get("rest_heal_frac", 0.28))
 	heal += float(totals.get("heal", 0.0))
+	heal += extra
 	var ratio: float = float(state.realm_run.get("hp_ratio", 1.0))
 	state.realm_run["hp_ratio"] = minf(ratio + heal, 1.0)
 

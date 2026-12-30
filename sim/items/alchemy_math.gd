@@ -10,12 +10,12 @@ static func effect_mult(toxicity: float, content: ContentDB) -> float:
 	return maxf(floor_v, 1.0 - toxicity / 100.0 * scale)
 
 
-static func pill_toxicity(content: ContentDB, grade: float) -> float:
-	return content.item_float("toxicity_per_pill", 12.0) * grade
+static func pill_toxicity(content: ContentDB, grade: float, shift: float = 0.0) -> float:
+	return maxf(content.item_float("toxicity_per_pill", 12.0) * grade + shift, 0.0)
 
 
-static func decay(toxicity: float, seconds: float, content: ContentDB) -> float:
-	var per_hour: float = content.item_float("toxicity_decay_per_hour", 8.0)
+static func decay(toxicity: float, seconds: float, content: ContentDB, extra: float = 0.0) -> float:
+	var per_hour: float = content.item_float("toxicity_decay_per_hour", 8.0) + extra
 	return clampf(toxicity - per_hour * seconds / 3600.0, 0.0, 100.0)
 
 

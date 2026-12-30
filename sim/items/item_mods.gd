@@ -33,6 +33,7 @@ static func apply_combat(combat: CombatSim, state: GameState, content: ContentDB
 	combat.state.player.hp = hp
 	combat.state.player.atk = atk
 	combat.state.player.cooldown_mult = stack.total("cooldown", 1.0)
+	combat.tune().apply_dao(state, content)
 
 
 static func _add_sect(stack: ModifierStack, state: GameState, content: ContentDB) -> void:

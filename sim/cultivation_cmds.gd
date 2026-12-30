@@ -7,7 +7,8 @@ extends RefCounted
 static func breath_tap(state: GameState, content: ContentDB, events: EventLog) -> SimResult:
 	if not state.life_started or state.dead:
 		return SimResult.fail("ui.break_no_life")
-	var grade: String = CultivationMath.breath_grade(state.breath_phase, content)
+	var extra: float = DaoTree.bonus(state, content, "breath_good")
+	var grade: String = CultivationMath.breath_grade(state.breath_phase, content, extra)
 	var bonus: float = CultivationMath.breath_bonus(grade, state.breath_combo, content)
 	if grade == "miss":
 		state.breath_combo = 0
