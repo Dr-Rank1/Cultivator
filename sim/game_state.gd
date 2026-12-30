@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Typed, serializable snapshot of a life.
 
-const SAVE_VERSION: int = 6
+const SAVE_VERSION: int = 7
 
 var save_version: int = SAVE_VERSION
 var seed: int = 1
@@ -108,6 +108,7 @@ var break_count: int = 0
 var unlocked_origins: Array[String] = []
 var loadout: Array[String] = []
 var journey: Dictionary = {}
+var honors: Dictionary = {}
 
 
 func to_dict() -> Dictionary:

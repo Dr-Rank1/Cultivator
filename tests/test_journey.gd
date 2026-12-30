@@ -193,7 +193,7 @@ func test_save_v6_keeps_loadout_and_journey() -> void:
 	var now: GameState = codec.decode(
 		FileAccess.get_file_as_string("res://tests/fixtures/save_v6.json")
 	)
-	assert_eq(now.save_version, 6)
+	assert_eq(now.save_version, 7)
 	assert_eq(now.loadout[0], "mist_needle")
 	assert_eq(int(now.journey["seek"]), 3)
 	var again: GameState = codec.decode(codec.encode(now))
@@ -207,7 +207,12 @@ func test_every_literal_text_key_exists() -> void:
 	var pattern: RegEx = RegEx.create_from_string('"((?:ui|error|use|fx|src|puppet)\\.[a-z_]+)"')
 	var keys: Array[String] = []
 	for folder: String in [
-		"res://ui/", "res://sim/", "res://sim/items/", "res://sim/world/", "res://sim/combat/"
+		"res://ui/",
+		"res://sim/",
+		"res://sim/items/",
+		"res://sim/world/",
+		"res://sim/combat/",
+		"res://sim/meta/",
 	]:
 		for file: String in DirAccess.get_files_at(folder):
 			if not file.ends_with(".gd"):

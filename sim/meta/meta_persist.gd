@@ -21,6 +21,7 @@ static func write(state: GameState) -> Dictionary:
 		"breath_count": state.breath_count,
 		"break_count": state.break_count,
 		"unlocked_origins": state.unlocked_origins.duplicate(),
+		"honors": state.honors.duplicate(true),
 	}
 
 
@@ -40,6 +41,7 @@ static func read(state: GameState, data: Dictionary) -> void:
 	state.breath_count = int(data.get("breath_count", 0))
 	state.break_count = int(data.get("break_count", 0))
 	state.unlocked_origins = _strings(data.get("unlocked_origins", []))
+	state.honors = _dict(data.get("honors", {}))
 
 
 static func copy_meta(from_state: GameState, to_state: GameState) -> void:
@@ -57,6 +59,7 @@ static func copy_meta(from_state: GameState, to_state: GameState) -> void:
 	to_state.last_life = from_state.last_life.duplicate(true)
 	to_state.realm_tier_cleared = from_state.realm_tier_cleared
 	to_state.flags = from_state.flags.duplicate(true)
+	to_state.honors = from_state.honors.duplicate(true)
 
 
 static func _dict(raw: Variant) -> Dictionary:

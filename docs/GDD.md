@@ -402,3 +402,16 @@ Validators in tests will keep ids unique, cross-references live, and i18n keys p
 6. First hunt in Misty Woods.
 7. Qi full at Body Tempering Peak; Awakening Rain.
 8. Arrive in Qi Condensation; offline and seclusion explained in one short beat each.
+
+## 15. Goals, rankings, and collections
+
+These systems give the player a reason to return. None of them has a timer that blocks progress, a streak penalty, or a paid skip. Tuning lives in `data/honors.json`.
+
+- **Next Goal.** The sim picks one next step, in this order: break through, face the tribulation, brew the gate pill or hunt for its missing ingredient, claim a waiting reward, heal an injury, explore a region never visited, learn a sect technique, equip better gear, build in the cave, hunt a foe that teaches a technique, and otherwise meditate.
+- **Red dots.** A dot marks only something claimable now: a breakthrough, a gift, a mandate, a codex milestone, ripe herbs, a finished escort, or a sect technique the player can afford. Claim All takes every reward in a group.
+- **Heavenly Rankings.** An offline ladder of 99 seeded cultivators plus the player. Each has a fixed power inside one realm's band. Player power comes from realm, stage, techniques, gear, and foes beaten. Passing someone earns a small ceremony. Shen Wuya stands near the top. Rankings pay nothing.
+- **Collection Codex.** Techniques, enemies, herbs, artifacts, and events. Entries stay found across lives. Each category pays once at 25, 50, 75, and 100 percent.
+- **Titles and seals.** Cosmetic, earned from achievements, and shown on the top bar.
+- **Heavenly Gift chests.** One per realm reached, once per save. The full contents are fixed and shown before opening.
+- **Mandate chest.** Each claimed mandate adds one mark. Nine marks open the chest. Marks never expire.
+- **Welcome back.** Returning lists what changed: qi, years, stones, items, and finished buildings.

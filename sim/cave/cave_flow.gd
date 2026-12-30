@@ -40,12 +40,12 @@ static func handle(state: GameState, content: ContentDB, command: SimCommand) ->
 
 
 static func start_build(state: GameState, content: ContentDB, building_id: String) -> SimResult:
-	var block: String = _build_block(state, content, building_id)
+	var block: String = build_block(state, content, building_id)
 	if block != "":
 		return SimResult.fail(block)
 	var building: Dictionary = content.cave_buildings.get(building_id, {})
 	var next_rank: int = rank_of(state, building_id) + 1
-	var cost: Dictionary = _rank_row(building, next_rank)
+	var cost: Dictionary = rank_row(building, next_rank)
 	var stones: float = float(cost.get("stones", 0.0))
 	state.stones = maxf(state.stones - stones, 0.0)
 	(
@@ -154,7 +154,7 @@ static func _sync_array(state: GameState, content: ContentDB) -> void:
 	state.spirit_array_bonus = float(rank_of(state, "spirit_array")) * per
 
 
-static func _build_block(state: GameState, content: ContentDB, building_id: String) -> String:
+static func build_block(state: GameState, content: ContentDB, building_id: String) -> String:
 	if not unlocked(state, content):
 		return "error.cave_locked"
 	var building: Dictionary = content.cave_buildings.get(building_id, {})
@@ -166,7 +166,7 @@ static func _build_block(state: GameState, content: ContentDB, building_id: Stri
 	var cap: int = int(content.cave_tuning.get("queue_cap", 2))
 	if state.cave_queue.size() >= cap:
 		return "ui.queue_full"
-	var cost: Dictionary = _rank_row(building, next_rank)
+	var cost: Dictionary = rank_row(building, next_rank)
 	if state.stones + 0.0001 < float(cost.get("stones", 0.0)):
 		return "ui.need_stones"
 	return ""
@@ -179,7 +179,7 @@ static func _queued(state: GameState, building_id: String) -> bool:
 	return false
 
 
-static func _rank_row(building: Dictionary, rank: int) -> Dictionary:
+static func rank_row(building: Dictionary, rank: int) -> Dictionary:
 	var rows: Variant = building.get("ranks", [])
 	if typeof(rows) != TYPE_ARRAY:
 		return {}

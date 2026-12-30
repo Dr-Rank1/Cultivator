@@ -1653,3 +1653,33 @@ ui.collect,Collect
 ui.new_mark,New
 ui.skip,Skip
 rarity.immortal,Immortal
+title.novice,Wandering Novice
+title.breather,Steady Breath
+title.hunter,Beast Hunter
+title.traveler,Road Listener
+title.alchemist,Keeper of the Flame
+title.builder,Master of the Cave
+title.kind,Open Hand
+title.slayer,Bane of Tyrants
+title.duelist,Unbowed Duelist
+title.delver,Realm Delver
+title.reborn,Twice Born
+title.ascendant,Nascent Sovereign
+error.not_ready,Nothing to claim yet.
+error.title_locked,Earn this title first.
+goal.rebirth,Begin your next life
+goal.tribulation,Face the tribulation to reach %s
+goal.breakthrough,Your qi is full. Break through now
+goal.brewing,%s is brewing in the furnace
+goal.brew,Brew a %s for the tribulation
+goal.seek,Find %s for your gate pill
+goal.insight,Gather insight or a %s for the gate
+goal.claim,A reward is waiting to be claimed
+goal.heal,Heal your injury with a %s
+goal.explore,Explore %s
+goal.learn,Learn %s from your master
+goal.equip,Equip the %s
+goal.build,Build up your %s
+goal.hunt,Hunt the %s to learn its technique
+goal.meditate,Meditate to gather qi
+error.use_sim,That action is unavailable right now.

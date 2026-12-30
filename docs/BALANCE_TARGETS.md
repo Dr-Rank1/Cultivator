@@ -150,3 +150,15 @@ tier 3 win_rate = 0.3850    median_s = 321.9    target 0.35, 300-480 s
 - Qi and currencies are 64-bit floats.
 - The bot uses the same sim, Rng, and Clock as tests.
 - If a time target misses after Prompt 14, change `[T]` defaults in the GDD and `data/tuning/`, then rerun. Do not special-case the bot.
+
+## Gifts, codex, and mandate chest
+
+Rewards from these systems are small and mostly one-time. The balance bot claims each as soon as it opens, and every time contract above still applies.
+
+```
+one_time_reward_stones <= 400
+mandate_chest_stones_per_day <= 10
+reward_tables_hold_no_gate_pills_or_insight == true
+ranking_at_start >= 90
+ranking_at_nascent <= 25
+```

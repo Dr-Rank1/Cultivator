@@ -90,8 +90,7 @@ func play() -> Dictionary:
 		"core_pills": sim.state.core_pills,
 		"realm_phase": str(sim.state.realm_run.get("phase", "")),
 		"injured": sim.state.injured,
-		"gather_block": WorldMath.block_key(sim.state, content, "peaks_herbs"),
-		"hunt_block": WorldMath.block_key(sim.state, content, "peaks_wolf"),
+		"rank": Rankings.rank(sim.state, content),
 	}
 
 
@@ -285,6 +284,8 @@ func _advance() -> void:
 func _note_realms() -> void:
 	if sim.state.stage_index >= 1 and not times.has("first_minor"):
 		times["first_minor"] = elapsed_s
+	if not times.has(sim.state.realm_id) or fmod(elapsed_s, 300.0) < STEP_S:
+		sim.apply_command(SimCommand.new("claim_all"))
 	if not times.has(sim.state.realm_id):
 		times[sim.state.realm_id] = elapsed_s
 

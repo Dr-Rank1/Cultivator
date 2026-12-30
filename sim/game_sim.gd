@@ -90,6 +90,8 @@ func apply_command(command: SimCommand) -> SimResult:
 		var unlocked: Array[String] = Achievements.evaluate(state, _content)
 		for ach_id: String in unlocked:
 			events.push(SimEvent.new("achievement", {"id": ach_id}))
+		if command.kind != "breath_tap":
+			Honors.observe(state, _content, events)
 	return result
 
 
@@ -123,6 +125,7 @@ func apply_offline() -> float:
 	if elapsed <= 0.0:
 		state.last_unix = now
 		return 0.0
+	var was: Dictionary = WelcomeReport.before(state)
 	var seclusion_time: float = minf(elapsed, state.seclusion_remaining)
 	var rest: float = elapsed - seclusion_time
 	if seclusion_time > 0.0:
@@ -132,7 +135,8 @@ func apply_offline() -> float:
 		WorldFlow.apply_offline_wander(state, _content, _rng, rest)
 	state.last_unix = now
 	if elapsed > 0.0:
-		events.push(SimEvent.new("offline_applied", {"seconds": elapsed}))
+		var report: Dictionary = WelcomeReport.after(state, _content, was, elapsed)
+		events.push(SimEvent.new("offline_applied", report))
 	return elapsed
 
 

@@ -44,6 +44,7 @@ static func claim(state: GameState, content: ContentDB, mandate_id: String) -> S
 	state.mandates["claimed"] = claimed
 	state.stones += float(row.get("stones", 0))
 	state.flags["mandate_claimed"] = true
+	state.honors["marks"] = int(state.honors.get("marks", 0)) + 1
 	return SimResult.success()
 
 

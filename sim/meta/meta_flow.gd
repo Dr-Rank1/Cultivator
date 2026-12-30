@@ -5,6 +5,8 @@ extends RefCounted
 
 
 static func owns(kind: String) -> bool:
+	if Honors.owns(kind):
+		return true
 	return (
 		[
 			"dao_buy",
@@ -30,6 +32,8 @@ static func handle(
 	command: SimCommand
 ) -> SimResult:
 	var result: SimResult = SimResult.fail("error.unknown_command")
+	if Honors.owns(command.kind):
+		return Honors.handle(state, content, command)
 	match command.kind:
 		"dao_buy":
 			result = DaoTree.buy(state, content, str(command.payload.get("node_id", "")))

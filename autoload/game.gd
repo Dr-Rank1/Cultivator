@@ -171,6 +171,7 @@ func finish_tribulation() -> void:
 	TribulationResolve.apply(sim.state, content, last_tribulation_outcome)
 	TutorialFlow.advance(sim.state, content, "rain")
 	Achievements.evaluate(sim.state, content)
+	Honors.observe(sim.state, content, sim.events)
 	tribulation = null
 	Save.write_state(snapshot())
 	Audio.play_music("explore")

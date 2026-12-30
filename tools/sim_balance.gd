@@ -4,6 +4,8 @@ extends SceneTree
 
 const LOADOUT: Array[String] = ["basic_strike", "cinder_palm", "stone_fist", "iron_needle"]
 
+var _rank_worst: int = 0
+
 
 func _init() -> void:
 	_run.call_deferred()
@@ -88,6 +90,7 @@ func _run_style(
 			nascent_times.append(float(times["nascent_soul"]) / 3600.0)
 			reached += 1
 			life_left.append(float(row.get("lifespan_left", 0.0)))
+			_rank_worst = maxi(_rank_worst, int(row.get("rank", 0)))
 		stones_hour.append(float(row.get("stones_per_hour", 0.0)))
 		if (n + 1) % 25 == 0:
 			print("progress style=%s done=%d/%d" % [style, n + 1, runs])
@@ -98,9 +101,9 @@ func _run_style(
 	print("t_core_median_h=%.2f" % _median(core_times))
 	print("t_nascent_median_h=%.2f" % _median(nascent_times))
 	print("lifespan_left_median=%.2f" % _median(life_left))
-	print("stones_per_hour_median=%.2f" % _median(stones_hour))
+	print("stones_per_hour_median=%.2f rank_worst=%d" % [_median(stones_hour), _rank_worst])
 	var fail: int = 0
-	if locks > 0 or reached < runs:
+	if locks > 0 or reached < runs or _rank_worst > int(content.honors["limits"]["rank_nascent"]):
 		fail = 1
 	if not _below(_median(first_minor), 3.0) or not _below(_median(qi_times), 15.0):
 		fail = 1

@@ -1,0 +1,194 @@
+{
+  "ranking": {
+    "count": 99,
+    "seed": 9091,
+    "rival_rank": 4,
+    "rival_key": "speaker.shen_wuya",
+    "bands": {
+      "body_tempering": [100, 400],
+      "qi_condensation": [400, 1200],
+      "foundation": [1200, 3000],
+      "core_formation": [3000, 7000],
+      "nascent_soul": [7000, 15000]
+    },
+    "share": {"body_tempering": 24, "qi_condensation": 24, "foundation": 20, "core_formation": 18, "nascent_soul": 13},
+    "stage_weight": 0.7,
+    "tech_weight": 0.015,
+    "gear_weight": 0.03,
+    "hunt_weight": 0.01,
+    "extra_cap": 0.35,
+    "surnames": [
+      "Bai",
+      "Chen",
+      "Du",
+      "Fang",
+      "Gao",
+      "Han",
+      "Jiang",
+      "Kong",
+      "Lu",
+      "Mo",
+      "Ning",
+      "Pei",
+      "Qin",
+      "Rong",
+      "Song",
+      "Tang",
+      "Wei",
+      "Xu",
+      "Yan",
+      "Zhao"
+    ],
+    "given": [
+      "Anhe",
+      "Boyan",
+      "Cangyue",
+      "Daolin",
+      "Feiyan",
+      "Guanhai",
+      "Huilan",
+      "Jingmo",
+      "Kaiwen",
+      "Lianyu",
+      "Mingzhe",
+      "Qinghe",
+      "Ruoxi",
+      "Shuying",
+      "Tianyu",
+      "Wanqing",
+      "Xiulan",
+      "Yichen",
+      "Zhenyu",
+      "Zhaohui"
+    ]
+  },
+  "codex": {
+    "categories": ["techniques", "enemies", "herbs", "artifacts", "events"],
+    "steps": [25, 50, 75, 100],
+    "rewards": {
+      "25": {"stones": 5},
+      "50": {"stones": 10, "heal_pill": 1},
+      "75": {"stones": 15, "refine_stone": 1},
+      "100": {"stones": 25, "spirit_ore": 1}
+    }
+  },
+  "titles": [
+    {"id": "novice", "achievement": "", "seal": "seal_peak", "tone": "red", "name_key": "title.novice"},
+    {
+      "id": "breather",
+      "achievement": "breath_twenty",
+      "seal": "seal_bamboo",
+      "tone": "jade",
+      "name_key": "title.breather"
+    },
+    {
+      "id": "hunter",
+      "achievement": "ten_hunts",
+      "seal": "seal_tiger",
+      "tone": "red",
+      "name_key": "title.hunter"
+    },
+    {
+      "id": "traveler",
+      "achievement": "ten_events",
+      "seal": "seal_crane",
+      "tone": "azure",
+      "name_key": "title.traveler"
+    },
+    {
+      "id": "alchemist",
+      "achievement": "five_pills",
+      "seal": "seal_flame",
+      "tone": "red",
+      "name_key": "title.alchemist"
+    },
+    {
+      "id": "builder",
+      "achievement": "three_caves",
+      "seal": "seal_wave",
+      "tone": "azure",
+      "name_key": "title.builder"
+    },
+    {
+      "id": "kind",
+      "achievement": "karma_good",
+      "seal": "seal_lotus",
+      "tone": "jade",
+      "name_key": "title.kind"
+    },
+    {
+      "id": "slayer",
+      "achievement": "boss_kill",
+      "seal": "seal_sword",
+      "tone": "red",
+      "name_key": "title.slayer"
+    },
+    {
+      "id": "duelist",
+      "achievement": "rival_win",
+      "seal": "seal_sun",
+      "tone": "gold",
+      "name_key": "title.duelist"
+    },
+    {
+      "id": "delver",
+      "achievement": "first_realm_run",
+      "seal": "seal_moon",
+      "tone": "azure",
+      "name_key": "title.delver"
+    },
+    {
+      "id": "reborn",
+      "achievement": "first_rebirth",
+      "seal": "seal_yinyang",
+      "tone": "gold",
+      "name_key": "title.reborn"
+    },
+    {
+      "id": "ascendant",
+      "achievement": "nascent_realm",
+      "seal": "seal_dragon",
+      "tone": "gold",
+      "name_key": "title.ascendant"
+    }
+  ],
+  "gifts": [
+    {"id": "body_tempering", "stage": 3, "tier": "mortal", "items": {"stones": 10, "herbs": 4}},
+    {
+      "id": "qi_condensation",
+      "stage": 0,
+      "tier": "spirit",
+      "items": {"stones": 15, "heal_pill": 2, "talisman": 1}
+    },
+    {
+      "id": "foundation",
+      "stage": 0,
+      "tier": "earth",
+      "items": {"stones": 20, "refine_stone": 2, "guard_talisman": 1}
+    },
+    {
+      "id": "core_formation",
+      "stage": 0,
+      "tier": "heaven",
+      "items": {"stones": 25, "spirit_ore": 1, "seek_talisman": 1}
+    },
+    {
+      "id": "nascent_soul",
+      "stage": 0,
+      "tier": "heaven",
+      "items": {"stones": 30, "star_sand": 1, "spirit_ore": 1}
+    }
+  ],
+  "mandate_chest": {"need": 9, "items": {"stones": 15, "heal_pill": 1, "refine_stone": 1}},
+  "gates": {"qi_condensation": "foundation_pill", "foundation": "core_pill", "core_formation": "nascent_pill"},
+  "unlocks": {
+    "qi_condensation": ["ui.seclusion", "ui.alchemy", "region.azure_peaks"],
+    "foundation": ["ui.cave", "ui.sect", "region.blackwind_canyon"],
+    "core_formation": ["ui.secret_realm", "ui.reincarnate", "region.sunken_jade"],
+    "nascent_soul": ["ui.puppet", "region.frostpeak_ruins"]
+  },
+  "gear_weights": {"atk": 4, "hp": 1, "qi_gain": 200, "cooldown": -200},
+  "limits": {"one_time_stones": 400, "chest_stones_per_day": 10, "rank_start": 90, "rank_nascent": 25},
+  "low_life": 0.2,
+  "welcome_min_s": 60
+}
