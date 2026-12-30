@@ -4,10 +4,11 @@
 Prompt 17 is complete: a signed release AAB builds from a clean clone and runs on the phone. Prompt 18's launch kit is in `docs/launch/`, and monetization was skipped. Prompt 16 is complete except the 30-minute battery measurement. Prompt 15 is still open: 42 portraits remain, and the phone look needs approval.
 
 ## What changed
-- Fourteen Dao Tree effects that did nothing now apply in play. `tests/test_dao_effects.gd` covers them.
-- Eight achievements that could never unlock are now earnable. Daily mandates show their progress.
-- The tutorial's loot step can be finished before alchemy opens, and the five one-shot hints now appear.
-- 47 encounters have written outcomes and fitting rewards. 70 bestiary entries, Dao nodes, achievements, and mandates have proper text.
+- Every item, artifact, enemy, recipe, and technique can now be reached in play. Map nodes rotate enemies, show possible drops, and teach techniques.
+- Player HP scales with realm, and all 13 bosses and rivals have phases and a 41-59% first-attempt win rate.
+- Players choose a loadout of 4 to 8 techniques. Incense, talismans, brew quality, selling, and artifact upgrades now work, and the bag holds 160 stacks.
+- The Spirit Puppet runs errands at Nascent Soul, each origin has its own encounter, and the four Higher Heavens appear sealed on the Dao tab.
+- Secret Realm foes scale to the runner's realm, and players can leave a merchant or replay a seed.
 
 ## Next 3 tasks
 1. Back up the upload key (`docs/SIGNING.md`), then fill in the developer name, support email, and feedback link.
@@ -15,6 +16,7 @@ Prompt 17 is complete: a signed release AAB builds from a clean clone and runs o
 3. Measure 30 minutes of idle battery drain with the cable unplugged, and give the build to 3 to 5 friends.
 
 ## Known issues
+- Auto-battle rarely beats `iron_rival`, `canyon_iron_tyrant`, or `frostpeak_remnant` with the starter techniques. Balance after these changes was checked on short samples only.
 - The release build on the phone predates these changes. Run `scripts/bump_version` and `scripts/build_release` to ship them.
 - Store screenshots in `docs/launch/` show the older flat buttons.
 - Dao Tree nodes are drawn shapes, so a screen reader cannot reach them.

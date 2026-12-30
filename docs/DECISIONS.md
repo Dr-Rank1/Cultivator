@@ -219,3 +219,23 @@
 - Hint unlock conditions live in `data/tutorial.json`. Hints wait until no fight is on screen.
 - The 47 later encounters no longer all give +1 or -1 karma. Harmless choices give Dao Heart or Insight, and selfish ones often pay a few Spirit Stones. Five encounters had their choices reworded so the kinder option earns karma.
 - `tools/make_brush_frames.py` draws white brush masks and `BrushFrame` tints them. The center stays solid so labels remain readable. This replaces the earlier flat-button decision.
+
+## 2026-12-30: Reachable content and loadouts
+- Player HP now scales with the realm stat multiplier, as damage already did. Enemy HP in later realms was raised to match. `mist_sovereign` and the first enemies keep their tuned numbers.
+- Heal, shield, dispel, and resource effects go to the caster. `frac` scales an effect with max HP, and shields stop at half of max HP.
+- Three enemies changed element so every tier covers all five. `ice_moth` is now named Hearth Moth, and two techniques were renamed to fit their elements. Ids stay the same so saves keep working.
+- Each hunt node rotates through three enemies and each boss node through two. Rotation advances only on a win, so a player can hunt a chosen foe on purpose.
+- Bonus drops live in `data/drops.json`, apart from the older loot tables, which keeps the tuned stone and core income. Bonus stacks stop at 30. Wander earns bonus drops at a quarter of the rate.
+- Bonus artifacts skip ones already owned. Defeating an enemy that teaches a technique always teaches it.
+- The four starter techniques are implicit, so old saves and the techniques achievement count stay valid. An empty loadout means automatic selection: newest first, one per element.
+- The bag grew from 24 to 160 slots, because 120 items and 40 artifacts now reach the player and a simulated life filled 80. Save v6 adds 136 slots to existing saves.
+- Brew quality is averaged into the stack, since stacks have no per-pill identity. A finished brew is kept even when the bag is full.
+- Each artifact upgrade adds 20% to its affixes. Refining fills the next free slot and defaults to the artifact's own element, the only one that gives a bonus.
+- Selling takes the whole stack after a second tap. Spare materials otherwise had no use.
+- Duel rewards are granted when the duel ends, so the result panel shows what was received and closing the app there keeps it.
+- The Spirit Puppet follows one order, one region, and a lifespan reserve. It resolves errands without simulating duels and does at most 240 errands per absence.
+- The GDD lists five ids for realms 6 to 9. The four locked Heavens leave out `mahayana`.
+- Each origin has one encounter in Misty Woods. A repeatable encounter already seen waits until no fresh one is left.
+- Secret Realm foes come from Foundation and Core Formation and are pulled toward one strength for the runner's realm. Seeds have at most six digits and are shown in full so players can replay them.
+- Core Formation stage costs rose 15% to keep the efficient bot clear of the 22.5 h floor for Nascent Soul. Earlier realms were already mid-band.
+- `ReachValidator` fails the content test when an item, artifact, enemy, recipe, or technique cannot be reached.

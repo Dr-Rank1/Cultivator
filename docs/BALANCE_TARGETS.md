@@ -139,9 +139,9 @@ Measured as auto win-rate or time-to-kill against the same regular enemies, with
 Median Core Formation bot, 200 runs, seed 1, auto combat, highest attack-plus-HP relic:
 
 ```
-tier 1 win_rate = 0.8600    median_s = 350.3    target 0.85, 300-480 s
-tier 2 win_rate = 0.5850    median_s = 351.4    target 0.60, 300-480 s
-tier 3 win_rate = 0.3850    median_s = 346.3    target 0.35, 300-480 s
+tier 1 win_rate = 0.8400    median_s = 350.8    target 0.85, 300-480 s
+tier 2 win_rate = 0.6300    median_s = 341.2    target 0.60, 300-480 s
+tier 3 win_rate = 0.3850    median_s = 321.9    target 0.35, 300-480 s
 ```
 
 `scripts/sim_realm` fails if a win rate misses its target by more than 0.12, or if median duration leaves 300-480 seconds.

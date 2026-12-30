@@ -99,7 +99,7 @@ Median Mixed-root idle times these thresholds are tuned for: first minor breakth
 | `body_tempering` | 9 levels | 90, 55, 60, 62, 64, 66, 68, 68, 67 (sum 600) | `realm_qi_body = 1.0` | `realm_stat_body = 1.0` | `lifespan_add_body = 40` | 4 | Region 1, tutorial |
 | `qi_condensation` | 9 layers | 800, 1000, 1200, 1400, 1600, 1800, 2000, 2100, 2100 (sum 14000) | `realm_qi_qi = 1.4` | `realm_stat_qi = 1.6` | `lifespan_add_qi = 80` | 5 | Region 2, basic alchemy, auto-battle, seclusion |
 | `foundation` | Early, Middle, Late, Peak | 10000, 14000, 17000, 19000 (sum 60000) | `realm_qi_foundation = 2.0` | `realm_stat_foundation = 2.6` | `lifespan_add_foundation = 120` | 6 | Region 3, Cave Dwelling, sect membership |
-| `core_formation` | 4 stages | 40000, 50000, 60000, 70000 (sum 220000) | `realm_qi_core = 3.0` | `realm_stat_core = 4.2` | `lifespan_add_core = 200` | 7 | Region 4, Secret Realms, artifact refining, chosen reincarnation |
+| `core_formation` | 4 stages | 46000, 58000, 69000, 80000 (sum 253000) | `realm_qi_core = 3.0` | `realm_stat_core = 4.2` | `lifespan_add_core = 200` | 7 | Region 4, Secret Realms, artifact refining, chosen reincarnation |
 | `nascent_soul` | 4 stages | 80000, 100000, 120000, 140000 (sum 440000) | `realm_qi_nascent = 4.5` | `realm_stat_nascent = 6.8` | `lifespan_add_nascent = 300` | 8 | Region 5, Spirit Puppet |
 
 Lifespan add applies when the cultivator first enters that realm, including Body Tempering at life start after the mortal base.

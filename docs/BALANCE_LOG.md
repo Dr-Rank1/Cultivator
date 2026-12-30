@@ -49,3 +49,47 @@ Shared samples:
 
 ## 2026-12-23: Soft-lock sweep
 - `--runs 1 --styles efficient --seed 1 --soft 2000` finished with `soft_sweep runs=2000 locks=0`.
+
+## 2026-12-30: Reachable content, scaled HP, and drops
+The bot now uses the automatic loadout for its realm. This first table predates the Core Formation change below. Each life takes about 13 s, so these are short samples.
+
+| Style | seed | first minor | Qi | Foundation | Core | Nascent | lifespan left | stones/hour | nascent | soft-locks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| efficient | 1 | 1.67 min | 9.67 min | 2.53 h | 8.34 h | 22.51 h | 605.18 | 951.46 | 8/8 | 0 |
+| casual | 1 | 1.67 min | 9.67 min | 2.62 h | 8.65 h | 24.84 h | 624.43 | 1186.51 | 8/8 | 0 |
+| impatient | 1 | 1.67 min | 9.67 min | 2.69 h | 8.84 h | 26.61 h | 631.86 | 1200.79 | 8/8 | 0 |
+| efficient | 100 | 1.67 min | 9.67 min | 2.53 h | 10.15 h | 25.04 h | 582.64 | 957.31 | 10/10 | 0 |
+| efficient | 200 | 1.67 min | 9.67 min | 2.50 h | 8.23 h | 22.19 h | 608.27 | 963.73 | 10/10 | 0 |
+
+Shared samples are unchanged: `p_regular` 1.000, `mist_sovereign` 0.000 / 0.432 / 0.434, tribulation 0.731 / 0.279, offline 0.420.
+
+Bosses and rivals, 300 runs each, seed 1, the four starter techniques, `manual_optimal`. Prepared means 1.3x HP and attack.
+
+| Boss | Realm | First attempt | Prepared | Auto |
+| --- | --- | --- | --- | --- |
+| `mist_sovereign` | `body_tempering` | 0.42 | 1.00 | 0.43 |
+| `peak_tyrant` | `qi_condensation` | 0.42 | 1.00 | 0.69 |
+| `azure_rival` | `foundation` | 0.49 | 1.00 | 0.81 |
+| `jade_rival` | `foundation` | 0.53 | 1.00 | 0.63 |
+| `iron_rival` | `foundation` | 0.59 | 1.00 | 0.01 |
+| `mistveil_matriarch` | `body_tempering` | 0.43 | 1.00 | 0.36 |
+| `gale_roc` | `qi_condensation` | 0.45 | 1.00 | 0.84 |
+| `canyon_iron_tyrant` | `foundation` | 0.48 | 1.00 | 0.01 |
+| `blackwind_reaver` | `foundation` | 0.42 | 1.00 | 0.84 |
+| `jade_abyss_warden` | `core_formation` | 0.41 | 1.00 | 0.35 |
+| `sunken_choir` | `core_formation` | 0.45 | 1.00 | 0.36 |
+| `frostpeak_remnant` | `nascent_soul` | 0.47 | 1.00 | 0.00 |
+| `rime_regent` | `nascent_soul` | 0.55 | 1.00 | 0.24 |
+
+Secret Realm foes are now normalized to the runner's realm. Tier multipliers: 0.97, 1.09, 1.19. Player multipliers: HP 1.6, attack 1.3.
+
+The seed 200 sample fell below the 22.5 h floor. A further 36 efficient lives (seeds 300-311, 400-411, 500-511) had a median of 23.06 h.
+
+## 2026-12-30: Core Formation stage costs raised 15%
+`qi_needed` for `core_formation` went from 40000, 50000, 60000, 70000 to 46000, 58000, 69000, 80000 (sum 220000 to 253000). `gate_qi` stays 80000. The same bot then measured:
+
+| Style | seeds | Foundation | Core | Nascent | lifespan left | stones/hour | nascent | soft-locks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| efficient | 300-311, 400-411 | 2.54 h | 8.56 h | 26.33 h | 570 | 974 | 24/24 | 0 |
+| casual | 1-12 | 2.66 h | 8.86 h | 26.29 h | 612 | 1194 | 12/12 | 0 |
+| impatient | 1-12 | 2.65 h | 8.79 h | 25.44 h | 639 | 1202 | 12/12 | 0 |
