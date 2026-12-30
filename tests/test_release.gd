@@ -38,6 +38,16 @@ func test_release_preset_excludes_dev_files() -> void:
 		assert_has(filters, pattern)
 
 
+func test_credits_and_licenses_ship() -> void:
+	for preset: String in [RELEASE, DEBUG]:
+		var filters: PackedStringArray = (
+			str(_presets.get_value(_section(preset), "include_filter")).split(",")
+		)
+		assert_has(filters, "CREDITS.md")
+		assert_has(filters, "assets/fonts/*.txt")
+		assert_has(filters, "addons/dialogue_manager/LICENSE")
+
+
 func test_only_vibrate_permission_and_no_keystore_fields() -> void:
 	for preset: String in [RELEASE, DEBUG]:
 		var options: String = _section(preset) + ".options"

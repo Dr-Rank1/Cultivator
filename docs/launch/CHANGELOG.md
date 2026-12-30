@@ -10,6 +10,10 @@
 - Large text, reduced motion, timing assist and auto guard.
 - Fully offline, with no account, ads or purchases.
 
+## 0.2.0 (pre-release)
+- First signed release build.
+- Credits and license texts now appear in Settings.
+
 ## 0.1.0 (pre-release)
 - Internal test builds.
 

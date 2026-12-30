@@ -51,4 +51,16 @@ Android SDK licenses were accepted while installing packages. The current `sdkma
 6. Point Godot editor settings at the JDK, SDK, and debug keystore above.
 7. From the repo: `powershell -File scripts\doctor.ps1`, then `powershell -File scripts\build_debug.ps1`, then `powershell -File scripts\install_run.ps1`.
 
+## Release builds
+
+| Tool | Version | Path |
+| --- | --- | --- |
+| Build-Tools | 36.1.0 | `D:\ninefold-build\sdk\build-tools\36.1.0`, linked into the SDK |
+| Platform | android-36 | `%LOCALAPPDATA%\Android\Sdk\platforms\android-36` |
+| Gradle / AGP | 8.11.1 / 8.6.1 | from the Godot template, cache in `D:\ninefold-build\gradle` |
+| bundletool | 1.18.3 | `D:\ninefold-build\`, downloaded and hash-checked by `scripts/build_release` |
+| Upload keystore | RSA 4096 | see `docs/SIGNING.md` |
+
+`NINEFOLD_BUILD_CACHE` moves the cache folder. `scripts/build_release` installs the Android build template into `android/` on first use.
+
 Do not commit keystores, SDK binaries, or Godot binaries.

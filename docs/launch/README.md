@@ -14,7 +14,8 @@ Prepared 30 December 2026. The game ships free, offline, and without ads or purc
 ## Decide before uploading
 - Final title. The graphics still use the working title.
 - A public feedback form and support email. See [POST_LAUNCH.md](POST_LAUNCH.md).
-- The signed release bundle and privacy policy from Prompt 17 must exist first.
+- Fill in the developer name and email in `PRIVACY_POLICY.md` and publish it.
+- Build the signed bundle by following `docs/RELEASE_CHECKLIST.md`.
 - 42 enemy and boss portraits are still missing. The screenshots avoid them, but players will see them.
 
 ## Regenerate the graphics

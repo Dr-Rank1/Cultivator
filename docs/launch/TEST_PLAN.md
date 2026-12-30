@@ -13,7 +13,7 @@ Recruit 20 testers so a few dropouts do not reset the clock.
 Dates assume work starts Monday 11 January 2027. Shift every row by the same amount if the release bundle is later.
 
 ### Before testing
-- [ ] Mon 11 Jan: Choose the title and package id. Create the app in Play Console.
+- [ ] Mon 11 Jan: Choose the title. Create the app in Play Console.
 - [ ] Mon 11 Jan: Publish the privacy policy and the feedback form.
 - [ ] Mon 11 Jan - Fri 15 Jan: Invite 20 testers. Collect the Google account email each uses on Play.
 

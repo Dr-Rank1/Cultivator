@@ -187,4 +187,6 @@ func test_hundred_thousand_ticks_per_second() -> void:
 			sim.state.player.hp = sim.state.player.max_hp
 		sim.tick()
 	var elapsed_s: float = float(Time.get_ticks_usec() - started) / 1000000.0
-	assert_lt(elapsed_s, 1.0, "100000 ticks took %.3f s" % elapsed_s)
+	# Shared CI runners are slower and noisier than the development PC.
+	var budget_s: float = 3.0 if OS.has_environment("CI") else 1.0
+	assert_lt(elapsed_s, budget_s, "100000 ticks took %.3f s" % elapsed_s)

@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GODOT_ZIP: Godot_v4.7.2-stable_linux.x86_64.zip
+      GODOT_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Lint
+        run: |
+          pip install gdtoolkit==4.8.0
+          targets="sim ui autoload tests tools debug Main.gd"
+          gdformat --check --line-length 100 $targets
+          gdlint $targets
+
+      - name: Install Godot
+        run: |
+          curl -fsSL -o "/tmp/$GODOT_ZIP" "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$GODOT_ZIP"
+          echo "$GODOT_SHA512  /tmp/$GODOT_ZIP" | sha512sum -c -
+          unzip -q "/tmp/$GODOT_ZIP" -d /tmp/godot
+          sudo mv /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+
+      - name: Import
+        run: godot --headless --path . --import --quit
+
+      - name: Test
+        run: godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: release
+    container:
+      image: barichello/godot-ci:4.7.2@sha256:cdcca31e9194fd59a68a63f4b1b9c3981716819c520cd6f7966c5d72ca7246bd
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOME: /root
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+      ANDROID_HOME: /usr/lib/android-sdk
+      GRADLE_OPTS: -Dorg.gradle.daemon=false
+      BUNDLETOOL_VERSION: 1.18.3
+      BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check tag matches version
+        run: |
+          version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match project version $version"
+            exit 1
+          fi
+
+      - name: Install Android SDK packages and tools
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends python3
+          sdk=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | sort | tail -n 1)
+          yes | "$sdk" --licenses > /dev/null || true
+          "$sdk" "build-tools;36.1.0" "platforms;android-36"
+          wget -q -O /tmp/bundletool.jar \
+            "https://github.com/google/bundletool/releases/download/$BUNDLETOOL_VERSION/bundletool-all-$BUNDLETOOL_VERSION.jar"
+          echo "$BUNDLETOOL_SHA256  /tmp/bundletool.jar" | sha256sum -c -
+
+      - name: Build and verify signed AAB
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: /tmp/upload.keystore
+        run: |
+          set -o pipefail
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Signing secrets are missing. See docs/SIGNING.md."
+            exit 1
+          fi
+          trap 'rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
+          (umask 077; echo "$KEYSTORE_BASE64" | base64 -d > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH")
+          unset KEYSTORE_BASE64
+          mkdir -p build
+          godot --headless --path . --import --quit > /dev/null 2>&1
+          godot --headless --path . --install-android-build-template \
+            --export-release "Android Release" "$PWD/build/ninefold-release.aab"
+          test -f build/ninefold-release.aab
+          python3 tools/verify_release.py build/ninefold-release.aab \
+            --java-home "$JAVA_HOME" --build-tools "$ANDROID_HOME/build-tools/36.1.0" \
+            --bundletool /tmp/bundletool.jar --out build/RELEASE_EVIDENCE.md
+          # The repository is public, so only the report leaves the runner.
+          cat build/RELEASE_EVIDENCE.md >> "$GITHUB_STEP_SUMMARY"

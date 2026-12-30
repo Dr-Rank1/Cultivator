@@ -1,6 +1,6 @@
 # Prompt 17 plan: release engineering
 
-Status: awaiting approval. Nothing in this plan is implemented.
+Status: approved on 30 December 2026 with package id `io.github.drrank1.ninefold`, and implemented. Results are in `docs/RELEASE_EVIDENCE.md`.
 
 ## What was checked on 30 December 2026
 - The debug APK already reports `targetSdkVersion:'36'`, `minSdkVersion:'24'`, arm64-v8a only, and one permission, `VIBRATE`.
@@ -9,7 +9,7 @@ Status: awaiting approval. Nothing in this plan is implemented.
 - `barichello/godot-ci:4.7.2` exists on Docker Hub.
 - The package id `com.example.ninefold` is a placeholder. Google Play rejects `com.example` ids, and the id cannot change after the first upload.
 
-## Decisions needed
+## Decisions (all approved)
 1. Package id. Proposed: `io.github.drrank1.ninefold`.
 2. Approval to download bundletool (Google's official jar) and the Gradle dependencies the template needs.
 3. Approval to create the upload keystore in `C:\Users\Ian\tools\godot\keystores\`.

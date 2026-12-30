@@ -4,6 +4,12 @@ extends PanelContainer
 
 signal closed
 
+const LICENSES: Array[String] = [
+	"res://assets/fonts/OFL-SourceSans3.txt",
+	"res://assets/fonts/OFL-CormorantGaramond.txt",
+	"res://addons/dialogue_manager/LICENSE",
+]
+
 var _box: VBoxContainer
 var _credits: Label
 var _delete_armed: bool = false
@@ -157,6 +163,10 @@ func _on_credits() -> void:
 		return
 	var file: FileAccess = FileAccess.open("res://CREDITS.md", FileAccess.READ)
 	_credits.text = file.get_as_text() if file != null else tr("ui.credits")
+	for path: String in LICENSES:
+		if FileAccess.file_exists(path):
+			_credits.text += "\n\n" + FileAccess.get_file_as_string(path)
+	_credits.text += "\n\n" + Engine.get_license_text()
 
 
 func _on_close() -> void:
