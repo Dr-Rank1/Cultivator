@@ -248,3 +248,10 @@
 ## 2026-12-30: UI direction and in-house kit
 - Direction A (ink night) was approved together with `docs/DESIGN.md`.
 - Sheets, feedback, transitions, scrolling, and effects are written in-house. gohud, Juicee, godot-fancy-scene-changes, SmoothScroll, and GDQuest VFX were declined to avoid new dependencies.
+
+## 2026-12-30: Mockups, kit, and Feel
+- The other mockups were composed from the drawn kit and built on without a second approval round, since the direction was chosen and the whole pack was requested.
+- `tools/build_theme.gd` generates `ui/theme/ninefold.tres` from `data/tuning/ui.json`. Rerun it after changing tokens.
+- Blocked buttons stay pressable so a tap can explain why. `FeelButton.acted` replaces `pressed`.
+- The Feel autoload replaces Haptics. Its cues are synthesized by `tools/make_cues.py`, so no outside license applies.
+- `Settings.quality` holds Low, Medium, or High and keeps `fx_high` in step. The gallery is left out of release exports.

@@ -128,7 +128,7 @@ def buttons():
     for name, fill, edge, w in (("btn_secondary", MIST, "5C5A40", 2), ("btn_secondary_down", SLATE, GOLD, 3),
                                 ("btn_secondary_off", "141C1B", SLATE, 2), ("btn_selected", "2E2C1E", GOLD, 4),
                                 ("btn_danger", RED2, RED, 2), ("btn_danger_down", "6E1B12", RED, 3),
-                                ("btn_claim", "3A321C", GOLD, 3)):
+                                ("btn_claim", GOLD, "F7E7B8", 3)):
         cv = Canvas(96, 96)
         cv.rr((2, 2, 94, 94), 20, fill=c(fill), line=c(edge), width=w)
         save(name, cv.done(), 28)
@@ -157,6 +157,11 @@ def buttons():
     cv.rr((3, 3, 109, 109), 16, fill=c(RED), line=c(GOLD), width=4)
     cv.rr((11, 11, 101, 101), 9, line=mix(RED, LIGHT, .6), width=2)
     save("tab_on", cv.done(), 24)
+    cv = Canvas(64, 64)
+    cv.circ(32, 32, 30, fill=c(GOLD))
+    cv.circ(32, 32, 22, fill=c(MIST))
+    cv.circ(32, 32, 10, fill=c(GOLD))
+    save("knob", cv.done())
 
 
 def panels():

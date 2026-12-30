@@ -153,7 +153,7 @@ func _on_breath() -> void:
 		]
 	)
 	if grade == "perfect":
-		Haptics.perfect()
+		Feel.perfect()
 	refresh()
 
 

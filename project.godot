@@ -15,7 +15,7 @@ config/version="0.2.0"
 run/main_scene="res://Main.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
-boot_splash/bg_color=Color(0.953, 0.929, 0.886, 1)
+boot_splash/bg_color=Color(0.059, 0.082, 0.078, 1)
 boot_splash/image="res://assets/ui/splash.png"
 config/icon="res://assets/ui/app_icon.png"
 
@@ -26,7 +26,7 @@ Save="*res://autoload/save.gd"
 Game="*res://autoload/game.gd"
 Settings="*res://autoload/settings.gd"
 Audio="*res://autoload/audio.gd"
-Haptics="*res://autoload/haptics.gd"
+Feel="*res://autoload/feel.gd"
 
 [display]
 
@@ -41,6 +41,10 @@ window/handheld/orientation=1
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg")
+
+[gui]
+
+theme/custom="res://ui/theme/ninefold.tres"
 
 [internationalization]
 

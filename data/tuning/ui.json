@@ -1,0 +1,46 @@
+{
+  "colors": {
+    "ink-night": "#0F1514", "ink-mist": "#1A2423", "ink-slate": "#2A3836", "paper": "#E9E0C9",
+    "text-light": "#F2EBD9", "text-muted": "#B5B0A0", "text-dark": "#2B2620", "text-dark-muted": "#5E5548",
+    "gold": "#E6BD5A", "gold-deep": "#B88A2E", "jade": "#4FB69A", "jade-deep": "#2D7A68", "jade-ink": "#25685A",
+    "azure": "#4A8BC4", "azure-text": "#7FB0DC", "cinnabar": "#C8402F", "cinnabar-deep": "#8E2418",
+    "cinnabar-text": "#E8786A"
+  },
+  "type": {"ceremony": 88, "title": 56, "heading": 44, "action": 36, "body": 32, "caption": 26},
+  "size": {
+    "gap": 16, "pad": 24, "margin": 32, "touch": 96, "primary": 128, "icon_button": 112, "chip": 56,
+    "bar": 32, "tabbar": 160, "slot": 160, "row": 144, "sheet_max": 0.8, "sheet_drag": 160,
+    "dim": 0.45, "scrim": 0.6, "badge_cap": 9, "almost_full": 0.9
+  },
+  "rarity": ["mortal", "spirit", "earth", "heaven", "immortal"],
+  "rarity_colors": {
+    "mortal": "#A89F8D", "spirit": "#4FB69A", "earth": "#4A8BC4", "heaven": "#A66BD6", "immortal": "#E6BD5A"
+  },
+  "rarity_glow": {"mortal": 0.0, "spirit": 0.3, "earth": 0.45, "heaven": 0.6, "immortal": 0.6},
+  "rarity_burst": {"mortal": 8, "spirit": 16, "earth": 28, "heaven": 48, "immortal": 72},
+  "rarity_time": {"mortal": 0.6, "spirit": 0.7, "earth": 0.85, "heaven": 1.0, "immortal": 1.2},
+  "elements": {
+    "wood": "#69B957", "fire": "#E4572E", "earth": "#C9A24B", "metal": "#C9D3DB", "water": "#3F8FD8"
+  },
+  "motion": {
+    "fade": 0.12, "press": 0.09, "release": 0.16, "press_scale": 0.94, "deny": 0.24, "deny_px": 8,
+    "in": 0.24, "in_px": 24, "out": 0.16, "wipe": 0.35, "count": 0.6, "claim": 0.7, "pulse_scale": 1.15,
+    "pulse": 1.6, "bar": 0.25, "trail": 0.3, "toast": 0.2, "toast_px": 16, "toast_hold": 2.5,
+    "toast_max": 2, "reveal_from": 0.6, "breath": 4.0, "breath_scale": 0.015, "shake": 0.3,
+    "flash": 0.25, "focus_scale": 1.04, "tick_every": 0.08, "sweep": 2.4
+  },
+  "haptics": {
+    "tap": [10], "claim": [25], "deny": [10, 60, 10], "rare": [40], "breakthrough": [40, 60, 80],
+    "perfect": [30], "hit": [24], "parry": [55], "thunder": [40], "crescendo": [80]
+  },
+  "beats": {
+    "anticipation": 0.45, "impact": 0.12, "reveal": 0.6, "reward": 0.7, "settle": 0.2, "hit_stop": 80
+  },
+  "quality": {
+    "low": {"shaders": 0, "idle": 0, "burst": 30, "layers": 0, "glows": 0, "screen": 0},
+    "medium": {"shaders": 1, "idle": 40, "burst": 90, "layers": 3, "glows": 6, "screen": 0},
+    "high": {"shaders": 3, "idle": 80, "burst": 150, "layers": 5, "glows": 12, "screen": 1}
+  },
+  "particle_cap": 150,
+  "pool": 8
+}

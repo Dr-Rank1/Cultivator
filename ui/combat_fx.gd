@@ -38,7 +38,7 @@ func setup(host: Control) -> void:
 func burst(at: Vector2, amount: float, element: String, overcome: bool, on_player: bool) -> void:
 	_spawn_number(at, amount, element, overcome)
 	if on_player:
-		Haptics.hit()
+		Feel.hit()
 	Audio.play_ui("hit")
 	if Settings.reduced_motion:
 		return
@@ -85,7 +85,7 @@ func note_hits(
 
 
 func parry_flash() -> void:
-	Haptics.parry()
+	Feel.parry()
 	Audio.play_ui("parry")
 	if Settings.reduced_motion:
 		return

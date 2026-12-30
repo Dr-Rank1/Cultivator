@@ -14,12 +14,12 @@ All UI follows docs/DESIGN.md; no default Godot theme anywhere.
 7. Keep diffs focused. No drive-by refactors. No new dependencies without asking me first.
 
 ## Commands
-scripts/doctor, scripts/test, scripts/lint, scripts/run, scripts/build_debug, scripts/install_run, scripts/sim_duel, scripts/sim_tribulation, scripts/sim_realm, scripts/sim_balance, scripts/bump_version, scripts/build_release, scripts/install_release, scripts/new_upload_key. Keep this list in sync with scripts/.
+scripts/doctor, scripts/test, scripts/lint, scripts/run, scripts/build_debug, scripts/install_run, scripts/sim_duel, scripts/sim_tribulation, scripts/sim_realm, scripts/sim_balance, scripts/bump_version, scripts/build_release, scripts/install_release, scripts/new_upload_key, scripts/ui_gallery. Keep this list in sync with scripts/.
 
 ## Architecture (non-negotiable)
 - res://sim: pure simulation. RefCounted or Resource classes only. No Node, no SceneTree, no OS, Time or Engine calls, no autoload access. All randomness through an injected, seedable Rng; all time through an injected Clock. This is what tests and balance bots run.
 - res://ui: scenes and controls. They read state and send Commands to the sim. No game rules in UI code.
-- res://autoload: at most 6 singletons: EventBus, Game, Save, Settings, Audio, Haptics.
+- res://autoload: at most 6 singletons: EventBus, Game, Save, Settings, Audio, Feel.
 - res://data: all content and tuning as JSON. No magic numbers in code; tunables live in data/tuning/*.json. Validators in tests keep data honest.
 - Signals up, calls down. Static typing everywhere (variables, parameters, returns, typed Array and Dictionary). class_name for sim types. Scripts under 300 lines.
 - Numbers: qi and currencies are 64-bit floats. Display only through NumberFormat. Never show a raw float.

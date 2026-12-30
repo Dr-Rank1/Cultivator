@@ -1645,3 +1645,11 @@ ui.secret_buy,Buy a relic (%s marks)
 ui.heavens,The Higher Heavens
 ui.heavens_hint,These Heavens lie beyond Nascent Soul and remain sealed.
 ui.furnace_quality,%s · %s
+ui.cancel,Cancel
+ui.continue,Continue
+ui.claim,Claim
+ui.claim_all,Claim all
+ui.collect,Collect
+ui.new_mark,New
+ui.skip,Skip
+rarity.immortal,Immortal

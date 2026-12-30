@@ -201,13 +201,13 @@ func _note_strikes(state: TribulationState) -> void:
 	if state.act != _prev_act:
 		_prev_act = state.act
 		if state.act == 2:
-			Haptics.crescendo()
+			Feel.crescendo()
 		if state.act == 3:
-			Haptics.crescendo()
+			Feel.crescendo()
 	if state.wave_index != _prev_wave and state.wave_index > 0:
 		if _fx.has_method("strike"):
 			_fx.call("strike", _last_lanes, state.near_miss)
-		Haptics.thunder()
+		Feel.thunder()
 		Audio.play_ui("thunder")
 	_prev_wave = state.wave_index
 	_last_lanes = state.struck_lanes.duplicate()

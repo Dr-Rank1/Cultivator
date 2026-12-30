@@ -1,0 +1,27 @@
+{
+  "voices": 8,
+  "cues": {
+    "tap": "res://assets/audio/cues/tap.wav",
+    "back": "res://assets/audio/cues/back.wav",
+    "toggle": "res://assets/audio/cues/toggle.wav",
+    "sheet_open": "res://assets/audio/cues/sheet_open.wav",
+    "sheet_close": "res://assets/audio/cues/sheet_close.wav",
+    "claim": "res://assets/audio/cues/claim.wav",
+    "deny": "res://assets/audio/cues/deny.wav",
+    "tick": "res://assets/audio/cues/tick.wav",
+    "level_up": "res://assets/audio/cues/level_up.wav",
+    "rare_reveal": "res://assets/audio/cues/rare_reveal.wav",
+    "rare_mortal": "res://assets/audio/cues/rare_mortal.wav",
+    "rare_spirit": "res://assets/audio/cues/rare_spirit.wav",
+    "rare_earth": "res://assets/audio/cues/rare_earth.wav",
+    "rare_heaven": "res://assets/audio/cues/rare_heaven.wav",
+    "rare_immortal": "res://assets/audio/cues/rare_immortal.wav",
+    "breakthrough_hit": "res://assets/audio/cues/breakthrough_hit.wav",
+    "tribulation_gong": "res://assets/audio/cues/tribulation_gong.wav",
+    "hit": "res://assets/audio/hit.wav",
+    "guard": "res://assets/audio/guard.wav",
+    "parry": "res://assets/audio/parry.wav",
+    "pill": "res://assets/audio/pill.wav",
+    "thunder": "res://assets/audio/thunder.wav"
+  }
+}
