@@ -294,3 +294,15 @@
 - On the sect master's tab only the suggested lesson is highlighted. The other Learn buttons are plain, and the red dot on the tab still marks that something can be learned.
 - The Mortal reveal gets an ink circle and motes but no glow, which keeps the rarity table intact.
 - The Secret Realm crest grows to fill spare height, so the panel stays next to the buttons on tall screens.
+
+## 2026-12-30: Balance, tribulation preparation, and counters
+- `scripts/sim_balance --jobs 4` spreads lives over worker processes. Each life depends only on its style and seed, so the results match a single process.
+- Map lookups were made faster without changing outcomes. `ContentDB.region_events` indexes events by region when content loads.
+- Before this change, the breakthrough pill and Tribulation Insight raised only the estimate shown on the preparation screen. They can now save a failed Heart Demon check. The chance of a save is sized so the odds of ascending rise by the stated amount, up to 0.95. This keeps the GDD's 1% per point of insight.
+- The pill adds 0.06. The old estimate used 0.08, so 0.06 keeps the prepared rate (0.79) inside the 0.70-0.85 band with room on both sides.
+- Talismans and artifact charges still only lengthen the guard window. The estimate shows that as a narrower band, because a longer guard does not help perfect play.
+- Injury no longer lowers the estimate. It never affected the trial itself, and it still lowers qi gain, health, and attack.
+- The top of the shown band assumes clean play.
+- The earth bosses wind up 1.4 times as long. Changing the auto-battle guard window or casting order would have moved `mist_sovereign` and every Secret Realm tier.
+- `Crest.count` waits for a ceremony to end before counting. Totals that grow between visits, such as the codex and achievements, are remembered on the running `GameSim` and are not saved.
+- On tall screens the cave buildings grow by up to 25% and move inward, and the sect crest grows to fill spare height.
