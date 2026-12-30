@@ -1,6 +1,13 @@
 # QA Checklist
 
-Prompt 16 checks on CPH2375 (720x1612) and emulator `ninefold720` (720x1280). Only the battery measurement is open. Screenshots are in `docs/qa/`.
+Prompt 16 checks on CPH2375 (720x1612) and emulator `ninefold720` (720x1280). Screenshots are in `docs/qa/`. Everything below the first section was recorded before the UI overhaul.
+
+## After the UI overhaul
+- [x] 76 screens and states captured at 720x1280, 1080x1920, and 1080x2400 on desktop. Scores and contrast are in `docs/UI_QA.md`.
+- [x] `tests/walk/test_shell.gd` covers Back on every page and sheet, in duels, trials, and encounters.
+- [x] Large text at 720x1280 kept the main pages, a duel, an encounter, and a trial inside the screen. The adventure route needs a short scroll.
+- [x] The debug APK is 110,553,018 bytes, under 120 MB.
+- [ ] Cold start, memory, frame times, Back, sound, haptics, and a monkey run on a phone. The phone was disconnected.
 
 ## Layouts
 - [x] 1080x1920 new-life capture: origin buttons and Begin this life are fully visible.

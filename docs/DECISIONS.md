@@ -255,3 +255,32 @@
 - Blocked buttons stay pressable so a tap can explain why. `FeelButton.acted` replaces `pressed`.
 - The Feel autoload replaces Haptics. Its cues are synthesized by `tools/make_cues.py`, so no outside license applies.
 - `Settings.quality` holds Low, Medium, or High and keeps `fx_high` in step. The gallery is left out of release exports.
+
+## 2026-12-30: Goals, rankings, and rewards
+- The rules are in GDD section 15 and the limits in `docs/BALANCE_TARGETS.md`. Tuning lives in `data/honors.json`.
+- Save v7 adds an `honors` record that survives reincarnation. Migrating a v6 save credits one mandate mark per mandate claimed that day. Gifts for realms already reached become claimable.
+- Fixed rewards are granted even when the bag is full.
+- Rankings pay nothing. Only a new best rank in the current life triggers a ceremony, and queued rank ceremonies merge into one.
+- Claim All takes free rewards only. It never spends contribution on sect techniques.
+- Red dots come only from `Claims`. Newly found gear gets a jade mark on the bag button, since it is not a reward to claim.
+- With these rewards, 36 simulated lives across three styles passed every contract. Nascent Soul took 23.9 to 31.0 h and the worst rank there was 10.
+
+## 2026-12-30: Rebuilt interface
+- Screens read the sim through read-only `*Info` classes, which keeps game rules out of UI code.
+- The old screen scripts in `ui/` stay in place because deleting them needs approval. A few older tests still load them.
+- `KineticScroll` adds eased wheel and mouse-drag momentum. Touch keeps Godot's own inertia.
+- Tests in `tests/walk/` compile the whole interface, so `scripts/test` runs them in a second pass outside the 20 s budget.
+- The combat tick skips calls that would do nothing, to stay inside its 1.0 s test. Outcomes are unchanged.
+- Background preloading on the title screen left resources behind at exit, so it was removed. Each page loads when opened, and the loading stroke is a fixed 0.6 s.
+- `Game.combat_paused` holds duels and trials during intros and the pause sheet.
+- Layers use `z_index`: scroll fade 1, top and tab bars 2, encounters 5, sheets 10, ceremonies 20, transitions 30.
+- Pages rebuild only when their signature changes. Long lists build six rows at once and two more per frame.
+- Low-processor mode stays off, because the home scene animates continuously. Idle screens still cap at 30 fps, and Breath Sync, duels, and trials run at 60.
+- Ceremonies wait while a duel or trial runs. Minor breakthroughs, rank climbs, achievements, and trial intros close by themselves.
+- Exploring plays a loot ceremony only for Earth tier and above. Lesser finds get a toast.
+- Enemies in duels are silhouettes from `data/ui_look.json`. Item and technique rarity is also derived there, since only artifacts carry a rarity.
+- Encounter choices, heart demon answers, and thunder lanes have no glowing primary action, so the interface does not pick for the player. The test allows at most one per screen.
+- The screen-reading shockwave runs only on High quality, in major breakthroughs and trials. Its cost on a phone is unmeasured.
+- `tools/ceremony_demo.tscn` is a desktop tool. The debug realm jumps moved to the bottom of Settings.
+- `scripts/ui_review` captures review rounds because the godot MCP was unavailable. Text with an outline of 14 or more is measured against the outline.
+- Store graphics now use the ink night palette.

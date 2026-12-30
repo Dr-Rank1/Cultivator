@@ -162,3 +162,5 @@ reward_tables_hold_no_gate_pills_or_insight == true
 ranking_at_start >= 90
 ranking_at_nascent <= 25
 ```
+
+A sample of 36 lives (12 per style, 2026-12-30) passed every contract: `t_nascent` medians of 23.85 to 30.96 h per batch of four, and a worst rank of 10 at Nascent Soul.
