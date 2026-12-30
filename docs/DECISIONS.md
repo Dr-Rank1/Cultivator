@@ -306,3 +306,4 @@
 - The earth bosses wind up 1.4 times as long. Changing the auto-battle guard window or casting order would have moved `mist_sovereign` and every Secret Realm tier.
 - `Crest.count` waits for a ceremony to end before counting. Totals that grow between visits, such as the codex and achievements, are remembered on the running `GameSim` and are not saved.
 - On tall screens the cave buildings grow by up to 25% and move inward, and the sect crest grows to fill spare height.
+- The balance check after the tribulation change used 200 lives per style, the sample size in `docs/BALANCE_TARGETS.md`. Medians moved by less than 0.2 h between 60 and 200 lives. The release checklist's 500 per style and 2000-life soft-lock sweep were left for the release build, since they take about two hours on four cores.

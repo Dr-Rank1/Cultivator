@@ -163,4 +163,4 @@ ranking_at_start >= 90
 ranking_at_nascent <= 25
 ```
 
-A sample of 36 lives (12 per style, 2026-12-30) passed every contract: `t_nascent` medians of 23.85 to 30.96 h per batch of four, and a worst rank of 10 at Nascent Soul.
+600 lives (200 per style, seeds 1-200, 2026-12-30) passed every contract: `t_nascent` medians of 24.39 to 25.86 h, and a worst rank of 10 at Nascent Soul.

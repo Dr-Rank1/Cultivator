@@ -107,3 +107,21 @@ Auto-battle guards for the last 6 ticks of every wind-up. The earth bosses attac
 | `frostpeak_remnant` | 1703 to 1519 | 13 to 16 | 0.54 | 1.00 | 0.34 |
 
 Measured as before: 300 runs, seed 1, the four starter techniques. With the automatic loadout for the boss's realm, the first-attempt rate rose from 0.15, 0.12, and 0.04 to 0.57, 0.57, and 0.61. Auto-battle with that loadout still wins only 0.05, 0.05, and 0.00. `canyon_iron_tyrant` is also a Secret Realm boss. Over 200 runs, tier 3 moved from 0.385 to 0.400 and tiers 1 and 2 did not change.
+
+## 2026-12-30: Six hundred lives after the tribulation change
+Each style played seeds 1-200, the sample size `docs/BALANCE_TARGETS.md` asks for. The lives ran in `scripts/sim_balance` worker processes, and the same contract checks judged the rows. Every contract passed.
+
+| Style | first minor | Qi | Foundation | Core | Nascent | lifespan left | stones/hour | nascent | soft-locks | worst rank |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| efficient | 1.67 min | 9.67 min | 2.46 h | 8.40 h | 24.39 h | 586.63 | 972.85 | 200/200 | 0 | 9 |
+| casual | 1.67 min | 9.67 min | 2.58 h | 8.83 h | 25.77 h | 615.61 | 1204.47 | 200/200 | 0 | 9 |
+| impatient | 1.67 min | 9.67 min | 2.61 h | 8.84 h | 25.86 h | 635.96 | 1204.95 | 200/200 | 0 | 10 |
+
+The middle 80% of lives reached Nascent Soul in 23.8-31.8 h (efficient), 25.1-33.1 h (casual), and 25.2-33.6 h (impatient). About 86% of tribulation attempts succeeded. The slow tail comes from failed attempts, since a wound sets the player back one stage.
+
+Shared samples:
+- `p_regular` 1.000 in every v1 realm
+- `mist_sovereign` naive 0.000 / skilled 0.432 / auto 0.434
+- Foundation tribulation prepared 0.792, naive 0.279
+- offline ratio 0.420
+- roots 0.040 / 0.175 / 0.383 / 0.403
