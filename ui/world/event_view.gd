@@ -17,7 +17,8 @@ var path: String = ""
 var _host: DialogueHost
 var _res: Resource
 var _next: String = ""
-var _face: HBoxContainer
+var _face: Control
+var _speaker: String = ""
 var _who: Label
 var _text: Label
 var _gains: HFlowContainer
@@ -38,9 +39,11 @@ func _ready() -> void:
 	var art: Texture2D = Look.night(region) if region != "" else null
 	if art != null:
 		add_child(Ui.cover(art))
-	add_child(Ui.veil(Tokens.c("ink-night", 0.4 if art != null else 0.8)))
-	add_child(Ui.fade(Tokens.c("ink-night"), 0.2, 0.7))
-	_face = Kit.row([], 0, true)
+	add_child(Ui.veil(Tokens.c("ink-night", 0.3 if art != null else 0.8)))
+	add_child(Ui.fade(Tokens.c("ink-night"), 0.3, 0.75))
+	_face = Ui.area()
+	_face.custom_minimum_size.y = 240
+	_face.resized.connect(_fit_face)
 	_who = Kit.label("", "LabelInkHeading")
 	_text = Kit.label("", "LabelInk")
 	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
@@ -53,11 +56,15 @@ func _ready() -> void:
 	)
 	balloon.cue = ""
 	var sheet: PanelContainer = Kit.panel(
-		"SheetPanel", Kit.col([_face, balloon, _gains, Kit.pad(_choices, 0, 16, 16)], 24)
+		"SheetPanel", Kit.col([balloon, _gains, Kit.pad(_choices, 0, 8, 16)], 24)
 	)
-	sheet.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	sheet.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	add_child(sheet)
+	var key: String = "event." + event_id
+	var title: String = tr(key) if tr(key) != key else Look.named(Game.content.regions, region)
+	var head: HBoxContainer = Kit.row(
+		[SealStamp.new(Look.glyph("fate"), "red", 72), Ui.scrim(title, "LabelHeading")], 16, true
+	)
+	head.visible = title != ""
+	add_child(Kit.fill(Kit.col([Kit.pad(head, 32, 96), _face, sheet], 24)))
 	Feel.pop_in(sheet)
 	_res = load(path) if ResourceLoader.exists(path) else null
 	if _res == null and FileAccess.file_exists(path):
@@ -93,8 +100,9 @@ func _show(line: Variant, changed: Array[Dictionary]) -> void:
 	var who: String = str(line.get("character")).to_lower()
 	if who == "":
 		who = "narrator"
-	Kit.clear(_face)
-	_face.add_child(Ui.portrait(ArtCatalog.speaker_portrait(who), 360))
+	if who != _speaker:
+		_speaker = who
+		_show_face(who)
 	Ui.set_text(_who, tr("speaker." + who))
 	Ui.set_text(_text, _words(line))
 	_type()
@@ -117,6 +125,27 @@ func _show(line: Variant, changed: Array[Dictionary]) -> void:
 		_choices.add_child(
 			Ui.primary(tr("ui.fight" if fight else "ui.dialogue_continue"), _advance.bind(_next))
 		)
+
+
+func _show_face(who: String) -> void:
+	Kit.clear(_face)
+	var mid: Vector2 = Vector2(0.5, 0.5)
+	_face.add_child(Kit.pin(Kit.glow(Tokens.c("gold", 0.4)), mid, Vector2(1000, 1000)))
+	var runes: TextureRect = Kit.picture(Kit.tex("runes"))
+	runes.self_modulate = Tokens.c("gold", 0.45)
+	_face.add_child(Kit.pin(runes, mid, Vector2(860, 860)))
+	Ui.spin(runes, 40.0)
+	var face: PanelContainer = Ui.portrait(ArtCatalog.speaker_portrait(who), 520)
+	_face.add_child(Kit.pin(face, mid, Vector2(560, 560)))
+	_fit_face()
+	Feel.pop_in(face)
+
+
+func _fit_face() -> void:
+	var k: float = clampf(_face.size.y / 600.0, 0.4, 1.2)
+	for node: Control in _face.get_children():
+		node.pivot_offset = node.get_combined_minimum_size().max(node.size) * 0.5
+		node.scale = Vector2(k, k)
 
 
 func _words(line: Variant) -> String:
