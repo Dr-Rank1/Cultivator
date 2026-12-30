@@ -124,6 +124,7 @@ Shared state rules apply unless a component says otherwise. Pressed: scale 0.94 
 | Toast `ToastCard` | Ink scroll strip with icon and one line | At most two visible, 2.5 s each, never over the primary action. Error toasts carry a cinnabar edge. |
 | Slot `Slot_Mortal` to `Slot_Immortal` | 160 square, rarity frame, icon, count bottom right | Selected check. Locked lock. Claimable dot. New diamond. Empty slots are faint outlines. |
 | List row `RowCard` | 144 tall: icon, title and one line, reward, action | Claimable action is gold. Done rows dim with a seal. Locked rows show the requirement. |
+| Crest `Crest` | Framed painting at the top of a list or sheet, with art in turning runes or a progress ring beside a few lines | The painting is dimmed behind text. Motion stops on Low quality and under Reduced Motion. |
 | Tooltip `Tooltip` | Small `ink-slate` card, at most two lines | Opens on tap or long press, closes on the next tap. Never the only place for essential facts. |
 
 ## 5. Motion
@@ -194,7 +195,7 @@ Every screen except Title, ceremonies, and Combat shares a fixed top bar (seal a
 - Primary action: Guard, held to guard and tapped to parry. Dodge is a swipe or its own zone.
 - Hierarchy: enemy name, element, and HP; telegraph icon and ring; the fighters; player HP, qi, and four resonance pips; up to eight round technique tokens in two rows of four; Guard with quick item, Auto, Pause, Flee.
 - States: tokens on cooldown fill with ink. Unaffordable tokens dim. Bosses hide Flee. Empty technique slots stay hidden. Overcoming hits get a brush flourish.
-- Ambient: drifting mist kept behind the fighters, phase tints in boss fights.
+- Ambient: drifting mist kept behind the fighters, red runes and phase tints in boss fights.
 
 ### Adventure map
 - Focal point: the next suggested node, lit on an illustrated vertical scroll.
@@ -214,8 +215,8 @@ Every screen except Title, ceremonies, and Combat shares a fixed top bar (seal a
 - Focal point: the cutaway mountainside with five buildings.
 - Primary action: Harvest All when plots are ready, otherwise Build or Upgrade in the building sheet.
 - Hierarchy: the cutaway; construction rings on buildings; the queue strip; costs and gains in the sheet.
-- States: before Foundation the entrance is sealed with the unlock realm. Unbuilt plots show bare foundations. Too few stones or a full queue disables the action and gives the reason.
-- Ambient: furnace smoke, turning spirit array, swaying herbs.
+- States: before Foundation the entrance is sealed with the unlock realm. Unbuilt plots show bare, staked foundations under a faint outline of the building. Too few stones or a full queue disables the action and gives the reason.
+- Ambient: furnace and forge smoke, turning spirit array, motes rising from the herbs, a flickering library lamp, drifting mist.
 
 ### Dao Tree
 - Focal point: the selected star in a pannable constellation.

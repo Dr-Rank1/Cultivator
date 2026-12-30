@@ -6,6 +6,7 @@ Prompt 16 checks on CPH2375 (720x1612) and emulator `ninefold720` (720x1280). Sc
 - [x] 76 screens and states captured at 720x1280, 1080x1920, and 1080x2400 on desktop. Scores and contrast are in `docs/UI_QA.md`.
 - [x] `tests/walk/test_shell.gd` covers Back on every page and sheet, in duels, trials, and encounters.
 - [x] Large text at 720x1280 kept the main pages, a duel, an encounter, and a trial inside the screen. The adventure route needs a short scroll.
+- [x] The 18 screens reworked in the fourth review round keep their content inside the screen with large text.
 - [x] The debug APK is 110,553,018 bytes, under 120 MB.
 - [ ] Cold start, memory, frame times, Back, sound, haptics, and a monkey run on a phone. The phone was disconnected.
 

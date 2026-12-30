@@ -284,3 +284,13 @@
 - `tools/ceremony_demo.tscn` is a desktop tool. The debug realm jumps moved to the bottom of Settings.
 - `scripts/ui_review` captures review rounds because the godot MCP was unavailable. Text with an outline of 14 or more is measured against the outline.
 - Store graphics now use the ink night palette.
+
+## 2026-12-30: Fourth UI review round
+- Cave buildings, the two crowned boss silhouettes, the victory emblem, the puppet, and the gourd are drawn in code by `tools/make_cave_art.py` and `tools/make_crest_art.py`. No image model was used. The older `array`, `tower`, `forge`, and `garden` drawings are no longer shown in the game. `tools/make_mockups.py` still uses them.
+- `b_king` stays for the fallen noble origin. Bosses no longer use it.
+- `ui/shell/crest.gd` builds the header that anchors a list or sheet. Its facts come from `sim/meta/crest_info.gd`.
+- `Crest.count` remembers a number on the page or sheet, so a rebuilt label can count from the old value. It covers sect contribution, the bag, the loadout, and pills. Other rebuilt numbers were left alone.
+- In Training Grounds, tapping a foe's icon or name shows it in the header. The Spar button on each row still starts the fight at once.
+- On the sect master's tab only the suggested lesson is highlighted. The other Learn buttons are plain, and the red dot on the tab still marks that something can be learned.
+- The Mortal reveal gets an ink circle and motes but no glow, which keeps the rarity table intact.
+- The Secret Realm crest grows to fill spare height, so the panel stays next to the buttons on tall screens.
