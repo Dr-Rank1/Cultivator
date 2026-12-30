@@ -255,6 +255,7 @@
     "route_draw": 0.9,
     "route_min": 760,
     "kinetic": 6.0,
+    "sky_scale": 0.9,
     "codex_cols": 5,
     "rank_window": 6,
     "tips": 6,

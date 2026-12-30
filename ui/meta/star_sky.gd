@@ -17,6 +17,7 @@ var _time: float = 0.0
 var _held: bool = false
 var _moved: float = 0.0
 var _speed: Vector2 = Vector2.ZERO
+var _next: String = ""
 
 
 func _init() -> void:
@@ -50,26 +51,28 @@ static func icon(id: String) -> String:
 
 
 static func spot(id: String) -> Vector2:
-	return DaoInfo.position(Game.content, id) + Vector2(0, 60)
+	return DaoInfo.position(Game.content, id) * Look.tune("sky_scale") + Vector2(0, 40)
 
 
 func refresh(chosen: String) -> void:
 	pick = chosen
 	var s: GameState = Game.sim.state
+	_next = MetaInfo.suggest(s, Game.content) if pick == "" else ""
 	for id: String in _stars:
 		var star: FeelButton = _stars[id]
 		var status: String = DaoInfo.status(s, Game.content, id)
 		var afford: bool = DaoTree.can_buy(s, Game.content, id) == ""
-		star.select(status == "owned" or id == pick)
-		star.face.modulate.a = 0.5 if status == "sealed" and id != pick else 1.0
-		var tone: String = "gold" if status == "owned" else ("jade" if afford else "text-muted")
+		var lit: bool = status == "owned" or id == pick or id == _next
+		star.select(lit)
+		star.face.modulate.a = 0.6 if status == "sealed" and id != pick else 1.0
+		var tone: String = "gold" if lit else ("jade" if afford else "text-muted")
 		star.mark.self_modulate = Tokens.c(tone)
-		(_glows[id] as Control).visible = status == "owned" or id == pick
+		(_glows[id] as Control).visible = lit
 	_sky.queue_redraw()
 
 
 func center_on(id: String) -> void:
-	_pan(size * 0.5 - spot(id) - _sky.position)
+	_pan(size * Vector2(0.5, 0.35) - spot(id) - _sky.position)
 
 
 func burst(id: String) -> void:
@@ -79,8 +82,9 @@ func burst(id: String) -> void:
 
 
 func _pan(by: Vector2) -> void:
-	var low: Vector2 = (size - _bounds).min(Vector2.ZERO)
-	_sky.position = (_sky.position + by).clamp(low, Vector2.ZERO)
+	var slack: Vector2 = Vector2(size.x * 0.25, 0)
+	var low: Vector2 = (size - _bounds).min(Vector2.ZERO) - slack
+	_sky.position = (_sky.position + by).clamp(low, slack)
 
 
 func _tap(id: String) -> void:
@@ -131,9 +135,11 @@ func _paths() -> void:
 				_sky.draw_line(from, to, Tokens.c("gold"), 6.0, true)
 				var k: float = fposmod(_time * 0.6 + to.x * 0.01, 1.0)
 				_sky.draw_circle(from.lerp(to, k), 10.0, Tokens.c("text-light", sin(k * PI)))
+			elif status == "open":
+				_sky.draw_dashed_line(from, to, Tokens.c("jade", 0.9), 6.0, 16.0)
 			else:
-				_sky.draw_dashed_line(from, to, Tokens.c("jade", 0.6), 5.0, 16.0)
-		if id == pick:
+				_sky.draw_dashed_line(from, to, Tokens.c("text-muted", 0.4), 4.0, 16.0)
+		if id == pick or id == _next:
 			_sky.draw_arc(
 				to,
 				SIDE * 0.5 + 14 + sin(_time * 3.0) * 4.0,

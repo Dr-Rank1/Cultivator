@@ -25,7 +25,9 @@ func build() -> void:
 		Feel.loop(stars, "offset_transform_position:x", -30.0, 30.0, 20.0)
 	var purse: PanelContainer = Kit.chip("0", "dao", "Gold")
 	_purse = Ui.text_of(purse)
-	var top: HBoxContainer = Kit.row([Kit.label(tr("ui.dao_insight"), "LabelGold"), purse], 16)
+	var top: HBoxContainer = Kit.row(
+		[Kit.line(tr("ui.dao_insight"), "LabelGold"), purse, Kit.spacer()], 16
+	)
 	var reset: FeelButton = FeelButton.round_icon("auto", tr("ui.dao_respec"), _respec, 96, false)
 	_links["respec"] = reset
 	var heavens: FeelButton = FeelButton.round_icon(
@@ -82,10 +84,12 @@ func fill() -> void:
 	if pick == "":
 		var hint: Label = Ui.note(tr("ui.dao_pick_hint"), true)
 		var first: String = MetaInfo.suggest(st(), db())
-		var act: FeelButton = Ui.primary(tr("ui.find_star"), _find.bind(first))
+		var act: FeelButton
 		if first == "":
 			act = Ui.primary(tr("ui.mandates"), Nav.sheet.bind("mandates", ""))
-		foot.add_child(Kit.panel("PanelLacquer", Kit.col([hint, act])))
+		else:
+			act = Ui.primary(tr("ui.find_star"), _find.bind(first))
+		foot.add_child(Kit.panel("PanelLacquer", Kit.col([hint, Kit.pad(act, 48, 0, 8)])))
 		return
 	var block: String = DaoTree.can_buy(st(), db(), pick)
 	var info: VBoxContainer = Kit.col(
