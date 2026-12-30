@@ -160,9 +160,22 @@ static func _delete() -> void:
 
 
 static func _credits(sheet: LiveSheet) -> void:
-	var parts: PackedStringArray = [
-		CreditsText.plain(FileAccess.get_file_as_string("res://CREDITS.md"))
-	]
+	var sections: PackedStringArray = FileAccess.get_file_as_string("res://CREDITS.md").split(
+		"\n## "
+	)
+	for i: int in range(1, sections.size()):
+		var cut: int = sections[i].find("\n")
+		var card: VBoxContainer = (
+			Kit
+			. col(
+				[
+					Ui.heading(sections[i].left(cut).strip_edges()),
+					Kit.label(CreditsText.plain(sections[i].substr(cut)), "LabelCaption"),
+				]
+			)
+		)
+		sheet.add(Kit.panel("RowCard", card))
+	var parts: PackedStringArray = []
 	for path: String in LICENSES:
 		if FileAccess.file_exists(path):
 			parts.append(FileAccess.get_file_as_string(path))
